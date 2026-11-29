@@ -201,12 +201,26 @@ deliberately crash Windows or run the FOLD module. The root also validated the
 actual attached plan and original C341 source without importing FOLD:all32 IDs
 and source pins match,and commit_sha is the only derived-plan field changed.
 
-native_probe_post_authoring_review = PENDING
+native_probe_post_authoring_review = PASS
+native_probe_post_authoring_review_target = 10082830b55184c30b8d8997b6afce0b295dc0a5
 
-The final committed source must be fetched and independently reviewed before
-issuing the command. Native Windows debugger attachment and this user's32-test
+The independent reviewer fetched all9changed files from that remote commit to EOF
+and recomputed every Git blob/hash. All5Python files passed AST/compile,pyflakes
+and every-scope symbol-table checks with zero unbound globals. The actual
+PowerShell7.5.4 parser reported zero errors on the fetched launcher. The69fixture
+definitions agree with the author's executed total;the reviewer did not rerun them.
+PID/creation-time ownership,attach gating,runpy call order,plan binding,dump parsing,
+outcome classification and failure-report retention have no blocking findings.
+Formal state,legacy compatibility seal,OWN7,accepted C341 and the inherited
+regression registry remain unchanged. No formal C347 log is created or replaced.
+
+Use the final documentation-only readiness checkpoint containing this PASS as
+the probe ExpectedHead. The review target above identifies the source commit;
+the subsequent readiness commit changes only this contract and the handoff.
+All6tool/test blobs remain exactly those reviewed. This enables only the bounded
+diagnostic command. Native Windows debugger attachment and this user's32-test
 invocation remain pending. Software fixture success is not a native runtime
-attestation or formal C347 scientific evidence.
+attestation,root-cause diagnosis or formal C347 scientific evidence.
 
 ## Primary references
 

@@ -129,7 +129,9 @@ C348 remains NOT REGISTERED;formal latest.log/json must remain untouched.
 ## C347 operational native probe
 
 Contract:docs/c347-native-probe-r1.md. Operational revision:C347-NATIVE-PROBE-R1.
-Use the explicitly reviewed diagnostic HEAD,not the old scientific activation.
+Use the final documentation-only readiness checkpoint containing this review
+PASS as probe ExpectedHead. The source review target is distinct from that
+checkpoint and from the old scientific activation or main integration HEAD.
 Launcher:tools/invoke_c347_native_probe.ps1,with explicit ProcDump EULA acceptance.
 It fetches pinned official Microsoft ProcDump bytes and checks the Windows signature.
 Controller:tools/c347_native_probe.py. Parser:tools/c347_native_dump.py.
@@ -138,9 +140,14 @@ is attempted once with all32C341 IDs. Outputs remain in a new ignored probe fold
 Oldattempt/plan and accepted source/tests are preserved;only the copied plan's
 commit_sha is rebound. Report statuses are operational,never formal C347 verdicts.
 Author69/69fixtures PASS9.657s,including actual PowerShell7.5.4 and Git guards.
-native_probe_post_authoring_review = PENDING
+native_probe_post_authoring_review = PASS
+native_probe_post_authoring_review_target = 10082830b55184c30b8d8997b6afce0b295dc0a5
+Independent reviewer fetched all9changed remote files to EOF,verified everyblob,
+all5Python AST/compile/pyflakes/zero-unbound-globals and actual PowerShellASTerrors0.
+No blocking findings. The readiness commit changes only this handoff and the
+probe contract;all6tool/test blobs remain exactly reviewed.
 Native Windows attachment and the32-test diagnostic have not been executed here.
-After review,request only the new report.json first;raw dumps remain local.
+Request only the new report.json first;raw dumps remain local.
 Do not repeat the completed existing-evidence collection or automatically retry.
 
 ## C347 operational evidence collector
