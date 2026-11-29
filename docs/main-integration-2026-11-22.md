@@ -1,3 +1,37 @@
+# main統合と進行状況 — 2026-11-29
+
+正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。
+C347の事前検証中のアクセス違反と、追加証拠を待つ調査状況をmainへ反映した。
+
+## 今回の状態
+
+C347は **ACTIVE / NOT YET JUDGED**。Validateの回帰テストmodule231で
+Windowsアクセス違反が報告され、Executeは開始していない。
+正式ログの自動公開も呼ばれていない。科学的な否定結果としては扱わない。
+C346 ACCEPTED VALID NEGATIVE、C348 NOT REGISTERED、Gate F NOT PASSEDを維持する。
+
+[調査記録](c347-preflight-native-crash-investigation.md)は、ユーザーが貼付した
+不完全なログと、取得したリポジトリのコード・過去の公開ログを区別している。
+根本原因、完全なnative traceback、module終了コード、当該attemptのplan上のHEADは
+確認待ち。元のmodule-231.logとregression.logを取得して切り分けを続ける。
+
+## 今回の統合範囲
+
+- 第1parent:17655365eae7f091c2a13f5b8828abe766b1ae7a（統合前main）。
+- 第2parent:7b63e5a6911b870513e31fee3d927cab2b2055a7（調査記録のfeature commit）。
+- featureの変更はhandoffと新規調査記録の2文書のみ。本統合記録をmainで更新する。
+- C347のOWN7、C341を含む既存コード・テスト、manifest、6724tests/245modules、
+  科学条件、正式latest.log/jsonは変更しない。main独自6ファイルも保持する。
+- rootは文書を利用する既存11testsを実行し、0.234秒で全件PASS。
+  全回帰や科学処理の再実行ではなく、今回のhandoff更新の互換性確認である。
+
+この記録は修復完了や再実行の登録ではない。完全な原因証拠と、必要な修復・独立reviewが
+そろうまで再実行コマンドは発行しない。以下に残す過去のExpectedHeadを流用しない。
+
+## 以下は2026-11-26以前の履歴
+
+以下は当時の統合・登録・検証の記録であり、現在の実行許可を意味しない。
+
 # main統合と進行状況 — 2026-11-26
 
 正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。
