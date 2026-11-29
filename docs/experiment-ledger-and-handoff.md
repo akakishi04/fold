@@ -81,36 +81,74 @@ regression; scientific Execute did not start. This is an operational SKIPPED
 attempt, not a scientific negative or a published INVALID scientific execution.
 Investigation:docs/c347-preflight-native-crash-investigation.md.
 
-The user supplied complete module-231.log and regression-plan.json attachments for
+The user supplied module-231.log,regression-plan.json and a completed collector report for
 runs/c347-saved-loss-transition-e2d5ca1308da480aa6c5c3045d552a6a/.
 Their bytes/SHA256 and independent audit are recorded in the investigation note.
 The log has32 planned tests and27 success dots,then Windows access violation.
 Its full Python stack confirms test_28_reporting_emits_every_failure_in_both_arms
-line228 -> run_diagnostic line266 -> analyze/<genexpr> line202. No module completion
-or native process_exit is present. The earlier outer regression exit1 is not the
-crashing module's native exit code;the faulty native component remains unknown.
+line228 -> run_diagnostic line266 -> analyze/<genexpr> line202. The later report's
+regression.log confirms module exit3221225477/0xC0000005,launcherPID96372 and
+runtimePID100756 with parent96372. Enclosing regression exits1/PID31596.
+The faulty native component remains unknown.
 
 The plan records the original registered HEAD add330b861020cb903d63208e4c1f444e82328f1
 and the unchanged C347 manifest. Strict JSON,245unique modules/6724unique ordered IDs,
 the full ordered ID hash,the6652-ID parent prefix hash and all32 module231 IDs
 against that commit's source passed independent verification. Plan counts do not
-attest execution success;the two attachments do not prove every runtime source
+attest execution success;these records do not prove every runtime source
 byte or the exact native Python patch version.
+
+report.json427737bytes/SHA256
+1d1fd4f8f048e683529c428c1b3e09ff403ce443fab9a71ed2aaf3a88d0c95cf.
+Its retained regression178253bytes/validation204598bytes reconstruct their raw
+hashes. Both logs corroborate231completed modules(indices0..230)/6258tests with
+exit0,then module231's interrupted test28. Individual module JSONs were not fetched.
+Cleanup6checks,native lock probe and951sources/9681inputs registration counts pass;
+full regression/final rereads/scientific Execute do not complete.
+Windows events:NO_MATCHING_EVENTS,queried0,error=null,no truncation,for original
+module-logmtime2026-11-28T08:06:24.257120Z +/-600s. No DLL/offset evidence exists.
+Collection COMPLETE is not diagnosis complete. CollectorHEAD11de3c5b is distinct
+from attemptHEADadd330b8;collector source hashes match reviewed CRLF checkout bytes.
+Collector git_status=OK means HEAD lookup success,not clean-tree verification.
 
 C341 scientific/test blobs match accepted C346 execution exactly. Its published
 log records this same module32/32 PASS21.943s. Existing per-module fresh-process
 isolation is already active. Neither fact establishes that this native crash is
 fixed or identifies CPython,PyTorch,NumPy,CPU/RAM or a specific source defect.
 
-Next action is collection of the remaining evidence from this exact existing
-attempt:matching regression.log/module exit,original log timestamp and existing
-Windows Application1000/1001 events if present. Use the reviewed collector's
-report.json,including a PARTIAL report;do not request the two audited files again.
-Do not automatically rerun,change the environment,exclude tests or rewrite accepted
-C341 files. No repair/retry is authorized by this documentation checkpoint alone.
+Existing-evidence collection is complete;do not request the same logs again.
+Next is the separately scoped C347-NATIVE-PROBE-R1 in docs/c347-native-probe-r1.md:
+one unchanged module231 invocation/all32IDs with actual-runtime-PID debugger attach
+before FOLD imports. No full Validate/science rerun,automatic repetitions,environment
+upgrade,test exclusion or accepted C341 edit. Probe NON_REPRODUCED is not a repair
+or formal regression result. Probe review must pass before its command is issued.
 The registered source/manifest/counts below are unchanged;the attempt's plan HEAD
 is add330b8,not the later collector/documentation branch tip.
 C348 remains NOT REGISTERED;formal latest.log/json must remain untouched.
+
+## C347 operational native probe
+
+Contract:docs/c347-native-probe-r1.md. Operational revision:C347-NATIVE-PROBE-R1.
+Use the final documentation-only readiness checkpoint containing this review
+PASS as probe ExpectedHead. The source review target is distinct from that
+checkpoint and from the old scientific activation or main integration HEAD.
+Launcher:tools/invoke_c347_native_probe.ps1,with explicit ProcDump EULA acceptance.
+It fetches pinned official Microsoft ProcDump bytes and checks the Windows signature.
+Controller:tools/c347_native_probe.py. Parser:tools/c347_native_dump.py.
+Only the actual runtimePID is attached;the unchanged original module entry point
+is attempted once with all32C341 IDs. Outputs remain in a new ignored probe folder.
+Oldattempt/plan and accepted source/tests are preserved;only the copied plan's
+commit_sha is rebound. Report statuses are operational,never formal C347 verdicts.
+Author69/69fixtures PASS9.657s,including actual PowerShell7.5.4 and Git guards.
+native_probe_post_authoring_review = PASS
+native_probe_post_authoring_review_target = 10082830b55184c30b8d8997b6afce0b295dc0a5
+Independent reviewer fetched all9changed remote files to EOF,verified everyblob,
+all5Python AST/compile/pyflakes/zero-unbound-globals and actual PowerShellASTerrors0.
+No blocking findings. The readiness commit changes only this handoff and the
+probe contract;all6tool/test blobs remain exactly reviewed.
+Native Windows attachment and the32-test diagnostic have not been executed here.
+Request only the new report.json first;raw dumps remain local.
+Do not repeat the completed existing-evidence collection or automatically retry.
 
 ## C347 operational evidence collector
 

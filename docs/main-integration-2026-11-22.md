@@ -1,3 +1,51 @@
+# main統合と進行状況 — 2026-11-29（単発ネイティブ診断の準備）
+
+正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。
+新しいreport.jsonの監査結果と、独立レビュー済みC347-NATIVE-PROBE-R1を統合した。
+C347 ACTIVE / NOT YET JUDGED、C346 ACCEPTED VALID NEGATIVE、C348 NOT REGISTERED。
+Gate F NOT PASSED。元のアクセス違反の根本原因と修復は未確定。
+
+## 新たに確認できた証拠
+
+- report.jsonは427737bytes、SHA256
+  1d1fd4f8f048e683529c428c1b3e09ff403ce443fab9a71ed2aaf3a88d0c95cf。
+- 元のmodule/plan添付と一致し、regression.logとvalidation.logも原bytes/hashへ復元できた。
+- indices0..230の231modules/6258testsはログ上で完了。その後C341のtest28で停止。
+- module終了値は3221225477/0xC0000005。runtimePID100756とredirector96372を区別した。
+- Windowsイベント照会は正常完了してNO_MATCHING_EVENTS。障害DLLやoffsetの記録はない。
+- 収集COMPLETEは診断完了ではない。正式Validateの完了receiptも科学実験結果もない。
+
+詳細と境界は[調査記録](c347-preflight-native-crash-investigation.md)に固定した。
+
+## 統合した診断ツール
+
+[C347-NATIVE-PROBE-R1](c347-native-probe-r1.md)は、元の32件とmodule実行経路を固定し、
+実runtime PIDへProcDumpを接続した後に一度だけ診断を試みる。全6724件の再実行ではない。
+元attemptを保持し、別folder内のplanコピーのcommit_shaだけを診断HEADへ結び直す。
+公式Microsoft配布の固定SHAとWindows署名を確認し、EULA同意は明示switchを要求する。
+捕捉できたdumpはPIDと例外を照合し、命令位置・該当module・不正アクセス先を分けて記録する。
+native stackのunwindや、最初にメモリを破壊した原因の特定は実装していない。
+
+author69fixturesは9.657秒で全件PASS、failure/error/skip0。
+内訳はcontroller25、parser32、PowerShell12。実PowerShell7.5.4とGitのguard確認を含む。
+独立reviewはremote9filesをEOF取得し全blob照合、5PythonのAST/compile/pyflakes/global
+binding指摘0、PowerShellASTerrors0、実行境界と保護対象保持を確認してPASS。
+実Windowsのdebugger接続やユーザー環境の32件は未実行で、次のユーザー操作となる。
+NON_REPRODUCEDもNATIVE_CRASH_CAPTUREDも、修復済みや正式C347 PASSを意味しない。
+
+## 今回の統合履歴と保護範囲
+
+- 統合第1parent:669d3fa5a77564646efc931e46c7a0e7521e394f。
+- 統合第2parent・診断readiness:02c51229f77bc3f4d962bdca4ff3c5393010d3fe。
+- 実装・独立review対象:10082830b55184c30b8d8997b6afce0b295dc0a5。
+- readinessはcontractとhandoffの2文書だけを更新し、review済み6tool/test blobsを保持。
+- C347 OWN7、accepted C341、既存regression registry、manifest、科学条件、正式logsは不変。
+- handoffのFormal stateと恒久的C272 seal、main独自6ファイルを保持する。
+
+ユーザー向けには診断用launcherとreadiness ExpectedHeadだけを渡す。
+次に添付するのは新しい診断report.json。raw dumpはローカル保持し、自動再試行しない。
+以下は以前の調査・統合履歴である。
+
 # main統合と進行状況 — 2026-11-29（添付証拠の照合）
 
 正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。
