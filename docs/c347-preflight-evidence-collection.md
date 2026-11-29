@@ -156,8 +156,21 @@ by the Python event adapter;its Linux result was correctly NOT_WINDOWS.
 
 An independent pre-publication reviewer found and verified fixes for pre-read
 file identity, native PID/exit bounds and incomplete-event completion reporting.
-No further blocking source findings remained. Exact committed remote-byte review
-is pending in this source commit; the collector command is released only after
-that review is recorded. Native Windows event access and the user's actual files
-have not been executed/read by the author environment. The original crash remains
-unresolved and C347's native scientific runtime gate remains pending.
+No further blocking source findings remained.
+
+collector_post_authoring_review = PASS
+collector_post_authoring_review_target = 8c669fe73adfeefe1e3cec1d38b677b247eb1cef
+
+The independent reviewer fetched all six changed files from this exact remote
+commit to EOF and recomputed their Git blob hashes;each matches the committed
+object. The commit has sole parent7b63e5a6911b870513e31fee3d927cab2b2055a7 and
+treecad090ca0c72b151affbff12fbcf3bf09277851b. Remote Python compilation and
+symbol-table audit found zero unbound global names. The three prior fixes and
+negative fixtures are present. Formal state,compatibility seals and OWN7 remain
+unchanged;no C347 formal latest log is created. The reviewer did not repeat tests.
+
+This PASS releases the existing-evidence collection command only. Native Windows
+event access and the user's actual files have not been executed/read by the author
+environment. The original crash remains unresolved and C347's native scientific
+runtime gate remains pending. This documentation checkpoint is not a scientific
+retry registration or permission to substitute its HEAD into invoke_active.
