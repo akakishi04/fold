@@ -11,20 +11,23 @@ execution_log_publish_attempted=False. The Validate phase stopped before Execute
 this is operational SKIPPED, not a completed scientific result. C346 remains
 ACCEPTED VALID NEGATIVE. C348 is NOT REGISTERED.
 
-Evidence now includes the earlier pasted invocation suffix and two original-file
-attachments: module-231.log and regression-plan.json. Both attachments were read
-to EOF and independently audited. The enclosing regression.log and Windows event
-records are still missing. This document is an investigation note, not a formal
-result publication or a replacement for the original evidence files.
+Evidence now includes the earlier pasted invocation suffix, original-file
+attachments module-231.log and regression-plan.json, and the completed collector's
+report.json. All three attachments were read to EOF and independently audited.
+The report retains regression.log and validation.log and a successful Windows
+event query with zero matching records. This document is an investigation note,
+not a formal result publication or a replacement for the original evidence files.
 
 | Attached file | Bytes | SHA256 |
 | --- | ---: | --- |
 | module-231.log | 1706 | 3069b31c7f582f60e4ccf4b7d9707bc5bc447394ad0b16b5fa46011246d472f0 |
 | regression-plan.json | 697688 | cc838c93f26d0a14ab95154c722bc2150d20b9bc1ff96589ccf645a3136299d3 |
+| report.json | 427737 | 1d1fd4f8f048e683529c428c1b3e09ff403ce443fab9a71ed2aaf3a88d0c95cf |
 
 These are hashes of the supplied bytes. Upload filesystem timestamps are not
-evidence of the original Windows log modification time. Raw attachments are not
-copied into the formal latest.log/json paths.
+evidence of the original Windows log modification time; the collector records
+the Windows file's own timestamp separately. Raw attachments are not copied into
+the formal latest.log/json paths.
 
 The user identified this exact attempt directory:
 
@@ -56,6 +59,13 @@ later collector/documentation HEAD or current branch tip for the attempt HEAD.
 - The earlier suffix's process_exit for phase=regression is1/0x00000001.
   It is the enclosing coordinator's exit, not the named module's native exit.
 
+The subsequently supplied report resolves the latter value: regression.log records
+module231 exit3221225477/0xC0000005, launcher PID96372. Its worker begin marker has
+parent_pid96372 and pid100756, satisfying the existing direct-child redirector
+relationship. validation.log independently retains the same module exit followed
+by enclosing regression exit1/PID31596. No fabricated native code is inferred
+from the Python message or from the coordinator's exit.
+
 The Python runtime and a Windows virtual-environment redirector may have distinct
 PIDs. C330-R1.2 already validates their bounded relationship. A different outer
 Popen PID alone does not prove that two excerpts belong to different attempts;
@@ -79,8 +89,52 @@ Both the author and independent auditor confirmed:
 - The final two modules are the registered C347 science40 and execution32 tests.
 
 This is a plan inventory, not successful execution evidence. In particular,
-6724 planned IDs do not mean6724 tests passed. Completion of preceding modules
-cannot be established from this plan and the module231 log alone.
+6724 planned IDs do not mean6724 tests passed. The later complete regression.log
+provides the separate completion evidence below.
+
+## Completed evidence collection and measured progress
+
+The supplied report has schema fold-c347-preflight-capture-v1 and reports
+collection_status=COMPLETE, required_log_capture_complete=true and
+native_diagnosis_complete=false. Its retained text re-encodes to the declared
+original UTF-8 bytes and hashes, including original line endings:
+
+| Retained log | Bytes | SHA256 |
+| --- | ---: | --- |
+| regression.log | 178253 | 74feb0d1c0b5ff998bad2a8a787a7aa07b68fd9392ae454fdfbd4fd658f869a6 |
+| validation.log | 204598 | cd59d2b6586220f709a83e607f44fd463b3501e03b6a5daf2b021348b8e31776 |
+
+The report's module231 bytes match the previous attachment exactly; its omitted
+plan inventory is identified by the same697688bytes/SHA256 as the attached plan.
+All captured attempt-file records have UNCHANGED final checks. module-231.json is MISSING.
+The collection took place at2026-11-29T11:10:28.249019Z, with collector HEAD
+11de3c5bea4ff1cac8dd9828ea9e9f7f21c6c505. The two collector source hashes match
+the reviewed Git blobs after exact LF-to-CRLF checkout conversion.
+collector.git_status=OK means the HEAD lookup succeeded, not a clean-tree proof.
+
+Both full logs agree on indices0..230:231module begin/complete records,231exit0
+records and6258completed tests. Each completed group agrees with the plan's module,
+count,order,cumulative progress and PID relationship and has a matching unittest
+Ran N tests / OK summary. Index231 begins at completed6258,then27success dots and
+the test28 crash. No index232-or-later begin appears. These are corroborated console
+records; the individual module JSON proof files were not fetched or re-verified.
+
+validation.log also records six successful cleanup checks, native_lock_probe PASS,
+actual951sources/9681inputs and the registered manifest. The complete regression,
+final input rereads,validation receipt and scientific Execute did not complete.
+Exact native Python/Torch/NumPy versions are not printed in these logs; registered
+versions are not a substitute for an observed runtime-version record.
+
+## Windows event query result
+
+Original module-log mtime:2026-11-28T08:06:24.257120Z (17:06:24 Japan time).
+The bounded Application Error1000 / Windows Error Reporting1001 query covered
+07:56:24.257120Z..08:16:24.257120Z, with runtime_pid100756.
+Result:NO_MATCHING_EVENTS;queried_events0;query_truncated=false;parse_failures0;
+error=null. This is a completed empty query, not a query failure. No event record
+exists in the capture to bind to that PID or identify a faulting DLL/offset.
+An empty event query does not negate the observed access violation. Repeating
+the same completed collection is not the next diagnostic step.
 
 ## Source inspection
 
@@ -126,7 +180,7 @@ tools/c347_execution.py writes the actual module-child decimal and hexadecimal
 exit into the enclosing regression.log, under phase
 tests_lm.test_v05_c341_saved_length_gate_localization. A nonzero child exit then
 raises the generic module-failure ValueError; the coordinator can consequently
-exit1. Read the module-phase record before assigning a native exit value.
+exit1. The uploaded regression.log now confirms the module-phase value0xC0000005.
 
 module-231.json is written only after execute_module returns. Its absence after
 a native interruption is expected; absence alone is not an additional defect.
@@ -139,7 +193,7 @@ historical regression process. The underlying faulty component is not identified
 The Python frame is the interrupted execution location, not a native root-cause
 diagnosis. Do not claim a defective comprehension, insufficient RAM, CPU failure,
 CUDA failure, CPython incompatibility, stale bytecode or a PyTorch/NumPy bug from
-these two attachments alone.
+the supplied logs and completed empty event query alone.
 
 Primary references, consulted2026-11-29:
 
@@ -148,8 +202,7 @@ Primary references, consulted2026-11-29:
   Windows exceptions are supported.
 - [Microsoft access violation](https://learn.microsoft.com/en-us/shows/inside/c0000005):
   invalid memory reads,writes or execution raise an access-violation exception;
-  the documented code is0xC0000005. That code has not yet been read from this
-  attempt's module process_exit record.
+  the documented code is0xC0000005, matching this attempt's module process_exit.
 - [Microsoft application-crash investigation](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-application-service-crashing-behavior):
   Application event1000 can identify the faulting application/module,exception
   code and offset;1001 may provide WER information. A reported DLL can itself
@@ -157,39 +210,24 @@ Primary references, consulted2026-11-29:
 
 ## Next bounded action
 
-The standalone [existing-evidence collector](c347-preflight-evidence-collection.md)
-implements the collection below as one local report. It is operational tooling;
-its independent committed-byte review is already PASS at
-8c669fe73adfeefe1e3cec1d38b677b247eb1cef. It does not repair or rerun the experiment,
-and does not publish formal latest logs. The newly supplied files do not require
-a replacement collector or another software-validation run.
+Existing-evidence collection is complete. The next separately registered action
+is [C347-NATIVE-PROBE-R1](c347-native-probe-r1.md): one invocation of the unchanged
+module231 path, all32test IDs in their original order, with a native debugger
+attached to the actual runtime PID before FOLD imports. It is an operational
+probe, not a retry of full Validate or scientific Execute. No automatic repeats.
 
-The two attached files are already audited; do not ask for their contents again.
-Collect the remaining existing evidence from the exact attempt directory above:
+Microsoft ProcDump captures at most one unhandled-exception minidump. A bounded
+stdlib parser identifies the exception address and containing module, with an
+explicit dump-PID binding. This does not implement native stack unwinding or
+identify the first memory-corrupting operation. The raw dump remains local for
+later analysis if needed. Only the new report.json is requested initially.
 
-1. Matching regression.log,including the named module's process_exit record and
-   validation/runtime records when available. Optional module-231.json only if
-   it exists; the collector also preserves an existing validation.log.
-2. The original module-231.log modification timestamp and existing Application
-   events1000/1001 near that time,
-   retaining timestamps,provider,faulting application/module,exception code and
-   offset. No event found and event-read failure must remain distinguishable.
-
-The existing collector's report.json is the preferred single attachment. It
-preserves the already supplied logs alongside the missing records and states
-PARTIAL when evidence is unavailable. A PARTIAL report still contains useful
-evidence and must not trigger an automatic experiment retry.
-
-Do not select the newest directory blindly. Do not infer the actual native PID
-from the outer wrapper or the thread marker. No event found does not negate the
-access-violation text already observed.
-
-No experiment rerun,benchmark edit,test exclusion,environment upgrade,registry
-change or scientific publication is authorized by this note. A concrete repair
-must follow evidence, preserve the C347 scientific contract, and receive the
-required independent committed-byte review before a retry launcher is issued.
-If further diagnosis requires a bounded reproducer, register its operational
-scope separately; a diagnostic success cannot substitute for the full regression.
+The probe preserves the original attempt and copies its plan into a new dedicated
+folder, rebinding only that copy's commit_sha to the probe HEAD. A module success
+means NON_REPRODUCED in this instrumented single invocation, not a repaired cause,
+formal regression success or permission to run science. Required implementation
+review must pass before the probe command is issued. No C341 edits,exclusions,
+environment upgrades or C348 registration are part of this recovery.
 
 ## Unchanged registration
 
