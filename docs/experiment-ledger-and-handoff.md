@@ -1,6 +1,6 @@
 # FOLD experiment ledger and handoff
 
-Updated: 2026-11-26 Japan time.
+Updated: 2026-11-29 Japan time.
 Conversation protocol:docs/experiment-conversation-handoff-protocol.md,Current response format v2.
 
 ## Formal state
@@ -73,6 +73,36 @@ Envelope:b8b57583363d61aca10d947c891de0d8b3d8b2319e659652cacf101a334e3c3d.
 Trainedprimaryschema:fold-c346-trained-v1;executionenvelope:fold-c346-execution-envelope-v1.
 Keep497outputs:6science+primary+envelope+489proofs(3+243JSON/logpairs).
 Do not substitute C345diagnostic schema or C346attempt01 identity.
+
+## C347 preflight interruption — 2026-11-29
+
+Status remains ACTIVE / NOT YET JUDGED. Native Validate stopped during inherited
+regression; scientific Execute did not start. This is an operational SKIPPED
+attempt, not a scientific negative or a published INVALID scientific execution.
+Investigation:docs/c347-preflight-native-crash-investigation.md.
+
+The user supplied a partial module-231.log from
+runs/c347-saved-loss-transition-e2d5ca1308da480aa6c5c3045d552a6a/.
+It records tests_lm.test_v05_c341_saved_length_gate_localization,32 planned tests,
+27 success dots,then Windows fatal exception:access violation. The Python stack
+points to C341 analyze line202 and run_diagnostic line266;the pasted next frame is
+incomplete. Exact interrupted test,native module exit,full log identity and faulting
+native component remain unconfirmed. The earlier outer regression exit1 is not
+the crashing module's native exit code.
+
+C341 scientific/test blobs match accepted C346 execution exactly. Its published
+log records this same module32/32 PASS21.943s. Existing per-module fresh-process
+isolation is already active. Neither fact establishes that this native crash is
+fixed or identifies CPython,PyTorch,NumPy,CPU/RAM or a specific source defect.
+
+Next action is evidence collection from this exact existing attempt:complete
+module-231.log,matching regression.log/module exit,regression-plan.json identity,
+and existing Windows Application1000/1001 events near the log timestamp if present.
+Do not automatically rerun,change the environment,exclude tests or rewrite accepted
+C341 files. No repair/retry is authorized by this documentation checkpoint alone.
+The registered source/manifest/counts below are unchanged;the attempt's execution
+HEAD must be read from its own plan rather than inferred from a later branch tip.
+C348 remains NOT REGISTERED;formal latest.log/json must remain untouched.
 
 ## C347 registration and independent review
 
