@@ -1,3 +1,40 @@
+# main統合と進行状況 — 2026-11-29（証拠収集ツール）
+
+正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。
+C347の既存失敗ログを1ファイルへ集める、独立レビュー済みの補助ツールをmainへ統合した。
+C347 ACTIVE / NOT YET JUDGED、C346 ACCEPTED VALID NEGATIVE、C348 NOT REGISTERED。
+元のアクセス違反の根本原因は未特定で、科学実験の再実行は行っていない。
+
+## 追加した機能
+
+`tools/collect_c347_preflight_failure.py` が、指定された既存attemptのログ・plan上のHEAD・
+子processの終了記録と、既存Windowsイベントを、新しいruns/内のreport.jsonにまとめる。
+入力の原bytes/hash/時刻を保持し、現在の収集HEADと過去の実行HEADを区別する。
+Windowsの照会失敗や情報欠落はPARTIALとして保存する。元ログは変更しない。
+ユーザーは短い収集コマンドを実行し、表示されたreport.jsonを1つ添付する。
+
+[収集契約・検証と独立レビュー](c347-preflight-evidence-collection.md)に詳細を固定した。
+PowerShellはApplicationイベントの読み取りだけで、レジストリや環境を変更しない。
+正式publisher、C347 latest.log/json、学習・推論・回帰の実行は呼ばない。
+
+## 検証と統合履歴
+
+- 作成者の23件は4.180秒で全件PASS。実PowerShell7.5.4のASTとイベントfixtureを含む。
+- 実際のPowerShell -File出力がPython adapterに受理されることも確認した。
+- ソースcommit:8c669fe73adfeefe1e3cec1d38b677b247eb1cef。
+- 独立reviewはremoteの全6変更ファイルをEOFまで取得し、blobを再計算してPASS。
+- review記録・統合第2parent:6c3a158536ef6e5d583d6a66bad7940815fde8de。
+- 統合第1parent:c0dea819884b231bcf879a299a625c206f7f7478。
+
+C347 OWN7と既存regression registryは不変。科学条件、manifest、6724tests/245modules、
+951sources/9681inputsを変更しない。main独自6ファイルも保持する。
+これは収集ツールの検証であり、ユーザーのWindowsイベントや実際のログ取得の成功を
+主張するものではない。収集COMPLETEも科学的PASSや修復完了を意味しない。
+
+## 以下は今回の収集ツール追加より前の履歴
+
+以下のExpectedHeadは当時の記録。現在の科学実験の再実行には流用しない。
+
 # main統合と進行状況 — 2026-11-29
 
 正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。
