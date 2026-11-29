@@ -118,6 +118,11 @@ Primary references, consulted2026-11-29:
 
 ## Next bounded action
 
+The standalone [existing-evidence collector](c347-preflight-evidence-collection.md)
+implements the collection below as one local report. It is operational tooling;
+its own independent review must be recorded before issuing its command. It does
+not repair or rerun the experiment, and does not publish formal latest logs.
+
 Read existing evidence only, from the exact attempt directory above:
 
 1. Complete module-231.log; prefer the original file attachment to another
