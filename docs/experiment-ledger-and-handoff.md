@@ -81,27 +81,35 @@ regression; scientific Execute did not start. This is an operational SKIPPED
 attempt, not a scientific negative or a published INVALID scientific execution.
 Investigation:docs/c347-preflight-native-crash-investigation.md.
 
-The user supplied a partial module-231.log from
+The user supplied complete module-231.log and regression-plan.json attachments for
 runs/c347-saved-loss-transition-e2d5ca1308da480aa6c5c3045d552a6a/.
-It records tests_lm.test_v05_c341_saved_length_gate_localization,32 planned tests,
-27 success dots,then Windows fatal exception:access violation. The Python stack
-points to C341 analyze line202 and run_diagnostic line266;the pasted next frame is
-incomplete. Exact interrupted test,native module exit,full log identity and faulting
-native component remain unconfirmed. The earlier outer regression exit1 is not
-the crashing module's native exit code.
+Their bytes/SHA256 and independent audit are recorded in the investigation note.
+The log has32 planned tests and27 success dots,then Windows access violation.
+Its full Python stack confirms test_28_reporting_emits_every_failure_in_both_arms
+line228 -> run_diagnostic line266 -> analyze/<genexpr> line202. No module completion
+or native process_exit is present. The earlier outer regression exit1 is not the
+crashing module's native exit code;the faulty native component remains unknown.
+
+The plan records the original registered HEAD add330b861020cb903d63208e4c1f444e82328f1
+and the unchanged C347 manifest. Strict JSON,245unique modules/6724unique ordered IDs,
+the full ordered ID hash,the6652-ID parent prefix hash and all32 module231 IDs
+against that commit's source passed independent verification. Plan counts do not
+attest execution success;the two attachments do not prove every runtime source
+byte or the exact native Python patch version.
 
 C341 scientific/test blobs match accepted C346 execution exactly. Its published
 log records this same module32/32 PASS21.943s. Existing per-module fresh-process
 isolation is already active. Neither fact establishes that this native crash is
 fixed or identifies CPython,PyTorch,NumPy,CPU/RAM or a specific source defect.
 
-Next action is evidence collection from this exact existing attempt:complete
-module-231.log,matching regression.log/module exit,regression-plan.json identity,
-and existing Windows Application1000/1001 events near the log timestamp if present.
+Next action is collection of the remaining evidence from this exact existing
+attempt:matching regression.log/module exit,original log timestamp and existing
+Windows Application1000/1001 events if present. Use the reviewed collector's
+report.json,including a PARTIAL report;do not request the two audited files again.
 Do not automatically rerun,change the environment,exclude tests or rewrite accepted
 C341 files. No repair/retry is authorized by this documentation checkpoint alone.
-The registered source/manifest/counts below are unchanged;the attempt's execution
-HEAD must be read from its own plan rather than inferred from a later branch tip.
+The registered source/manifest/counts below are unchanged;the attempt's plan HEAD
+is add330b8,not the later collector/documentation branch tip.
 C348 remains NOT REGISTERED;formal latest.log/json must remain untouched.
 
 ## C347 operational evidence collector
