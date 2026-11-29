@@ -1,3 +1,36 @@
+# main統合と進行状況 — 2026-11-29（添付証拠の照合）
+
+正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。
+添付されたmodule-231.log全文とregression-plan.jsonを独立照合し、
+[調査記録](c347-preflight-native-crash-investigation.md)とhandoffを更新した。
+C347 ACTIVE / NOT YET JUDGED。Validate中断後の科学実験は開始していない。
+C346 ACCEPTED VALID NEGATIVE、C348 NOT REGISTERED、Gate F NOT PASSEDを維持する。
+
+## 今回確定した事項と残る証拠
+
+- module-231.logは1706bytes。停止中のテストはC341の
+  test_28_reporting_emits_every_failure_in_both_armsとスタックから確定した。
+- planは697688bytes。記録HEADは当初の登録add330b861020cb903d63208e4c1f444e82328f1。
+- strict JSON、245modules/6724unique IDs、全順序IDのhash、親6652IDsのprefix hash、
+  当該HEADのmodule231の全32IDsが整合する。予定一覧は完了実績ではない。
+- 両添付の原bytesのSHA256は調査記録に固定した。原Windows時刻や実行時の
+  全source byteを添付だけで証明したとは扱わない。
+- 未取得は同じattemptのregression.log、子process終了記録、原ログ時刻と
+  Windowsの障害イベント。既存の独立レビュー済みcollectorでreport.jsonへ集める。
+
+## 今回の統合範囲
+
+- 第1parent:0662a56a6a5f8e7973dd719345757fa5fe2391cc。
+- 第2parent:11de3c5bea4ff1cac8dd9828ea9e9f7f21c6c505。
+- 独立reviewは第2parentのremote 2文書をEOFまで再取得し、blobと内容の照合にPASS。
+- feature変更は調査記録とhandoffの2文書。本統合記録だけをmainで追加更新する。
+- handoffのFormal state、Inherited regression compatibility seals、その他の節は不変。
+- C347 OWN7、C341を含む既存コード・テスト、collector、manifest、科学条件は不変。
+  main独自6ファイルも保持する。回帰・科学処理の再実行は行っていない。
+
+根本原因や修復完了は未確定。この文書commitを科学再実行のExpectedHeadに流用しない。
+正式C347 latest.log/jsonは作成・置換しない。以下は以前の調査・統合履歴である。
+
 # main統合と進行状況 — 2026-11-29（証拠収集ツール）
 
 正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。
