@@ -191,9 +191,26 @@ provenance,post-cleanup exit capture,and final preservation guards on exceptions
 They simulate native process events; they do not run Windows,C341 tests or
 scientific execution. Native R2 remains pending.
 
-Independent committed-remote-byte review is pending. No R2 command is ready yet.
+native_probe_r2_post_authoring_review = PASS
+native_probe_r2_post_authoring_review_target = 062b23155cf5266f6cd5e51fd2f3deb7e49df97e
 
-native_probe_r2_post_authoring_review = PENDING
+The independent reviewer fetched all6changed files from that remote commit to
+EOF and verified each Git blob/SHA256. Both changed Python files passed
+AST/compile/pyflakes and every-scope binding review(71controller/107test scopes),
+with zero undefined globals. Actual unittest suites constructed from fetched
+bytes contain41+32+12=85unique IDs, without executing fixtures or importing FOLD,
+Torch or NumPy. The unchanged launcher passes actual PowerShell7.5.4 AST parsing.
+Terminal-status/HANDLE separation,live-detach rejection,bounded settling,
+cleanup provenance,final preservation checks and the R1evidence boundary have
+no blocking findings. OWN7,acceptedC341,registry,formal logs and the preserved
+handoff scientific/control sections remain unchanged.
+
+Use the final documentation-only readiness checkpoint containing this PASS as
+ExpectedHead. It changes only this document and the handoff;the reviewed
+controller/test blobs remain59be21cb76ae9979bea9fd08403df30d180520a9 and
+098ea93c87dac810b825f059d89301361562b784. This enables one fresh R2diagnostic
+only. Native Windows R2 execution and the original fault's diagnosis remain
+pending;author fixtures and static review do not establish a native repair.
 
 ## Primary references
 
