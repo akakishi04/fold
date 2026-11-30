@@ -138,14 +138,30 @@ operational decision. Do not move the feature branch during the user's run.
 
 ## Committed review and readiness
 
-validation_resumption_post_authoring_review = PENDING
+validation_resumption_post_authoring_review = PASS
+validation_resumption_post_authoring_review_target = b8c86329bc5d84034d75ac912d9c7057ebf5a0e7
 
-Before supplying a user command, an independent reviewer must fetch the committed
-three-document change through EOF, verify the R2 evidence and narrow resumption
-scope, and confirm unchanged OWN7/scientific/control contracts. A subsequent
-documentation-only readiness checkpoint will record that PASS and review target.
-Use that new feature readiness HEAD as ExpectedHead, never the old R2 probe HEAD,
-original failed attempt, review source commit or main merge commit.
+The independent reviewer fetched all three committed documents from the remote
+repository through EOF and independently verified UTF-8 bytes, Git blobs and
+SHA256 against both the API and Git objects. The exact three-file diff, sole
+parent4e4dc642e59e84a208da17eabddd85897732a919 and
+tree9d508b673b68321f738bba45b61a0681aa7c7e17 agree. R2 evidence, the original
+SKIPPED/R1 UNRESOLVED boundaries and the one-opportunity resumption have no
+blocking findings. The existing formal dispatcher/launcher/runner/executor
+match the registered ordering, receipt reuse and failure/publication boundaries.
+
+OWN7 is byte-identical across the original reviewed science, R2 readiness and
+resumption source commits. Accepted C341, both dispatchers, publisher, R2
+controller, registry, source pins, manifest, environment, exclusion, scientific
+conditions and formal logs are unchanged. The eight preserved handoff sections
+retain exact bytes, including Formal state and the permanent compatibility seal.
+This PASS is a committed documentation/contract review, not native validation
+or a scientific result.
+
+The final documentation-only readiness checkpoint changes only this document
+and the handoff to record that review. Use that new feature readiness HEAD as
+ExpectedHead, never the old R2 probe HEAD, original failed attempt, review source
+commit or main merge commit. All reviewed operational/scientific code stays fixed.
 
 On the final committed readiness bytes, run the required eleven C272..C282 handoff
 consumers, check the actual C347 guard, preserve the permanent legacy seal, and
