@@ -207,6 +207,57 @@ class ProbeTests(unittest.TestCase):
         with self.assertRaises(ValueError): api.adopt_launcher(process)
         self.assertEqual(closed, [456])
 
+    def native_api_fixture(self, waits, terminated=False, winerror=5):
+        api = p.WinProcessAPI.__new__(p.WinProcessAPI)
+        api.c = SimpleNamespace(byref=ctypes.byref, get_last_error=lambda: winerror)
+        api.w = SimpleNamespace(DWORD=ctypes.c_uint32)
+        def get_exit(handle, result):
+            result._obj.value = 0
+            return True
+        api.k = SimpleNamespace(WaitForSingleObject=Mock(side_effect=waits),
+                                TerminateProcess=Mock(return_value=terminated),
+                                GetExitCodeProcess=Mock(side_effect=get_exit))
+        return api
+
+    def test_raw_exit_query_does_not_wait_for_process_handle_signal(self):
+        api = self.native_api_fixture([258])
+        self.assertIsNone(api.exit_code(41))
+        api.k.GetExitCodeProcess.assert_not_called()
+        self.assertEqual(api.raw_exit_code(41), 0)
+        api.k.GetExitCodeProcess.assert_called_once()
+        self.assertEqual(api.k.WaitForSingleObject.call_count, 1)
+
+    def test_terminate_error5_requires_same_handle_signaled_within_bound(self):
+        api = self.native_api_fixture([258, 0])
+        result = api.terminate(41)
+        self.assertEqual(result["status"], "EXIT_RACE_CONFIRMED")
+        self.assertTrue(result["handle_signaled"])
+        self.assertFalse(result["termination_succeeded"])
+        self.assertEqual([c.args for c in api.k.WaitForSingleObject.call_args_list], [(41, 0), (41, 5000)])
+        api.k.TerminateProcess.assert_called_once_with(41, p.STOP_CODE)
+
+    def test_terminate_access_denied_for_still_live_handle_remains_error(self):
+        api = self.native_api_fixture([258, 258])
+        with self.assertRaises(OSError) as failure:
+            api.terminate(41)
+        self.assertEqual(failure.exception.errno, 5)
+        api = self.native_api_fixture([258], winerror=6)
+        with self.assertRaises(OSError) as failure:
+            api.terminate(41)
+        self.assertEqual(failure.exception.errno, 6)
+        self.assertEqual(api.k.WaitForSingleObject.call_count, 1)
+
+    def test_terminate_records_forced_request_and_unconfirmed_termination(self):
+        api = self.native_api_fixture([258, 258], terminated=True)
+        result = api.terminate(41)
+        self.assertTrue(result["termination_succeeded"])
+        self.assertFalse(result["handle_signaled"])
+        api.k.WaitForSingleObject.assert_called_with(41, 10000)
+        api = self.native_api_fixture([0])
+        result = api.terminate(41)
+        self.assertFalse(result["termination_attempted"])
+        api.k.TerminateProcess.assert_not_called()
+
     def worker_setup(self, go=True):
         p.save_new(self.folder / "probe-start.json", dict(nonce=NONCE, probe_head=HEAD))
         plan_sha = p.save_new(self.folder / "regression-plan.json", dict(self.plan, commit_sha=HEAD))
@@ -302,75 +353,148 @@ class ProbeTests(unittest.TestCase):
 
     def test_cleanup_is_bounded_to_owned_handles_and_graceful_pid_cancel(self):
         api = Mock()
+        api.wait_signaled.return_value = False
+        api.terminate.return_value = dict(termination_attempted=True, termination_succeeded=True,
+                                         handle_signaled=True, status="FORCED_TERMINATION")
         monitor = Mock()
+        monitor.pid = 300
         monitor.poll.return_value = None
-        monitor.wait.side_effect = [subprocess.TimeoutExpired("owned", 5), 0]
+        monitor.wait.side_effect = [subprocess.TimeoutExpired("owned", 5), subprocess.TimeoutExpired("owned", 5), 0]
         with patch.object(p.subprocess, "run", return_value=Mock(returncode=0)) as cancel:
-            notes = p.cleanup(api, [11, 22], monitor, "procdump64.exe", 200)
+            notes = p.cleanup(api, [11, 22], monitor, "procdump64.exe", 200, 11, 100)
         self.assertEqual(cancel.call_args.args[0], ["procdump64.exe", "-cancel", "200"])
         self.assertEqual(cancel.call_args.kwargs["timeout"], 5)
         self.assertEqual([c.args[0] for c in api.terminate.call_args_list], [11, 22])
         monitor.kill.assert_called_once()
-        self.assertEqual(notes[0]["action"], "cancel_owned_monitor")
+        cancelled = [item for item in notes if item["action"] == "cancel_owned_monitor"]
+        self.assertEqual(cancelled[0]["runtime_pid"], 200)
+        forced = [item for item in notes if item["action"] == "terminate_owned_handle"]
+        self.assertEqual([(item["role"], item["pid"]) for item in forced], [("runtime", 200), ("launcher", 100)])
+        self.assertTrue(all(item["controller_intervention"] for item in forced))
 
     def controller_fixture(self, mode="normal"):
         outer = self
         processes, handles = {}, {}
+        class Clock:
+            now = 0.0
+            def monotonic(self): return self.now
+            def sleep(self, seconds): self.now += seconds
+        clock = Clock()
         class Proc:
             def __init__(self, pid):
                 self.pid, self.returncode = pid, None
-            def poll(self): return self.returncode
-            def wait(self, timeout):
-                if self.returncode is None:
-                    self.returncode = 0
+                self.killed = False
+            def poll(self):
+                api.update()
                 return self.returncode
-            def kill(self): self.returncode = p.STOP_CODE
+            def wait(self, timeout):
+                deadline = clock.now + timeout
+                while self.poll() is None:
+                    if clock.now + 1e-9 >= deadline:
+                        raise subprocess.TimeoutExpired("fixture process", timeout)
+                    clock.now = min(deadline, clock.now + .05)
+                return self.returncode
+            def kill(self):
+                self.killed, self.returncode = True, 1
         class API:
             def __init__(self):
                 self.debugged = False
                 self.terminated = []
-                self.teardown_race_delivered = False
+                self.closed = []
+                self.started_at = None
+                self.runtime_exit = None
+                self.runtime_exit_at = None
+                self.raw_queries = []
+                self.monitor_cancelled = False
+                self.clock, self.processes = clock, processes
+            def update(self):
+                if self.started_at is None and (outer.folder / "worker-go.json").exists():
+                    self.started_at = clock.now
+                    go = p.strict_json((outer.folder / "worker-go.json").read_bytes())
+                    p.save_new(outer.folder / "module-invocation.json", dict(**go, invocations=1, module=p.MODULE, tests=32))
+                    plan_sha = p.sha((outer.folder / "regression-plan.json").read_bytes())
+                    native_crash = mode in ("crash", "dump_tail", "dump_tail_wrong_exit")
+                    if not native_crash:
+                        p.save_new(outer.folder / "module-231.json", dict(schema="fold-c330-r1-module-v2", commit_sha=HEAD,
+                            plan_sha256=plan_sha, index=231, module=p.MODULE, pid=200, parent_pid=100,
+                            result=dict(tests=32, failures=0, errors=0, skipped=0, expected_failures=0,
+                                        unexpected_successes=0, successful=True, started_ids=outer.ids, success_ids=outer.ids)))
+                    else:
+                        (outer.folder / "dumps/fixture.dmp").write_bytes(b"parser fixture injected separately")
+                    marker = dict(index=231, module=p.MODULE, tests=32, pid=200, parent_pid=100)
+                    with (outer.folder / "worker.log").open("ab") as stream:
+                        names = ("regression_module_begin",) if native_crash else ("regression_module_begin", "regression_module_complete")
+                        for name in names:
+                            stream.write(name.encode() + b" = " + p.blob(marker))
+                delays = {"normal": .05, "teardown_race": .3, "terminal_nonzero": .3,
+                          "terminal_conflict": .3, "crash": .05, "dump_tail": .3,
+                          "dump_tail_wrong_exit": .3, "post_cleanup_exit": .3,
+                          "monitor_nonzero": .05, "redirector_conflict": .05}
+                if self.started_at is not None and mode in delays and self.runtime_exit is None:
+                    when = self.started_at + delays[mode]
+                    if clock.now + 1e-9 >= when:
+                        self.runtime_exit_at = when
+                        self.runtime_exit = (p.AV if mode in ("crash", "dump_tail") else
+                                             (1 if mode in ("terminal_nonzero", "terminal_conflict") else 0))
+                if self.runtime_exit is not None:
+                    if 100 in processes and processes[100].returncode is None and clock.now + 1e-9 >= self.runtime_exit_at + .05:
+                        processes[100].returncode = 7 if mode == "redirector_conflict" else self.runtime_exit
+                    if 300 in processes and processes[300].returncode is None and clock.now + 1e-9 >= self.runtime_exit_at + .1:
+                        processes[300].returncode = 7 if mode == "monitor_nonzero" else 0
             def open(self, pid):
                 handle = len(handles) + 1
                 handles[handle] = pid
                 return handle
             def adopt_launcher(self, process): return self.open(process.pid)
-            def close(self, handle): pass
+            def close(self, handle): self.closed.append(handle)
             def creation_time(self, handle): return 999
             def image(self, handle): return "/python"
             def parent_pid(self, pid): return 100
-            def debugger(self, handle): return self.debugged
+            def debugger(self, handle):
+                self.update()
+                if self.started_at is not None and clock.now + 1e-9 >= self.started_at + .05 and mode in (
+                        "teardown_race", "terminal_nonzero", "terminal_conflict", "terminal_stall", "terminal_reverts",
+                        "live_detach", "dump_tail", "dump_tail_wrong_exit", "post_cleanup_exit", "terminal_reattach_stall"):
+                    return mode == "terminal_reattach_stall" and clock.now >= self.started_at + .15
+                return self.debugged
             def alive(self, handle):
+                self.update()
                 pid = handles[handle]
-                if pid == 200 and (outer.folder / "worker-go.json").exists() and mode in ("normal", "teardown_race", "crash"):
-                    go = p.strict_json((outer.folder / "worker-go.json").read_bytes())
-                    if not (outer.folder / "module-invocation.json").exists():
-                        p.save_new(outer.folder / "module-invocation.json", dict(**go, invocations=1, module=p.MODULE, tests=32))
-                        plan_sha = p.sha((outer.folder / "regression-plan.json").read_bytes())
-                        if mode != "crash":
-                            p.save_new(outer.folder / "module-231.json", dict(schema="fold-c330-r1-module-v2", commit_sha=HEAD,
-                                plan_sha256=plan_sha, index=231, module=p.MODULE, pid=200, parent_pid=100,
-                                result=dict(tests=32, failures=0, errors=0, skipped=0, expected_failures=0,
-                                            unexpected_successes=0, successful=True, started_ids=outer.ids, success_ids=outer.ids)))
-                        else:
-                            (outer.folder / "dumps/fixture.dmp").write_bytes(b"parser fixture injected separately")
-                        marker = dict(index=231, module=p.MODULE, tests=32, pid=200, parent_pid=100)
-                        with (outer.folder / "worker.log").open("ab") as stream:
-                            names = ("regression_module_begin",) if mode == "crash" else ("regression_module_begin", "regression_module_complete")
-                            for name in names:
-                                stream.write(name.encode() + b" = " + p.blob(marker))
-                    processes[100].returncode = 0
-                    processes[300].returncode = 0
-                    if mode == "teardown_race" and not self.teardown_race_delivered:
-                        self.teardown_race_delivered = True
-                        return True
-                    return False
-                return pid not in self.terminated
-            def exit_code(self, handle): return p.AV if mode == "crash" else 0
+                return self.runtime_exit is None if pid == 200 else processes[pid].returncode is None
+            def raw_exit_code(self, handle):
+                self.update()
+                self.raw_queries.append(clock.now)
+                pid = handles[handle]
+                if pid != 200:
+                    return p.STILL_ACTIVE if processes[pid].returncode is None else processes[pid].returncode
+                if self.runtime_exit is not None:
+                    return self.runtime_exit
+                if self.started_at is not None and clock.now + 1e-9 >= self.started_at + .05:
+                    if mode == "terminal_nonzero": return 1
+                    if mode in ("teardown_race", "terminal_conflict", "terminal_stall", "terminal_reattach_stall"): return 0
+                    if mode == "terminal_reverts" and clock.now < self.started_at + .1: return 0
+                return p.STILL_ACTIVE
+            def exit_code(self, handle):
+                return None if self.alive(handle) else self.raw_exit_code(handle)
+            def wait_signaled(self, handle, seconds):
+                deadline = clock.now + seconds
+                while self.alive(handle):
+                    if clock.now + 1e-9 >= deadline:
+                        return False
+                    clock.now = min(deadline, clock.now + .05)
+                return True
             def terminate(self, handle):
+                if not self.alive(handle):
+                    return dict(termination_attempted=False, termination_succeeded=False,
+                                handle_signaled=True, status="ALREADY_EXITED")
                 pid = handles[handle]
                 self.terminated.append(pid)
-                if pid in processes: processes[pid].returncode = p.STOP_CODE
+                if pid == 200:
+                    self.runtime_exit, self.runtime_exit_at = p.STOP_CODE, clock.now
+                else:
+                    processes[pid].returncode = p.STOP_CODE
+                return dict(termination_attempted=True, termination_succeeded=True,
+                            handle_signaled=True, status="FORCED_TERMINATION")
         api = API()
         def popen(args, **kwargs):
             if "--worker" in args:
@@ -387,12 +511,18 @@ class ProbeTests(unittest.TestCase):
             else:
                 api.debugged = True
             return proc
-        self.stack.enter_context(patch.object(p, "guard", return_value={}))
+        def cancel(*args, **kwargs):
+            api.monitor_cancelled = True
+            processes[300].returncode = 0
+            return SimpleNamespace(returncode=0)
+        api.guard_mock = self.stack.enter_context(patch.object(p, "guard", return_value={}))
         self.stack.enter_context(patch.object(p, "runtime_identity", return_value={"fixture": True}))
         self.stack.enter_context(patch.object(p, "tool_identity", return_value={"fixture": True}))
         self.stack.enter_context(patch.object(p, "WinProcessAPI", return_value=api))
         self.stack.enter_context(patch.object(p.subprocess, "Popen", side_effect=popen))
-        self.stack.enter_context(patch.object(p.subprocess, "run", return_value=Mock(returncode=0)))
+        self.stack.enter_context(patch.object(p.subprocess, "run", side_effect=cancel))
+        self.stack.enter_context(patch.object(p.time, "monotonic", side_effect=clock.monotonic))
+        self.stack.enter_context(patch.object(p.time, "sleep", side_effect=clock.sleep))
         self.stack.enter_context(patch.object(sys, "_base_executable", "/python"))
         self.stack.enter_context(patch("sys.stdout", io.StringIO()))
         return api
@@ -403,6 +533,9 @@ class ProbeTests(unittest.TestCase):
         path, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
         self.assertEqual(report["status"], "NON_REPRODUCED")
         self.assertEqual(report["module_child_invocations"], 1)
+        self.assertEqual(report["probe_revision"], "C347-NATIVE-PROBE-R2")
+        self.assertEqual(p.strict_json((self.folder / "probe-start.json").read_bytes())["probe_revision"],
+                         report["probe_revision"])
         self.assertFalse(report["native_diagnosis_complete"])
         self.assertFalse(report["scientific_experiment_executed"])
         self.assertFalse(report["publication_attempted"])
@@ -419,7 +552,9 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(report["status"], "PREFLIGHT_FAILED")
         self.assertEqual(report["module_child_invocations"], 0)
         self.assertFalse((self.folder / "worker-go.json").exists())
-        self.assertEqual(set(api.terminated), {100, 200})
+        self.assertEqual(set(api.terminated), {200})
+        self.assertFalse(api.processes[100].killed)
+        self.assertEqual(report["redirector_exit"], p.STOP_CODE)
 
     def test_controller_timeout_preserves_report_and_cleans_only_owned_processes(self):
         api = self.controller_fixture("timeout")
@@ -427,14 +562,108 @@ class ProbeTests(unittest.TestCase):
             path, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
         self.assertTrue(path.exists())
         self.assertEqual(report["status"], "TIMEOUT")
-        self.assertEqual(set(api.terminated), {100, 200})
+        self.assertEqual(set(api.terminated), {200})
+        self.assertFalse(api.processes[100].killed)
         self.assertFalse(report["native_diagnosis_complete"])
 
     def test_normal_worker_exit_race_is_not_a_false_coverage_failure(self):
-        self.controller_fixture("teardown_race")
+        api = self.controller_fixture("teardown_race")
         _, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
         self.assertEqual(report["status"], "NON_REPRODUCED")
         self.assertTrue(report["module_markers"]["complete"])
+        self.assertEqual(report["worker_terminal_observation"]["decimal"], 0)
+        self.assertFalse(report["worker_terminal_observation"]["handle_signaled"])
+        self.assertTrue(report["worker_terminal_observation"]["observed_after_monitoring_loss"])
+        self.assertEqual(report["monitoring_loss_observation"], dict(
+            decimal=0, hexadecimal="0x00000000", pid=200, handle_signaled=False,
+            observation_phase="first_monitoring_loss", source="GetExitCodeProcess"))
+        self.assertEqual(report["worker_exit"]["decimal"], 0)
+        self.assertFalse(report["controller_intervention"])
+        self.assertEqual(api.terminated, [])
+        self.assertGreaterEqual(len([t for t in api.raw_queries if t < .3]), 4)
+        self.assertEqual(report["redirector_exit"], 0)
+        self.assertEqual(report["monitor_exit"], 0)
+
+    def test_live_debugger_loss_still_fails_with_complete_test_receipt(self):
+        api = self.controller_fixture("live_detach")
+        _, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
+        self.assertEqual(report["status"], "UNRESOLVED")
+        self.assertIn("debugger coverage lost", report["error"])
+        self.assertTrue(report["module_receipt"]["complete"])
+        self.assertFalse(report["debugger_coverage_complete"])
+        self.assertNotIn("worker_terminal_observation", report)
+        self.assertEqual(report["monitoring_loss_observation"], dict(
+            decimal=p.STILL_ACTIVE, hexadecimal="0x00000103", pid=200, handle_signaled=False,
+            observation_phase="first_monitoring_loss", source="GetExitCodeProcess"))
+        self.assertEqual(report["worker_exit"]["decimal"], p.STOP_CODE)
+        self.assertEqual(report["worker_exit"]["observation_phase"], "after_cleanup")
+        self.assertTrue(report["worker_exit"]["after_controller_intervention"])
+        self.assertEqual(report["redirector_exit"], p.STOP_CODE)
+        self.assertFalse(api.processes[100].killed)
+        before = [row for row in report["worker_exit_observations"] if row["observation_phase"] == "before_cleanup"]
+        self.assertFalse(before[0]["handle_signaled"])
+        forced = [row for row in report["cleanup"] if row.get("termination_succeeded")]
+        self.assertEqual([(row["role"], row["pid"]) for row in forced], [("runtime", 200)])
+
+    def test_terminal_nonzero_exit_is_preserved_without_success_promotion(self):
+        self.controller_fixture("terminal_nonzero")
+        _, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
+        self.assertEqual(report["status"], "UNRESOLVED")
+        self.assertEqual(report["worker_terminal_observation"]["decimal"], 1)
+        self.assertEqual(report["worker_exit"]["decimal"], 1)
+        self.assertEqual(report["redirector_exit"], 1)
+        self.assertFalse(report["controller_intervention"])
+
+    def test_terminal_status_must_match_later_signaled_handle_exit(self):
+        self.controller_fixture("terminal_conflict")
+        _, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
+        self.assertEqual(report["status"], "UNRESOLVED")
+        self.assertIn("disagrees", report["error"])
+        self.assertEqual(report["worker_terminal_observation"]["decimal"], 0)
+        self.assertEqual(report["worker_exit_after_cleanup"]["decimal"], 1)
+        self.assertFalse(report["debugger_coverage_complete"])
+
+    def test_terminal_status_cannot_return_to_still_active(self):
+        self.controller_fixture("terminal_reverts")
+        _, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
+        self.assertEqual(report["status"], "UNRESOLVED")
+        self.assertIn("terminal worker exit changed", report["error"])
+        self.assertFalse(report["debugger_coverage_complete"])
+
+    def test_terminal_shutdown_bound_survives_debugger_reattachment(self):
+        api = self.controller_fixture("terminal_reattach_stall")
+        _, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
+        self.assertEqual(report["status"], "TIMEOUT")
+        self.assertIn("terminal shutdown timeout", report["error"])
+        self.assertLess(api.clock.now, 20)
+        self.assertFalse(report["debugger_coverage_complete"])
+        self.assertTrue(report["controller_intervention"])
+
+    def test_monitor_nonzero_exit_prevents_complete_probe_classification(self):
+        self.controller_fixture("monitor_nonzero")
+        _, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
+        self.assertEqual(report["status"], "UNRESOLVED")
+        self.assertEqual(report["monitor_exit"], 7)
+        self.assertIn("ProcDump exit", report["error"])
+
+    def test_redirector_exit_contradiction_prevents_complete_probe_classification(self):
+        self.controller_fixture("redirector_conflict")
+        _, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
+        self.assertEqual(report["status"], "UNRESOLVED")
+        self.assertEqual(report["worker_exit"]["decimal"], 0)
+        self.assertEqual(report["redirector_exit"], 7)
+        self.assertIn("redirector exit contradicts", report["error"])
+
+    def test_exit_after_cleanup_wait_is_recorded_without_reclassifying_detach(self):
+        api = self.controller_fixture("post_cleanup_exit")
+        _, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
+        self.assertEqual(report["status"], "UNRESOLVED")
+        self.assertIn("debugger coverage lost", report["error"])
+        self.assertEqual(report["worker_exit"]["decimal"], 0)
+        self.assertEqual(report["worker_exit"]["observation_phase"], "after_cleanup")
+        self.assertFalse(report["worker_exit"]["after_controller_intervention"])
+        self.assertFalse(report["controller_intervention"])
+        self.assertEqual(api.terminated, [])
 
     def test_native_capture_fixture_requires_dump_pid_and_exception_binding(self):
         self.controller_fixture("crash")
@@ -449,14 +678,66 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(report["module_receipt"]["status"], "MISSING")
         self.assertFalse(report["native_diagnosis_complete"])
 
+    def test_dump_tail_requires_matching_av_exit_and_pid_bound_dump(self):
+        self.controller_fixture("dump_tail_wrong_exit")
+        parsed = dict(status="OK", pid_binding="MATCH", exception={"code": p.AV})
+        with patch("tools.c347_native_dump.parse_minidump", return_value=parsed):
+            _, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
+        self.assertEqual(report["status"], "UNRESOLVED")
+        self.assertTrue(report["dump_tail_used"])
+        self.assertFalse(report["debugger_coverage_complete"])
+        self.assertEqual(report["worker_exit"]["decimal"], 0)
+        self.assertIn("lacks matching native AV", report["error"])
+
+    def test_captured_dump_tail_preserves_av_and_natural_redirector_exit(self):
+        api = self.controller_fixture("dump_tail")
+        parsed = dict(status="PARTIAL", pid_binding="MATCH", exception={"code": p.AV})
+        with patch("tools.c347_native_dump.parse_minidump", return_value=parsed):
+            _, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
+        self.assertEqual(report["status"], "NATIVE_CRASH_CAPTURED")
+        self.assertTrue(report["dump_tail_used"])
+        self.assertTrue(report["debugger_coverage_complete"])
+        self.assertEqual(report["worker_exit"]["decimal"], p.AV)
+        self.assertEqual(report["redirector_exit"], p.AV)
+        self.assertFalse(report["controller_intervention"])
+        self.assertEqual(api.terminated, [])
+
     def test_cleanup_failure_cannot_lose_report_or_claim_complete(self):
-        api = self.controller_fixture()
+        api = self.controller_fixture("live_detach")
         api.terminate = Mock(side_effect=OSError("fixture cleanup denied"))
         path, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
         self.assertTrue(path.exists())
         self.assertEqual(report["status"], "UNRESOLVED")
         self.assertTrue(report["finalization_errors"])
         self.assertFalse(report["native_diagnosis_complete"])
+
+    def test_source_and_original_plan_guards_run_even_after_controller_error(self):
+        api = self.controller_fixture("live_detach")
+        api.guard_mock.side_effect = [{}, ValueError("source changed")]
+        cleanup = p.cleanup
+        def changed_plan(*args, **kwargs):
+            result = cleanup(*args, **kwargs)
+            (self.attempt / "regression-plan.json").write_bytes(self.original + b" ")
+            return result
+        with patch.object(p, "cleanup", side_effect=changed_plan):
+            _, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
+        self.assertEqual(report["status"], "UNRESOLVED")
+        self.assertIn("debugger coverage lost", report["error"])
+        self.assertEqual(report["source_preservation"]["status"], "INVALID")
+        self.assertEqual(report["original_plan_preservation"]["status"], "INVALID")
+        self.assertEqual(api.guard_mock.call_count, 2)
+        actions = {row["action"] for row in report["finalization_errors"]}
+        self.assertTrue({"final_source_guard", "final_original_plan_guard"} <= actions)
+
+    def test_final_source_guard_failure_blocks_otherwise_complete_probe(self):
+        api = self.controller_fixture()
+        api.guard_mock.side_effect = [{}, ValueError("source changed")]
+        _, report = p.run_probe(self.root, self.attempt, self.folder, HEAD, self.folder / "bin/procdump64.exe")
+        self.assertEqual(report["status"], "UNRESOLVED")
+        self.assertTrue(report["module_receipt"]["complete"])
+        self.assertEqual(report["worker_exit"]["decimal"], 0)
+        self.assertEqual(report["source_preservation"]["status"], "INVALID")
+        self.assertTrue(report["finalization_errors"])
 
     def test_exit_query_failure_still_serializes_existing_evidence(self):
         api = self.controller_fixture()

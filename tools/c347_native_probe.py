@@ -23,6 +23,7 @@ import traceback
 import uuid
 
 SCHEMA = "fold-c347-native-probe-v1"
+PROBE_REVISION = "C347-NATIVE-PROBE-R2"
 OLD_HEAD = "add330b861020cb903d63208e4c1f444e82328f1"
 ATTEMPT = "c347-saved-loss-transition-e2d5ca1308da480aa6c5c3045d552a6a"
 PLAN_SHA = "cc838c93f26d0a14ab95154c722bc2150d20b9bc1ff96589ccf645a3136299d3"
@@ -41,7 +42,9 @@ PROC_SHA = "22c2a2b09ade73a342a18dab838354385f73fc98e324b9903fd61fff949c5124"
 ZIP_SHA = "5fe68e81632f13188930affff20a9a9910170bae654360850d3108cead708a2d"
 PROC_URL = "https://download.sysinternals.com/files/Procdump.zip"
 READY_SECONDS, ATTACH_SECONDS, MODULE_SECONDS, DUMP_SECONDS = 30, 30, 180, 30
+SHUTDOWN_SECONDS = 5
 AV, STOP_CODE = 0xC0000005, 0xE0000347
+STILL_ACTIVE = 259
 
 
 def require(condition, message):
@@ -285,9 +288,20 @@ class WinProcessAPI:
     def exit_code(self, handle):
         if self.alive(handle):
             return None
+        return self.raw_exit_code(handle)
+
+    def raw_exit_code(self, handle):
+        # EXIT_PROCESS_DEBUG_EVENT can precede signaling of the retained HANDLE.
+        # Query termination status independently; it is not proof of completed teardown.
         value = self.w.DWORD()
         self.checked(self.k.GetExitCodeProcess(handle, self.c.byref(value)), "GetExitCodeProcess")
         return value.value
+
+    def wait_signaled(self, handle, seconds):
+        require(0 <= seconds <= 10, "bounded owned process wait")
+        value = self.k.WaitForSingleObject(handle, int(seconds * 1000))
+        require(value in (0, 258), "WaitForSingleObject failed")
+        return value == 0
 
     def debugger(self, handle):
         value = self.w.BOOL()
@@ -298,9 +312,19 @@ class WinProcessAPI:
         return bool(self.k.IsDebuggerPresent())
 
     def terminate(self, handle):
-        if self.alive(handle):
-            self.checked(self.k.TerminateProcess(handle, STOP_CODE), "TerminateProcess")
-            require(self.k.WaitForSingleObject(handle, 10000) == 0, "owned process cleanup timeout")
+        if not self.alive(handle):
+            return dict(termination_attempted=False, termination_succeeded=False,
+                        handle_signaled=True, status="ALREADY_EXITED")
+        if self.k.TerminateProcess(handle, STOP_CODE):
+            return dict(termination_attempted=True, termination_succeeded=True,
+                        handle_signaled=self.wait_signaled(handle, 10), status="FORCED_TERMINATION")
+        error = self.c.get_last_error()
+        # An exit between the alive check and TerminateProcess yields error 5.
+        # Never suppress access denied unless this same retained HANDLE signals.
+        if error == 5 and self.wait_signaled(handle, SHUTDOWN_SECONDS):
+            return dict(termination_attempted=True, termination_succeeded=False,
+                        handle_signaled=True, status="EXIT_RACE_CONFIRMED", winerror=5)
+        raise OSError(error, "TerminateProcess")
 
 
 def ready_locator(ready, nonce, head, launcher_pid):
@@ -401,38 +425,84 @@ def proc_command(executable, pid, dumps):
     return [str(executable), "-accepteula", "-mm", "-e", "-n", "1", str(pid), str(dumps)]
 
 
-def cleanup(api, handles, monitor, executable, runtime_pid):
-    """Cancel only the monitor of this new runtime; terminate owned handles only."""
+def cleanup(api, handles, monitor, executable, runtime_pid, runtime_handle=None, launcher_pid=None):
+    """Allow bounded natural exit, then cancel this PID and stop owned processes only."""
     notes = []
+    deadline = time.monotonic() + SHUTDOWN_SECONDS
+    pending = []
+    for handle in handles:
+        if not handle:
+            continue
+        role = "runtime" if handle == runtime_handle else "launcher"
+        pid = runtime_pid if role == "runtime" else launcher_pid
+        note = dict(action="wait_natural_exit", role=role, pid=pid)
+        notes.append(note)
+        try:
+            settled = api.wait_signaled(handle, max(0, deadline - time.monotonic()))
+            note["handle_signaled"] = settled
+            if not settled:
+                pending.append((handle, role, pid))
+        except BaseException as exc:
+            note["error"] = str(exc)
+            pending.append((handle, role, pid))
     monitor_alive = monitor is not None
     if monitor is not None:
         try:
             monitor_alive = monitor.poll() is None
+            if monitor_alive:
+                try:
+                    monitor.wait(timeout=max(0, deadline - time.monotonic()))
+                except subprocess.TimeoutExpired:
+                    pass
+                monitor_alive = monitor.poll() is None
+            notes.append(dict(action="wait_natural_exit", role="monitor", pid=monitor.pid,
+                              process_exited=not monitor_alive))
         except BaseException as exc:
-            notes.append(dict(action="poll_owned_monitor", error=str(exc)))
+            notes.append(dict(action="poll_owned_monitor", role="monitor", pid=monitor.pid, error=str(exc)))
     if monitor_alive and runtime_pid is not None:
+        note = dict(action="cancel_owned_monitor", role="monitor", pid=monitor.pid,
+                    runtime_pid=runtime_pid, controller_intervention=True)
+        notes.append(note)
         try:
             result = subprocess.run([str(executable), "-cancel", str(runtime_pid)],
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=5)
-            notes.append(dict(action="cancel_owned_monitor", exit_code=result.returncode))
+            note["exit_code"] = result.returncode
         except BaseException as exc:
-            notes.append(dict(action="cancel_owned_monitor", error=str(exc)))
-    for handle in handles:
-        if handle:
+            note["error"] = str(exc)
+    for handle, role, pid in pending:
+        if role == "launcher" and runtime_handle is not None:
+            note = dict(action="wait_redirector_after_runtime", role=role, pid=pid)
+            notes.append(note)
             try:
-                api.terminate(handle)
+                note["handle_signaled"] = api.wait_signaled(handle, SHUTDOWN_SECONDS)
+                if note["handle_signaled"]:
+                    continue
             except BaseException as exc:
-                notes.append(dict(action="terminate_owned_handle", error=str(exc)))
+                note["error"] = str(exc)
+        note = dict(action="terminate_owned_handle", role=role, pid=pid)
+        notes.append(note)
+        try:
+            outcome = api.terminate(handle)
+            note.update(outcome)
+            note["controller_intervention"] = outcome["termination_succeeded"]
+            if not outcome["handle_signaled"]:
+                note["error"] = "owned process cleanup timeout"
+        except BaseException as exc:
+            # A failed API call may follow a successful termination request.
+            note.update(error=str(exc), controller_intervention_possible=True)
     if monitor_alive:
         try:
             monitor.wait(timeout=5)
         except BaseException as exc:
-            notes.append(dict(action="wait_owned_monitor", error=str(exc)))
+            notes.append(dict(action="wait_owned_monitor", role="monitor", pid=monitor.pid, error=str(exc)))
+            note = dict(action="kill_owned_monitor", role="monitor", pid=monitor.pid,
+                        controller_intervention=True)
+            notes.append(note)
             try:
                 monitor.kill()
                 monitor.wait(timeout=5)
             except BaseException as inner:
-                notes.append(dict(action="owned_monitor_cleanup", error=str(inner)))
+                note["error"] = str(inner)
     return notes
 
 
@@ -512,8 +582,10 @@ def run_probe(root, attempt, folder, head, executable):
     require({entry.name for entry in folder.iterdir()} <= {"bin", "tool-receipt.json"},
             "probe folder already contains outputs; do not reuse an attempt")
     nonce = uuid.uuid4().hex
-    save_new(folder / "probe-start.json", dict(schema=SCHEMA, probe_head=head, nonce=nonce))
-    report = dict(schema=SCHEMA, probe_head=head, attempt_head=OLD_HEAD, attempt_directory=str(attempt),
+    save_new(folder / "probe-start.json", dict(schema=SCHEMA, probe_revision=PROBE_REVISION,
+                                             probe_head=head, nonce=nonce))
+    report = dict(schema=SCHEMA, probe_revision=PROBE_REVISION, probe_head=head,
+                  attempt_head=OLD_HEAD, attempt_directory=str(attempt),
                   output_directory=str(folder), scientific_experiment_executed=False, publication_attempted=False,
                   native_diagnosis_complete=False, automatic_retries=0, module=MODULE, planned_tests=32,
                   scientific_validation_receipt=False, source_files=sources,
@@ -523,6 +595,8 @@ def run_probe(root, attempt, folder, head, executable):
     runtime_handle, runtime_pid, exit_code, plan_sha = None, None, None, None
     ids, dumps = [], []
     error, coverage_complete = None, False
+    terminal_exit, dump_tail_used = None, False
+    exit_observations = []
     try:
         report["runtime"] = runtime_identity(root)
         report["tool"] = tool_identity(folder, executable)
@@ -592,22 +666,46 @@ def run_probe(root, attempt, folder, head, executable):
                         break
                     if lost_since is None:
                         lost_since = now
-                    # Allow OS process teardown after a captured second-chance fault.
-                    require(bool(list((folder / "dumps").glob("*.dmp"))) and now - lost_since < 5,
-                            "debugger coverage lost before worker exit")
+                    raw_exit = api.raw_exit_code(runtime_handle)
+                    if "monitoring_loss_observation" not in report:
+                        report["monitoring_loss_observation"] = dict(
+                            decimal=raw_exit, hexadecimal=f"0x{raw_exit:08X}", pid=runtime_pid,
+                            handle_signaled=False, observation_phase="first_monitoring_loss",
+                            source="GetExitCodeProcess")
+                    if terminal_exit is not None:
+                        require(raw_exit == terminal_exit["decimal"], "terminal worker exit changed during shutdown")
+                    elif raw_exit != STILL_ACTIVE:
+                        terminal_exit = dict(decimal=raw_exit, hexadecimal=f"0x{raw_exit:08X}", pid=runtime_pid,
+                                             handle_signaled=False, observed_after_monitoring_loss=True)
+                        report["worker_terminal_observation"] = terminal_exit
+                    else:
+                        # Only an existing dump permits the earlier second-chance tail.
+                        # It must later bind to this PID and a final AV exit; a live,
+                        # undebugged worker without a dump still fails immediately.
+                        require(bool(list((folder / "dumps").glob("*.dmp"))),
+                                "debugger coverage lost before worker exit")
+                        dump_tail_used = True
+                if lost_since is not None:
+                    require(now - lost_since < SHUTDOWN_SECONDS, "worker terminal shutdown timeout")
                 if now >= heartbeat:
                     print("native_probe_progress = waiting for the one C341 module", flush=True)
                     heartbeat = now + 10
                 time.sleep(.05)
             exit_code = api.exit_code(runtime_handle)
-            report["worker_exit"] = dict(decimal=exit_code, hexadecimal=f"0x{exit_code:08X}", pid=runtime_pid)
+            require(type(exit_code) is int, "signaled worker exit missing")
+            if terminal_exit is not None:
+                require(exit_code == terminal_exit["decimal"], "terminal worker exit disagrees with signaled HANDLE")
+            report["worker_exit"] = dict(decimal=exit_code, hexadecimal=f"0x{exit_code:08X}", pid=runtime_pid,
+                                         observation_phase="monitored_completion", after_controller_intervention=False)
+            exit_observations.append(dict(report["worker_exit"], handle_signaled=True))
             launch.wait(timeout=10)
             monitor.wait(timeout=DUMP_SECONDS)
             report["redirector_exit"] = launch.returncode
             report["monitor_exit"] = monitor.returncode
+            require(type(launch.returncode) is int and launch.returncode & 0xFFFFFFFF == exit_code,
+                    "redirector exit contradicts retained worker exit")
+            require(type(monitor.returncode) is int and monitor.returncode == 0, "owned ProcDump exit is not zero")
             coverage_complete = True
-        guard(root, head)
-        require(sha(read_bytes(attempt / "regression-plan.json", 5 << 20)) == PLAN_SHA, "original plan changed")
     except BaseException as exc:
         error = type(exc).__name__ + ": " + str(exc)
         report["error"] = error
@@ -620,26 +718,58 @@ def run_probe(root, attempt, folder, head, executable):
             except BaseException as exc:
                 final_errors.append(dict(action=action, error=(type(exc).__name__ + ": " + str(exc))[:4096]))
                 return default
+        def observe_exit(phase, intervention):
+            value = api.exit_code(runtime_handle)
+            observation = dict(observation_phase=phase, after_controller_intervention=intervention,
+                               handle_signaled=value is not None, pid=runtime_pid)
+            if value is not None:
+                observation.update(decimal=value, hexadecimal=f"0x{value:08X}")
+            exit_observations.append(observation)
+            return value
+        report["cleanup"] = []
         if api is not None:
             if runtime_handle and exit_code is None:
-                exit_code = safely("read_worker_exit", lambda: api.exit_code(runtime_handle))
+                exit_code = safely("read_worker_exit", lambda: observe_exit("before_cleanup", False))
                 if exit_code is not None:
-                    report["worker_exit"] = dict(decimal=exit_code, hexadecimal=f"0x{exit_code:08X}", pid=runtime_pid)
+                    report["worker_exit"] = dict(exit_observations[-1])
             report["cleanup"] = safely("owned_process_cleanup",
-                lambda: cleanup(api, handles, monitor, executable, runtime_pid), [])
-            if any("error" in item for item in report["cleanup"]):
-                final_errors.append(dict(action="owned_process_cleanup", error="cleanup reported an error"))
-            for handle in handles:
-                safely("close_owned_handle", lambda handle=handle: api.close(handle))
+                lambda: cleanup(api, handles, monitor, executable, runtime_pid,
+                                runtime_handle, launch.pid if launch is not None else None), [])
         if launch is not None:
             def finish_launcher():
                 try:
                     launch.wait(timeout=5)
                 except subprocess.TimeoutExpired:
+                    report["cleanup"].append(dict(action="kill_owned_launcher", role="launcher", pid=launch.pid,
+                                                  controller_intervention=True))
                     launch.kill()
                     launch.wait(timeout=5)
             safely("wait_owned_launcher", finish_launcher)
             report["redirector_exit"] = launch.returncode
+        intervention = any(item.get("controller_intervention") or item.get("controller_intervention_possible")
+                           for item in report["cleanup"])
+        report["controller_intervention"] = intervention
+        if api is not None:
+            if runtime_handle:
+                final_exit = safely("read_worker_exit_after_cleanup", lambda: observe_exit("after_cleanup", intervention))
+                if final_exit is not None:
+                    report["worker_exit_after_cleanup"] = dict(exit_observations[-1])
+                    if "worker_exit" not in report:
+                        report["worker_exit"] = dict(exit_observations[-1])
+                    if exit_code is None:
+                        exit_code = final_exit
+                    elif exit_code != final_exit:
+                        final_errors.append(dict(action="read_worker_exit_after_cleanup", error="retained worker exit changed"))
+                else:
+                    final_errors.append(dict(action="read_worker_exit_after_cleanup", error="worker termination not confirmed"))
+            for handle in handles:
+                safely("close_owned_handle", lambda handle=handle: api.close(handle))
+        report["worker_exit_observations"] = exit_observations
+        if any("error" in item for item in report["cleanup"]):
+            final_errors.append(dict(action="owned_process_cleanup", error="cleanup reported an error"))
+        if intervention:
+            coverage_complete = False
+            error = error or "controller intervention prevents successful native probe classification"
         monitor_stopped = True
         if monitor is not None:
             report["monitor_exit"] = monitor.returncode
@@ -658,6 +788,15 @@ def run_probe(root, attempt, folder, head, executable):
                                     dict(file=path.name, status="UNAVAILABLE")))
         report["dumps"] = dumps
         report["dump_count"] = len(dump_paths)
+        report["dump_tail_used"] = dump_tail_used
+        if dump_tail_used and not (exit_code == AV and len(dump_paths) == len(dumps) == 1
+                and dumps[0].get("status") in ("OK", "PARTIAL") and dumps[0].get("pid_binding") == "MATCH"
+                and dumps[0].get("exception", {}).get("code") == AV):
+            coverage_complete = False
+            error = error or "debugger loss dump tail lacks matching native AV evidence"
+        if terminal_exit is not None and exit_code != terminal_exit["decimal"]:
+            coverage_complete = False
+            error = error or "terminal worker exit disagrees with final retained HANDLE"
         report["module_receipt"] = safely("read_module_receipt",
             lambda: receipt_check(folder / "module-231.json", ids, head, plan_sha, ready), dict(status="UNAVAILABLE", complete=False))
         invocation = safely("read_invocation_marker", lambda: poll_json(folder / "module-invocation.json"))
@@ -679,6 +818,15 @@ def run_probe(root, attempt, folder, head, executable):
             error = error or "module log markers contradict probe identity"
         if report["module_receipt"].get("complete") and not report["module_markers"]["complete"]:
             error = error or "complete receipt lacks matching module log markers"
+        def final_sources():
+            require(guard(root, head) == sources, "probe source bytes changed")
+            return dict(status="OK")
+        def final_plan():
+            digest = sha(read_bytes(attempt / "regression-plan.json", 5 << 20))
+            require(digest == PLAN_SHA, "original plan changed")
+            return dict(status="OK", sha256=digest)
+        report["source_preservation"] = safely("final_source_guard", final_sources, dict(status="INVALID"))
+        report["original_plan_preservation"] = safely("final_original_plan_guard", final_plan, dict(status="INVALID"))
         report["finalization_errors"] = final_errors
         if final_errors:
             error = error or "finalization or cleanup incomplete"

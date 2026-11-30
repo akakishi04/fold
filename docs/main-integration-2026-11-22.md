@@ -1,3 +1,57 @@
+# main統合と進行状況 — 2026-11-30（診断ツールの終了処理を修正）
+
+正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。
+C347 ACTIVE / NOT YET JUDGED、C346 ACCEPTED VALID NEGATIVE、C348 NOT REGISTERED。
+Gate F NOT PASSED。今回のR1診断の監査と、独立レビュー済みC347-NATIVE-PROBE-R2を統合した。
+元のアクセス違反の根本原因は未特定で、正式C347 Validate/Executeは完了していない。
+
+## 今回確認できた実行結果
+
+- report(1).jsonは35256bytes、SHA256
+  a6ef0a96983f993ea9810ad594a6b799f2bac72f7e7e271f861b7bb70d499eb3。
+- 元の32個のtest ID、成功receipt、begin/complete、ソース6件と保存ログ3件のhashが整合する。
+- 以前停止したtest28を含め32/32 PASS、21.971秒、failure/error/skip0。
+- ProcDumpはruntime PID104440の終了コード0を記録した。dump0で、元のAV再発は記録されていない。
+- 診断側が終了途中の監視状態を異常扱いし、worker HANDLEの最終終了値を保存できなかった。
+- 後始末のerror5とredirectorの0xE0000347が残る。後者は診断ツール自身の停止コードである。
+- R1はUNRESOLVEDのまま保持する。正常終了の競合が最も整合的だが、元のAV原因の特定ではない。
+
+詳しい証拠境界、元bytes/hash、Windows仕様との対応は
+[C347-NATIVE-PROBE-R2記録](c347-native-probe-r2.md)に固定した。
+元の失敗とR1の診断結果を足して全6724件の合格と扱わず、科学実験へ進めない。
+
+## 統合した修正と検証
+
+- GetExitCodeProcessの終了状態と、保持したHANDLEの終了通知を分けて確認する。
+- 最初の監視喪失時点を記録し、終了状態が確定した場合だけ最大5秒の終了待機を許す。
+- STILL_ACTIVEでdumpもない監視切れは引き続き停止する。後の終了でこの失敗を消さない。
+- 自然終了を待ってから後始末を行い、強制停止・取消しと前後の終了値を区別して保存する。
+- error5は同じHANDLEの終了通知を確認できた場合だけ終了競合として扱う。
+- 例外時にもソース保持・元plan再読込を試み、失敗を成功結果に昇格させない。
+
+最終author検証は85/85 PASS、8.352秒、failure/error/skip0。
+controller41、既存parser32、既存PowerShell12。Python3.12.14と実PowerShell7.5.4を使用した。
+実際の終了順序を模した複数pollのfixtureと、本物の監視切れ・終了値矛盾・後始末失敗を含む。
+変更2PythonのAST/compile/pyflakes/global binding確認は指摘0。
+独立reviewは公開済み6filesをEOF取得して全blob/hashを照合し、実suiteの85unique IDsと
+PowerShellASTを確認してPASS。readinessの2文書も別途remote再取得してPASS。
+実WindowsのR2実行とC341/科学実験の実行は作者環境では行っていない。
+
+## 統合履歴と保護範囲
+
+- 統合第1parent: 68bbc1d59da496ce60b019e810f1bd2b440bbc79。
+- 統合第2parent・R2実行用readiness: 4e4dc642e59e84a208da17eabddd85897732a919。
+- 実装・独立review対象: 062b23155cf5266f6cd5e51fd2f3deb7e49df97e。
+- readinessはhandoffとR2記録だけを変更し、review済みcontroller/test blobsを保持する。
+- featureの2373 tracked pathsをmode/blob完全一致で統合し、main独自6ファイルを保持する。
+- この統合記録の以前の全文もそのまま後段へ保持する。
+- C347 OWN7、accepted C341、科学的registry/manifest/条件、正式logsは不変。
+- handoffのFormal stateと恒久的な互換性sealも保持する。
+
+次の操作はR2の単発診断だけである。新しく出力されたreport.jsonを確認してから、同じC347の
+復旧方針を決める。自動反復、全Validate/科学実験の実行、新しいC348への移行は行わない。
+以下は以前の調査・統合履歴である。
+
 # main統合と進行状況 — 2026-11-29（単発ネイティブ診断の準備）
 
 正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。

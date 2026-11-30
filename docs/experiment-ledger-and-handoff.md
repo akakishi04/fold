@@ -1,6 +1,6 @@
 # FOLD experiment ledger and handoff
 
-Updated: 2026-11-29 Japan time.
+Updated: 2026-11-30 Japan time.
 Conversation protocol:docs/experiment-conversation-handoff-protocol.md,Current response format v2.
 
 ## Formal state
@@ -116,39 +116,75 @@ log records this same module32/32 PASS21.943s. Existing per-module fresh-process
 isolation is already active. Neither fact establishes that this native crash is
 fixed or identifies CPython,PyTorch,NumPy,CPU/RAM or a specific source defect.
 
-Existing-evidence collection is complete;do not request the same logs again.
-Next is the separately scoped C347-NATIVE-PROBE-R1 in docs/c347-native-probe-r1.md:
-one unchanged module231 invocation/all32IDs with actual-runtime-PID debugger attach
-before FOLD imports. No full Validate/science rerun,automatic repetitions,environment
-upgrade,test exclusion or accepted C341 edit. Probe NON_REPRODUCED is not a repair
-or formal regression result. Probe review must pass before its command is issued.
+Existing-evidence collection and one R1diagnostic are complete;do not request
+the same logs again. The R1report/observer recovery are recorded below and in
+docs/c347-native-probe-r2.md. No full Validate/science rerun,automatic repetitions,
+environment upgrade,test exclusion or accepted C341 edit. A probe success is not
+a repair or formal regression result. R2review must pass before its command.
 The registered source/manifest/counts below are unchanged;the attempt's plan HEAD
 is add330b8,not the later collector/documentation branch tip.
 C348 remains NOT REGISTERED;formal latest.log/json must remain untouched.
 
-## C347 operational native probe
+## C347 native probe R1 observation — 2026-11-30
 
-Contract:docs/c347-native-probe-r1.md. Operational revision:C347-NATIVE-PROBE-R1.
-Use the final documentation-only readiness checkpoint containing this review
-PASS as probe ExpectedHead. The source review target is distinct from that
-checkpoint and from the old scientific activation or main integration HEAD.
-Launcher:tools/invoke_c347_native_probe.ps1,with explicit ProcDump EULA acceptance.
-It fetches pinned official Microsoft ProcDump bytes and checks the Windows signature.
-Controller:tools/c347_native_probe.py. Parser:tools/c347_native_dump.py.
-Only the actual runtimePID is attached;the unchanged original module entry point
-is attempted once with all32C341 IDs. Outputs remain in a new ignored probe folder.
-Oldattempt/plan and accepted source/tests are preserved;only the copied plan's
-commit_sha is rebound. Report statuses are operational,never formal C347 verdicts.
-Author69/69fixtures PASS9.657s,including actual PowerShell7.5.4 and Git guards.
+Contract:docs/c347-native-probe-r1.md;full audit:docs/c347-native-probe-r2.md.
+User report(1).json35256bytes/SHA256
+a6ef0a96983f993ea9810ad594a6b799f2bac72f7e7e271f861b7bb70d499eb3.
+ProbeHEAD02c51229f77bc3f4d962bdca4ff3c5393010d3fe;
+folder runs/c347-native-probe-3eda30225add4e109477c4089f181c3a/.
+Root/independent audit reconcile embedded3file hashes,original/derived plan,
+exact32ordered successfulIDs,receipt/markers and6source claims viaCRLF checkout.
+All32tests PASS21.971s,includingtest28;failures/errors/skips0.
+RuntimePID104440/redirector51592. ProcDump exit event records runtime exit0;
+the156-byteASCIIbanner+UTF16LEbody is preserved exactly. Dumps0;no AVrecurrence
+recorded. Registered Python/distribution metadata observed,not loaded-module
+version attestation. The original access violation's component remains unknown.
+
+R1status remains UNRESOLVED,debugger_coverage_complete=false,worker_exit missing.
+Controller rejected debugger loss before HANDLE signaling;cleanup goterror5;
+redirector0xE0000347 is the controller STOP_CODE,not originalAV. The sequence
+strongly supports an observer shutdown race. Do not rewrite R1NON_REPRODUCED.
+Its own finalguard/oldplanreread were bypassed;module_child finalguard completed.
+This32-test diagnostic is not a continuation of the failed6724-test validation,
+and it does not authorize science. Original/R1folders and formal logs stay intact.
+
+Historical R1author69/69fixtures PASS9.657s. The actualmulti-poll terminal
+shutdown interval was missing from those fixtures;R2adds targeted coverage.
 native_probe_post_authoring_review = PASS
 native_probe_post_authoring_review_target = 10082830b55184c30b8d8997b6afce0b295dc0a5
-Independent reviewer fetched all9changed remote files to EOF,verified everyblob,
-all5Python AST/compile/pyflakes/zero-unbound-globals and actual PowerShellASTerrors0.
-No blocking findings. The readiness commit changes only this handoff and the
-probe contract;all6tool/test blobs remain exactly reviewed.
-Native Windows attachment and the32-test diagnostic have not been executed here.
-Request only the new report.json first;raw dumps remain local.
-Do not repeat the completed existing-evidence collection or automatically retry.
+
+## C347 operational native probe R2
+
+Contract:docs/c347-native-probe-r2.md. Operational revision:C347-NATIVE-PROBE-R2.
+Launcher:tools/invoke_c347_native_probe.ps1 with explicit ProcDump EULA acceptance.
+Controller:tools/c347_native_probe.py;only its operational observer's terminal
+status/cleanup/evidence retention changes. The parser,pinned ProcDump bytes,
+registered runtime and original32IDs remain unchanged.
+Query raw GetExitCodeProcess separately from HANDLE signaling. Only terminal
+status permits bounded shutdown settling;STILL_ACTIVE/no-dump detach stillfails.
+Require matching final native exit,wait natural completion before forcedcleanup,
+record intervention provenance and postcleanup exit,and attempt finalsource/plan
+checks even after errors. Forcedcleanup or unresolved evidence cannot mean success.
+
+One new reviewed invocation measures the corrected observer. It is not a
+repeat-until-pass procedure. Newignoredfolder;oldattempt/R1report unchanged;
+copiedplan onlycommit_sha rebound. No science/fullregression/exclusion/environment
+change/acceptedC341edit. All outcomes stop for review;C348 remains unregistered.
+Author85/85fixtures PASS8.352s:controller41,unchangedparser32,unchangedbootstrap12.
+Actual Python3.12.14/PowerShell7.5.4;modified2Python AST/compile/pyflakes/global
+binding checks PASS. NativeWindows/C341/science were not run by the authors.
+native_probe_r2_post_authoring_review = PASS
+native_probe_r2_post_authoring_review_target = 062b23155cf5266f6cd5e51fd2f3deb7e49df97e
+Independent reviewer fetched all6changed remote files toEOF and verified every
+blob/SHA256. Both changedPython files passAST/compile/pyflakes and71+107scope
+binding audit0unboundglobals. Actual loaded suites confirm85uniqueIDs without
+fixture/science execution;unchangedlauncher actualPowerShell7.5.4ASTerrors0.
+Terminal/HANDLE proof,live-detach rejection,cleanup provenance,finalguards and
+historical/scientific preservation have no blocking findings.
+Use the finaldocumentation-only readiness checkpoint containingthisPASS as
+probeExpectedHead;source reviewtarget andmainmergeHEAD are distinct. Onlythis
+handoff andR2contract change inreadiness;reviewedcontroller/testblobs stayfixed.
+NativeR2 remains pending. Attachonlythe newreport.json first;alloutcomesstop.
 
 ## C347 operational evidence collector
 

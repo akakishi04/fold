@@ -210,8 +210,8 @@ Primary references, consulted2026-11-29:
 
 ## Next bounded action
 
-Existing-evidence collection is complete. The next separately registered action
-is [C347-NATIVE-PROBE-R1](c347-native-probe-r1.md): one invocation of the unchanged
+Existing-evidence collection is complete. The first separately registered action
+was [C347-NATIVE-PROBE-R1](c347-native-probe-r1.md): one invocation of the unchanged
 module231 path, all32test IDs in their original order, with a native debugger
 attached to the actual runtime PID before FOLD imports. It is an operational
 probe, not a retry of full Validate or scientific Execute. No automatic repeats.
@@ -223,11 +223,37 @@ identify the first memory-corrupting operation. The raw dump remains local for
 later analysis if needed. Only the new report.json is requested initially.
 
 The probe preserves the original attempt and copies its plan into a new dedicated
-folder, rebinding only that copy's commit_sha to the probe HEAD. A module success
-means NON_REPRODUCED in this instrumented single invocation, not a repaired cause,
+folder, rebinding only that copy's commit_sha to the probe HEAD. A complete
+diagnostic with the required process/monitoring evidence means NON_REPRODUCED
+in this instrumented single invocation, not a repaired cause,
 formal regression success or permission to run science. Required implementation
 review must pass before the probe command is issued. No C341 edits,exclusions,
 environment upgrades or C348 registration are part of this recovery.
+
+### R1 observation and R2 observer recovery — 2026-11-30
+
+The new user attachment report(1).json is35256bytes/SHA256
+a6ef0a96983f993ea9810ad594a6b799f2bac72f7e7e271f861b7bb70d499eb3,
+from probeHEAD02c51229f77bc3f4d962bdca4ff3c5393010d3fe. Its exact32-ID receipt
+and worker log show32PASS21.971s, including the previously interrupted test28.
+The owned ProcDump log records runtimePID104440 exit0. No dump or recurrent AV
+was recorded. All embedded hashes,derived plan and6source claims reconcile.
+
+R1 remains UNRESOLVED: the controller rejected debugger loss while the process
+HANDLE was still pending, omitted final worker_exit and encountered cleanup
+error5. Redirector exit0xE0000347 equals its own forced-cleanup code. This is
+strong evidence of a diagnostic observer shutdown race, not a second observed
+native AV. The original AV's faulty component remains unknown. The controller's
+own final source/oldplan reread was bypassed, though module_child's final guard
+preceded its complete marker. Do not merge this diagnostic with the old partial
+full suite or reinterpret it as a formal validation receipt.
+
+[C347-NATIVE-PROBE-R2](c347-native-probe-r2.md) records the full audit and the
+minimal observer repair: separate raw terminal status from HANDLE signaling,
+allow only proven terminal shutdown to settle, preserve genuine live-detach
+failure, wait for natural exit before forcing cleanup and retain post-cleanup
+exit evidence. Independent remote review is required before its one bounded
+invocation. No automatic repeat or full scientific retry is authorized by R1.
 
 ## Unchanged registration
 
