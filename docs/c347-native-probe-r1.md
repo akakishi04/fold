@@ -1,5 +1,10 @@
 # C347-NATIVE-PROBE-R1 — one native module diagnostic
 
+Historical revision. The2026-11-30 user report completed all32tests but retained
+UNRESOLVED with evidence consistent with an observer exit/cleanup race. Preserve
+that attempt; the result audit and separately scoped operational recovery are in
+[C347-NATIVE-PROBE-R2](c347-native-probe-r2.md). R1 is not a current retry command.
+
 Date: 2026-11-29 Japan time.
 Stage: V5-B-SAVED-LOSS-TRANSITION, operational SAME C347 recovery.
 C347 ACTIVE / NOT YET JUDGED; C346 ACCEPTED VALID NEGATIVE; C348 NOT REGISTERED.
@@ -217,9 +222,11 @@ regression registry remain unchanged. No formal C347 log is created or replaced.
 Use the final documentation-only readiness checkpoint containing this PASS as
 the probe ExpectedHead. The review target above identifies the source commit;
 the subsequent readiness commit changes only this contract and the handoff.
-All6tool/test blobs remain exactly those reviewed. This enables only the bounded
-diagnostic command. Native Windows debugger attachment and this user's32-test
-invocation remain pending. Software fixture success is not a native runtime
+All6tool/test blobs remained exactly those reviewed at that readiness checkpoint.
+It enabled only the bounded diagnostic command. Native Windows debugger
+attachment and this user's32-test invocation were pending at that checkpoint;
+the subsequently supplied R1result is recorded in the R2audit linked above.
+Software fixture success is not a native runtime
 attestation,root-cause diagnosis or formal C347 scientific evidence.
 
 ## Primary references
