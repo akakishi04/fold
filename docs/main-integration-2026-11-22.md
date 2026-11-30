@@ -1,3 +1,71 @@
+# main統合と進行状況 — 2026-11-30（R2結果の受理とC347全体検証の再開）
+
+正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。
+C347 ACTIVE / NOT YET JUDGED、C346 ACCEPTED VALID NEGATIVE、C348 NOT REGISTERED。
+Gate F NOT PASSED。R2診断のoperational NON_REPRODUCEDを受理し、
+独立レビュー済みの「新しいC347全体検証を一度だけ行い、成功後に分析へ進む」登録を統合した。
+元のアクセス違反の原因は未特定で、C347の科学的結果はまだ出ていない。
+
+## R2で確認したこと
+
+- report(2).jsonは35808bytes、SHA256
+  6b7dfe29692af1ca3b3d2069ba9c66dc7660adb00aac096d49651afcec563566。
+- probe HEADは4e4dc642e59e84a208da17eabddd85897732a919。
+- 対象32件はすべて成功、17.365秒。元のtest28も成功し、failure/error/skip等はすべて0。
+- worker34876、redirector32948、ProcDump34780はいずれも終了コード0。
+- raw exit 0が先に確定し、その時点ではHANDLEが未通知、続いて同じHANDLEが正常終了を通知する順序を直接記録した。
+- 修正後のobserverは自然終了を待ち、終了値0を後始末前後で保持した。強制介入、dump、後始末エラーはない。
+- 埋込3ログのbytes/hash、元と派生plan、全32成功ID、ソース6件、最終保持チェックが整合する。
+- R1はUNRESOLVEDのまま。元のValidate失敗はoperational SKIPPEDで、修復済みや科学的PASSへ書き換えない。
+
+詳しい証拠と限界は[R2結果記録](c347-native-probe-r2.md)に固定した。
+この32件の診断は、新しい全体検証の成功receiptを代替しない。
+
+## 次の一回と変更範囲
+
+[C347検証再開登録](c347-validation-resumption.md)に従い、新規UUIDフォルダで
+全6724テスト・245モジュールのValidateを一度実行する。前の6258件や診断32件の
+結果を継ぎ足したり、途中から再開したりしない。全検証が成功して閉じたログと
+完全なproofに結び付いたreceiptができた場合だけ、既存launcherがExecuteへ進む。
+Executeは検証済み回帰を再利用し、追加の回帰実行は0回。保存済みC346データの
+loss/correctness-transition分析、再構成、最終再読込、別プロセス検証を行う。
+
+今回変更したfeatureファイルは文書3件だけである。科学的OWN7、C347-R0、accepted C341、
+manifest、環境、テスト件数・除外、seed/arm/閾値/ゲート、正式logsは不変。
+この経路はProcDump付きの全回帰ではなく、元AVの再発を否定する保証もない。
+新しい失敗・中断・不明状態では停止する。手動連打を含む再試行は別途レビューする。
+Validate失敗ではpublisherへ入らず、GitHubに新しいlatest.log/jsonは出ない。
+新しいvalidation.log/regression.log/失敗moduleログを保持する。publicationだけの
+失敗は既存ログを回収し、科学実験の再実行で直さない。
+
+## レビューと最終readiness検証
+
+- source独立review: b8c86329bc5d84034d75ac912d9c7057ebf5a0e7、変更3文書をremoteからEOFまで取得してPASS。
+- readiness独立確認: 1adf3afc65e17496492fce28ed251c55e7b3490a、レビュー記録を加えた2文書をremoteから再取得してPASS。
+- 最終readiness上のC272..C282 handoff consumersは11/11 PASS、0.149257秒。
+  requested/started/success IDs一致、failure/error/skip/expected failure/unexpected successすべて0。
+- actual C347 guardは検証前後でPASS。OWN7は元のreview済み3f34750492c065ca9185517bd2e9e8f8b8865464と全blob一致。
+- 最終handoffは23696bytes、SHA256
+  d612098d5765eee7bf1954943822ff612aabbba5e9b5bd350adfa9c58a88407a。
+- author receipt SHA256:
+  6c7aaec2613280f13eb1bb88bef74225168e72d1cd2e23334c10e22f10f71710。
+- 実PowerShell7.5.4で正確なユーザーコマンド、v2 dispatcher、C347 launcher/runnerのASTを確認し、構文エラー0。
+  user command SHA256:cb48e6645941e7a5e85764a7dd02246d28901b1f6481e2e2ff009c7daa8cc9ca。
+- 作者側の限定確認であり、Windows全6724件や科学実験を実行した記録ではない。
+
+## 統合履歴と保護範囲
+
+- 第1parent: 64e5c86ea763abadb9a2004d6f9140101697febf。
+- 第2parent・新しい実行用ExpectedHead: 1adf3afc65e17496492fce28ed251c55e7b3490a。
+- featureの2374 tracked pathsをmode/blob完全一致で統合し、main独自6ファイルも全blobを保持する。
+- 以前の統合記録40197bytes/SHA256
+  052ad218db2085180cf15978b46e76dfc7fff08f304d4f86da94548234018f8dを、以下に原文のまま保持する。
+- mainのmerge HEADをExpectedHeadに使わない。実行ブランチは引き続きfeat/sft-target-loss。
+- ユーザー実行中はfeatureを進めず、完了後の正式ログはremoteから取得して判定する。
+
+以下は以前の調査・統合履歴であり、当時の「R2未実行」や停止指示を含む。
+現在の再開範囲は上記登録と最新handoffを参照する。
+
 # main統合と進行状況 — 2026-11-30（診断ツールの終了処理を修正）
 
 正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。

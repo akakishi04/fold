@@ -6,6 +6,73 @@ ACTIVE / NOT YET JUDGED; C346 remains ACCEPTED VALID NEGATIVE; C348 is not
 registered. This revision repairs the diagnostic observer, not accepted C341
 science or the registered C347-R0 execution.
 
+## Observed R2 result — 2026-11-30
+
+Operational evidence review:NON_REPRODUCED. The user supplied report(2).json,
+35808bytes/SHA256
+6b7dfe29692af1ca3b3d2069ba9c66dc7660adb00aac096d49651afcec563566.
+Probe HEAD:4e4dc642e59e84a208da17eabddd85897732a919.
+Folder:runs/c347-native-probe-71ec63c157c34cf699e82bdd8244858d/.
+This is the completed one-shot R2 invocation registered below; do not invoke it
+again. R1 remains UNRESOLVED and the original preflight remains operational
+SKIPPED. The separate next-step registration is
+[C347 validation resumption](c347-validation-resumption.md).
+
+Root and an independent reviewer reconciled strict JSON, exact embedded bytes,
+receipt duplication, all32 ordered IDs against the original plan and accepted
+source AST, the commit_sha-only derived plan, and all6 CRLF source claims against
+the pinned Git blobs. The report is user-supplied execution evidence; raw
+ready/go/invocation files and the native process were not independently observed.
+
+| Embedded file | Bytes | SHA256 |
+| --- | ---: | --- |
+| module-231.json | 8414 | 9088c8de51ccd89afcb30de983fd1ffd48deea5cdeb047e3eecade2bc0df5e77 |
+| worker.log | 454 | 577dc1dcc842dc433dc9390138031f18ad110a1320bbd3394bd343246dc80acd |
+| procdump.log | 2172 | 0c3094c7fe928d0311d76841cecc2390e5946f56453565670217ac7e27dac8a5 |
+
+All32 tests passed in17.365s, including the originally interrupted test28.
+Failures/errors/skips/expected failures/unexpected successes are all0. Original
+module begin/complete markers, receipt, ready identity and commands agree:
+runtimePID34876,redirectorPID32948,ownedProcDumpPID34780. All three exited0.
+There was exactly1module-child invocation, no dump, no dump-tail allowance, no
+cancel/termination intervention, and no finalization error. Cleanup consists only
+of three natural-exit waits. debugger_coverage_complete=true and
+controller_intervention=false. The worker's retained HANDLE supplied exit0 before
+cleanup and again after cleanup with after_controller_intervention=false.
+
+The report directly captures the termination ordering that R1 did not record:
+at first monitoring loss, GetExitCodeProcess returned0 while the same runtime
+HANDLE was not yet signaled. Its terminal observation remained0; that HANDLE
+then signaled with exit0, and the post-cleanup reread still returned0. R2 waited
+for and preserved the completed shutdown without forcing it. This confirms the
+corrected observer handles that condition in this invocation. It strengthens
+the R1 shutdown-race interpretation without retroactively filling R1's missing
+evidence or establishing the cause of the original access violation.
+
+ProcDump again has a156-byte ASCII header followed by UTF-16LE. Exact decoding
+records runtimePID34876 exiting0 at11:14:27, followed by process-exited and
+dump-count-not-reached messages at11:14:28. There is no R1-style cancellation
+marker. The tool timestamp2026-11-30T02:14:01.8685856Z and native creation time
+place the run at2026-11-30 11:14 Japan time.
+
+The original697688-byte plan still hashes to
+cc838c93f26d0a14ab95154c722bc2150d20b9bc1ff96589ccf645a3136299d3.
+Changing only commit_sha to4e4dc642 reproduces697688bytes/SHA256
+7d29271422dd7b03c34f8cc240340eb11ce02e82e7ced6b2bee0f907c910ed17.
+Full6724-ID inventory and6652-ID inherited prefix remain exact; neither inventory
+is a completed full-regression receipt. source_preservation and
+original_plan_preservation both report OK. All6 pinned source claims reconcile
+with the reviewed checkout; the controller's Windows47206bytes hash to
+d22574bdd5fce2df445a471157b15004b46a5b899f54412ebdd631c51eb94a6e.
+
+Python3.13.15/64-bit and the registered venv are recorded. Torch2.10.0+cu130 and
+NumPy2.3.5 are distribution metadata, not an attestation of loaded module versions.
+ProcDump12.02 retains the pinned hashes and reported Valid Microsoft signature.
+The unchanged Csound PYTHONPATH observation supplies no causal diagnosis.
+scientific_experiment_executed=false,scientific_validation_receipt=false,
+publication_attempted=false,native_diagnosis_complete=false,automatic_retries=0.
+No formal latest.log/json was created by this probe. C347 remains unjudged.
+
 ## R1 result: 32 tests complete, observer result unresolved
 
 The user supplied report(1).json from
@@ -168,10 +235,12 @@ fault is repaired, full6724-test validation passed or scientific Execute ran.
 NATIVE_CRASH_CAPTURED means new native evidence is available for analysis.
 PREFLIGHT_FAILED, TIMEOUT and UNRESOLVED retain their evidence without retry.
 
-Attach only the newly printed report.json initially. Keep any raw dump local.
-After that report is reviewed, decide the next same-C recovery separately.
-Do not automatically run another probe, full Validate, scientific Execute,
-accepted C346 or a new C348. No formal latest.log/json is created or replaced.
+The diagnostic-only registration required the newly printed report.json to be
+reviewed before any next same-C decision. That review is now complete above.
+Keep all original folders and any raw dump local. R2 itself grants no automatic
+probe, full Validate, scientific Execute, accepted C346 or C348 repetition.
+The separately reviewed validation-resumption registration governs the next
+formal attempt; it does not change this diagnostic's outcome or scope.
 
 ## Author verification and independent review
 
@@ -189,7 +258,8 @@ monitor/redirector exit disagreement,valid/invalid dump-tail evidence,error5
 with/without confirmed signaling,natural redirector completion,forced cleanup
 provenance,post-cleanup exit capture,and final preservation guards on exceptions.
 They simulate native process events; they do not run Windows,C341 tests or
-scientific execution. Native R2 remains pending.
+scientific execution. Native R2 was pending at this authoring checkpoint; its
+subsequent observed result is recorded at the top of this document.
 
 native_probe_r2_post_authoring_review = PASS
 native_probe_r2_post_authoring_review_target = 062b23155cf5266f6cd5e51fd2f3deb7e49df97e
@@ -205,12 +275,12 @@ cleanup provenance,final preservation checks and the R1evidence boundary have
 no blocking findings. OWN7,acceptedC341,registry,formal logs and the preserved
 handoff scientific/control sections remain unchanged.
 
-Use the final documentation-only readiness checkpoint containing this PASS as
-ExpectedHead. It changes only this document and the handoff;the reviewed
+The final documentation-only R2 readiness checkpoint was
+4e4dc642e59e84a208da17eabddd85897732a919. It changed only this document and the handoff;the reviewed
 controller/test blobs remain59be21cb76ae9979bea9fd08403df30d180520a9 and
-098ea93c87dac810b825f059d89301361562b784. This enables one fresh R2diagnostic
-only. Native Windows R2 execution and the original fault's diagnosis remain
-pending;author fixtures and static review do not establish a native repair.
+098ea93c87dac810b825f059d89301361562b784. It enabled only the now-completed R2
+diagnostic. The original fault's diagnosis remains unresolved; neither the author
+fixtures, static review nor this successful probe establishes its repair.
 
 ## Primary references
 

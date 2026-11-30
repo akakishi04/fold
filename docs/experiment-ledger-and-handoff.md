@@ -116,14 +116,16 @@ log records this same module32/32 PASS21.943s. Existing per-module fresh-process
 isolation is already active. Neither fact establishes that this native crash is
 fixed or identifies CPython,PyTorch,NumPy,CPU/RAM or a specific source defect.
 
-Existing-evidence collection and one R1diagnostic are complete;do not request
-the same logs again. The R1report/observer recovery are recorded below and in
-docs/c347-native-probe-r2.md. No full Validate/science rerun,automatic repetitions,
-environment upgrade,test exclusion or accepted C341 edit. A probe success is not
-a repair or formal regression result. R2review must pass before its command.
+Existing-evidence collection and both registered diagnostics are complete;do not
+request the same logs or repeat the probes. The R1/R2 outcomes are recorded below
+and in docs/c347-native-probe-r2.md. The diagnostic-only hold on full Validate
+is superseded only by the separately reviewed one-opportunity registration in
+docs/c347-validation-resumption.md. No automatic repetitions,environment upgrade,
+test exclusion or accepted C341 edit. Probe success is not a repair or formal
+regression result;the new resumption requires its own committed review/readiness.
 The registered source/manifest/counts below are unchanged;the attempt's plan HEAD
 is add330b8,not the later collector/documentation branch tip.
-C348 remains NOT REGISTERED;formal latest.log/json must remain untouched.
+C348 remains NOT REGISTERED;diagnostic collection does not alter formal logs.
 
 ## C347 native probe R1 observation — 2026-11-30
 
@@ -166,7 +168,7 @@ Require matching final native exit,wait natural completion before forcedcleanup,
 record intervention provenance and postcleanup exit,and attempt finalsource/plan
 checks even after errors. Forcedcleanup or unresolved evidence cannot mean success.
 
-One new reviewed invocation measures the corrected observer. It is not a
+The one reviewed invocation measured the corrected observer. It was not a
 repeat-until-pass procedure. Newignoredfolder;oldattempt/R1report unchanged;
 copiedplan onlycommit_sha rebound. No science/fullregression/exclusion/environment
 change/acceptedC341edit. All outcomes stop for review;C348 remains unregistered.
@@ -181,10 +183,48 @@ binding audit0unboundglobals. Actual loaded suites confirm85uniqueIDs without
 fixture/science execution;unchangedlauncher actualPowerShell7.5.4ASTerrors0.
 Terminal/HANDLE proof,live-detach rejection,cleanup provenance,finalguards and
 historical/scientific preservation have no blocking findings.
-Use the finaldocumentation-only readiness checkpoint containingthisPASS as
-probeExpectedHead;source reviewtarget andmainmergeHEAD are distinct. Onlythis
-handoff andR2contract change inreadiness;reviewedcontroller/testblobs stayfixed.
-NativeR2 remains pending. Attachonlythe newreport.json first;alloutcomesstop.
+The R2readiness/probeHEAD was4e4dc642e59e84a208da17eabddd85897732a919;
+source reviewtarget andmainmergeHEAD are distinct. Onlythishandoff andR2contract
+changed inreadiness;reviewedcontroller/testblobs remainfixed.
+
+R2 report(2).json35808bytes/SHA256
+6b7dfe29692af1ca3b3d2069ba9c66dc7660adb00aac096d49651afcec563566.
+Folder:runs/c347-native-probe-71ec63c157c34cf699e82bdd8244858d/.
+Operational NON_REPRODUCED:32/32 PASS17.365s,failures/errors/skips0,oneinvocation.
+Runtime34876/redirector32948/monitor34780 all exit0;debuggercoveragecomplete;
+nodump,noforcedintervention,nofinalizationerror;allcleanupwaits natural.
+Firstmonitoringloss records rawexit0 with HANDLEpending;the sameHANDLE then
+signals0 beforecleanup and is reread0 afterward. The observer handles the
+actualshutdown interval. Root/independent audits reconcile exact3embeddedhashes,
+32IDs/receipt/markers,original/derivedplan and6CRLFsourceclaims. Finalsource and
+originalplanpreservation bothOK. R1remainsUNRESOLVED;originalAVcauseunknown.
+No science,fullvalidationreceipt,formalpublication or automaticretry occurred.
+
+## C347 one fresh full validation resumption
+
+Registration:docs/c347-validation-resumption.md,C347-VALIDATION-RESUMPTION-1.
+This is a new operational decision after the R2report review. It registers one
+fresh full Validate and allows Execute only after that same validation passes.
+Do not repeat the probe or splice the old6258tests/probe32tests into newproofs.
+Preserve all oldfolders;use the existing launcher's new32hexUUID directory.
+All OWN7/scientific sources and C347-R0 stayfixed;no new environment,exclusion,
+seed,arm,threshold,manifest or gate. Full6724tests/245modules,951sources/9681inputs,
+495validationproofs/501retained outputs remain required. C348isnotregistered.
+validation_resumption_post_authoring_review = PASS
+validation_resumption_post_authoring_review_target = b8c86329bc5d84034d75ac912d9c7057ebf5a0e7
+Independent remote review fetched all3changed docs toEOF and verified exact
+bytes/blobs/hashes,one-opportunity scope,actualv2Validate/Execute/failure route,
+unchangedOWN7/scientific contracts and8preservedhandoff sections;no blocker.
+ThisPASSis documentation/contract review,not a nativevalidation/scientificresult.
+Use only the final documentation-only feature readiness HEAD containingthisPASS for
+tools/invoke_active_v2.ps1,after final11consumer/actualguard/PowerShellAST checks.
+Any new failure stops this opportunity;the unchanged launcher has no persistent
+failed-Validate repeat lock,so do not manually invoke it again without review.
+Validatefailure is local-only SKIPPED:no new GitHub latest.log/json. Preserve the
+newrun_folder/validation.log/regression.log/failedmodulelog for review. After
+ValidatePASS,Execute reuses its fullproof once andpublisher retains theattempt.
+Transportfailure needs log recovery,not a scientific rerun. Freeze thefeature
+branch during this run;integrate reviewed docs into main before the command.
 
 ## C347 operational evidence collector
 
@@ -219,8 +259,9 @@ Review:docs/c347-post-authoring-review.md.
 Preregistration:docs/experiment-ledger-addendum-c347-preregistration.md.
 Manifest:8e85821c7d4e69c49cd0695ccb5126a7dbb8b5cc0f5b9ca77f5fb0cd98a0aee3.
 
-Use the documentation-only activation HEAD that contains this handoff as the
-ExpectedHead on feat/sft-target-loss. Do not use the source-only registration,
+For the newly registered resumption,use its documentation-only readiness HEAD
+that contains the separate resumption review PASS as ExpectedHead on
+feat/sft-target-loss. Do not use the old probe/activation or source-only registration,
 C346 execution/publication/acceptance or main merge HEAD. The short user block
 must parse tools/invoke_active_v2.ps1 before invoking it; the dispatcher parses
 the selected C347 launcher. All seven OWN blobs remain identical to reviewed source.
