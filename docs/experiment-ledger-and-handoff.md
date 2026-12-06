@@ -10,8 +10,9 @@ Gate A/B PASSED;Gate C/D PASSED in measured scope;Gate E PASSED;Gate F NOT PASSE
 completed with no training or capability change. C348 remains ACCEPTED VALID
 NEGATIVE,candidate_gate=false/eligible_seed_count=1. C347 remains accepted
 diagnostic evidence;C346/C344 remain ACCEPTED VALID NEGATIVE;C345 diagnostic.
-**C350 NOT REGISTERED.** No execution command is available from this acceptance
-commit. Do not rerun accepted C344..C349. No production adoption or broader gain.
+**C350 ACTIVE / NOT YET JUDGED.** Fixed query-swap auxiliary versus ordinary CE.
+C351 NOT REGISTERED. Do not rerun accepted C344..C349. No production adoption
+or broader gain. Only the final reviewed readinessHEAD is executionExpectedHead.
 
 ## Latest accepted evidence
 
@@ -118,17 +119,140 @@ OriginalAVcauseunknown;oneC347resumptionopportunityconsumed. Noacceptedparentrer
 Pre-acceptancehandoffarchivedexactlyatdocs/handoff-history/c349-pre-acceptance.md,
 14606bytes/SHA2f4649f8161e27342243da171811f7345789ba8b4768fa2dc833fda1dd3a8dc4.
 
-## Next question — pending separate registration
+## C350 reviewed registration and readiness
 
-TestordinarymeanCE versusmeanCE+fixedquery-swapauxiliaryobjective onfivefresh
-pairedseeds. ForTRAINtargets a,b, gap=(z0[a]-z0[b])+(z1[b]-z1[a]);auxiliaryis
-mean softplus(-gap),coefficient1/temperature1,nomargin/search. Preservefull256CE,
-normalargmax,architecture,mixed45exposure,2400updates/rates/scorers. Noextra forward.
-Positivegapdoesnotguaranteebothanswerscorrect orsupportpreservation;retainCE.
-Objectivealsochangesgradientscale/curvature;no uniquemechanismclaim.
-C350mustremainNOTREGISTERED untilseparatesource/preregistration,authorQA and
-independentcommittedremote-byte review. RegistrationExpectedHeadwillbethenew
-readinesscommit,notC349execution/logcommitormainmerge.
+Experiment:C350-v5b-query-swap-aux. Stage:V5-B-QUERY-SWAP-AUX.
+Executionrevision:C350-R0;timeoutcleanup:C344-R1.
+Acceptancecommit:91db3b0019aff5c132bad915f89b327729baf06b.
+Reviewedsource:2c6514c4d768c215da5bad41f5ef03c9c253595c.
+Sourcetree:af11f8fa54122a12b69cb6fdf68a8ce03c50a965;only7newOWNfiles.
+post_authoring_review = PASS
+post_authoring_review_target = 2c6514c4d768c215da5bad41f5ef03c9c253595c
+Review status:committed-byte/static review PASS;runtime gate pending.
+Review:docs/c350-post-authoring-review.md.
+Preregistration:docs/experiment-ledger-addendum-c350-preregistration.md.
+Manifest:47bcdee0a517733761b98f981b596ead5dc46aa729d67fa03ac41c5930c1229a.
+
+Independentnon-authorfetchedall7remotefilesthroughEOF:270568bytes;exactGitblob/
+SHA256/worktree/finalpayloadidentity. Recomputedseal,actualinventory,freeglobals,
+Python/PowerShell,parentwriter/ABI,protection,receipts,lifecycleandscientificmath
+reviewed. ReviewreceiptSHA:afe6a0d4e195e418cb4b984212fd350e752ef928547e91b1b44f97b4659cdef5.
+No acceptedsource/test changes. FullnativeWindowsValidate remainspending.
+
+Acceptancehandoffarchivedexactlyatdocs/handoff-history/c350-pre-activation.md,
+8128bytes/SHA256bbb09c58d93435af2342afb228d873d2490ba41030b001e50da38caaf432a8d0.
+Readinesschangesonlydocumentation;all7OWNremainidenticaltoreviewedsourcecommit.
+Beforeusercommand,the11historicalhandoffconsumersandactualC350guardmustpasson
+committedreadinessHEAD. Recordfinalreceiptinmainintegrationnote. Sourcecommitand
+mainmerge aredifferentfromexecutionExpectedHead. Freezefeatureduringuserexecution.
+
+## C350 author verification and actual inventory
+
+Complete105/105normalPASS82.841927s and105/105CP932-default-text-open simulation
+PASS83.246878s;requested=started=success105uniqueIDs;allfailure/error/skip/xfail/
+unexpectedsuccess0. AuthorPython3.12.16/Torch2.10.0+cpu/NumPy2.3.5;notnativeWindows.
+Normalreceipt382f70ed5cfdf6df7ac9c401e17583ad7ef4135ad65050d8c4411904224792d2;
+CP932receipt72000dc39a10e58806d733687289c64bb51cc8ea85ad34286e8918a7b6d49263.
+
+All6executable/test/launcherfilesremainexactlythosecompleteQAbytes. Onlytwo
+preregprosepassageswereclarifiedafterQA:metadata/targetsversuslogitvalidation
+ordering,andper-stateevaluation/replayafterallfits. Finaldoc17305bytes/SHA
+45ed1e0663b7e45a73322cfad04910ec968a95b0bf501e28dff11d8807585115.
+Separatefinalizationreceiptc7ff8ff0e865cdc6e1134acff4c66514a3eb33b4590241af4aed97e7835d4b5f
+preservesoriginaldoc/QA andprovesnoexecutable/manifestchange;finalstaticandremote
+reviewbindthefinal7files. Do notmisstatethefinaldocasunchangedsinceinitialQA.
+
+All4newPythonfilescompile/import/pyflakesPASS;465codeobjects/3558global-loads,
+undefined0. Staticreceipt97255c006d2b7889454ed47c38f4fe6b91c367d40380fc8980f20a6194c5c0ea.
+ActualPowerShell7.5.4parsesdispatcher/invoke/runner0errors;realPSfixtureproves
+Validatefailurecallsneitherrunnernorpublisher. ActualGitguardfixturepasses350.
+Initialauthorstale348ACTIVEtokensandnewsourceassertionwerefixedbeforepublication,
+followedbycomplete35runnerand105+105rootPASS. No user-nativeC350attemptoccurred.
+
+Actualraw7011minussoleinheritedC204exclusion=7010uniquetests/251modules.
+OWN105=70science+35execution;parent6905IDs/249groups exactorderedprefix.
+FullID SHA:c3610cee07be9d4a7d654b29a0b5e5cef6e812f547f37d203ad3e0046eebc6b6.
+ParentID SHA:e124ea0772891c263c292629de66e4fe57d7c24949a232607f8e5b09723fc681.
+OWNID SHA:d2f52d8211f40b1abde5fdcb212ea7c61e70d82beabc410cc11ba239bdeccc61.
+No newexclusion oracceptedtestedit;fullnative7010executionpendinguserValidate.
+
+## C350 one question and fixed intervention
+
+Doesfull256ordinarymeanCEplusfixedquery-swapauxiliaryimprovecompletequerypair
+bindingagainstordinaryCEwhileretainingeveryoriginaldomain? Fresh5pairedseeds
+350001..350005/orders350101..350105;armsmean_ce/controlandquery_swap/candidate.
+10independentmodelstates,equalinitwithinseed;FIT_RNG614000. Noacceptedmodelreuse.
+
+TRAINcanonicalpairtargets a,b:gap=(z0[a]-z0[b])+(z1[b]-z1[a]);aux=mean24softplus(-gap).
+Candidate=mean48full256CE+aux;control=mean48CE. Coefficient1/temperature1,nopositive
+margin,halfscale,searchorratecompensation. Botharmscomputeall4reductionsmeanCE,
+hardmax,aux,combined;onlyselectedbackwarddiffers. Noextraneuralforward.
+
+Metadata/targetsvalidatedbeforeoptimizerandeachforward;finiteCPUfloat64full256
+logitsvalidatedafterforward/beforeloss. Auxiliarygapinvarianttoindependentrowlogit
+shiftsandjointrow/targetswap. Positivegapcanstillhavewrongargmax/absentvalues;
+retainfull256CE/normalfirst-indexargmax,nooutputfilterorpairwiseinferenceassignment.
+HOLDOUTtargetsonlyscore. Auxiliaryalsochangesgradientscale/curvature;nounique
+mechanism,optimalcoefficient,convergence,capacityorexternalgeneralizationclaim.
+
+Fixed14256parameters/3328core/64slots/max64tokens/native_before;CPUfloat64threads2.
+Eachmodel2400updates(1200cycle twice),115200TRAINrows,3168000nonpaddingtokens,
+48rows24pairs/step,identicalmixed45streams/masks/schedules. Rates.005/.0005,
+continuousAdamWbetas.9/.999eps1e-8decay0clip1,nonewarchitectureorprompts.
+PerlogicalTRAINrowexposureoriginal2/3=200,4/5=50,6=0,interior4=100acrossprofiles.
+Original6TRAINnames/promptsunfitted;allmasked/HOLDOUTunfitted. No parentglobalmutation.
+
+## C350 fixed gate, workload and interpretation
+
+Scorerthresholdsremainaccuracy.90,pair.80,evidence/querydrop.35,bothorder.80.
+All5candidatecompletegatesmustpass;everyseed*6domains*2splits requiresnonnegative
+normalanswerANDpairgainvsmeanCE=120inequalities. PooledinteriorTRAIN/HOLDOUT
+answerANDpairgainmustallbestrictlypositive(4endpoints). Reportheadroom;stricttie/
+zeroheadroomstaysvalidnegative,noreseed/filter/relaxation. Loss/gapsignsnever
+rescuefailedgates. GateF/productionfalseinthisboundedexperiment.
+
+All10fitsfinishfirst;eachsavedstateevaluation/reload/replaythenfollows114views,
+exactargmaxandinherited1e-9logitreplay. All120normal/support/terminalrecords,
+51840normalanswers/25920pairs and60contrastsretainall4objectivecolumns. Correct,
+wrong_observed,absent_digit,outside_catalogandwithinpaircollapsecountsremain.
+
+ScientificWORK10models/optimizers,24000steps/backwards/updates,1152000TRAINrows,
+27420forwards/1480320allrows,109680core/54840querycalls,20stateloads,1bundleload/
+checkpointwrite,network0. Rawlogitpayload672399360bytes,not totaldisk/RAM. Author
+fixtures,nativepreflight andverificationreconstruction areseparateaccounting.
+
+## C350 execution, retention and stop
+
+Nativeenvironmentstays.venv-py31315:Python3.13.15/Torch2.10.0+cu130/NumPy2.3.5,
+CPUfloat64threads2;PowerShellCore7.3+. Branchfeat/sft-target-loss.
+Routeinvoke_active_v2->invoke_c350->run_c350->c350_execution.
+Runprefix:runs/c350-query-swap-aux-<id>/.
+
+ImmediateC349schemafold-c349-diagnostic-v1/fold-c349-execution-envelope-v1,
+diagnosticPASSembeddingC348false/eligible1. Parentsemantic_recheck(out,C348out,
+dataout,cx,read)5argsunder no_neural. CorrectnativebridgeC349.parent().previous().
+source().base();actualC349verify_validation bindsall503parentproof/receipt/logfiles
+plus4science+primary/envelope=509. Never rerunacceptedparent science.
+
+Sources972=965+7;inputs11219=10703+509+7. Fullinheritedmaps/bytesrequired;all
+actualdirect/lazydependencies mustbepinned,nounprotectedfallback. Validateguards,
+compile/import/runtime/sixcleanup/locks/parentproofs/semantics precedenativeobjective
+preflightONCEthenfull7010suiteONCE. Preflightall5schedules and2arms*2cycles*2families
+withEnglish/Japanesepairs=16forwards64rows8backwards0updates,2zero-stepoptimizers,
+discardedstateunchanged. Structuredreceiptboundtoexactsource/manifest/config.
+
+Validatecloseslogbeforeexclusiveboundreceipt;failurelocalSKIPPED/noformalpublish.
+Executeverifies/reuses507validationclosurewith0extraFullsuites/nativepreflights.
+Aftertrain/persist/replay,savedsemanticreconstructionunder no_neuralandseparate
+freshverifier;bothfinalpathsuncachedreread11219inputs/507validationfiles.
+Ownproof505=3+2*251;retention515=507+6science+primary/envelope. PreserveallC349509,
+C348507andancestors. Noautomaticretry/eviction/unlockedfallback.
+
+Sixoutputs:experiment-plan.json,training-traces.json,trained-models.pt,evaluations.pt,
+measurements.json(dictscores/terminal/terminal_contrasts),validation-summary.json.
+Primaryfold-c350-trained-v1;envelopefold-c350-execution-envelope-v1.
+Error/SKIPPEDstops;publish-onlyfailuremeansrecoverexistinglog,notrerunscience.
+Complete+push->remoteC350formalreview. C351NOTREGISTEREDuntilC350judgment.
 
 ## Inherited regression compatibility seals
 
