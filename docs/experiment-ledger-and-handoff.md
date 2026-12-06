@@ -11,7 +11,8 @@ saved loss/correctness decomposition and fresh verifier completed validly.
 C346 remains ACCEPTED VALID NEGATIVE,candidate_gate=false/eligible_seed_count=0.
 C345 remains accepted diagnostic evidence;C344 remains ACCEPTED VALID NEGATIVE.
 No production adoption or broader capability improvement.
-C348 NOT REGISTERED. Do not rerun accepted C344/C345/C346/C347.
+**C348 ACTIVE / NOT YET JUDGED.** Fixed-tau pair-smoothmax training comparison.
+C349 NOT REGISTERED. Do not rerun accepted C344/C345/C346/C347.
 
 ## Latest accepted evidence
 
@@ -105,21 +106,119 @@ Detailed investigation and diagnostic contracts remain in their existing documen
 Pre-acceptance handoff archived exactly atdocs/handoff-history/c347-pre-acceptance.md,
 23696bytes/SHA256d612098d5765eee7bf1954943822ff612aabbba5e9b5bd350adfa9c58a88407a.
 
-## Next one scientific question — not registration
+## C348 registration and reviewed source
 
-C348 candidate:does a prospectively fixed smooth within-query-pair maximum improve
-interior answer/both-query correctness with full retention versus hardpairmax and
-ordinary meanCE at the same rates and budget?
-Three fresh matched arms:mean_ce,pair_max,pair_smoothmax;tau=1nat,normalized
-logsumexp of the two full256query CEs. All use noncore/core rates .005/.0005,
-2400updates,common initialization/data/order/exposure/architecture/clipping.
-Fresh seeds348001..348005/orderseeds348101..348105;no tau search or seed selection.
-The intervention changes the objective surface and weighting;it is not a proof
-that winner-only weighting caused C344/C346 failures. Retain ordinaryCE as a strong
-control and the existing complete correctness/retention gates. No extra saved-only
-diagnostic is required before testing this bounded hypothesis.
-Source/tests/runner/launchers/preregistration and independent committed-byte review
-must be completed before activation or any user execution command.
+Experiment:C348-v5b-pair-smoothmax. Stage:V5-B-PAIR-SMOOTHMAX.
+Acceptance commit:0331f737e34951496eaff8290b48b0d438071374.
+Reviewed source commit:c31c304b9d24a90bc6db6c9f4bb7416bbc9cd0d4.
+post_authoring_review = PASS
+post_authoring_review_target = c31c304b9d24a90bc6db6c9f4bb7416bbc9cd0d4
+Review status:committed-byte/static review PASS; runtime gate pending.
+Review:docs/c348-post-authoring-review.md.
+Preregistration:docs/experiment-ledger-addendum-c348-preregistration.md.
+Manifest:305b1c3d486d012c0ac5647c39f9af1dc478b74a43170349faa69327826c2b4b.
+
+Independent reviewers fetched all7remote files through EOF:263468bytes with
+exact blob/SHA256 equality. Actual6825/247inventory,6724parent prefix,seal,Python
+bindings,PowerShell,science/parent/receipt/gate contracts and author101+101evidence
+passed;no blocker. Review receipt SHA256:
+f3cccbf1e256f42f4bc005f5fb196bd28e05ae554fefb77b94aef11a7acd2a22.
+The full951-entry native source map was not downloaded;direct/model pin coverage
+is audited through the unchanged accepted deciding path,exact map inheritance
+and native actual-model checks that stop on any missing dependency.
+
+Use only the final documentation-only feature readiness HEAD containing this PASS
+as ExpectedHead. The reviewed source SHA and main merge are distinct identities.
+The user block must parse tools/invoke_active_v2.ps1, whose selected C348 launcher
+parses its runner before execution. No scientific run is authorized from an
+unreviewed source-only registration. Freeze feat/sft-target-loss during execution.
+
+Author checks:101/101 normal PASS157.210523s and101/101 CP932-default-text-open
+simulation PASS164.028784s;all requested/started/success IDs equal,all failure/error/
+skip/expected-failure/unexpected-success counts0. Runtime actually measured:
+Python3.12.16/Torch2.10.0+cpu/NumPy2.3.5;PowerShell7.5.4. Four owned Python files
+compile/import/pyflakes and464code-object/3444global-load audit PASS,undefined0.
+Dispatcher/invoke/runner PowerShell AST parse errors0;real launcher fixture proves
+Validate failure calls neither scientific runner nor publisher. Final science
+source differs from tested bytes only by removing2trailing newline bytes;AST with
+locations and compiled code are identical,then final static checks passed again.
+These are author software checks,not the registered Windows full regression or
+formal15-model scientific training. The first QA observers lost transport;both
+original complete receipts/logs were recovered and reconciled. A duplicate check
+was cancelled after recovery and is not used as successful evidence.
+
+Actual inventory:6826raw candidates minus the sole inherited C204 exclusion gives
+6825selected unique IDs/247modules;OWN66science+35execution=101. Parent6724IDs/
+245groups are the exact ordered prefix. Full ordered-ID SHA256:
+c4491483c64ab4289549bedc30fcd69169f3fd65772c951921205123e53edd7f.
+Parent ordered-ID SHA256:
+28b5c7fc80732b94cdb32f94f241cc142dff3e9da0dc68fdba26ded270ffef58.
+No new exclusion or accepted source/test change. Keep the permanent legacy seal.
+
+## C348 one question, change and fixed gate
+
+At identical rates/budget,does fixed normalized within-pair smoothmax improve
+interior answers/both-query correctness with complete retention against hardmax
+and ordinary meanCE? Arms:mean_ce,pair_max,pair_smoothmax. Candidate pair loss is
+tau*(logsumexp([a/tau,b/tau])-log2),tau=1nat prospectively fixed. Stable logsumexp;
+all3reductions computed in all arms. Every arm uses .005/.0005 noncore/core rates.
+Fresh348001..348005/order348101..348105;no warm start,tau/rate search or reseeding.
+Same independent equal initialization,canonical mixed45 tokens/targets/pairs,
+192TRAIN/96HOLDOUT,threeprofiles/bothlanguages,2400updates/1200cycle twice,
+48rows/24pairs,14256parameters/core3328,64slots,AdamW andclip1. One continuous
+optimizer/model;all15fits before full evaluation/replay. Production unchanged.
+
+Per logical TRAIN-row exposure:original2/3=200,original4/5=50,original6=0,interior4=100.
+Eachmodel115200rows/3168000nonpaddingtokens. Masked/HOLDOUT never fitted;original6
+TRAIN denotes a value partition,not fitting those prompts. Fresh seeds do not
+make an independent external task family. Same tokens/updates do not imply equal
+measured FLOPs/time. Smoothmax changes weighting and curvature;finite precision
+may underflow tiny weights. No unique gradient-starvation or optimizer-cause claim.
+
+Gate:all5candidate full original2..6+interior4;EACHseed/domain/split answer AND
+both-query gains nonnegative vs EACHcontrol(120inequalities each,240total);
+strictly positive pooled interior TRAIN/HOLDOUT answer AND pair gains vs hardmax
+(all4endpoints). Same accuracy.90,pair.80,evidence/querydrop.35,bothorder.80 scorers.
+Zero headroom/strict tie remains valid negative;no threshold or subgroup relaxation.
+Report every subgate,headroom,rescue/regression/support/collapse count,180terminal
+summaries/120contrasts,77760normalanswers/38880pairs. MeanCE/hardmax/smoothmax loss
+signs are descriptive and never rescue a failed correctness gate. Preupdate traces
+are not final-checkpoint full-set losses or exact clipping counts. Gate F NOT PASSED.
+
+## C348 native Validate, Execute and retention
+
+Reuse .venv-py31315:Python3.13.15/Torch2.10.0+cu130/NumPy2.3.5,CPUfloat64/threads2.
+Run prefix:runs/c348-pair-smoothmax-<id>/. Revision:C348-R0;cleanup:C344-R1.
+Immediateparent=C347diagnosticPASS,nestedC346negative0eligible;keep all501outputs.
+The parent's5-argument saved reconstruction is inside no_neural;C348preflight and
+training outside;C3484-argument saved reconstruction inside. Protect all direct/
+lazy repository helpers and actual model-class dependencies;no unpinned fallback.
+
+Validate precedes formal logging/publication:compile/import,registered runtime,
+sixcleanupchecks,locks/source/input/parent semantics,one real-architecture objective
+preflight,then full6825tests/247isolated modules once. Preflight checks5schedules,
+3zero-step optimizer configs and12arm/cycle/family probes:24forwards/96rows,
+96corecalls/48querycalls/12backwards/0updates,on1discarded unchanged model.
+The closed validation.log and exclusive validation-receipt.json bind exactfolder,
+HEAD,manifest,maps,runtime,parent,preflight record,fullregression/proofs and hashes.
+A Validate failure stays local SKIPPED,experiment_executed=False,publish_attempted=False.
+
+Execute rechecks controls,verifies and leases the499-file validation closure,
+reuses native preflight/fullregression (both additional executions0),then performs
+15-modeltraining,evaluation/replay,savedreconstruction and final uncachedrereads.
+A separate fresh verifier repeats saved proof/byte/semantic bindings. Source958;
+inputs10189=9681+501parentoutputs+7OWN;separatevalidationclosure499=497proofs+receipt/log.
+Bothfinalpaths reread all10189inputs/499validationoutputs;no eviction or unlockedfallback.
+Successor retains507=499validation/proofs+6science+primary+envelope. Auxiliary
+process/outerconsole transcripts are separate. Never rerun an accepted parent.
+
+ScientificWORK:15models/optimizers,36000updates/backwards,1728000trainingrows,
+41130forwards/2220480rowpresentations,164520corecalls/82260querycalls,30stateloads,
+1checkpointbundleload/write,network0. Rawlogits1008599040bytes. Preflight,parentchecks
+and historical regression fixtures have separate accounting. Scienceoutputs:
+experiment-plan.json,training-traces.json,trained-models.pt,evaluations.pt,
+measurements.json,validation-summary.json. Primaryfold-c348-trained-v1 distinguishes
+PASS/FAIL capability from scientific_execution_valid=true;GateF/productionfalse.
 
 ## Inherited regression compatibility seals
 
@@ -133,9 +232,16 @@ C272manifest seal:89fd059a478b2190ecd03f8277aae2bafc7fcb12517897f56b4bd6cc892586
 
 ## Historical context and stop
 
-Earlier C344/C345/C346 acceptance and preflight recovery records remain immutable.
+Earlier C344/C345/C346/C347 acceptance and preflight recovery records remain immutable.
 The C344-bounded cross-experiment synthesis is historical;subsequent addenda update it.
-Do not rerun accepted ancestors. C348 is not yet registered in this acceptance commit.
-Preserve the permanent compatibility seal and recheck all11 C272..C282 handoff
-consumers plus the actual new guard on final activation. Freeze the experiment
-branch during any user run. Publication failures require transport repair,not science rerun.
+The exact8799-byte accepted-C347 handoff is archived at
+docs/handoff-history/c348-pre-activation.md,SHA256
+8d70b1b801cc92e3fe989f4792e8f65a7af9e3d841630fa3a37bf9ec336556d5.
+Before delivering a command,recheck all11C272..C282 handoff consumers and the actual
+C348guard on the final readiness commit. Preserve the permanent compatibility seal.
+Freeze the experiment branch during the user run. Fetch remote C348latest.json/log
+on completion;execution HEAD differs from publication commit. A preflight failure
+is local-only SKIPPED and stays on C348. A later integrity failure is INVALID/
+RETRY SAME C348,without changing its scientific conditions. Preserve the attempt;
+no automatic retry. Transport failure needs existing-log recovery,not science rerun.
+A valid capability FAIL is accepted negative. C349 is not registered.
