@@ -2,9 +2,21 @@
 
 Registered:2026-11-30 Japan time.
 Operational registration:C347-VALIDATION-RESUMPTION-1.
-Scientific execution revision remains C347-R0; this is not a new C or a new
-scientific design. C347 remains ACTIVE / NOT YET JUDGED, C346 remains ACCEPTED
-VALID NEGATIVE, C348 remains NOT REGISTERED, and Gate F remains NOT PASSED.
+Scientific execution revision remains C347-R0; this was not a new C or a new
+scientific design. At registration, C347 was ACTIVE / NOT YET JUDGED, C346 was
+ACCEPTED VALID NEGATIVE, C348 was NOT REGISTERED, and Gate F was NOT PASSED.
+The completed outcome below supersedes that historical operational state.
+
+## Completed opportunity — 2026-12-06
+
+This single resumption opportunity is complete and must not be repeated.
+Execution1adf3afc65e17496492fce28ed251c55e7b3490a produced the formal log publication
+275fef68c150e1e407c170792bf5ce009208638e. Full6724tests/245modules,Validate receipt
+reuse,saved diagnostic and fresh verification completed. C347 is ACCEPTED PASS
+for diagnostic integrity only;C346's negative capability result remains fixed.
+See [the acceptance record](experiment-ledger-addendum-c347-c348.md) and current
+handoff for the decision and successor boundary. The registration below records
+the conditions of this completed attempt,not a new permission to rerun it.
 
 ## Decision and evidence boundary
 
