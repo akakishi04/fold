@@ -1,3 +1,181 @@
+# main統合更新：C348の正式受理とC349の登録・実行準備
+
+更新日：2026-12-06（日本時間）。
+
+## 今回の結論
+
+C348を **ACCEPTED VALID NEGATIVE** として正式に受理した。
+実行・保存・検証は有効に完了したが、固定tau1のpair-smoothmaxは
+事前登録した全seedの保持・比較条件を満たさなかった。
+C349は保存済み出力の診断として実装・事前登録し、独立したremote-byte
+レビューを経て **ACTIVE / NOT YET JUDGED** にした。
+Gate Fは未達、productionへの採用は行っていない。
+
+## コミットの区別
+
+| 役割 | Commit |
+| --- | --- |
+| C348の科学実行HEAD | 4743cb7ff4a40b0266043aaabbbbed205b7403b8 |
+| C348ログ公開 | 325b023fd4e7aa3a23f928e8878b04d03fdd442b |
+| C348受理専用 | 8978ac70ca95ad7c04699de6064caf2cfbb22c58 |
+| C349 source-only登録・独立レビュー対象 | 92a8d237f1d95d13bcceee616672018e7c9392d3 |
+| C349実行用readiness HEAD | 83399cf3643c2ba9c69daf2e81934162066f0c79 |
+| 統合前main | 05fd201a8e6b7fb9109003352dd5684090fabdfa |
+
+この統合コミットの第1parentは上記の旧main、第2parentはC349readiness。
+main mergeのSHAをC349のExpectedHeadとして使用しない。
+科学実行と証拠公開、受理、新規登録、readinessはそれぞれ別コミットである。
+
+## C348の証拠と判定
+
+ログ公開は登録された実行HEADを唯一のparentに持ち、latest.log/latest.json
+だけを追加している。Git上のLF657524bytesをCRLFに戻した661650bytesが、
+metadataのSHA25682a41cf966672b7848a1bc78113f2d83ca190b6e97bc2a35937ca401cf79ad0a
+と一致した。元の実験コード7ファイルはレビュー済みsourceと同一である。
+
+回帰6825tests/247modulesは3634.299秒、failure/error/skip0でPASS。
+実loaderで全IDと6724件の親prefixを照合し、247moduleの順序・件数・完了と
+250processのexit0を確認した。PIDの数値は完了した別invocation間で再利用される。
+C341の32testsも成功したが、以前のWindows access violationの原因は未確定のまま。
+
+Validateではnative preflightと全回帰をそれぞれ1回実施し、Executeでは証拠を
+再利用して追加実行0回。958sources/10189inputsと499validation filesを保護し、
+科学workerと独立fresh verifierの最終uncached rereadが完了した。
+15models×2400updates=36000updates。run_execution_valid=true。
+ScientificstatusFAILは性能条件の未達であり、実行整合性の失敗ではない。
+
+| 判定項目 | 結果 |
+| --- | --- |
+| candidate complete gate | 1/5、未達 |
+| hardmaxに対する非悪化条件 | 102/120、未達 |
+| ordinary CEに対する非悪化条件 | 98/120、未達 |
+| hardmaxに対するinterior集計4項目の厳密改善 | 全項目で成立 |
+| 最終candidate_gate / eligible_seed_count | false / 1 |
+
+| Interior結果 | Mean CE | Hard pair-max | Pair-smoothmax |
+| --- | ---: | ---: | ---: |
+| TRAIN正答 /2880 | 2812 | 2471 | 2661 |
+| TRAIN両query正答pair /1440 | 1373 | 1034 | 1226 |
+| HOLDOUT正答 /1440 | 1405 | 1155 | 1290 |
+| HOLDOUT両query正答pair /720 | 685 | 513 | 606 |
+
+hardmaxに対するsmoothmaxの集計gainはTRAIN+190answers/+192pairs、
+HOLDOUT+135/+93。ただしseed348004だけで+243/+241と+180/+120を占め、
+他の4seedの合計は-53/-49と-45/-27になる。全5seedは正式結果に残す。
+ordinary CEに対しては4seedでinterior正答が減り、348003のみ同数である。
+
+HOLDOUTの同一回答pairはmeanCE33/hardmax205/smoothmax103。
+提示されていないcatalog digitの回答は2/158/76。
+これらの集計値だけでは、回復・悪化したpairとの重なりは分からない。
+固定tau1の候補を採用する証拠にはならず、学習率・温度・seedを結果に合わせて
+変更して合格にしない。optimizerやgradient starvationの原因を確定していない。
+
+Rootと独立reviewerが公開記録から287644bytesのvalidation-summaryを再構築し、
+実際のpinned check_summaryを通した。SHA256：
+c2ae79199d0ca6929390b63671e47b2089431703c84f9b193ee168c26a293242。
+これは公開集計の再構築であり、ユーザーPCのraw tensor replayではない。
+未取得のraw artifacts、個別module proof、完全source/input maps、primary/envelope
+の検証は、pinned native verifierによる成功証拠として区別する。
+
+## C349の変更と固定条件
+
+一つの問い：保存済みC348の正誤・query間同一回答・回答supportを同時に分類すると、
+hardmaxからの回復とordinary CEに対する残存悪化はどのケースで起きているか。
+
+既存15states、5seeds、6domains、2splits、3profiles、日本語・英語をすべて使う。
+77760answers/38880pairs、両controlとの51840answer/25920pair transitionsを対象とする。
+120comparisonsそれぞれに、pair正誤4区分×collapse4区分の16cellsを明示する。
+1920joint cellsには空の区分も含め、各cellに4×4の回答種別transition matrixを保存する。
+全区分の合計が元の正答数、救済・悪化、collapse、support、3種類のlossに戻ることを検査する。
+
+数値scorerは変更せず、6480local/3240both-order cellsも再構成する。
+4320local/2160order transitionsを保持し、568local+277orderの失敗座標を公開する。
+C348の混合長4/5 exposureを正しく記載し、original6 TRAINを学習済みpromptと扱わない。
+Gate-cellの回復と個々の回答の回復を混同しない。
+
+C349の科学処理ではtraining/forward/backward/optimizer/model-state-load/
+new-checkpoint/networkは0。保存済みevaluation tensorを読むが、新規学習はしない。
+親の保存済み再構築、過去のsoftware test fixtures、別検証passは別に計上する。
+PASSは診断の完全性・算術・来歴の合格であり、C348のnegative verdictを変更しない。
+
+## 作者検証・独立レビュー・最終起動確認
+
+OWN80=48science+32executionを通常条件で63.100844秒、CP932-default-text-open
+simulationで66.491001秒実行し、いずれも80/80PASS。requested/started/successの
+全IDが一致し、failure/error/skip/expected-failure/unexpected-successはすべて0。
+実際の作者環境はPython3.12.16/Torch2.10.0+cpu/NumPy2.3.5。
+Windowsでの正式Validate・科学実行はこれからユーザーが実行する。
+
+4Pythonfilesのcompile/import/pyflakes、380codeobjects/2691global loadsの監査はPASS、
+undefined0。PowerShell7.5.4の実AST parserでdispatcher/launcher/runnerのerrors0。
+Validate失敗時にrunner/publisherを呼ばない実PowerShellfixtureも確認した。
+
+独立reviewerが公開済みOWN7をEOFまで再取得し、合計209495bytesのGit blob/SHA256と
+作者QA時のbytesが一致することを確認した。58existing helperのaccepted blobsと
+実際のparent writer/ABI/protection/receipt/reportingを確認し、blockerなし。
+実loaderの6905uniqueIDs/249modules、6825件の親prefix、唯一の既存C204 exclusionも一致。
+
+Manifest：7abbb846a4882a74433010a3583b1812dcfef3da641fcf82f207b710047cc186。
+Independent source review SHA：
+a39fd24613da13a6b20ab7a801ccb4ef9a84ccc2f7184c676fd0784d270e8431。
+Normal receipt SHA：3563e36f1236b1e7175b03adabd62928ce2f5968a5e68ae568bf7755e47606fe。
+CP932 receipt SHA：69486b0e5c89a4f8bdf64067a0ffb925a57c0606eb70ecada911bbe6f72891e5。
+
+最終readiness83399cf...に対してhistorical handoff consumers11/11PASS（0.217068秒）。
+実C349guardはOWN7の同一性確認の前後ともPASS、tracked treeはclean。
+Activation receipt SHA：06c4fd2a4ecfff14a8423139ebf9a49ada0b52631fe957b4a3ca5cd53178aed7。
+そのlog SHA：58488a552baa9d4a930c2662208a2da2f406d7cce40a285ec7e6f8bd9fff4735。
+提示用PowerShell commandは642bytes、実ParseFileでPASS。
+Command SHA：94b031b45fa71dde8dbf1eeb088f90f9bc3924eba0f9cb98409cf2844b19c111。
+
+最終readinessの3docs計34391bytesも独立にremoteからEOFまで再取得し、PASS。
+唯一のACTIVE C349、archiveの完全一致、OWN7の同一性、実guardの前後PASS、
+rootの11件の証拠と提示commandを照合した。
+Independent readiness review SHA：
+a3bf995b490fa84c678c480d756e31c905d53c1ff2e3285538ca978420af2e3f。
+
+公開範囲の明確化：consoleには180normal-support coordinates、216gate strataと
+845failed gate coordinatesを出力する。成功したgate cellの全個別座標は
+保存済みgate-localization.jsonに残り、consoleに全件を個別表示する契約ではない。
+
+## 保存・実行の境界
+
+C349source965、inputs10703。全回帰6905tests/249modulesはValidateで1回だけ実行し、
+Executeは検証済み503-file closureを再利用する。親C348の507出力をすべて保持し、
+実C348verify_validationによって499-file closureとnative-preflight receiptを検証する。
+新しいnative training preflightや、受理済みC348の再実行は行わない。
+
+C349の4science outputsはdiagnostic-plan.json、gate-localization.json、
+normal-joint-transitions.json、validation-summary.json。後続に必要な総出力は509files。
+入力10703filesとvalidation503filesの最終uncached rereadを科学workerとfresh verifierが実施する。
+既存runsを削除しない。SKIPPED/例外は自動再実行せず停止する。
+publicationだけの失敗は既存ログの輸送を直す。C350は未登録。
+
+ユーザーはfeat/sft-target-lossの83399cf3643c2ba9c69daf2e81934162066f0c79で
+invoke_active_v2.ps1を使用する。環境は既存.venv-py31315、WindowsPython3.13.15、
+Torch2.10.0+cu130、NumPy2.3.5、CPUfloat64/two threads、PowerShellCore7.3+。
+この実行が終わるまでfeatureを進めない。
+
+## main固有ファイルと以前の履歴
+
+featureの全2400pathsはmode/blobをそのままmainへ統合する。
+次のmain固有6filesは旧mainと完全に同一のmode/blobで保持する。
+
+- benchmarks/hf_baseline_bench.py
+- docs/context-memory-kv-replacement-hypothesis-addendum-2026-09-14.md
+- docs/context-memory-kv-replacement-hypothesis-report.md
+- docs/multi-axis-shared-basis-hypothesis-report.md
+- docs/pcalm-layer-local-credit-hypothesis-report.md
+- docs/shared-basis-runtime-output-impact-report.md
+
+このmain-integration noteは今回の記録を先頭に追加し、以前の52998bytesを
+以下のsuffixとして一切変更せず保持する。旧本文SHA256：
+ca2cc94616121cb6816037ce5807a49dd5de4a86d7e2c7ff536ad72f338bcaa3。
+本noteを含むmain固有7pathsを合わせ、統合後mainは2407paths。
+production code、accepted scientific source、過去の失敗記録・Gate判定は書き換えない。
+
+---
+
 # main統合と進行状況 — 2026-12-06（C347受理・C348登録）
 
 正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。
