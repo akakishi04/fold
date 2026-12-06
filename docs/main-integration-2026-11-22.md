@@ -1,3 +1,100 @@
+# main統合と進行状況 — 2026-12-06（C347受理・C348登録）
+
+正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。
+**C347 ACCEPTED PASS（DIAGNOSTIC INTEGRITY ONLY）**、
+**C348 ACTIVE / NOT YET JUDGED**。C346はACCEPTED VALID NEGATIVEのまま。
+Gate F NOT PASSED。C347の完全な実行証拠を受理し、独立レビュー済みC348を統合した。
+C348の正式Windows回帰と新規15モデルの科学実験は、これから実行して判定する。
+
+## C347で確認したこと
+
+- scientific execution HEAD:1adf3afc65e17496492fce28ed251c55e7b3490a。
+- log publication:275fef68c150e1e407c170792bf5ce009208638e。親は上記executionのみ、latest.log/jsonの追加だけ。
+- acceptance-only commit:0331f737e34951496eaff8290b48b0d438071374。
+- 全6724tests/245modules PASS、2527.110秒、failure/error/skip0。
+- 以前停止したC341 moduleも32/32 PASS。全248 supervised exitsは0。
+- Validateの全回帰を一度だけ実行し、閉じたvalidation.logとreceiptを含む495ファイルの証拠をExecuteで再利用した。
+- 保存分析、保存再構成、全9681入力/495検証出力の最終再読込、別プロセス検証が成功し、run_execution_valid=true。
+- 元Windowsログ1186680bytes/SHA25694c3fe7128eea54e9a0778962d6082542d453bc1684af922de8fd2de0f80ca50をGit LFから正確に再構成した。
+- 公開集計を独立再構成して実check_summaryへ通し、完全なcoverageと加算整合を確認した。
+
+詳しい証拠、数値、限界は[C347受理記録](experiment-ledger-addendum-c347-c348.md)に固定した。
+user-nativeのraw tensors、全module receipts、完全source/input maps、primary/envelopeの全bytesを
+独立取得したとの主張はしない。これらの完全検証は、固定ソースのnative verifierによるattestationである。
+元のC347 Validate失敗はoperational SKIPPED、R1はUNRESOLVED、R2はoperational NON_REPRODUCEDを保持する。
+今回の成功は元のアクセス違反の原因特定や恒久修復の証明ではない。
+
+## 損失改善と正答減少の内訳
+
+C346の保存済みinterior HOLDOUTについて、default pair-maxからhalf-rate pair-maxへの比較：
+
+| 指標 | default pair-max | half-rate pair-max | 差 |
+| --- | ---: | ---: | ---: |
+| 正答 |1188/1440|1018/1440|-170|
+| 両query正解ペア |516/720|396/720|-120|
+| 平均CE |0.993879073|0.786599756|-0.207279317|
+| pair-max |1.774960732|1.224536909|-0.550423823|
+
+正答は281件悪化・111件改善。両方で不正解の141件でも大きなCE減少があり、
+改善群と合わせた損失低下が他群の増加を上回る一方、正答数は減少した。
+seed346002の大きな回復が集計損失に強く寄与するが、seed346001だけでも同方向の
+不一致がある。全5seedを維持し、都合のよいseed除外やgate変更は行わない。
+通常CEはHOLDOUT正答1395/1440・両query正解683/720で、強い比較基準として残す。
+C347はこの加算内訳を説明し、optimizer機構や勾配不足の因果を証明するものではない。
+
+## C348の一問と固定条件
+
+同じrates/budgetで、固定の滑らかなwithin-pair最大損失が、hard pair-maxと通常CEに対して
+interior正答/両query正解を改善し、全domainの性能を保持するか。
+
+- arms:mean_ce、pair_max、pair_smoothmax。候補はtau=1nat固定の正規化logsumexp。
+- 全armsのnoncore/core ratesは0.005/0.0005、同一seed内の初期状態と入力順序を一致させる。
+- fresh348001..348005/order348101..348105、15モデル、各2400更新、合計36000更新。
+- mixed45データ、pair metadata、architecture、clip1、AdamW条件、評価を固定し、温度/rate探索はしない。
+- 候補5seedすべてのcomplete gate、各controlに対する120本ずつの非負条件、
+  hard pair-maxに対するinterior TRAIN/HOLDOUT answer/pairの4endpoint厳密改善を要求する。
+- terminal meanCE/hardmax/smoothmaxを全armで報告するが、lossの符号で不合格を救済しない。
+- 全6825tests/247modulesをValidateで一度実行。native objective/model/backward preflightもその前に一度だけ行う。
+- Executeは同じ検証receiptと499ファイルの証拠を再利用し、追加のfullregression/nativepreflightは0回。
+- 親C347の501保存物を保持。source958/input10189、最終保持507files。新しい科学結果はまだ未判定。
+
+詳細は[C348事前登録](experiment-ledger-addendum-c348-preregistration.md)と
+[独立レビュー](c348-post-authoring-review.md)を参照する。
+
+## 独立レビューと最終readiness確認
+
+- Source review対象:c31c304b9d24a90bc6db6c9f4bb7416bbc9cd0d4、全OWN7/263468bytesをremoteからEOFまで再取得し、blob/SHA256完全一致でPASS。
+- 独立review receipt SHA256:f3cccbf1e256f42f4bc005f5fb196bd28e05ae554fefb77b94aef11a7acd2a22。
+- Source seal:305b1c3d486d012c0ac5647c39f9af1dc478b74a43170349faa69327826c2b4b。
+- Author101/101 normal PASS157.210523s、CP932 simulation PASS164.028784s、全失敗/skip等0。
+- 実際のauthor runtimeはPython3.12.16/Torch2.10.0+cpu/NumPy2.3.5。
+  登録済みWindows環境Python3.13.15/Torch2.10.0+cu130/NumPy2.3.5の正式検証を代替しない。
+- EOF余分LF2bytesの除去はAST位置情報/compiled code完全一致を確認し、最終static検証を再実行した。
+  author transport中断から回収した完全な2本の記録を使用し、取消した重複実行はPASS根拠にしていない。
+- 実loaderは6826raw候補から継承済みC204のexact1件だけを除いた6825IDs/247modules。
+  完全6724-ID親prefixは不変。full-ID SHA256c4491483c64ab4289549bedc30fcd69169f3fd65772c951921205123e53edd7f。
+- 最終readiness:4743cb7ff4a40b0266043aaabbbbed205b7403b8。変更はhandoff、exact pre-activation archive、review文書だけ。OWN7全blob不変。
+- readiness3文書の独立remote再取得・全bytes/EOF確認もPASS。独立記録SHA256:2b97a6112639f31aaf88fe216cabf0f8462802354e8eed27808b9d7ac3474cb5。
+- このreadinessでC272..C282の11consumers PASS0.201002s、全requested/started/success IDs一致、failure/error/skip等0。
+- actual C348guardは検証前後でPASS。handoff15932bytes/SHA256399224f3470bfd54751f9e59e825436589612235ca7b364beddde2f76dbc439c。
+- 最終activation receipt SHA256:eca97e0aea9055aaf92df90168689fefb573a452490ecea1ff2664f76b0a1bcc。
+- 実PowerShell7.5.4でv2dispatcher、launcher/runnerと正確なuser commandをAST解析し、構文エラー0。
+  user command642bytes/SHA2566795d7ab6f86bb384dd3e226738815bcd9fcbb044b5dcf962206855d1065e7d0。
+
+## 統合履歴と保護範囲
+
+- 第1parent:da3460f7b3f19099f0e28d2da419730cfc226aff。
+- 第2parent・実行用ExpectedHead:4743cb7ff4a40b0266043aaabbbbed205b7403b8。
+- featureの2387tracked pathsをすべてmode/blob完全一致で統合し、main独自6ファイルのmode/blobを維持する。
+- mainのmerge HEADをExpectedHeadに使わない。実行ブランチは引き続きfeat/sft-target-loss。
+- 前の統合記録45261bytes/SHA256292cc95592f1b43c40a1ee27d64c4e4a9b1e36e93c9f4c21c54d3852f45c6aa6を、以下に原文のまま保持する。
+- ユーザー実行中はfeatureを進めず、終了後にremote最新ログを取得する。
+  Validate失敗はlocal-only SKIPPED。後段の整合性失敗はC348のまま修復し、自動再試行はしない。
+  publicationだけの失敗では既存ログを回収する。C349は未登録、Gate Fは未通過。
+
+以下は以前の調査・統合履歴である。当時のC347未判定/再開指示は現在の状態ではない。
+現在の状態は上記と最新handoffを参照する。
+
 # main統合と進行状況 — 2026-11-30（R2結果の受理とC347全体検証の再開）
 
 正式状態は[最新handoff](experiment-ledger-and-handoff.md)を参照する。
