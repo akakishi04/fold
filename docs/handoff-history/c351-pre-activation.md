@@ -1,0 +1,133 @@
+# FOLD experiment ledger and handoff
+
+Updated:2026-12-09 Japan time.
+Conversation protocol:docs/experiment-conversation-handoff-protocol.md,Current response format v2.
+
+## Formal state
+
+Gate A/B PASSED;Gate C/D PASSED in measured scope;Gate E PASSED;Gate F NOT PASSED.
+**C350 ACCEPTED VALID NEGATIVE.** Execution valid;candidate_gate=false/eligible3.
+C349 remains ACCEPTED PASS (DIAGNOSTIC INTEGRITY ONLY);C348 remains ACCEPTED VALID
+NEGATIVE/candidate_gate=false/eligible1. C347/C345diagnostic acceptance and
+C346/C344valid negatives remain fixed. No production adoption or broader gain.
+**C351 NOT REGISTERED.** No current execution command at this acceptance checkpoint.
+Do not rerun accepted C344..C350. C350-VALIDATION-RESUMPTION-1 is complete andconsumed.
+
+## Latest accepted evidence — C350
+
+Acceptance:docs/experiment-ledger-addendum-c350-c351.md.
+Stage:V5-B-QUERY-SWAP-AUX. Scientific executionHEAD:
+5ace50aa451bca94f37e4b6438285b66c8b591a6.
+Log publication:7b0aaea30269e3e08f89b59adda948e5ab2944c6;sole parent is execution;
+onlydocs/experiment-run-logs/c350/latest.log/latest.json added.
+Publicationtimestamp:2026-12-09T02:09:04+09:00.
+OriginalWindows549901bytes/SHA256
+4f65c15b01867cbe161ce86f4fd5c206fca366ee9014beac34e0734a17c105dd.
+GitLF545968bytes/3933LF/SHA256
+ a9d109ec2361f94ca2fcc15c80b19d3d4f60764d085d5e795253d4c176808901
+reconstructs metadata exactly. EOF run_execution_valid=true afterscience/freshverifyexit0.
+Reviewedsource99c205b73a57527c90e33785790f7c907de685eb;all7OWN275084bytes exact.
+Manifest47bcdee0a517733761b98f981b596ead5dc46aa729d67fa03ac41c5930c1229a.
+
+Full7010tests/251modules PASS3967.401s;failure/error/skip0,all254supervisedexits0.
+Actual7011rawminussoleC204exclusion=7010unique;6905-ID/249-moduleparentprefixexact;
+OWN105=70+35. OrderedfullID SHA:
+c3610cee07be9d4a7d654b29a0b5e5cef6e812f547f37d203ad3e0046eebc6b6.
+ParentIDe124ea0772891c263c292629de66e4fe57d7c24949a232607f8e5b09723fc681;
+OWNIDd2f52d8211f40b1abde5fdcb212ea7c61e70d82beabc410cc11ba239bdeccc61.
+Repairedmodule24970PASS157.015s;runner25035PASS32.090s;C341module23132PASS17.679s.
+The earlierWindowsnumericdifference andoldC347AVcause arestillunmeasured/unknown.
+
+Sixcleanupcases/native locks/registeredruntime checks pass. Source-enforcedWindows
+.venv-py31315/Python3.13.15/Torch2.10.0+cu130/NumPy2.3.5,CPUfloat64/2threads;
+the publiclog doesnotprinta standalonefullruntime dictionary.
+Nativepreflightonce(5schedules,16forwards,64rows,8backwards,0updates)andfullsuiteonce
+inValidate;Execute reusesbothwith0additionalexecutions. Preflightdigest:
+762c223d40b9a5afc67a67ffac7876773c4dd75fb5269831d1d1b745f4733faa.
+Closedvalidation255673LFbytes/SHA:
+cb63ccf92e33d330af334f10706ee7d7a886773af812dc74a881c5b4a0bebdd2.
+Receiptc2d68f8a516c5a868465b6a3ec270cfff0fac7e457700da8dbb304c65d45c7b2;
+507closurecd704a1bda9a7cf9a1d5e61cb3da7d11011653d9fbc916479d15bf12a4fc3b97.
+All972sources/11219inputs,507validationfiles and515retainedoutputs verified;
+science andfreshverifier bothfinishall11219/507uncachedrereads. ParentC349saved
+semantics509files and6905tests checkedwithoutancestor science reruns.
+
+## C350 deciding findings and interpretation
+
+Candidatecompletegates3/5,eligible3;ordinaryCEcompletegates2/5.
+Non-regression114/120. StrictinteriorTRAINanswer/pair andHOLDOUTanswer/pair gainsall0;
+all4controlheadrooms0,ceiling=true. All3registeredconjunctsfail. Keepvalidnegative;
+zeroheadroomwasexplicitlypreregistered,notpermissiontoreseed/filter/relaxgates.
+
+Every normalerror andlocal/ordergatefailure isoriginal6. Botharmsareperfecton
+normaloriginal2..5andinterior4. Original6TRAINanswers2865/2880->2871/2880,
+pairs1425/1440->1431/1440;HOLDOUTanswers1427/1440->1434/1440,pairs707/720->714/720.
+TRAIN15rescues/9regressions=+6/+6;HOLDOUT13/6=+7/+7answers/pairs.
+Seed350001declinesoriginal6TRAIN-3/-3,HOLDOUT-4/-4;350004TRAIN-2/-2;
+theseareexactly6failedinequalities. Pooledgainsdonotoverridethosefailures.
+
+Failedoriginal6local/ordercells:350001query_swap4/1;350002mean_ce6/1;
+350004mean_ce4/1,query_swap4/0;350005mean_ce4/2. Otherstate/domainfailures0.
+TRAINcollapsedpairs15->9;HOLDOUT2->2. HOLDOUTwrong_observed2->2,absent_digit11->4,
+outside_catalog0. Marginalsdo notidentifytheirjointoverlapwithrescues/regressions.
+Publiccountsdo notidentifyexactfailedprofile/language/split/mask/ordercoordinates.
+
+Original6haszeroTRAINexposure,includingitsTRAIN-labeledvaluepartition. Itsprompts
+werenotfitted. Auxiliaryalsochangesgradientscale/curvature;noisolatedoptimizer,
+capacity,querybinding orconvergencecause. No cross-cohortmechanismclaimagainstC348.
+No capabilitypromotion,checkpointselection,outputfilteringorproductionadoption.
+
+All10states/120normalreports/5pairedrows/60normalcontrasts/120terminalrecords/
+60terminalcontrastsretain51840answers/25920pairs andall4objectivecolumns.
+Rootandindependentreviewerreconstructidentical194188canonicalbytes,check_summaryPASS,
+SHAac91e84d02f88d9d711e968a04f77bdffc0a0b582720618c481b9e7f13ef1aec.
+Reintroducedpaired_conditions_valid/all_replays/native_before areenforcedwriter
+invariantsfromvalidnativeattestation,notseparatelyemittedsummaryfields.
+Rawprimary/envelope/maps/moduleproofJSON/tensors werenotseparatelydownloaded;
+publicarithmeticverificationisnotrawtensorreplay. Nativeverificationattestsbindings.
+IndependentexecutionauditSHA6fc22f9c5d26d23952fffe98b3bc3234cc374fea1d5373ba2c1d19b1bc30066b;
+independentscienceauditSHAab5d9f1d799b24b67bb6bd707ce67feb1745e63bada1d4582b351f7c1727b7b1.
+
+## Preserve accepted artifacts and historical failures
+
+C350folder:runs/c350-query-swap-aux-86ca8651c96d4eefb5f79c8ec66b4625/.
+Primaryscience/summary.jsonSHAaab3c8e03228b60167ea8a7f06a13584bc7bafb5d5173ee92aa26b3914a44b95.
+EnvelopeSHAee393709d7a641d3fd25a09ed4ebcf53ecd5bbeb7ecb835e2de519b567930cf3.
+Schemasfold-c350-trained-v1/fold-c350-execution-envelope-v1;statusFAIL,
+scientific_execution_valid=true,capability_gate_applicable=true,GateF/productionfalse.
+Retain515=6science+primary+envelope+507validation;507=505proofs(3+2*251)+receipt/log.
+Scienceoutputs:experiment-plan.json,training-traces.json,trained-models.pt,
+evaluations.pt,measurements.json(dictscores/terminal/terminal_contrasts),validation-summary.json.
+All10fits2400updateseach,24000total,1152000trainingrows. DonotrerunacceptedC350.
+
+C349execution83399cf3643c2ba9c69daf2e81934162066f0c79,
+publication1aa4982969f88342b58bf819744f7d48c1c5baba;preserve509outputs.
+C349folder:runs/c349-saved-smoothmax-localization-57424d12dcda474ba7f98644b244ac74/.
+Primarycf58f870cf0448f431f1b5831af413bcea86b5354495579d9f23e3e1bd438c4f;
+envelopea023a250adaa2dbf4ad7e597593e43beb54bcfedea6f7e38783394530e136a9b.
+C348execution4743cb7ff4a40b0266043aaabbbbed205b7403b8,
+publication325b023fd4e7aa3a23f928e8878b04d03fdd442b;preserve507outputs.
+C347execution1adf3afc65e17496492fce28ed251c55e7b3490a,
+publication275fef68c150e1e407c170792bf5ce009208638e;preserve501outputsandancestors.
+No acceptedparent reruns orartifactdeletion. OriginalC350failedValidate stayslocal
+SKIPPED/noformalpublication;C350test-oracleR1/resumptionhistory remainsrecorded.
+C347originalAVcauseunknown,R1UNRESOLVED,R2NON_REPRODUCED;no retrospectivehardwareclaim.
+
+Preacceptancehandoffarchivedexactlyatdocs/handoff-history/c350-pre-acceptance.md,
+20927bytes/SHA04c765aa73b68b24eda466fa0c237f753bcf082154fc991882bc8097251afc4c.
+OlderC350pre-resumption/pre-oracle/pre-activationarchivesremainunchanged.
+
+## Next scientific question and current stop
+
+PrepareC351savedquery-swaplocalization:whichunchangedlocal/ordergatecoordinates
+andmatchednormalanswersupporttransitionsaccountforremainingoriginal6failures
+andmixedper-seedgains? Retainall10savedstates/6domains/2splits/3profiles/bothlanguages.
+No newtraining/forward/backward/stateinstall/checkpoint/coefficientsearch/capabilityclaim.
+C351source/preregistrationandcommittedremoteindependentreviewmustbeseparatefrom
+thisacceptance;untilreviewedreadiness,thereisnoC351executioncommand.
+
+## Inherited regression compatibility seals
+
+C272 manifest:89fd059a478b2190ecd03f8277aae2bafc7fcb12517897f56b4bd6cc89258604.
+Retainthispermanentsealandimmutableacceptancereferences. Nevereditaccepted/pinned
+sourceorteststotrackmutableACTIVEorlatestlogstate.

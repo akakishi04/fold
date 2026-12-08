@@ -1,3 +1,154 @@
+# 2026-12-09 C350受理・C351診断登録・main統合
+
+## 現在の状態
+
+**C350 ACCEPTED VALID NEGATIVE。** ユーザーが完了した実行の公開ログを取得し、
+実行成立と科学的な不合格を区別して正式に受理しました。過去のC350検証再開枠は
+完了・消費済みです。C350を再実行せず、その保存結果を次の診断へ引き継ぎます。
+
+**C351 ACTIVE / NOT YET JUDGED。** 保存済みquery-swap結果の失敗条件と正誤遷移を
+調べる診断を実装・事前登録し、作者検証とcommit済みremoteの独立レビューを通しました。
+C351のnative検証・診断を実行済みとは扱いません。Gate Fは引き続きNOT PASSEDです。
+
+| 役割 | Commit |
+| --- | --- |
+| 旧main・第1親 | fa1c75d5e82652fe7ed33232f2a861b03857d2e3 |
+| C350 scientific execution | 5ace50aa451bca94f37e4b6438285b66c8b591a6 |
+| C350 log publication | 7b0aaea30269e3e08f89b59adda948e5ab2944c6 |
+| C350 acceptance only | 8367f1da57962fa61a64d05ec6cfcf1f68669e93 |
+| C351 reviewed source / preregistration | de988c6f1025c0180cedfa522820a5b1d3aec6ac |
+| C351 execution ExpectedHead / readiness / 第2親 | 44dc0bee1f55cdb6ff83d76290649d6eba6665cf |
+
+実行ブランチはfeat/sft-target-loss、入口はtools/invoke_active_v2.ps1です。
+main mergeやsource commitを実行ExpectedHeadに使いません。以下に残す以前のACTIVE、
+HOLD、検証再開コマンドは履歴です。ユーザー実行とログ公開中はfeatureを進めません。
+
+## C350の完了と受理根拠
+
+公開は2026-12-09T02:09:04+09:00。execution HEADを唯一の親に持つログcommitが
+latest.log/latest.jsonだけを追加しています。Git LFログ545968 bytes /3933 LF、SHA256
+a9d109ec2361f94ca2fcc15c80b19d3d4f60764d085d5e795253d4c176808901。
+CRLFを復元するとWindows元ログ549901 bytes /SHA256
+4f65c15b01867cbe161ce86f4fd5c206fca366ee9014beac34e0734a17c105ddと一致します。
+
+全7010 tests /251 modulesが3967.401秒でPASS、failure/error/skipは0。
+修正済みmodule249の70件と、以前にAVが出たC341 module231の32件も通っています。
+254 supervised exitsは全0、scienceと別process verifierが完了し、EOFは
+run_execution_valid=trueです。972 sources、11219 inputs、507 validation files、
+515 retained outputsの保護と最終再読がsource-enforced attestationで確認できます。
+これで古いWindows数値差や過去AVの原因まで特定できたとは述べません。
+
+科学条件は不合格です。
+
+| 判定指標 | 結果 |
+| --- | --- |
+| Candidate complete gates | 3/5（必要5/5） |
+| Ordinary CE complete gates | 2/5 |
+| Non-regression comparisons | 114/120（必要120/120） |
+| Four strict interior gains | 全0 |
+| Four control interior headrooms | 全0、ceiling=true |
+
+normal errorsとlocal/order failuresはoriginal6だけです。original2..5とinterior4の
+normal回答は両armとも完全正答でした。original6のTRAINはanswers2865/2880→2871/2880、
+pairs1425/1440→1431/1440、HOLDOUTはanswers1427/1440→1434/1440、pairs707/720→714/720。
+一方でseed350001のTRAIN/HOLDOUT、350004のTRAINに悪化が残り、合計の改善では
+固定gateを満たしません。original6のTRAIN表示は値のpartitionで、promptの学習曝露は0です。
+
+独立した公開値の算術復元は194188 canonical bytes /SHA256
+ac91e84d02f88d9d711e968a04f77bdffc0a0b582720618c481b9e7f13ef1aecで一致しました。
+raw native primary/envelope/maps/proof JSON/tensorsを別途ダウンロードしたとは扱いません。
+受理の詳細はdocs/experiment-ledger-addendum-c350-c351.mdへ固定しています。
+
+## C351が答える一問と変更範囲
+
+C350の残るoriginal6失敗は、どのlocal/both-order条件で起き、query_swapによって
+同じ回答・ペアがどのように救済または悪化したのかを調べます。10 saved states、5 seeds、
+2 arms、6 domains、2 splits、3 profiles、両言語の成功例も失敗例もすべて保持します。
+
+4320 local /2160 order cells、2160/1080 matched gate transitions、51840 normal answers /
+25920 pairsを復元し、25920/12960 matched answer/pair transitionsを照合します。
+120 parent normal summaries、120 terminal recordsの全4 objectives、60 terminal contrasts
+をそのまま保持します。support4x4とcollapse2x2は別の周辺集計で、同時条件は保存する
+per-pair recordsから確認します。新しいjoint loss matrixや科学gateは導入しません。
+
+新たな学習、neural forward/backward、optimizer update、model state installation、
+checkpoint書き出し、network callは0。既存のdata、prompt、seed、full256 argmax、
+閾値とC350の判定は不変です。診断PASSは証拠と再構成の成立であり、能力の合格や
+optimizer/gradient/capacityの原因特定ではありません。
+
+## 検証とレビュー
+
+source commitは新規7 OWN filesだけ、計204392 bytes。受理済みsource/testは無変更です。
+最終版の合同author testsは通常72/72 PASS（54.160709秒）、CP932 default-open
+模擬72/72 PASS（48.818016秒）。failure/error/skip/xfail/unexpected-successは全0、
+requested=started=successful IDsです。作者環境はLinux Python3.12.16/Torch2.10.0+cpu/
+NumPy2.3.5であり、Windows本番検証の代わりとはしません。
+
+全4 Python sourcesのcompile/import/pyflakes、364 code objects /2648 LOAD_GLOBALの
+未定義0、実PowerShell7.5.4でdispatcher/invoke/runのparse error0を確認しました。
+実loaderの7083 raw IDsから唯一のC204除外を引いた7082 IDs /253 modulesは、C350の
+7010 IDs /251 modulesを完全なordered prefixとして保持します。
+
+独立非作者がsource commitの全7ファイルをremoteからEOFまで取り直し、payload、Git、
+worktree、final QAのbytes/blob/SHA256一致を確認しました。親writer schema、4/5引数ABI、
+loader、source assertions、call order、guard、source mapと証跡件数もPASSです。
+972 inherited source mapの再構成fingerprintは公開C350 preflight attestationと一致。
+直接・間接の依存159 records /68 pathsを含め、全972 blobsを受理済みtreeへ照合しました。
+
+readinessはreview、handoff、exact acceptance handoff archiveの3文書だけです。
+全7 OWN blobsはsource commitと完全一致し、archive8145 bytesのSHA256は
+a8c6c88fc6c1d36c00fa7551f4ad06b85696987b21bb9eb60d089684b04d9eeeです。
+この最終commitで歴史handoff consumersが通常11/11・CP93211/11 PASSし、actual C351
+guardを前後で通しました。正確なユーザーコマンドはPowerShellでparse error0、実行はしていません。
+最終readiness文書についても独立したremote EOF照合を完了しています。
+
+| 証拠 | SHA256 |
+| --- | --- |
+| C350 acceptance documents independent review | c24557780dd5f15a1adfeb705a62609c732f9dfb8e939065848d32882bb2852a |
+| C351 source independent remote review | 5ff68da647ab44abc0e64df22bc34e720b234fe8c075655ea38c4a17ade3364e |
+| C351 final normal72 | e4ff7b1481e6c54cd503deeed97fae972a9d224e370c35f587b9f3198fe40c15 |
+| C351 final CP93272 | 1bf53e9bd78399fd801bb6a89f57566f831480381b37b47b7ed1f001122bb1a5 |
+| C351 static/global/actual loader inventory | 988f8a1b391e55cbcdd29b0a7da6e9ed32596796ee50068ac2dd52937c9eadf0 |
+| C351 inherited source registration proof | cbda51a12104ca59de2d8f7f8d7e9a0536c366a3525dfc13f52fd9e17b325cd0 |
+| C351 console volume audit | 687c8cfb118851a39ebde1ed1e5cf9828bcbb401699a5c558efd534c604efb2d |
+| C351 final committed handoff/guard/source checks | 2c03a2dd843fbc1ad4398fbc4fdd13d42ac8da534e49f504f46f6ece271540d4 |
+| C351 final readiness independent remote review | f5a0815d9975ebddc88fdfbcc75d738b53dff8f21559af5c524ac63f21b621fd |
+| Exact C351 user command PowerShell parse | a2652c009ee1a0fcc2be414650d6966cd0596a08e84cf4500f237da6f366bf7b |
+
+## ユーザー側の実行契約と停止条件
+
+Windows .venv-py31315/Python3.13.15/Torch2.10.0+cu130/NumPy2.3.5、CPU float64、
+2 threads、PowerShell Core>=7.3を維持します。新UUIDの
+runs/c351-saved-query-swap-localization-<id>/でcleanup/locks/runtime/parent証跡を確認し、
+全7082 tests /253 modulesをValidateで1回実行します。C350 native preflightは保存された
+attestationを検証し、neural preflightを新規実行しません。Validate失敗はlocal SKIPPEDです。
+
+閉じたvalidation.logとexclusive receiptを含む511-file closureをExecuteが再利用し、
+追加のfull suiteは0回。saved診断・再構成と別process verifierへ進み、両経路で11741 input /
+511 validation filesを最終uncached再読します。Sources979、proofs509、retained outputs517。
+すべてのC350515 outputsと祖先artifactを保持し、削除・再生成しません。
+
+主要進行はregression_progress（7082件）、validated_regression_reused、
+saved_query_swap_gate_support_localization、saved_diagnostic_reconstruction、
+final_uncached_input_recheck、execution_envelope_verified、run_execution_valid=true、
+execution_log_publishです。saved-onlyでも回帰テストは相応の時間がかかります。
+
+error/SKIPPED/中断/終了不明では止めて既存証拠を確認します。自動retryも、未レビューの
+手動繰り返しも行いません。公開だけ失敗した場合は既存ログを回収し、科学処理を繰り返しません。
+正式なC351判定までC352を登録しません。C272 manifest sealを恒久保持します。
+
+## 既存mainの保持
+
+統合treeはfeature全2431 pathsのmode/blobを一致させ、mainだけの6ファイルを
+旧mode/blobのまま保持します。統合noteを含めmainは2438 pathsです。
+commit parentsの順序は[旧main fa1c75d5e82652fe7ed33232f2a861b03857d2e3,readiness 44dc0bee1f55cdb6ff83d76290649d6eba6665cf]。
+non-force CASで公開し、remoteのparents/tree/path mapと双方のclean worktreeを再確認します。
+
+旧note86196 bytes /SHA256 b0037a97c4f31d606e88840ee8919dbe0dcbcbda2acf330a3e5a3cdc15d5909f
+を以下にbyte単位で完全なsuffixとして保持します。
+
+---
+
 # 2026-12-08 C350検証再開登録・readiness・main統合
 
 ## 現在の結論
