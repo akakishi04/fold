@@ -1,10 +1,10 @@
 # C350 verification baseline readiness
 
-Status: SOURCE FIX PREPARED / NOT YET QUALIFIED.
+Status: READY / NOT YET QUALIFIED.
 Date: 2026-12-09 Japan time.
 
-post_authoring_review = PENDING
-reviewed_source_head = PENDING
+post_authoring_review = PASS
+reviewed_source_head = 1eb7d84f5f0174d318b1c0107aa6d36bdb20043c
 
 The user authorized the C350 strategy transition after confirming C351 was not
 executed. The implementation, scientific pilot design and local software checks
@@ -165,15 +165,64 @@ the fixture repository the working directory before snapshotting it. Companion
 tests cover real ignored imports, spec-only and conflicting origins, dynamic
 namespace labels, unqualified C352 imports, and reserve failure before claim.
 
-The corrected source requires a new independent published-byte review. This
-intermediate source commit is not an invocation head. The reviewed source and
-author verification evidence will be recorded in the subsequent READY controls.
+The corrected six-file source was published through the connected GitHub app at
+`1eb7d84f5f0174d318b1c0107aa6d36bdb20043c`, tree
+`5737a1f2c43876b09a72547d5e5800c241af1d91`, with parent
+`da5eced5c77cff8ca24c056fe85e7577157de189`. Main integration was
+`7cf14c6089a80150c794fe23a613cddd92e279ad`, tree
+`d78c521b6ccf46928b8051a0735bfbbb79e13117`. Both updates used expected-parent
+checks without force. All feature files match main, and main's seven pre-existing
+additional files are preserved.
+
+Local author verification at `56de9816d6eae8abc6123f1ec4cd2137c6c28867` used
+exactly the same Git tree. The changed boundary and runner modules passed all
+58 tests with CP932 standard streams in 33.493 seconds. A real Torch import
+followed by a source snapshot with cwd at the repository root passed; all four
+changed Python files passed pyflakes.
+
+A fresh network clone of the published source then received an independent
+review by a reviewer who authored neither the correction nor its tests. All
+**80 current contracts** passed: 32 boundary + 26 execution + 17 publication +
+5 transition. Ordered started IDs and successful IDs exactly match the actual
+loader plan, with zero failures, errors, skips, expected failures or unexpected
+successes. The ordered-ID SHA256 is
+`3dbb9b4bbfdefb4ebea779e7a97bee43ac3e76c5a79f25bb768895ac1583f86a`.
+The execution loop took 18.506575 seconds, excluding separately completed
+historical loader enumeration; this is not comparable to earlier differently
+scoped author times and is not a native speedup measurement.
+
+The independent review also passed the actual Torch/cwd=root source snapshot
+and unqualified-import audit, covering 2114 frozen + 330 controls + 3 unqualified
+files. UTF-8/AST/import/free-name and pyflakes checks found zero unbound globals.
+All 2441 unchanged parent paths, all 1180 historical Python/PowerShell files and
+the five fixed helper blobs retain their identities. Historical 7010/251 was
+enumerated only; its test bodies were not run by these author reviews.
+
+A secondary reviewer independently fetched the boundary and launcher through
+the GitHub connector and confirmed byte equality with the fresh clone. Actual
+PowerShell 7.5.4 AST parsing found zero errors in launcher and publisher. The
+unchanged preflight/reserve/claim/log-publication order and preserved formal
+science state were checked separately. That reviewer authored four new tests
+and does not claim independent review of those tests; the primary reviewer
+owns their independent inspection and full current-contract execution.
+
+| Recovery R1 evidence | SHA256 |
+| --- | --- |
+| Local changed-58 CP932 author receipt | `0fa8c760f89ac827d2fcecb38c8643d1a254c7a38dc4b71aba3ea7775d7eb6c8` |
+| Local changed-58 CP932 console log | `f6d186a9721f3baa31e1f938bc7bc41a13ab38cb1f6f301c4714c7c5e2c154ff` |
+| Published-byte and main-preservation audit | `d8a40f5569e81c4ef7b9a8d7e2d89c3b0daae8e64de3964c610807b53832447a` |
+| Independent published-source review | `6f963dada559bf59ae4d9e79c10b1ff8014f4d84d354dbf891f839b52ecb82f3` |
+| Full current-80 execution result | `974e50131a0afee0e1cc12a37f778b9c0af9053db929d36fdc00cb8efd2dd372` |
+| Full current-80 console log | `dcc61891883e3ad11fa7cb7a12e45e292aa836d3cee1b7f8bbcbf2fd7c664149` |
+| Independent launcher/publication review | `3a2d5cca17ff0cc5ab0f7107662a0d8b4db1387f86449e6125442a8d7d22e981` |
+
+The R1 source review passed with no blocker. This READY publication changes only
+the two mutable control documents; every noncontrol blob must remain identical
+to the reviewed R1 source. Native qualification remains unexecuted/unaccepted.
 
 ## Authorized next operation and stop boundary
 
-The operation is currently **SOURCE FIX PREPARED / NOT YET QUALIFIED**.
-Do not invoke this intermediate source commit. After independent review passes,
-the control-only descendant will restore the exact READY operational token.
+The operation is **C350-VERIFICATION-BASELINE-1 READY / NOT YET QUALIFIED**.
 The final invocation HEAD is the published documentation-only descendant that
 contains this READY state. It must preserve every noncontrol blob from the
 reviewed source; the launcher checks that bridge before creating an attempt.

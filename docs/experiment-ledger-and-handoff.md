@@ -16,9 +16,9 @@ There is no active scientific experiment. Do not run the previous C351 command o
 
 ## Operational state
 
-**C350-VERIFICATION-BASELINE-1 SOURCE FIX PREPARED / NOT YET QUALIFIED**
-post_authoring_review = PENDING
-reviewed_source_head = PENDING
+**C350-VERIFICATION-BASELINE-1 READY / NOT YET QUALIFIED**
+post_authoring_review = PASS
+reviewed_source_head = 1eb7d84f5f0174d318b1c0107aa6d36bdb20043c
 
 This is a one-time software/evidence qualification, separate from the C-series.
 No C350 training and no C351 diagnostic will be executed. A dedicated reviewed
@@ -36,9 +36,19 @@ start, and no attempt marker or qualification folder was claimed.
 Operational recovery R1 corrects both module-origin audits and adds actual
 Torch/cwd integration coverage while preserving real untracked-import rejection.
 The previous 71-test source review did not cover that import/cwd combination;
-its evidence remains attributed to the original source. This corrected source
-is awaiting independent review of the newly published bytes. Do not invoke it
-until the subsequent READY control commit. Evidence and recovery details are in
+its evidence remains attributed to the original source.
+
+Corrected source `1eb7d84f5f0174d318b1c0107aa6d36bdb20043c`, exact tree
+`5737a1f2c43876b09a72547d5e5800c241af1d91`, was published through the connected
+GitHub app, retrieved in a fresh network clone and independently reviewed.
+All 80 current contracts passed with exact planned started/success IDs and zero
+failures/errors/skips. The actual Torch import followed by source_snapshot with
+cwd at the repository root passed. The changed 58 contracts also passed in
+CP932 author checks against the identical source tree. AST/import/free-name,
+PowerShell syntax and the unchanged reserve/publication boundary passed review.
+Historical 7010/251 was enumerated only, and historical code and five fixed
+helper identities are preserved. No native qualification or scientific run was
+performed. Evidence, receipt hashes and recovery details are in
 docs/verification-baseline-readiness.md.
 
 The final invocation HEAD is the published documentation-only READY descendant
