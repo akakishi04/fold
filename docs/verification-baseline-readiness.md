@@ -1,10 +1,10 @@
 # C350 verification baseline readiness
 
-Status: PREPARED / NOT YET QUALIFIED.
+Status: READY / NOT YET QUALIFIED.
 Date: 2026-12-09 Japan time.
 
-post_authoring_review = PENDING
-reviewed_source_head = PENDING
+post_authoring_review = PASS
+reviewed_source_head = c8bb9cf7bd1edbe3c867c7f680cd8d675bffac90
 
 The user authorized the C350 strategy transition after confirming C351 was not
 executed. The implementation, scientific pilot design and local software checks
@@ -38,10 +38,12 @@ checks reran the changed boundary module only, with zero failures, errors or
 skips. The actual final loader inventory is **71 contracts**: 27 boundary + 22
 execution + 17 publication + 5 transition. The ordered test-ID SHA256 is
 `13876e1c574aef0688cd6092980f9d7cbe82883df48f233d43b1941ad224ae56`.
-The evidence is the full 70-test run at `047d4f4` plus the focused final-source
-27-test checks and independent one-test probe; a full final 71-test run has
-**not** been performed. The native qualification will enumerate and execute its
-current plan separately from the historical 7010-test plan.
+Before publication, the evidence was the full 70-test run at `047d4f4` plus the
+focused final-source 27-test checks and independent one-test probe. A full
+71-test selection was subsequently executed against the published source during
+the independent remote review recorded below. These are author-environment
+checks; native qualification will execute its current plan separately from the
+historical 7010-test plan.
 
 The C352 reviewer independently checked actual adopted Writer classes, saved
 records/provenance/lifecycle, numeric reconstruction, no model calls during saved
@@ -67,25 +69,88 @@ No full 7010-test native qualification is claimed. Loader enumeration confirms
 the historical 7010/251 identity without executing those test bodies. Accepted
 C350 source/result identities and C351's original registration remain unchanged.
 
-## Publication and next operational step
+## Publication identity
 
-Automatic approval review rejected the attempted feature-branch push because
-explicit authorization to publish this new payload to the GitHub destination had
-not been established. No alternate publication route was attempted. Local
-source preparation is complete. The completed payload is intended for the
-existing `feat/sft-target-loss` and `main` branches in `akakishi04/fold`; GitHub
-publication awaits the user's explicit approval. Local main integration and
-remote publication are separate operations.
+The user explicitly authorized another publication attempt on 2026-12-09.
+The terminal Git push failed during credential acquisition and changed neither
+branch. The connected GitHub app successfully published the approved 21-file
+payload to both existing branches, with expected-parent checks and no force.
 
-Before an execution command is issued, commit and publish the complete source,
-fetch the remote bytes, complete independent source/contract review, and verify
-that the final documentation-only readiness tree preserves the reviewed code.
-The native qualification uses the dedicated operational launcher, not the active
-C-series dispatcher. It executes the historical 7010/251 software inventory once
-in the isolated C350 tree, verifies the 518 direct inputs and current runtime,
-and separately runs the current contracts. C350 scientific training is not
-repeated. C352 still needs its separately reviewed activation after qualification.
+| Snapshot | Local preparation commit | Published commit | Exact tree |
+| --- | --- | --- | --- |
+| Feature source | `392c89a11a762be90ec9d0d27a79800014392dab` | `c8bb9cf7bd1edbe3c867c7f680cd8d675bffac90` | `7d2069eaa1e5907370dc78dfdc798e4cbfe78823` |
+| Main integration | `efef35e86c8513e28fe02f052ae002c3a24f73ed` | `526bb8fa9c2ab8ec7235a08565b957fbd03d8858` | `c17464f27a5b6dfa9b1e3480b5096d9da4322ede` |
 
-The authoritative state remains PREPARED / NOT YET QUALIFIED, with remote review
-PENDING. No native execution command is released by this document. Current state:
-docs/experiment-ledger-and-handoff.md.
+The connector assigned new commit identities; the Git trees exactly match their
+local prepared counterparts. Main retains its seven pre-existing additional
+files. Earlier local-review target commits above remain local evidence identities
+and must not replace the published review target or the final invocation HEAD.
+
+## Independent post-authoring remote review
+
+Review target: `c8bb9cf7bd1edbe3c867c7f680cd8d675bffac90`.
+Tree: `7d2069eaa1e5907370dc78dfdc798e4cbfe78823`.
+The source was cloned afresh over the network after publication. All 21 changed
+files, 365162 bytes, exactly match the prepared payload. The two PowerShell
+sources were also independently fetched through the GitHub connector at the
+immutable published commit and compared byte-for-byte with the clone.
+
+| Review component | Result and evidence boundary |
+| --- | --- |
+| Verification boundary and runner | PASS; all 71 current contracts started and succeeded once in exact planned order; 43.540093 seconds in the Linux author runtime; failures/errors/skips/expected failures/unexpected successes all zero |
+| Historical inventory | 7010 tests / 251 modules and accepted ordered-ID digest confirmed by loader enumeration; historical test bodies not run during author review |
+| Source/import audit | 2114 frozen files + 330 mutable controls + 3 unqualified C352 files checked; fixed five helper blobs verified; zero unbound globals in the two verification modules and four current test modules |
+| Operational launcher and publisher | PASS; actual PowerShell 7.5.4 AST parse returned zero errors; preflight, attempt retention, terminal declarations, encoding, destination and publication scope reviewed |
+| Prepared C352 software | PASS within prepared scope; own 30 software tests passed in 1.640 seconds, exact 975-entry scientific pin map checked, compilation and pyflakes passed; native activation remains pending |
+
+Current ordered-ID SHA256:
+`13876e1c574aef0688cd6092980f9d7cbe82883df48f233d43b1941ad224ae56`.
+
+| Remote-review receipt | SHA256 |
+| --- | --- |
+| Root publication byte audit | `c55b78719e9165254c9ccf56dd33b156ea68d46e98578172dcd8ac7b2dfd95fb` |
+| Independent verification review | `bf7857dc867b6cdc12aea231405d29286703672b3177f3362c84ab3601dd42e3` |
+| Full current-71 execution result | `7090c073aca3a18f370b047908b2f15476af36a17e73628aa0f6a3f80f07df34` |
+| Full current-71 console log | `f50d8d6214ae9dd48d3ec205c0601348d598e062bc2fa488b15e9a8ee6f8610e` |
+| Independent launcher/publication review | `cb748b4423042e9b355dde044fcd2a1626f0901fbf02d7a4fbcfba809d4de7e0` |
+| Independent prepared-C352 review | `e744ab6c7283d15f90e36effda8c7fd83645197aadd0a175388a779a0d841b1d` |
+
+The C352 review separates its 975-entry inherited scientific pin map from
+incidental historical imports. A focused software call trace found no deciding
+C193 phase-0 or old necessity-model execution. C352's future executor must still
+enforce the broader tracked-source/import protection required by its prepared
+design. Q1 excludes C352 science and its contract tests; this is not C352 native
+qualification or automatic permission to activate it.
+
+No native Windows qualification, retained-parent replay, C350 cohort training,
+C351 diagnostic or C352 native experiment was performed by these reviews.
+The independent reviews found no blocker to releasing the operational launcher.
+
+## Authorized next operation and stop boundary
+
+The operation is **C350-VERIFICATION-BASELINE-1 READY / NOT YET QUALIFIED**.
+The final invocation HEAD is the published documentation-only descendant that
+contains this READY state. It must preserve every noncontrol blob from the
+reviewed source; the launcher checks that bridge before creating an attempt.
+Use that exact final HEAD, not the source-review commit, as ExpectedHead.
+
+Use the dedicated `tools/invoke_verification_baseline.ps1` entrypoint on
+`feat/sft-target-loss` in the user's existing `M:\asobiba\fold` checkout.
+The invocation block parses the launcher before running it. The operation
+executes the historical 7010/251 software inventory once in the isolated C350
+tree, verifies 518 direct inputs and the current runtime, and separately executes
+the current 71 contracts. C350 scientific training is not repeated.
+
+Preflight checks the registered Windows Python3.13.15 / Torch2.10.0+cu130 /
+NumPy2.3.5 runtime, PowerShell Core >=7.3, exact HEAD/branch/clean tracked tree,
+review bridge and original retained parent artifacts. Missing evidence is a stop;
+no automatic download, regeneration or scientific rerun repairs it.
+
+Executed failure/interruption retains the existing attempt and evidence. Do not
+retry automatically. Log-only publication failure is recovered by publishing the
+existing log commit, without repeating qualification. After a reported PASS,
+review the published certificate before accepting the qualification.
+
+C351 remains deferred unexecuted, C352 remains PREPARED / NOT ACTIVE, and Gate F
+remains NOT PASSED. C352 requires separately reviewed activation after this
+qualification has been accepted. Source review is not qualification acceptance.
