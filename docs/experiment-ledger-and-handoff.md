@@ -1,6 +1,6 @@
 # FOLD experiment ledger and handoff
 
-Updated:2026-12-07 Japan time.
+Updated:2026-12-08 Japan time.
 Conversation protocol:docs/experiment-conversation-handoff-protocol.md,Current response format v2.
 
 ## Formal state
@@ -12,7 +12,64 @@ NEGATIVE,candidate_gate=false/eligible_seed_count=1. C347 remains accepted
 diagnostic evidence;C346/C344 remain ACCEPTED VALID NEGATIVE;C345 diagnostic.
 **C350 ACTIVE / NOT YET JUDGED.** Fixed query-swap auxiliary versus ordinary CE.
 C351 NOT REGISTERED. Do not rerun accepted C344..C349. No production adoption
-or broader gain. Only the final reviewed readinessHEAD is executionExpectedHead.
+or broader gain.
+**C350 operational execution: HOLD — native failure attribution pending.**
+No new native validation resumption or execution ExpectedHead is registered.
+The earlier 85e89127c2d983a7422b6aef36173a8306fb929d command is historical and
+must not be retried. This documentation checkpoint is not readiness/activation.
+
+## Current C350 oracle repair and remaining evidence
+
+Recovery: C350-TEST-ORACLE-R1. Scientific C350-R0 configuration is unchanged.
+Source correction:99c205b73a57527c90e33785790f7c907de685eb.
+Tree:73963e472d09c21cc7b74f1687dd45f82dfd5c7f.
+Record:docs/c350-test-oracle-recovery-r1.md.
+Review:docs/c350-test-oracle-review-r1.md.
+post_authoring_review = PASS
+post_authoring_review_target = 99c205b73a57527c90e33785790f7c907de685eb
+Independent remote source-review receipt SHA256: a8a38daccfa61028975196cc5dd16b76a3b99884a193c7caaeeafa84d089f328.
+This PASS covers the repaired source bytes, not native Windows execution.
+
+User excerpts show native Validate stopped in regression, a70-test module had
+one hash assertion failure in90.050s, formal science did not execute, and formal
+log publication was not attempted. The issued ExpectedHead was85e89127...;
+actual local attempt HEAD/folder/complete module/plan identity is not yet bound.
+The missing FAIL header and assertion call site are still required to identify
+which test compared3261ff62... against8008f0e5.... Preserve the failed run files.
+
+Separately, the unchanged original test_11 was reproduced failing on AVX2 and
+DEFAULT but passing AVX512. Scalar logaddexp and vector softplus yield small
+FP64 rounding differences; exact model-state SHA comparison was inappropriate
+for their independent arithmetic equivalence. At update4 the reproduced AVX2
+weight difference was8.673617379884035e-19. The user's exact hashes were not
+reproduced, so native cause attribution remains unconfirmed.
+
+The repair changes only the unaccepted C350 science test among OWN7. Candidate
+FP64 uses atol1e-15/rtol1e-13; all structures/metadata/finiteness are checked.
+Loss, gradients before/after clipping, norm, weights and full AdamW state are
+compared at every one of4updates. CE and non-FP64/counters/config stay exact.
+A one-ULP test and seven rejecting mutations check the numerical oracle.
+Production learning and source/checkpoint/input SHA checks are unchanged.
+
+Normal105/105PASS83.115171s;CP932105/105PASS82.452675s;all requested IDs started/
+succeeded with no failure/error/skip/xfail/unexpected success. Targeted actual
+10/11 tests PASS on AVX512/AVX2/DEFAULT2/2each; these omit unrelated full-fit
+class setup and are not Windows verification. Static/free-name/pyflakes/actual
+7010-ID251-module loader and PowerShell7.5.4 parsing pass. OWN7 total275084bytes,
+science test74022bytes/SHA256b5749baf15e91fc7a5835c1bda68e357eab3805e4925f942ba393a0a780d7ec7.
+Other6OWNfiles,manifest,all IDs/counts,inherited pins andscientific gates remain
+unchanged. The repaired OWN test has a new sourceblob bound at the sourceHEAD.
+
+Operational HOLD is an instruction in this handoff, not a new launcher predicate.
+Do not run invoke_active_v2 with this source/status/main commit as ExpectedHead.
+After the missing native evidence is checked, register a separately reviewed
+one-attempt resumption at a new readinessHEAD. That attempt must use a new UUID
+folder and one complete7010test Validate; no prefix reuse or receipt splicing.
+Error/SKIPPED stops again. C351 remains unregistered.
+
+The previous authoritative handoff is retained byte-for-byte at
+ docs/handoff-history/c350-pre-oracle-recovery.md:15883bytes/SHA256
+c43e4d28ce4d41460319345da7d4a4c9f99f9aa24e8e31f6c964f257c5c388a6.
 
 ## Latest accepted evidence
 
@@ -119,16 +176,17 @@ OriginalAVcauseunknown;oneC347resumptionopportunityconsumed. Noacceptedparentrer
 Pre-acceptancehandoffarchivedexactlyatdocs/handoff-history/c349-pre-acceptance.md,
 14606bytes/SHA2f4649f8161e27342243da171811f7345789ba8b4768fa2dc833fda1dd3a8dc4.
 
-## C350 reviewed registration and readiness
+## Historical C350 original registration and readiness
 
 Experiment:C350-v5b-query-swap-aux. Stage:V5-B-QUERY-SWAP-AUX.
 Executionrevision:C350-R0;timeoutcleanup:C344-R1.
 Acceptancecommit:91db3b0019aff5c132bad915f89b327729baf06b.
 Reviewedsource:2c6514c4d768c215da5bad41f5ef03c9c253595c.
 Sourcetree:af11f8fa54122a12b69cb6fdf68a8ce03c50a965;only7newOWNfiles.
-post_authoring_review = PASS
-post_authoring_review_target = 2c6514c4d768c215da5bad41f5ef03c9c253595c
-Review status:committed-byte/static review PASS;runtime gate pending.
+Original source-review status:PASS.
+Original source-review target:2c6514c4d768c215da5bad41f5ef03c9c253595c
+This section records the original pre-command checkpoint;current recovery is above.
+Original review status:committed-byte/static review PASS;runtime gate was pending.
 Review:docs/c350-post-authoring-review.md.
 Preregistration:docs/experiment-ledger-addendum-c350-preregistration.md.
 Manifest:47bcdee0a517733761b98f981b596ead5dc46aa729d67fa03ac41c5930c1229a.
@@ -137,16 +195,18 @@ Independentnon-authorfetchedall7remotefilesthroughEOF:270568bytes;exactGitblob/
 SHA256/worktree/finalpayloadidentity. Recomputedseal,actualinventory,freeglobals,
 Python/PowerShell,parentwriter/ABI,protection,receipts,lifecycleandscientificmath
 reviewed. ReviewreceiptSHA:afe6a0d4e195e418cb4b984212fd350e752ef928547e91b1b44f97b4659cdef5.
-No acceptedsource/test changes. FullnativeWindowsValidate remainspending.
+No acceptedsource/test changes atoriginalregistration. The laterValidatefailed
+before science;current operationalHOLD supersedes theoriginalreadiness.
 
 Acceptancehandoffarchivedexactlyatdocs/handoff-history/c350-pre-activation.md,
 8128bytes/SHA256bbb09c58d93435af2342afb228d873d2490ba41030b001e50da38caaf432a8d0.
-Readinesschangesonlydocumentation;all7OWNremainidenticaltoreviewedsourcecommit.
+Theoriginalreadinesschangedonlydocumentation;its7OWNwereidenticaltotheoriginal
+reviewedsourcecommit. That historicalidentitydoesnotcover thelateroracle repair.
 Beforeusercommand,the11historicalhandoffconsumersandactualC350guardmustpasson
 committedreadinessHEAD. Recordfinalreceiptinmainintegrationnote. Sourcecommitand
 mainmerge aredifferentfromexecutionExpectedHead. Freezefeatureduringuserexecution.
 
-## C350 author verification and actual inventory
+## Historical C350 original author verification and unchanged inventory
 
 Complete105/105normalPASS82.841927s and105/105CP932-default-text-open simulation
 PASS83.246878s;requested=started=success105uniqueIDs;allfailure/error/skip/xfail/
@@ -154,7 +214,8 @@ unexpectedsuccess0. AuthorPython3.12.16/Torch2.10.0+cpu/NumPy2.3.5;notnativeWind
 Normalreceipt382f70ed5cfdf6df7ac9c401e17583ad7ef4135ad65050d8c4411904224792d2;
 CP932receipt72000dc39a10e58806d733687289c64bb51cc8ea85ad34286e8918a7b6d49263.
 
-All6executable/test/launcherfilesremainexactlythosecompleteQAbytes. Onlytwo
+Atoriginalregistration,the6executable/test/launcherfileswereexactlythoseQAbytes.
+That historicalidentitydoesnotcover thelateroracle repair. Onlytwo
 preregprosepassageswereclarifiedafterQA:metadata/targetsversuslogitvalidation
 ordering,andper-stateevaluation/replayafterallfits. Finaldoc17305bytes/SHA
 45ed1e0663b7e45a73322cfad04910ec968a95b0bf501e28dff11d8807585115.
@@ -167,14 +228,15 @@ undefined0. Staticreceipt97255c006d2b7889454ed47c38f4fe6b91c367d40380fc8980f20a6
 ActualPowerShell7.5.4parsesdispatcher/invoke/runner0errors;realPSfixtureproves
 Validatefailurecallsneitherrunnernorpublisher. ActualGitguardfixturepasses350.
 Initialauthorstale348ACTIVEtokensandnewsourceassertionwerefixedbeforepublication,
-followedbycomplete35runnerand105+105rootPASS. No user-nativeC350attemptoccurred.
+followedbycomplete35runnerand105+105rootPASS. At that original pre-commandcheckpoint,no user-nativeC350attempthadoccurred.
+This is historical;the subsequent nativeValidatefailed asrecordedabove.
 
 Actualraw7011minussoleinheritedC204exclusion=7010uniquetests/251modules.
 OWN105=70science+35execution;parent6905IDs/249groups exactorderedprefix.
 FullID SHA:c3610cee07be9d4a7d654b29a0b5e5cef6e812f547f37d203ad3e0046eebc6b6.
 ParentID SHA:e124ea0772891c263c292629de66e4fe57d7c24949a232607f8e5b09723fc681.
 OWNID SHA:d2f52d8211f40b1abde5fdcb212ea7c61e70d82beabc410cc11ba239bdeccc61.
-No newexclusion oracceptedtestedit;fullnative7010executionpendinguserValidate.
+No newexclusion oracceptedtestedit;fullnative7010success hasnotbeenestablished.
 
 ## C350 one question and fixed intervention
 

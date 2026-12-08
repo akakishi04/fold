@@ -1,3 +1,91 @@
+# 2026-12-08 C350比較テスト修正・main統合（実行は保留）
+
+## 現在の結論
+
+C350はACTIVE / NOT YET JUDGED、運用上の再実行はHOLDです。
+C350の独立数値参照テストの不具合を再現・修正し、作者検証と独立remoteレビューを
+完了しました。一方、ユーザーのWindows失敗ログのFAIL行・assertion呼び出し元は
+未取得であり、今回の停止がこの不具合によるものだったとの対応付けは未確定です。
+修正済みコードの公開・統合と、native実行の再開登録を混同しません。
+このmerge/status/source commitに対する実行ExpectedHeadや再実行コマンドはありません。
+
+C349 ACCEPTED PASS (DIAGNOSTIC INTEGRITY ONLY)、C348 ACCEPTED VALID NEGATIVE、
+Gate F NOT PASSEDを維持し、C351は未登録です。
+以下に保存した2026-12-07以前のreadiness記録は履歴であり、現在のHOLDが優先します。
+
+| 役割 | Commit |
+| --- | --- |
+| 旧main・第1親 | 748e6347e273a931088464b18926496b1c6db630 |
+| 原C350実行コマンドのExpectedHead（履歴） | 85e89127c2d983a7422b6aef36173a8306fb929d |
+| 比較テスト修正・復旧記録 | 99c205b73a57527c90e33785790f7c907de685eb |
+| レビュー記録・HOLD状況の文書checkpoint・第2親 | 6eddfdd255e203e436fd1e93e0d98d5d5b622944 |
+
+## 失敗の証拠と再現の境界
+
+ユーザーの断片は、Validateの回帰試験中に70tests/90.050sで1failure、
+experiment_executed=False、execution_log_publish_attempted=Falseと示しています。
+比較された値は3261ff6219f79fee23805b5c5cfe4f2efcaae564094e6f5ea1096ba977b11a69と
+8008f0e581805dd0cd5e8f79c5f607ba3527bc6147699c57e35c39caab921f5cです。
+完全な元ログ・run directory・実際のHEAD/planとの対応は未取得です。
+正式実験ログを捏造せず、元の失敗フォルダとlog/json/planを保持します。
+
+独立に、原test_11_query_swap_updates_match_independent_referenceがAVX2/DEFAULTで
+4更新目に失敗し、AVX512では通ることを確認しました。scalar logaddexpとvector softplus
+の勾配に最大2.7755575615628914e-17の差があり、AVX2の重み1要素は
+0.00012781700252407872と0.00012781700252407786、差8.673617379884035e-19です。
+数値的に同等な独立計算へmodel-state SHA完全一致を要求したテストの誤検出です。
+この再現のSHAはユーザーの2つとは異なるため、Windows原因を断定しません。
+
+## 修正範囲と検証
+
+OWN7のうちC350 science testだけを修正しました。候補のFP64独立数値比較は
+atol1e-15/rtol1e-13とし、損失、clip前後の勾配、norm、重み、AdamW全状態を各4更新で
+比較します。型・shape・device・key・有限性、CEのゼロ許容差、非FP64・counter・設定値の
+一致も確認します。1ULP差の許容と、実質的変更/符号/NaN/Inf/dtype/shape/key欠落の拒否を
+同じtest ID内で検証しました。保存source/input/checkpointのSHA検査は元のままです。
+
+学習実装・係数/温度・seed・データ・更新数・科学ゲート・replay閾値・manifest・test ID/
+件数・継承pinsは不変。修正したOWN testの新blobはsource commitへ結び付けています。
+受理済みC349と祖先のcode/testsは一切変更していません。
+
+- 通常105/105 PASS、83.115171秒。
+- CP932 default-open条件105/105 PASS、82.452675秒。
+- 3カーネルの実test_10/11は各2/2 PASS。これは作者環境での対象試験で、Windows再現ではありません。
+- 470codeobjects/3606global loadsで未定義0、compile/import/pyflakes成功。
+- 実loader7010/251、OWN70+35、親6905/249の順序付きprefixを確認。追加除外なし。
+- 実PowerShell7.5.4でdispatcher/invoke/runnerの構文エラー0。
+- 独立非作者がsourceの8remoteファイルをEOFまで取得し全284444bytes照合。
+  OWN7は275084bytes、うち修正test74022bytes。他6OWN完全保持。
+- 最終HOLD文書checkpointで11handoff consumersを通常/CP932とも通過。
+  実guardの前後確認とsource99c205に対する全7OWNの完全一致を確認。
+  これは互換性確認で、HOLD解除や新しい実行登録ではありません。
+
+独立sourceレビューreceipt SHA256:
+a8a38daccfa61028975196cc5dd16b76a3b99884a193c7caaeeafa84d089f328。
+独立status文書レビューreceipt SHA256:621ac1b0ad2adb24d0a6456f3ea13f1ca535e0d2a0c96bd8873857aff03d6c32。
+最終HOLD互換性receipt SHA256:
+a4afc7eac3036a554b79374d45527902db3ebfa0d92c57a3576e632b2d763ff4。
+
+詳細はdocs/c350-test-oracle-recovery-r1.mdとdocs/c350-test-oracle-review-r1.md。
+元handoff15883bytes/SHA256c43e4d28ce4d41460319345da7d4a4c9f99f9aa24e8e31f6c964f257c5c388a6
+はdocs/handoff-history/c350-pre-oracle-recovery.mdへ完全保存しました。
+
+## 次の作業と保存条件
+
+元module-249.logのFAILヘッダーとassertion traceback、可能ならvalidation/plan identityを
+確認します。修正した検査との対応が取れた後、別途レビュー済みの1回の再開機会と
+新しいreadinessHEADを登録します。新UUIDの完全Validateを行い、成功prefixやreceiptを
+別attemptから継ぎ合わせません。再びError/SKIPPEDなら停止し、そのattemptも残します。
+現在は既存ログを読む段階であり、実験を再実行する指示ではありません。
+
+このmainはfeatureの全2416pathをmode/blobまで一致させ、mainだけの6ファイルを
+旧mode/blobのまま保持します。統合記録を加えたmain全体は2423pathsです。
+親順序は[旧main748e634...,HOLD status6eddfdd...]とし、non-force CASで公開します。
+旧統合記録74071bytes/SHA256d586aa85b1c4c5841fbfb878e222b7566ecc535289f3c59c91539eab7ace99e7
+は以下にbyte単位でそのまま残します。
+
+---
+
 # 2026-12-07 C349受理・C350登録とmain統合
 
 この追記は、C349の正式受理とC350の実行準備を既存mainへ統合した記録です。

@@ -237,12 +237,35 @@ class C350ScienceTests(unittest.TestCase):
              patch.object(model,'forward',wraps=model.forward) as forward,self.assertRaisesRegex(ValueError,'actual paired'):
             s.optimize(model,s.CANDIDATE,self.tables,self.y,self.events,self.family,self.selected,self.data['TRAIN'],self.toy.x)
         forward.assert_not_called()
+    def assert_reference_values(self,actual,expected,path='reference',exact=False):
+        """Compare independent FP64 arithmetic, not serialized artifact identity.
+
+        Scalar logaddexp and vector softplus can differ by roundoff. These
+        test-only bounds also cover their four-step AdamW composition. Saved
+        source/checkpoint hashes and exact replay decisions are not changed.
+        """
+        if isinstance(expected,torch.Tensor):
+            self.assertIsInstance(actual,torch.Tensor,path)
+            self.assertEqual((actual.shape,actual.dtype,actual.device),(expected.shape,expected.dtype,expected.device),path)
+            self.assertTrue(bool(torch.isfinite(actual).all()) and bool(torch.isfinite(expected).all()),path)
+            numerical = expected.dtype == torch.float64 and not exact
+            torch.testing.assert_close(actual,expected,atol=1e-15 if numerical else 0.,
+                rtol=1e-13 if numerical else 0.,equal_nan=False,msg=lambda message:path+': '+message)
+        elif isinstance(expected,dict):
+            self.assertIsInstance(actual,dict,path); self.assertEqual(set(actual),set(expected),path)
+            for key in expected: self.assert_reference_values(actual[key],expected[key],f'{path}.{key}',exact)
+        elif isinstance(expected,(tuple,list)):
+            self.assertIs(type(actual),type(expected),path); self.assertEqual(len(actual),len(expected),path)
+            for index,(a,b) in enumerate(zip(actual,expected,strict=True)):
+                self.assert_reference_values(a,b,f'{path}[{index}]',exact)
+        else:
+            self.assertIs(type(actual),type(expected),path); self.assertEqual(actual,expected,path)
     def independent_first_updates(self,arm):
         expected = TokenToy(); actual = TokenToy(); core = list(expected.backbone.core.parameters()); ids = {id(p) for p in core}
         rates = (.005,.0005)
         refopt = torch.optim.AdamW([dict(params=[p for p in expected.parameters() if id(p) not in ids],lr=rates[0]),
             dict(params=core,lr=rates[1])],lr=rates[0],betas=(.9,.999),eps=1e-8,weight_decay=0.)
-        hashes = []
+        snapshots = []
         for step in range(4):
             tokens,ids = s.select_tokens(self.tables,self.events[step],self.family[step],self.selected[step]); refopt.zero_grad(set_to_none=True)
             logits = expected(tokens,torch.zeros(48,dtype=torch.int64))
@@ -253,25 +276,64 @@ class C350ScienceTests(unittest.TestCase):
                     gap = (logits[a,targets[a]]-logits[a,targets[b]])+(logits[b,targets[b]]-logits[b,targets[a]])
                     terms.append(torch.logaddexp(torch.zeros_like(gap),-gap))
                 loss = F.cross_entropy(logits,targets)+torch.stack(terms).mean()
-            loss.backward(); torch.nn.utils.clip_grad_norm_(list(expected.parameters()),1.,error_if_nonfinite=True); refopt.step()
-            hashes.append(self.p.state_hash(expected.state_dict()))
+            loss.backward()
+            before = {name:p.grad.detach().clone() for name,p in expected.named_parameters()}
+            norm = torch.nn.utils.clip_grad_norm_(list(expected.parameters()),1.,error_if_nonfinite=True)
+            after = {name:p.grad.detach().clone() for name,p in expected.named_parameters()}
+            refopt.step()
+            snapshots.append(dict(loss=loss.detach().clone(),preclip=before,postclip=after,norm=norm.detach().clone(),
+                weights=copy.deepcopy(expected.state_dict()),optimizer=copy.deepcopy(refopt.state_dict())))
         class ProbeComplete(Exception): pass
-        checked = []; optimizer = s.optimizer_for
+        checked = []; optimizer = s.optimizer_for; objective = s.objective; clip = torch.nn.utils.clip_grad_norm_
+        exact = arm == 'mean_ce'
+        def compare(actual_value,expected_value,label):
+            self.assert_reference_values(actual_value,expected_value,f'{arm}.update{len(checked)+1}.{label}',exact)
+        def observed_objective(*args,**kwargs):
+            result = objective(*args,**kwargs); compare(result[0].detach(),snapshots[len(checked)]['loss'],'loss')
+            return result
+        def observed_clip(*args,**kwargs):
+            snapshot = snapshots[len(checked)]
+            compare({name:p.grad for name,p in actual.named_parameters()},snapshot['preclip'],'preclip')
+            result = clip(*args,**kwargs)
+            compare(result,snapshot['norm'],'norm')
+            compare({name:p.grad for name,p in actual.named_parameters()},snapshot['postclip'],'postclip')
+            return result
         def monitored(model,chosen,x):
             self.assertEqual(chosen,arm); opt = optimizer(model,chosen,x); step = opt.step
             def advance(*args,**kwargs):
-                value = step(*args,**kwargs); self.assertEqual(self.p.state_hash(model.state_dict()),hashes[len(checked)])
+                value = step(*args,**kwargs); snapshot = snapshots[len(checked)]
+                compare(model.state_dict(),snapshot['weights'],'weights')
+                compare(opt.state_dict(),snapshot['optimizer'],'optimizer')
                 checked.append(True)
                 if len(checked) == 4: raise ProbeComplete()
                 return value
             opt.step = advance; return opt
-        with patch.object(s,'previous',return_value=self.toy.p),patch.object(s,'optimizer_for',side_effect=monitored),self.assertRaises(ProbeComplete):
+        with patch.object(s,'previous',return_value=self.toy.p),patch.object(s,'optimizer_for',side_effect=monitored),\
+             patch.object(s,'objective',side_effect=observed_objective),\
+             patch.object(torch.nn.utils,'clip_grad_norm_',side_effect=observed_clip),self.assertRaises(ProbeComplete):
             s.optimize(actual,arm,self.tables,self.y,self.events,self.family,self.selected,self.data['TRAIN'],self.toy.x)
         self.assertEqual(len(checked),4)
     def test_10_control_updates_match_independent_ordinary_ce_reference(self):
         self.independent_first_updates('mean_ce')
     def test_11_query_swap_updates_match_independent_reference(self):
         self.independent_first_updates(s.CANDIDATE)
+        # This oracle permits roundoff, but must reject material differences and
+        # invalid metadata/values; it is never an alternative artifact checksum.
+        expected = {'weight':torch.tensor([.125,0.],dtype=torch.float64)}
+        close = copy.deepcopy(expected); close['weight'][0] = torch.nextafter(close['weight'][0],torch.tensor(1.,dtype=torch.float64))
+        self.assertNotEqual(self.p.state_hash(close),self.p.state_hash(expected))
+        self.assert_reference_values(close,expected)
+        for kind in ('changed','sign','nan','inf','dtype','shape','missing'):
+            actual = copy.deepcopy(expected)
+            if kind == 'changed': actual['weight'][0] += 1e-10
+            elif kind == 'sign': actual['weight'].neg_()
+            elif kind == 'nan': actual['weight'][0] = float('nan')
+            elif kind == 'inf': actual['weight'][0] = float('inf')
+            elif kind == 'dtype': actual['weight'] = actual['weight'].float()
+            elif kind == 'shape': actual['weight'] = actual['weight'].reshape(1,2)
+            else: actual.clear()
+            with self.subTest(kind=kind),self.assertRaises(AssertionError): self.assert_reference_values(actual,expected)
+        with self.assertRaises(AssertionError): self.assert_reference_values(close,expected,exact=True)
     def test_12_two_full_toy_fits_use_registered_losses_and_identical_inputs(self):
         for arm in s.ARMS:
             t = self.traces[arm]; self.assertEqual(len(t['loss_history']),2400)
