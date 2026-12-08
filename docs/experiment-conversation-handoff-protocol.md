@@ -4,15 +4,18 @@
 
 対象は主に `C###` 実験系列。個別実験の科学的仕様を置き換えるものではなく、`docs/experiment-ledger-and-handoff.md`、各 `experiment-ledger-addendum-*`、Gate decision、実験コードを人間と次のエージェントへ一貫して伝えるための運用規約である。
 
-## 0. Current response format (v2)
+## 0. Current response format (v3)
 
 この節が現在の会話フォーマットの authoritative rule。後続の A〜K は詳細チェックリストとして残すが、毎回その全項目を同じ長さで再掲する義務はない。
 
-### 0.1 返答モードを3つに分ける
+2026-12-09: ユーザーがC350後の方針見直しを承認したため、受理のたびに次Cを自動登録する規約を改める。過去の科学条件・判定・実行証拠は変更しない。根拠と今回の決定は `research-direction-after-c350.md` に記録する。
 
-1. **Formal result mode** — ACCEPTED PASS / ACCEPTED VALID NEGATIVE を正式判定し、同じ返答内で次Cの設計・実装・preregistration・launcherまで準備する。
+### 0.1 返答モード
+
+1. **Formal result mode** — ACCEPTED PASS / ACCEPTED VALID NEGATIVE を正式判定し、継続・系列終了・統合・運用整備のどれへ進むか、判断理由と具体的な次の作業を記録する。継続を選ぶ場合は同じ返答内で次Cの設計・実装・preregistration・launcherまで準備する。
 2. **Execution recovery mode** — precheck / regression / source / artifact / replay / schema / nonfinite等で科学的結果が成立していないとき。同じCだけを修復し、次Cへ進まない。
 3. **Operational mode** — 実行中確認、Git認証、log push、短い技術質問。formal statusを変更しない。
+4. **Operational transition mode** — 承認された研究方針変更や検証方式の移行。未実行Cの保留、ACTIVEの解除、運用検証の準備を明記する。科学的なPASS/FAILを作らず、実行中のブランチや証拠を変更しない。
 
 ### 0.2 Formal result mode の順序
 
@@ -23,7 +26,8 @@
 4. Scientific interpretation
 5. Confound / non-claim
 6. Repository update
-7. Next C — one scientific question
+7. Next decision — continue / close series / integrate / maintain verification
+   以下8〜13は新Cを実行可能にする場合に適用する。
 8. Changed / held constant
 9. Workload / fixed gate / interpretation boundary
 10. Registration HEAD
@@ -32,7 +36,23 @@
 13. Stop condition
 ```
 
-accepted resultでは acceptance commit と next-C preregistration commit を分離する。ただしユーザーにもう一度「続けて」と言わせず、同じ返答内で次C準備まで完了する。
+accepted resultでは acceptance commit と next-C preregistration commit を分離する。次Cの登録は研究上の判断を伴い、実装済み・番号順という理由だけでは行わない。既に承認された作業は、ユーザーにもう一度「続けて」と言わせず具体的な準備まで進める。
+
+### 0.2a 系列の継続と未実行Cの保留
+
+- 新しい実験では、結果に応じて何の設計判断が変わるか、主評価に改善余地があるか、総作業量が知見に見合うかを確認する。
+- 未実行と確認できたCは `DEFERRED UNEXECUTED / NOT JUDGED` として保存できる。これは科学的判定ではない。番号・登録条件・レビュー・古い実行履歴を残し、別目的へ番号を転用しない。
+- 保留中はFormal stateにそのCの `ACTIVE / ...` tokenを残さない。ACTIVEなしの期間を許容し、既存dispatcherが実験を開始せずSKIPPEDすることを確認する。
+- 再開には既存条件の再確認と新しい実行HEADの独立レビューが必要。保留を根拠に旧コマンドを再利用しない。
+- 準備中の後続Cは `PREPARED / NOT ACTIVE` とし、未完了の実行基盤検証や親証拠を明示する。実行可能であるとは案内しない。
+
+### 0.2b 検証方式の移行
+
+新方式は `verification-boundary-v1.md` に従い、過去に実行したテスト証拠と、今回実行したテスト証拠を分けて記録する。C350/C351等の既存schemaの件数や成功IDを省略・偽装しない。
+
+初回の `C350-VERIFICATION-BASELINE-1` は科学実験とは別の運用検証である。正式な状態は Operational state に置き、独立レビュー済みの専用launcherで実行する。歴史的7010テストは元のC350実行treeを隔離した環境で一度実行し、現在の検証基盤は現在のtreeで別に検証する。C350の科学的学習は再実行しない。
+
+運用検証のconsole textと小さいpublication metadataは `docs/verification-run-logs/c350-baseline/latest.log` と `latest.json` へ公開できる。checkpoint、dataset、raw output、ローカル証明ファイルは引き続きGit管理外。公開は資格認定ではなく、remote証拠を独立確認してから認定する。運用検証の失敗・中断は同じ試行を保存し、自動再実行しない。
 
 ### 0.3 Execution recovery mode の順序
 
@@ -51,6 +71,8 @@ INVALID時に新Cの設計・登録をしない。結果を見てthreshold / see
 
 ### 0.4 実行コマンドはlauncherを標準にする
 
+以下はACTIVEな科学実験の経路である。Operational transitionではauthoritative handoffが指定する独立レビュー済みの専用運用launcherを使う。C350-VERIFICATION-BASELINE-1は`tools/invoke_verification_baseline.ps1`で実行し、科学実験をACTIVEにして代用しない。旧dispatcherのsourceは変更しない。
+
 長いinline PowerShellを毎回貼らず、repo内の `tools/run_c###.ps1` と `tools/invoke_c###.ps1` に詳細を固定する。ユーザー向け標準は原則 **active experiment dispatcher** を使う。experiment番号付きlauncherをユーザーに直接選ばせない:
 
 ```powershell
@@ -61,7 +83,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "Repository synchronization failed"
 }
 
-$entry = (Resolve-Path -LiteralPath ".\\tools\\invoke_active.ps1").Path
+$entry = (Resolve-Path -LiteralPath ".\\tools\\invoke_active_v2.ps1").Path
 $tokens = $null
 $parseErrors = $null
 [System.Management.Automation.Language.Parser]::ParseFile(
@@ -74,11 +96,11 @@ if ($parseErrors.Count -gt 0) {
     throw "Active launcher syntax preflight failed"
 }
 
-.\\tools\\invoke_active.ps1 `
+.\\tools\\invoke_active_v2.ps1 `
     -ExpectedHead "<registered-head>"
 ```
 
-`invoke_active.ps1` は authoritative handoff の `## Formal state` セクションだけを切り出し、その中から唯一の `C### ACTIVE / ...` tokenを解決して、そのlauncherだけを呼ぶ。Markdown行全体やCRLFの行末には依存しない。古いC番号のコマンド取り違えを標準経路から除去する。
+`invoke_active_v2.ps1` は authoritative handoff の `## Formal state` セクションだけを切り出し、その中から唯一の `C### ACTIVE / ...` tokenを解決して、そのlauncherだけを呼ぶ。Markdown行全体やCRLFの行末には依存しない。古いC番号のコマンド取り違えを標準経路から除去する。
 
 expected regression count / branch / ExpectedHead /主要workloadは返答本文に出す。詳細hash/pathはrunner/preregistrationへ固定する。
 
@@ -193,11 +215,12 @@ preregistrationまたはauthoritative handoffには、少なくとも
 
 accepted result: `experiment-ledger-addendum-c{N}-c{N+1}.md` + authoritative handoff。
 INVALID: 同じCの execution-recovery addendumへ追記。
+Operational transition: 決定記録 + authoritative handoff + 元handoffのbyte-exact archive。保留理由、未実行確認、操作可能な次工程、資格未取得の後続実験を区別する。
 handoffは最新accepted evidence / active C / current recovery / claim boundary / next stopを中心にし、古い詳細はaddendumへ退避する。
 
 ## 1. 基本原則
 
-- 返答は「前実験の正式判定」から始める。`ACCEPTED PASS`、`ACCEPTED VALID NEGATIVE`、`INVALID EXECUTION / RETRY SAME C NUMBER`、`ACTIVE / NOT YET JUDGED` を曖昧にしない。
+- 結果判定の返答は「前実験の正式判定」から始める。運用移行では最新の受理済み判定と、保留・準備・運用検証の状態から始める。科学判定と運用状態を混同しない。
 - 数値結果と科学的解釈を分ける。PASSでも claim scope を明記し、測っていない一般化を主張しない。
 - 次実験は、前実験で残った **1つの主要制約または交絡因子** を外す形で説明する。原則として one scientific question per C number を維持する。
 - 「何を変えるか」と同じくらい「何を固定するか」を明示する。比較不能な複数変更を同じC番号へ混ぜない。
@@ -205,7 +228,7 @@ handoffは最新accepted evidence / active C / current recovery / claim boundary
 - 長い実験では progress output を事前に示す。ユーザーが実行中に停止・再開・異常判定できるよう seed / phase / case / remaining を出す。
 - 実行前後に protected artifact、tracked tree、prerequisite identity 等の guard / postcheck を置く。
 - 有効な negative result は失敗扱いで捨てず、正式な科学的結果として ledger に残す。
-- accepted resultでは **remote log取得 → 判定 → ledger/handoff更新 → 同じ返答内で次Cを設計・実装・preregister** の順序にする。INVALIDではsame-C recoveryだけを行う。
+- accepted resultでは **remote log取得 → 判定 → ledger/handoff更新 → 次の研究判断と具体的な準備** の順序にする。新Cを選んだ場合はone-question設計・実装・preregistrationを行う。INVALIDではsame-C recoveryだけを行う。
 - チャットが変わっても、この文書と `experiment-ledger-and-handoff.md` を読めば同じ応答形式を再開できる状態を保つ。
 
 ## 2. 標準返答フォーマット
@@ -331,7 +354,7 @@ Expected HEAD: <full or short SHA>
 
 ### H. 実行コマンド
 
-現在の標準は **`tools/invoke_active.ps1` を短く呼ぶ** こと。runner/launcherが未整備な古いCだけ、下記の長いinline blockをfallbackとして使う。
+現在の標準は **`tools/invoke_active_v2.ps1` を短く呼ぶ** こと。runner/launcherが未整備な古いCだけ、下記の長いinline blockをfallbackとして使う。
 
 標準構造:
 
@@ -427,13 +450,13 @@ OSC 52は標準経路ではない。
 
 ### K. 停止条件
 
-返答末尾で、その実験が終わるまで次へ進まないことを明記する。
+返答末尾で、現在実行可能な一工程と、結果確認または明示的な保留判断まで進めない工程を明記する。運用移行で未実行Cを保留する場合は0.2aを適用し、未実行の実験へ科学的判定を付けない。
 
 ```text
 C{N}の結果を判定するまではC{N+1}へ進まない。
 実行とlog pushが終わったらユーザーは「終わった」と送る。
 assistantはremoteのpublished logを取得し、formal status / scientific interpretation /
-ledger update / next experiment の順で続ける。
+ledger update / next research decision の順で続ける。
 ```
 
 ## 3. 結果ログを受け取ったときの標準返答
@@ -446,11 +469,11 @@ ledger update / next experiment の順で続ける。
 4. **Scientific interpretation** — 何が支持され、何が否定・未確定か。
 5. **Confound audit** — 異常なerror patternやfront-end/runtime confoundがないか確認。
 6. **Repository update** — ledger addendum と authoritative handoff を更新。
-7. **Next C design** — one scientific questionとして次実験を提示。
-8. **Execution block** — 上記標準フォーマットH〜Jを付ける。
-9. **Stop condition** — 次結果待ちで止める。
+7. **Next research decision** — 継続・系列終了・統合・運用整備を選び、その理由と具体的な準備を示す。
+8. **Execution block** — レビュー済みで実行可能な次工程がある場合に、標準フォーマットH〜Jを付ける。未資格の実験コマンドは出さない。
+9. **Stop condition** — 次に確認する証拠と、そこまで実行しない工程を明記する。
 
-有効なFAILでは、すぐにモデル容量・hidden width・学習時間を増やさない。まず表現、データsplit、collision、OOV、leakage、metric、runtime path等の交絡を切り分ける。
+有効なFAILでは、すぐにモデル容量・hidden width・学習時間を増やさない。追加介入を選ぶ場合は、表現、データsplit、collision、OOV、leakage、metric、runtime path等の交絡を検討する。原因を識別できない場合は未確定と記録し、優先度の低い系列を終了・保留する判断を妨げない。
 
 ## 4. Handoff更新ルール
 
