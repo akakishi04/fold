@@ -1,5 +1,18 @@
 # C350 validation resumption after test-oracle R1 attribution
 
+## Completed opportunity — 2026-12-09 Japan time
+
+This one resumption opportunity is complete and must not be repeated.
+Execution5ace50aa451bca94f37e4b6438285b66c8b591a6 produced publication
+7b0aaea30269e3e08f89b59adda948e5ab2944c6. Full7010tests/251modules,all10fits,
+saved reconstruction andseparatefreshverification completed;EOF run_execution_valid=true.
+C350 is ACCEPTED VALID NEGATIVE:candidate_gate=false/eligible3,non-regression114/120,
+strictinteriorgains/headroomsall0. See[acceptance](experiment-ledger-addendum-c350-c351.md)
+andcurrenthandoff. The originalfailedValidate remainslocalSKIPPED;the registration
+andREADY wording below is preserved as the historicalpre-commandcheckpoint.
+It grants no furtherC350invocation andis supersededbythiscompletedoutcome.
+
+
 Registered:2026-12-08 Japan time.
 Operational registration:C350-VALIDATION-RESUMPTION-1.
 Scientific revision:C350-R0. Test-oracle correction:C350-TEST-ORACLE-R1.
