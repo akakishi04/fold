@@ -16,9 +16,9 @@ There is no active scientific experiment. Do not run the previous C351 command o
 
 ## Operational state
 
-**C350-VERIFICATION-BASELINE-1 PREPARED / NOT YET QUALIFIED**
-post_authoring_review = PENDING
-reviewed_source_head = PENDING
+**C350-VERIFICATION-BASELINE-1 READY / NOT YET QUALIFIED**
+post_authoring_review = PASS
+reviewed_source_head = c8bb9cf7bd1edbe3c867c7f680cd8d675bffac90
 
 This is a one-time software/evidence qualification, separate from the C-series.
 No C350 training and no C351 diagnostic will be executed. A dedicated reviewed
@@ -26,19 +26,24 @@ launcher will run the historical 7010 tests in an isolated exact C350 source tre
 and current verification contracts in the current tree. Executed historical-source
 tests, original C350 evidence and current-tree tests have separate identities.
 
-The source and software pilot are implemented and have passed local author and
-independent source reviews. GitHub publication was blocked by automatic approval
-review pending explicit authorization for the completed payload. No execution
-command is authorized by this PREPARED state. Local evidence and the remaining
-publication/remote-review boundary are recorded in
-docs/verification-baseline-readiness.md. The final invocation HEAD is assigned
-only after independent remote-byte review.
+The approved source was published through the connected GitHub app and then
+retrieved in a fresh network clone. Independent post-authoring remote reviews
+passed at source `c8bb9cf7bd1edbe3c867c7f680cd8d675bffac90`, exact tree
+`7d2069eaa1e5907370dc78dfdc798e4cbfe78823`. The operational launcher is ready;
+native qualification has not been executed or accepted.
 
-Latest locally reviewed implementation: `9f4def84e88d154b1d41ae62dcc5000fe154e228`.
-The current verification plan contains 71 tests in four modules. Local evidence
-comprises 70 tests at the preceding source plus 27 changed-module tests after
-the final runtime-directory correction, each in normal and CP932 modes, and an
-independent focused probe. This is not a full 71-test native qualification.
+Full current-71 author contracts passed once on the published source, with all
+planned IDs starting and succeeding in order and zero failures/errors/skips.
+Historical 7010/251 was enumerated only. PowerShell syntax, fixed helpers,
+source/import coverage and publication semantics passed independent review.
+Earlier local 70-test and focused 27-test results remain separately attributed.
+Evidence, receipt hashes and local-to-published commit mapping are recorded in
+docs/verification-baseline-readiness.md.
+
+The final invocation HEAD is the published documentation-only READY descendant
+of the reviewed source. Its noncontrol blobs must remain identical. Invoke only
+the dedicated operational launcher with that final ExpectedHead. A reported
+operational PASS still requires independent certificate acceptance before reuse.
 
 ## Latest accepted evidence — C350
 
@@ -200,7 +205,7 @@ Branch: feat/sft-target-loss. Native qualification runtime: Windows,
 .venv-py31315/Python3.13.15, Torch2.10.0+cu130, NumPy2.3.5,
 CPU float64 / two threads; PowerShell Core >= 7.3.
 
-Planned route: tools/invoke_verification_baseline.ps1 ->
+Reviewed route: tools/invoke_verification_baseline.ps1 ->
 tools/verification_baseline.py -> separate module processes -> fresh verifier.
 Run folder: runs/verification-c350-baseline-<new32hex>/.
 Publication: docs/verification-run-logs/c350-baseline/latest.log and latest.json,
