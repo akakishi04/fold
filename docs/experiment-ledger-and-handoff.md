@@ -13,12 +13,13 @@ diagnostic evidence;C346/C344 remain ACCEPTED VALID NEGATIVE;C345 diagnostic.
 **C350 ACTIVE / NOT YET JUDGED.** Fixed query-swap auxiliary versus ordinary CE.
 C351 NOT REGISTERED. Do not rerun accepted C344..C349. No production adoption
 or broader gain.
-**C350 operational execution: HOLD — resumption registration awaiting committed review.**
-The missing assertion attribution is now resolved. One new full Validate
-opportunity is registered in docs/c350-validation-resumption-r1.md; its separate
-independent review/readiness checkpoint is still required before execution.
-No execution command is issued at this registration commit. Earlier commands,
-including85e89127c2d983a7422b6aef36173a8306fb929d,remain historical.
+**C350 operational execution: READY — one registered full Validate resumption.**
+The missing assertion attribution is resolved and the separate committed
+resumption review has passed. This documentation-only readiness checkpoint permits
+one fresh full Validate followed by Execute only on that same successful receipt.
+Use this feature readiness commit as the fixed ExpectedHead after final checks
+and main integration. Earlier commands,including85e89127c2d983a7422b6aef36173a8306fb929d,
+remain historical. Native validation and scientific outcome are still unestablished.
 
 ## Current C350 recovery and validation resumption
 
@@ -29,8 +30,16 @@ Reviewed correction:99c205b73a57527c90e33785790f7c907de685eb.
 Tree:73963e472d09c21cc7b74f1687dd45f82dfd5c7f.
 post_authoring_review = PASS
 post_authoring_review_target = 99c205b73a57527c90e33785790f7c907de685eb
-validation_resumption_post_authoring_review = AWAITING_COMMITTED_REVIEW
-The source PASS is not native Windows validation or resumption readiness.
+validation_resumption_post_authoring_review = PASS
+validation_resumption_post_authoring_review_target = 7d560565401efaf8bc4ab335ad91750a22719ab8
+Independent registration-review receipt:10585bytes/SHA256
+ da4c4e2869ed65a1caf97fcc5375d83559d2e31ff25a5f03faba86006cb654c7.
+All3remote registration docs51617bytes fetched toEOF and checked against APIblob,
+Git,payload andworktree;parent/tree/diff,attachment,OWN7 andcontractPASS.
+This readiness changes only2documents. Before command issuance,final11historical
+handoff consumers,actualC350guard/OWNidentity andactualPowerShellcommand parse
+mustpass onthecommittedreadiness. Bindresultsinmainintegrationrecord;preserve
+sixmain-onlyfilesandthe79929bytepreviousnote. Source/reviewPASSisnotnativevalidation.
 
 The complete supplied module-249.log is3664bytes/SHA256
 faff6b23aab3ec42e4546844fa7101d7b4dcabe36ddca562ee942959719121b7.
@@ -60,8 +69,8 @@ weights and completeAdamWstate at each4updates;structures/finite values mandator
 CE/non-FP64/counters/config stayexact. Production learning,gates,IDs/exclusion,
 manifest,replay and source/input/checkpoint SHA protections are unchanged.
 
-After the separate readiness checkpoint,permit one freshUUID invocation with one
-native objective preflight and one complete7010test/251module Validate. No old
+This reviewed readiness permits one freshUUID invocation with one native objective
+preflight and one complete7010test/251module Validate. No old
 prefix/module receipt reuse. Execute may start only with that complete receipt,
 reusing507validation files with0extra fullsuites/nativepreflights. Error,SKIPPED,
 interruption or uncertain completion stops;no automatic or unreviewed manual

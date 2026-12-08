@@ -9,9 +9,10 @@ VALID NEGATIVE/candidate_gate=false/eligible_seed_count=1;Gate F NOT PASSED.
 C351 is NOT REGISTERED. No accepted C344..C349 experiment is rerun.
 
 This is a same-C350 operational recovery, not a new scientific question or a
-scientific verdict. Registration alone is not execution readiness. The separate
-committed review and documentation-only readiness checkpoint below must complete
-before the new fixed ExpectedHead is issued.
+scientific verdict. The registration has passed independent committed review.
+This separate documentation-only readiness checkpoint records that PASS. Its
+feature commit is the new ExpectedHead after the final checks and main integration
+specified below; native validation and science have not yet been executed.
 
 ## New evidence resolves the missing assertion attribution
 
@@ -175,14 +176,31 @@ Its historical HOLD and all earlier execution commands are not current readiness
 The C272 permanent compatibility seal remains
 89fd059a478b2190ecd03f8277aae2bafc7fcb12517897f56b4bd6cc89258604.
 
-validation_resumption_post_authoring_review = AWAITING_COMMITTED_REVIEW
+validation_resumption_post_authoring_review = PASS
+validation_resumption_post_authoring_review_target = 7d560565401efaf8bc4ab335ad91750a22719ab8
 
-Before readiness, an independent non-author must retrieve every changed
-registration document from the committed remote ref through EOF, verify blobs/
-SHA256 and exact parent/tree/diff, check the attachment attribution and one-attempt
-contract, and prove all7OWN files remain identical to the reviewed repair.
-The subsequent documentation-only readiness commit records that PASS and its
-target. On final committed readiness, run the eleven historical handoff consumers,
-check the actual C350 guard/source identity and parse the exact user command with
-actual PowerShell. Integrate into existing main while preserving its main-only
-files and old integration note before issuing the new command.
+An independent non-author fetched all3committed registration documents through
+EOF from that fixed remote ref:51617bytes. API blobs, independently computed Git
+blobs/SHA256, publication payload, Git objects and worktree bytes match. The sole
+parent6eddfdd255e203e436fd1e93e0d98d5d5b622944,tree
+05cb4a7395ab87c8e75857a6db463ef199b9129d and exact three-path diff agree.
+The reviewer checked attachment attribution, evidence limits, one-opportunity
+contract and unchanged runtime/receipt ordering, with no blocking findings.
+
+All7OWN files remain exact reviewed99c205 bytes. The19928-byte archive is exact;
+eight retained handoff sections are unchanged, and historical original-readiness
+prose has only the recorded stale-HOLD reference correction. Formal scientific
+state and permanent C272 seal remain intact. No native validation or science was
+executed in this review. The preceding source/recovery review documents are intact.
+Independent registration-review receipt c350-resumption-r1-registration-review.json:
+10585bytes,SHA256da4c4e2869ed65a1caf97fcc5375d83559d2e31ff25a5f03faba86006cb654c7.
+
+This final readiness checkpoint changes only this document and the handoff to
+record review PASS and permit the one registered opportunity. Use its new feature
+commit as ExpectedHead, never the registration/review target or main merge.
+Before issuing that command, run the eleven historical handoff consumers, check
+the actual C350 guard and exact OWN7 identity on these committed readiness bytes,
+and parse the exact user command with actual PowerShell. Bind the resulting
+receipt in the main integration note. Integrate into existing main while retaining
+all six main-only files and the entire preceding79929-byte integration note as an
+exact suffix. These checks are author readiness checks, not native full validation.
