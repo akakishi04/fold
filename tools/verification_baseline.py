@@ -284,11 +284,10 @@ def flatten(suite):
 
 
 def assert_no_unqualified_imports(root):
+    root = Path(root).resolve()
     loaded = set()
     for module in tuple(sys.modules.values()):
-        name = getattr(module, "__file__", None)
-        if name:
-            path = Path(name).resolve()
+        for path in boundary.module_file_origins(module):
             if path.is_relative_to(root):
                 relative = path.relative_to(root).as_posix()
                 if relative in boundary.NON_BASELINE_CONSUMER_FILES:

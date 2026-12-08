@@ -1,10 +1,10 @@
 # C350 verification baseline readiness
 
-Status: READY / NOT YET QUALIFIED.
+Status: SOURCE FIX PREPARED / NOT YET QUALIFIED.
 Date: 2026-12-09 Japan time.
 
-post_authoring_review = PASS
-reviewed_source_head = c8bb9cf7bd1edbe3c867c7f680cd8d675bffac90
+post_authoring_review = PENDING
+reviewed_source_head = PENDING
 
 The user authorized the C350 strategy transition after confirming C351 was not
 executed. The implementation, scientific pilot design and local software checks
@@ -32,10 +32,10 @@ at `047d4f4` took 40.245 s normally and 39.928 s with CP932; both had zero failu
 errors or skips. These author times are not native qualification times or a
 measured acceleration of the old C350 workflow.
 
-The final source correction rejects selected runtime symlink/junction directories
+The earlier runtime-directory correction rejects selected runtime symlink/junction directories
 before directory traversal can silently omit their contents. Its focused author
 checks reran the changed boundary module only, with zero failures, errors or
-skips. The actual final loader inventory is **71 contracts**: 27 boundary + 22
+skips. That source's loader inventory was **71 contracts**: 27 boundary + 22
 execution + 17 publication + 5 transition. The ordered test-ID SHA256 is
 `13876e1c574aef0688cd6092980f9d7cbe82883df48f233d43b1941ad224ae56`.
 Before publication, the evidence was the full 70-test run at `047d4f4` plus the
@@ -86,7 +86,7 @@ local prepared counterparts. Main retains its seven pre-existing additional
 files. Earlier local-review target commits above remain local evidence identities
 and must not replace the published review target or the final invocation HEAD.
 
-## Independent post-authoring remote review
+## Initial independent post-authoring remote review
 
 Review target: `c8bb9cf7bd1edbe3c867c7f680cd8d675bffac90`.
 Tree: `7d2069eaa1e5907370dc78dfdc798e4cbfe78823`.
@@ -103,7 +103,7 @@ immutable published commit and compared byte-for-byte with the clone.
 | Operational launcher and publisher | PASS; actual PowerShell 7.5.4 AST parse returned zero errors; preflight, attempt retention, terminal declarations, encoding, destination and publication scope reviewed |
 | Prepared C352 software | PASS within prepared scope; own 30 software tests passed in 1.640 seconds, exact 975-entry scientific pin map checked, compilation and pyflakes passed; native activation remains pending |
 
-Current ordered-ID SHA256:
+Initial published-source ordered-ID SHA256:
 `13876e1c574aef0688cd6092980f9d7cbe82883df48f233d43b1941ad224ae56`.
 
 | Remote-review receipt | SHA256 |
@@ -124,11 +124,56 @@ qualification or automatic permission to activate it.
 
 No native Windows qualification, retained-parent replay, C350 cohort training,
 C351 diagnostic or C352 native experiment was performed by these reviews.
-The independent reviews found no blocker to releasing the operational launcher.
+Those reviews found no blocker to releasing the initial operational launcher.
+The subsequent preflight report below exposed missing integration coverage.
+
+## Operational preflight recovery R1
+
+The user invoked the initial READY head
+`da5eced5c77cff8ca24c056fe85e7577157de189` from `M:\asobiba\fold`.
+Preflight stopped in `verification_boundary.source_snapshot` with
+`loaded repository module outside tracked source protection: M:\asobiba\fold\_ops.py`.
+The launcher reported `QUALIFICATION_PREFLIGHT_FAILED`,
+`qualification_executed = False`, and
+`qualification_log_publish_attempted = False`.
+
+This is an operational preflight failure, before `claim_attempt`, not a scientific
+invalid result or an executed qualification. The reserve call did not create an
+attempt marker, qualification folder or formal log. No cleanup or historical
+science rerun is needed. The accepted C350 evidence and Q1's unqualified state
+are preserved.
+
+The defect was independently reproduced with Linux Torch 2.10.0+cpu. Torch's
+virtual `torch.ops` and `torch.classes` namespaces inherit display labels
+`_ops.py` and `_classes.py` from their classes; neither has its own file origin.
+The old module audit queried inherited/dynamic attributes and resolved those
+labels against the working directory, inventing repository-local source paths.
+The actual `torch._ops` and `torch._classes` implementation files remain covered
+by the runtime inventory.
+
+The correction shares explicit module file-origin extraction between the source
+snapshot and the unqualified-consumer import audit. It checks the module's own
+metadata and each file-located import specification without invoking dynamic
+module attributes. Both locations remain checked when they disagree. Actual
+relative, ignored, missing and untracked repository origins remain subject to
+the source boundary; no Torch-name or filename exception was added.
+
+Earlier fixture tests snapshotted temporary roots while retaining the working
+directory of the real repository, and the independent root snapshot ran before
+Torch was imported. The new regression coverage imports actual Torch and makes
+the fixture repository the working directory before snapshotting it. Companion
+tests cover real ignored imports, spec-only and conflicting origins, dynamic
+namespace labels, unqualified C352 imports, and reserve failure before claim.
+
+The corrected source requires a new independent published-byte review. This
+intermediate source commit is not an invocation head. The reviewed source and
+author verification evidence will be recorded in the subsequent READY controls.
 
 ## Authorized next operation and stop boundary
 
-The operation is **C350-VERIFICATION-BASELINE-1 READY / NOT YET QUALIFIED**.
+The operation is currently **SOURCE FIX PREPARED / NOT YET QUALIFIED**.
+Do not invoke this intermediate source commit. After independent review passes,
+the control-only descendant will restore the exact READY operational token.
 The final invocation HEAD is the published documentation-only descendant that
 contains this READY state. It must preserve every noncontrol blob from the
 reviewed source; the launcher checks that bridge before creating an attempt.
@@ -139,7 +184,7 @@ Use the dedicated `tools/invoke_verification_baseline.ps1` entrypoint on
 The invocation block parses the launcher before running it. The operation
 executes the historical 7010/251 software inventory once in the isolated C350
 tree, verifies 518 direct inputs and the current runtime, and separately executes
-the current 71 contracts. C350 scientific training is not repeated.
+the current contracts derived from their actual loaders. C350 scientific training is not repeated.
 
 Preflight checks the registered Windows Python3.13.15 / Torch2.10.0+cu130 /
 NumPy2.3.5 runtime, PowerShell Core >=7.3, exact HEAD/branch/clean tracked tree,
