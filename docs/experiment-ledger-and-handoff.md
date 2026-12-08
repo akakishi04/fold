@@ -1,18 +1,44 @@
 # FOLD experiment ledger and handoff
 
-Updated:2026-12-09 Japan time.
-Conversation protocol:docs/experiment-conversation-handoff-protocol.md,Current response format v2.
+Updated: 2026-12-09 Japan time.
+Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
+Current mode: Operational transition. The user confirmed C351 has not been run and authorized the strategy change.
 
 ## Formal state
 
-Gate A/B PASSED;Gate C/D PASSED in measured scope;Gate E PASSED;Gate F NOT PASSED.
-**C350 ACCEPTED VALID NEGATIVE.** Execution valid;candidate_gate=false/eligible3.
-C349 remains ACCEPTED PASS (DIAGNOSTIC INTEGRITY ONLY);C348 remains ACCEPTED VALID
-NEGATIVE/candidate_gate=false/eligible1. C347/C345diagnostic acceptance and
-C346/C344valid negatives remain fixed. No production adoption or broader gain.
-**C351 ACTIVE / NOT YET JUDGED.** Saved-only query-swap localization.
-C351 post-authoring review is PASS; native validation and diagnosis remain pending.
-Do not rerun accepted C344..C350. C350-VALIDATION-RESUMPTION-1 is complete andconsumed.
+Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; Gate F NOT PASSED.
+**C350 ACCEPTED VALID NEGATIVE.** Execution valid; candidate gate false; eligible seeds 3/5.
+C349 remains ACCEPTED PASS (DIAGNOSTIC INTEGRITY ONLY); C348 remains ACCEPTED VALID NEGATIVE.
+C347/C345 diagnostic acceptances and C346/C344 valid negatives remain fixed.
+**C351 DEFERRED UNEXECUTED / NOT JUDGED.** No scientific result or invalid attempt is implied by deferral.
+**C352 PREPARED / NOT ACTIVE.** Frozen text-to-memory connection pilot; no qualified native execution yet.
+There is no active scientific experiment. Do not run the previous C351 command or rerun accepted C344..C350.
+
+## Operational state
+
+**C350-VERIFICATION-BASELINE-1 PREPARED / NOT YET QUALIFIED**
+post_authoring_review = PENDING
+reviewed_source_head = PENDING
+
+This is a one-time software/evidence qualification, separate from the C-series.
+No C350 training and no C351 diagnostic will be executed. A dedicated reviewed
+launcher will run the historical 7010 tests in an isolated exact C350 source tree
+and current verification contracts in the current tree. Executed historical-source
+tests, original C350 evidence and current-tree tests have separate identities.
+
+The source and software pilot are implemented and have passed local author and
+independent source reviews. GitHub publication was blocked by automatic approval
+review pending explicit authorization for the completed payload. No execution
+command is authorized by this PREPARED state. Local evidence and the remaining
+publication/remote-review boundary are recorded in
+docs/verification-baseline-readiness.md. The final invocation HEAD is assigned
+only after independent remote-byte review.
+
+Latest locally reviewed implementation: `9f4def84e88d154b1d41ae62dcc5000fe154e228`.
+The current verification plan contains 71 tests in four modules. Local evidence
+comprises 70 tests at the preceding source plus 27 changed-module tests after
+the final runtime-directory correction, each in normal and CP932 modes, and an
+independent focused probe. This is not a full 71-test native qualification.
 
 ## Latest accepted evidence — C350
 
@@ -118,107 +144,82 @@ Preacceptancehandoffarchivedexactlyatdocs/handoff-history/c350-pre-acceptance.md
 20927bytes/SHA04c765aa73b68b24eda466fa0c237f753bcf082154fc991882bc8097251afc4c.
 OlderC350pre-resumption/pre-oracle/pre-activationarchivesremainunchanged.
 
-## Active experiment — C351
+## Research decision after C350
 
-Experiment: C351-v5b-saved-query-swap-localization.
-Stage: V5-B-SAVED-QUERY-SWAP-LOCALIZATION; execution revision C351-R0.
-Question: which unchanged local/both-order gate coordinates explain C350's
-remaining original6 failures, and which matched normal answers/pairs are rescued
-or regressed by query_swap versus ordinary meanCE?
+Adopted decision: docs/research-direction-after-c350.md.
+Verification contract: docs/verification-boundary-v1.md.
+C352 prepared scientific design: docs/c352-text-memory-connection-design.md.
 
-Preregistration: docs/experiment-ledger-addendum-c351-preregistration.md.
-Independent review: docs/c351-post-authoring-review.md.
-C350 acceptance commit: 8367f1da57962fa61a64d05ec6cfcf1f68669e93.
-Reviewed C351 source commit: de988c6f1025c0180cedfa522820a5b1d3aec6ac.
-post_authoring_review = PASS
-post_authoring_review_target = de988c6f1025c0180cedfa522820a5b1d3aec6ac
-Independent remote review receipt SHA256:
-5ff68da647ab44abc0e64df22bc34e720b234fe8c075655ea38c4a17ade3364e.
-Manifest: 2156c4393ac49a85d764f3681c6d4d8d5d6d0ea45de7820186b82c587868eb1a.
+The next priority is qualification of a reusable verification baseline, followed
+by a bounded connection of the frozen C350 text reader to the existing corrected
+memory stack. Another paired-loss intervention is not automatically registered.
+Future work must state the decision it can change, available evaluation headroom,
+and cost. The accepted C350 gate and verdict are not relaxed. Original6 remains
+an unresolved generalization stress condition, not a prerequisite added to Gate F.
 
-This readiness changes documentation only; all7 reviewed OWN files remain exact,
-204392 bytes. The final documentation-only readiness commit is the execution
-ExpectedHead supplied in the reviewed user command. Source commit and main merge
-are different roles and must not replace that execution identity.
+## Deferred C351
 
-## C351 scope, workload and fixed diagnostic gate
+C351-v5b-saved-query-swap-localization remains a saved-only diagnostic design.
+Its original source/preregistration commit is de988c6f1025c0180cedfa522820a5b1d3aec6ac;
+reviewed readiness HEAD was 44dc0bee1f55cdb6ff83d76290649d6eba6665cf.
+Original registration: docs/experiment-ledger-addendum-c351-preregistration.md.
+Original independent review: docs/c351-post-authoring-review.md.
+The user confirmed it has not been executed. It is deferred for research priority,
+not labeled PASS, FAIL or INVALID. Its number is reserved and will not be reused.
 
-Retain all10 saved states /5 seeds /2 arms /6 domains /2 splits /3 profiles /
-both languages, including all successes and failures. Original6 is a reporting
-focus and has zero training exposure even for its TRAIN-labeled value partition.
-Canonical data, prompts, full256 argmax, pair metadata, all thresholds and all
-accepted parent summary/subgate fields remain fixed.
+All original seven source/launcher/preregistration files remain unchanged.
+The original complete handoff is preserved byte-for-byte at
+`docs/handoff-history/c351-pre-strategy-transition.md`: 13634 bytes,
+SHA256 `93ace6146599ee670dc3df5496fb8732851add5140012a5d077691d0669a78ab`.
+The older pre-activation archive remains unchanged. To resume C351, explicitly
+reactivate its unchanged scientific conditions and review a new invocation HEAD.
 
-Saved work:4320 local/2160 both-order cells;2160/1080 matched gate transitions;
-51840 normal answers/25920 pairs;25920/12960 matched answer/pair transitions;
-120 support summaries,60 comparisons,120 terminal records with all4 objectives,
-60 terminal contrasts. Complete support4x4 and collapse2x2 margins include zero
-cells; per-pair records retain joint context. No new joint loss matrix.
+Both existing active dispatchers reject the no-ACTIVE state before logging.
+The direct C351 launcher also rejects deferral; an old ExpectedHead is stale.
+Do not edit historical dispatcher/test/source hashes to force an old command.
 
-Own training/forward/backward/optimizer/state-install/checkpoint/network counts
-are all0. Parent saved checkpoint reading and historical software fixtures have
-separate accounting. PASS requires complete deterministic reconstruction and
-protected evidence; it cannot promote C350, relax a gate or establish a unique
-training/optimizer/capacity cause. Gate F remains NOT PASSED.
+## Prepared C352 connection pilot
 
-Native full regression:7082 tests/253 modules exactly once in Validate.
-OWN72=40 science+32 execution; exact C3507010/251 prefix; sole C204 exclusion.
-Full ordered-ID SHA256:
-fce85c49d29476f4ba1f348795f2ad77ed43d30750dde7dbdf766c98205b4c3c.
-Parent ID:c3610cee07be9d4a7d654b29a0b5e5cef6e812f547f37d203ad3e0046eebc6b6.
-OWN ID:649bfac31380e3208b51185170d00cc6f37d7bb6811933cde943888fee5bc803.
+Stage: V5-F, text-derived semantic value to corrected memory. The code and design
+are prepared; execution is NOT ACTIVE and there is no native capability result.
+Use all five C350 ordinary-CE checkpoints without selecting successful seeds.
+Compare oracle descriptors with descriptors derived from full256-byte argmax;
+keep the same frozen memory Writer/Reader/Selector/Coverage stack and backend.
+Trusted namespace, operation, scope and revision metadata remain explicit.
 
-Sources979=972+7;inputs11741=11219+515+7;proofs509;validation closure511;
-retained outputs517=4 science+primary+envelope+511. The actual parent validation
-checker binds all507 parent proof/validation files and native-preflight receipt;
-C351 executes no new neural preflight. Full regression is reused in Execute with
-zero additional suites. Both science and fresh verifier finish all11741/511
-uncached final rereads. Preserve all515 C350,509 C349,507 C348 and ancestor files.
+Write-time extraction must be independent of the future question. Unsupported
+predictions are rejected and counted; gold values do not repair candidate values.
+Later queries use the actual memory state. No new training, changed scientific
+C350 gate, arbitrary-ID discovery, general language claim or Gate F promotion.
+Exact prepared fixture/workload, direct input identities and boundaries are in
+the C352 design; they require a separately reviewed activation after qualification.
 
-Four science outputs: diagnostic-plan.json, gate-localization.json,
-normal-transitions.json, validation-summary.json. Primary/envelope schemas:
-fold-c351-diagnostic-v1 /fold-c351-execution-envelope-v1.
-diagnostic_execution_valid=true,capability_gate_applicable=false,
-gate_f_candidate=false,production_adoption=false are required for valid PASS.
+## Operational execution and publication boundary
 
-## C351 reviewed execution path and stop
+Branch: feat/sft-target-loss. Native qualification runtime: Windows,
+.venv-py31315/Python3.13.15, Torch2.10.0+cu130, NumPy2.3.5,
+CPU float64 / two threads; PowerShell Core >= 7.3.
 
-Branch:feat/sft-target-loss. Runtime:Windows .venv-py31315/Python3.13.15,
-Torch2.10.0+cu130/NumPy2.3.5,CPUfloat64/2threads,PowerShellCore>=7.3.
-Route:tools/invoke_active_v2.ps1 -> tools/invoke_c351.ps1 -> tools/run_c351.ps1
--> tools/c351_execution.py. New run folder:
-runs/c351-saved-query-swap-localization-<new32hex>/.
+Planned route: tools/invoke_verification_baseline.ps1 ->
+tools/verification_baseline.py -> separate module processes -> fresh verifier.
+Run folder: runs/verification-c350-baseline-<new32hex>/.
+Publication: docs/verification-run-logs/c350-baseline/latest.log and latest.json,
+using tools/publish_verification_log.ps1. Preserve execution HEAD separately from
+the publication commit; publication alone does not mean qualification acceptance.
 
-The command parses the dispatcher before invocation; the dispatcher parses the
-selected launcher; the launcher parses itself/runner and checks branch, clean
-tracked tree, ExpectedHead and unique ACTIVE before formal logging/publication.
-Validate runs cleanup/lock/runtime/parent checks and the complete regression,
-closes validation.log, then exclusively creates validation-receipt.json.
-Validate failure stays local SKIPPED, with no formal run or publisher invocation.
+Preflight checks the exact reviewed source, final ExpectedHead, clean tracked tree,
+operational READY/review status, no active C, runtime and required parent evidence.
+Preflight SKIPPED is not a qualification run and publishes no formal log. Once a
+qualification attempt starts, retain and publish its text log on success/failure;
+a crash or power interruption must be inspected before any recovery. Do not retry
+automatically. Publication failure is recovered from existing log/commit, not by
+repeating tests. Do not change the execution branch during native qualification.
 
-Progress includes regression_module_begin/regression_progress out of7082,
-validated_regression_reused, saved_query_swap_gate_support_localization,
-saved_diagnostic_reconstruction, final_uncached_input_recheck,
-execution_envelope_verified, run_execution_valid=true and execution_log_publish.
-Saved-only diagnosis still follows a substantial full historical regression.
-
-The published evidence is docs/experiment-run-logs/c351/latest.log/latest.json.
-Raw data, tensors, checkpoints and proof files stay local/ignored. Distinguish
-execution HEAD from the later publication commit. Freeze feature during the
-user's run and publication. Error/SKIPPED/interruption/uncertain completion means
-stop and inspect existing evidence; no automatic or unreviewed manual retry.
-Publication-only failure means recover the existing log, not repeat science.
-No C352 registration until C351 formal judgment. Never rerun accepted C350.
-
-Final72 normal and72 CP932 author checks passed on exact reviewed OWN bytes;
-static/import/free globals, actual7082-ID inventory and actual PowerShell source
-parse passed. These are author checks, not completed native validation. The
-final committed readiness must pass11 historical handoff consumers and actual
-C351 guard/source checks, then the exact command must parse before handoff.
-
-The acceptance handoff is preserved byte-for-byte in
-docs/handoff-history/c351-pre-activation.md:8145 bytes,
-SHA256 a8c6c88fc6c1d36c00fa7551f4ad06b85696987b21bb9eb60d089684b04d9eee.
+A successful future certificate is a candidate until remote review accepts it.
+It binds the runtime, historical snapshot, current implementation closure and exact
+test IDs; it never serializes old PASS results as current executions. Its routine
+reuse checks direct deciding inputs and invalidation triggers. New core/runtime
+changes or unknown dependency impact require explicit requalification.
 
 ## Inherited regression compatibility seals
 

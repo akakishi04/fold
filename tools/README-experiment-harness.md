@@ -1,3 +1,23 @@
+# Prospective verification boundary after C350 (2026-12-09)
+
+The current transition is specified by
+[`docs/verification-boundary-v1.md`](../docs/verification-boundary-v1.md), with
+readiness and the exact operation in the
+[`authoritative handoff`](../docs/experiment-ledger-and-handoff.md).
+C351 is deferred unexecuted. Neither historical dispatcher nor historical
+experiment publisher is edited. The dedicated operational entry is
+`invoke_verification_baseline.ps1`; it is usable only after independent review.
+
+Initial qualification executes the historical C350 7010-test inventory once in
+an isolated exact historical source tree and executes the new verification
+contracts separately. No C350 scientific training is rerun. Subsequent reuse
+must distinguish historical evidence from current executed checks and verify the
+runtime/source boundary and all direct deciding inputs. The first qualification
+still includes the full historical suite; no native speedup has been measured.
+
+The C215/C216 maintenance record below is preserved as history. It describes
+source/dependency maintenance, not a previously qualified cross-run test cache.
+
 # Experiment harness maintenance
 
 Checkpoint: accepted C215 / 2026-09-22.
