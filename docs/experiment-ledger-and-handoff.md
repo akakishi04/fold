@@ -16,9 +16,9 @@ There is no active scientific experiment. Do not run the previous C351 command o
 
 ## Operational state
 
-**C350-VERIFICATION-BASELINE-1 READY / NOT YET QUALIFIED**
-post_authoring_review = PASS
-reviewed_source_head = c8bb9cf7bd1edbe3c867c7f680cd8d675bffac90
+**C350-VERIFICATION-BASELINE-1 SOURCE FIX PREPARED / NOT YET QUALIFIED**
+post_authoring_review = PENDING
+reviewed_source_head = PENDING
 
 This is a one-time software/evidence qualification, separate from the C-series.
 No C350 training and no C351 diagnostic will be executed. A dedicated reviewed
@@ -26,18 +26,19 @@ launcher will run the historical 7010 tests in an isolated exact C350 source tre
 and current verification contracts in the current tree. Executed historical-source
 tests, original C350 evidence and current-tree tests have separate identities.
 
-The approved source was published through the connected GitHub app and then
-retrieved in a fresh network clone. Independent post-authoring remote reviews
-passed at source `c8bb9cf7bd1edbe3c867c7f680cd8d675bffac90`, exact tree
-`7d2069eaa1e5907370dc78dfdc798e4cbfe78823`. The operational launcher is ready;
-native qualification has not been executed or accepted.
+The initial source review passed at
+`c8bb9cf7bd1edbe3c867c7f680cd8d675bffac90`; its final READY invocation head was
+`da5eced5c77cff8ca24c056fe85e7577157de189`. The user's invocation stopped at
+source preflight: a virtual Torch namespace's inherited `_ops.py` display label
+was mistaken for a repository file. Qualification and log publication did not
+start, and no attempt marker or qualification folder was claimed.
 
-Full current-71 author contracts passed once on the published source, with all
-planned IDs starting and succeeding in order and zero failures/errors/skips.
-Historical 7010/251 was enumerated only. PowerShell syntax, fixed helpers,
-source/import coverage and publication semantics passed independent review.
-Earlier local 70-test and focused 27-test results remain separately attributed.
-Evidence, receipt hashes and local-to-published commit mapping are recorded in
+Operational recovery R1 corrects both module-origin audits and adds actual
+Torch/cwd integration coverage while preserving real untracked-import rejection.
+The previous 71-test source review did not cover that import/cwd combination;
+its evidence remains attributed to the original source. This corrected source
+is awaiting independent review of the newly published bytes. Do not invoke it
+until the subsequent READY control commit. Evidence and recovery details are in
 docs/verification-baseline-readiness.md.
 
 The final invocation HEAD is the published documentation-only READY descendant

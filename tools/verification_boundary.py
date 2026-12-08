@@ -7,6 +7,7 @@ independently reviewed, explicit SHA256 supplied by its consumer.
 from __future__ import annotations
 
 import hashlib
+from importlib.machinery import ModuleSpec
 import importlib.util
 import json
 import locale
@@ -193,15 +194,37 @@ def reject_untracked_code(root, tracked):
             require(name in tracked, "untracked executable import/launcher source: " + name)
 
 
+def module_file_origins(module):
+    """Return explicit file locations without querying dynamic module attributes.
+
+    Virtual namespaces can inherit display labels such as ``_ops.py`` from
+    their class.  Those labels are not imported files.  Real module metadata
+    lives in the instance namespace or a file-located import specification.
+    Check both locations when present; one must not conceal the other.
+    """
+    if module is None:
+        return ()
+    namespace = vars(module)
+    origins = [namespace.get("__file__")]
+    spec = namespace.get("__spec__")
+    if isinstance(spec, ModuleSpec) and spec.has_location:
+        origins.append(spec.origin)
+    paths = []
+    for origin in origins:
+        if origin:
+            path = Path(origin).resolve()
+            if path not in paths:
+                paths.append(path)
+    return tuple(paths)
+
+
 def source_snapshot(root, head, hash_file=sha256_file, *, separate_controls=True):
     root = Path(root).resolve()
     tree = tree_blobs(root, head)
     reject_untracked_code(root, tree)
     runtime_prefix = Path(sys.prefix).resolve()
     for module in tuple(sys.modules.values()):
-        origin = getattr(module, "__file__", None)
-        if origin:
-            path = Path(origin).resolve()
+        for path in module_file_origins(module):
             if path.is_relative_to(root) and not path.is_relative_to(runtime_prefix):
                 require(path.relative_to(root).as_posix() in tree,
                         "loaded repository module outside tracked source protection: " + str(path))

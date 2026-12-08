@@ -1,11 +1,15 @@
 """Software contracts for evidence reuse; these fixtures are not native receipts."""
 from __future__ import annotations
 
+import contextlib
 import copy
 from functools import lru_cache
+import importlib.machinery
 import os
 from pathlib import Path
+import sys
 import tempfile
+import types
 import unittest
 from unittest.mock import patch
 
@@ -160,6 +164,90 @@ class BoundaryTests(RepositoryFixture):
         b.guard_tree(self.root, self.head)
         with self.assertRaisesRegex(ValueError, "untracked executable"):
             b.source_snapshot(self.root, self.head)
+
+    def test_source_snapshot_after_real_torch_import_uses_file_backed_origins(self):
+        # The native preflight imports Torch before taking its source snapshot,
+        # with cwd equal to the repository root. Its synthetic namespaces must
+        # not turn inherited display labels into local source paths.
+        import torch
+        with contextlib.chdir(self.root):
+            self.assertEqual(b.module_file_origins(torch.ops), ())
+            self.assertEqual(b.module_file_origins(torch.classes), ())
+            value = b.source_snapshot(self.root, self.head)
+        self.assertIn("core.py", value["frozen"])
+
+    def test_synthetic_module_metadata_never_invokes_dynamic_attributes(self):
+        queried = []
+
+        class DynamicNamespace(types.ModuleType):
+            def __getattr__(self, name):
+                queried.append(name)
+                return "fabricated_namespace.py"
+
+        class InheritedNamespace(DynamicNamespace):
+            __file__ = "inherited_namespace.py"
+
+        for namespace_type in (DynamicNamespace, InheritedNamespace):
+            name = "_fold_synthetic_origin_" + namespace_type.__name__
+            module = namespace_type(name)
+            with self.subTest(kind=namespace_type.__name__), contextlib.chdir(self.root), \
+                 patch.dict(sys.modules, {name: module}):
+                self.assertEqual(b.module_file_origins(module), ())
+                self.assertIn("core.py", b.source_snapshot(self.root, self.head)["frozen"])
+        self.assertEqual(queried, [])
+
+    def test_loaded_ignored_module_file_is_rejected_even_if_relative_or_missing(self):
+        (self.root / "runs").mkdir()
+        for exists in (False, True):
+            for relative in (False, True):
+                name = "_fold_ignored_origin_" + str(exists) + "_" + str(relative)
+                path = self.root / "runs" / (name + ".py")
+                if exists:
+                    path.write_text("VALUE = 7\n", encoding="utf-8")
+                module = types.ModuleType(name)
+                module.__file__ = str(path.relative_to(self.root) if relative else path)
+                b.guard_tree(self.root, self.head)
+                with self.subTest(exists=exists, relative=relative), contextlib.chdir(self.root), \
+                     patch.dict(sys.modules, {name: module}), \
+                     self.assertRaisesRegex(ValueError, "loaded repository module outside tracked source protection"):
+                    b.source_snapshot(self.root, self.head)
+
+    def test_loaded_module_spec_cannot_hide_untracked_or_conflicting_origins(self):
+        tracked = self.root / "core.py"
+        untracked = self.root / "runs/spec_source.py"
+        cases = (
+            ("spec_only", None, "runs/spec_source.py"),
+            ("file_tracked_spec_untracked", str(tracked), str(untracked)),
+            ("file_untracked_spec_tracked", "runs/spec_source.py", str(tracked)),
+        )
+        for label, own_file, spec_origin in cases:
+            name = "_fold_conflicting_origin_" + label
+            module = types.ModuleType(name)
+            if own_file is not None:
+                module.__file__ = own_file
+            spec = importlib.machinery.ModuleSpec(name, loader=None, origin=spec_origin)
+            spec.has_location = True
+            module.__spec__ = spec
+            with self.subTest(case=label), contextlib.chdir(self.root), \
+                 patch.dict(sys.modules, {name: module}), \
+                 self.assertRaisesRegex(ValueError, "loaded repository module outside tracked source protection"):
+                b.source_snapshot(self.root, self.head)
+
+    def test_loaded_tracked_module_file_and_spec_origins_are_accepted(self):
+        tracked = self.root / "core.py"
+        for kind in ("file", "spec", "both"):
+            name = "_fold_tracked_origin_" + kind
+            module = types.ModuleType(name)
+            if kind in ("file", "both"):
+                module.__file__ = str(tracked)
+            if kind in ("spec", "both"):
+                spec = importlib.machinery.ModuleSpec(name, loader=None, origin="core.py")
+                spec.has_location = True
+                module.__spec__ = spec
+            with self.subTest(kind=kind), contextlib.chdir(self.root), \
+                 patch.dict(sys.modules, {name: module}):
+                self.assertEqual(b.module_file_origins(module), (tracked,))
+                self.assertIn("core.py", b.source_snapshot(self.root, self.head)["frozen"])
 
     def test_ignored_old_bytecode_does_not_enter_source_inventory(self):
         cache = self.root / "__pycache__"

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import contextlib
 import copy
+import importlib.machinery
 import io
 import json
 from pathlib import Path
@@ -172,12 +173,75 @@ class BaselineTests(RepositoryFixture):
         with patch.dict(sys.modules, {name: fake}), self.assertRaisesRegex(ValueError, "unqualified consumer"):
             runner.assert_no_unqualified_imports(self.root)
 
+    def test_unqualified_science_spec_origin_is_rejected_without_own_file(self):
+        name = "fold_lm.v05_benchmarks.model_c352_text_memory_connection"
+        fake = types.ModuleType(name)
+        fake.__spec__ = importlib.machinery.ModuleSpec(name, loader=None,
+            origin=str(self.root / "fold_lm/v05_benchmarks/model_c352_text_memory_connection.py"))
+        fake.__spec__.has_location = True
+        self.assertNotIn("__file__", vars(fake))
+        with patch.dict(sys.modules, {name: fake}), self.assertRaisesRegex(ValueError, "unqualified consumer"):
+            runner.assert_no_unqualified_imports(self.root)
+
+    def test_inconsistent_file_and_spec_cannot_conceal_unqualified_import(self):
+        name = "fold_lm.v05_benchmarks.model_c352_text_memory_connection"
+        unqualified = str(self.root / "fold_lm/v05_benchmarks/model_c352_text_memory_connection.py")
+        ordinary = str(self.root / "core.py")
+        for own_file, origin in ((ordinary, unqualified), (unqualified, ordinary)):
+            with self.subTest(own_file=own_file, origin=origin):
+                fake = types.ModuleType(name)
+                fake.__file__ = own_file
+                fake.__spec__ = importlib.machinery.ModuleSpec(name, loader=None, origin=origin)
+                fake.__spec__.has_location = True
+                with patch.dict(sys.modules, {name: fake}), self.assertRaisesRegex(ValueError, "unqualified consumer"):
+                    runner.assert_no_unqualified_imports(self.root)
+
+    def test_synthetic_inherited_origin_is_not_resolved_against_current_directory(self):
+        lookups = []
+
+        class SyntheticModule(types.ModuleType):
+            __file__ = "fold_lm/v05_benchmarks/model_c352_text_memory_connection.py"
+
+            def __getattr__(self, name):
+                lookups.append(name)
+                raise AssertionError("dynamic module metadata lookup: " + name)
+
+        name = "fold_verification_synthetic_namespace"
+        fake = SyntheticModule(name)
+        self.assertNotIn("__file__", vars(fake))
+        with contextlib.chdir(self.root), patch.dict(sys.modules, {name: fake}):
+            runner.assert_no_unqualified_imports(self.root)
+        self.assertEqual(lookups, [])
+
     def test_preflight_failure_cannot_claim_attempt_or_enter_qualification(self):
         folder = self.root / "runs" / ("verification-c350-baseline-" + "f" * 32)
         with patch.object(b, "operational_guard", side_effect=ValueError("review pending")), \
              patch.object(runner, "claim_attempt") as claim, self.assertRaisesRegex(ValueError, "review pending"):
             runner.preflight(self.root, self.head, folder)
         claim.assert_not_called()
+        self.assertFalse(folder.exists())
+        self.assertFalse(runner.attempt_path(self.root, self.head).exists())
+
+    def test_reserve_main_source_snapshot_failure_creates_no_attempt(self):
+        folder = self.root / "runs" / ("verification-c350-baseline-" + "e" * 32)
+        arguments = ["verification_baseline.py", "--root", str(self.root), "--folder", str(folder),
+                     "--expected-head", self.head, "--mode", "reserve"]
+        historical_tree = self.git("rev-parse", "HEAD^{tree}")
+        failure = "loaded repository module outside tracked source protection: injected fixture"
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()), \
+             patch.object(sys, "argv", arguments), \
+             patch.object(sys, "executable", str(self.root / ".venv-py31315/Scripts/python.exe")), \
+             patch.object(b, "operational_guard", return_value=self.head), \
+             patch.object(b, "native_runtime_identity", return_value={}) as native, \
+             patch.object(b, "HISTORICAL_HEAD", self.head), patch.object(b, "HISTORICAL_TREE", historical_tree), \
+             patch.object(b, "source_snapshot", side_effect=ValueError(failure)) as snapshot, \
+             patch.object(runner, "claim_attempt") as claim, patch.object(runner, "qualify") as qualify, \
+             self.assertRaisesRegex(ValueError, "loaded repository module outside tracked source protection"):
+            runner.main()
+        native.assert_called_once_with()
+        snapshot.assert_called_once_with(self.root.resolve(), self.head)
+        claim.assert_not_called()
+        qualify.assert_not_called()
         self.assertFalse(folder.exists())
         self.assertFalse(runner.attempt_path(self.root, self.head).exists())
 
