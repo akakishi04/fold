@@ -1,3 +1,96 @@
+# 2026-12-08 C350検証再開登録・readiness・main統合
+
+## 現在の結論
+
+添付module-249.logで、Windowsの失敗箇所が修正済みの
+test_11_query_swap_updates_match_independent_reference内のmodel-state SHA完全一致
+assertionであることを確認しました。独立した証拠照合と、commit済みremote文書の
+再開登録レビューを通過し、同じC350の新しい完全Validateを1回登録しました。
+以下に保持する旧HOLD記録は過去の状態です。現在はレビュー済みreadinessです。
+
+C350 ACTIVE / NOT YET JUDGED、C349 ACCEPTED PASS (DIAGNOSTIC INTEGRITY ONLY)、
+C348 ACCEPTED VALID NEGATIVE、Gate F NOT PASSED、C351 NOT REGISTEREDを維持します。
+この作業でnative検証や正式学習を実行したとは扱いません。
+
+| 役割 | Commit |
+| --- | --- |
+| 旧main・第1親 | afe8702476b2ce60fca7cf5dc96024deaa07ed6e |
+| レビュー済み比較テスト修正 | 99c205b73a57527c90e33785790f7c907de685eb |
+| 1回の検証再開登録・独立レビュー対象 | 7d560565401efaf8bc4ab335ad91750a22719ab8 |
+| 実行ExpectedHead・readiness・第2親 | 5ace50aa451bca94f37e4b6438285b66c8b591a6 |
+
+実行ブランチはfeat/sft-target-loss、入口はtools/invoke_active_v2.ps1です。
+main merge、登録commit、旧85e89127コマンドをExpectedHeadとして使いません。
+ユーザー実行・ログ公開中はfeature HEADを進めません。
+
+## 証拠、修正との対応、残る限界
+
+module-249.logは3664bytes、SHA256
+faff6b23aab3ec42e4546844fa7101d7b4dcabe36ddca562ee942959719121b7。
+70tests/90.050s/1failure、FAIL名とold test lines274→269→263、production312、
+3261ff62...と8008f0e5...のSHA比較をEOFまで確認しました。独立レビューも一致しています。
+後続のcheck_module例外は、その1件の失敗を拒否した結果です。
+この対応付けによって旧HOLDで不足していたassertionの特定は完了しました。
+
+元のValidateはscience開始前のoperational SKIPPEDです。正式なC350結果や
+latest.log/jsonを作った扱いにせず、失敗folderの証拠はローカルに保持します。
+添付だけでは元processの完全なHEAD/plan/UUID/runtime/kernelや数値差を確定できません。
+以前のLinux再現のupdate4/32ULP差をWindows実測値へ置き換えません。
+
+レビュー済み修正はC350の未受理testだけです。候補FP64の独立数値比較を
+atol1e-15/rtol1e-13にし、各更新のloss、clip前後のgradient、norm、weights、AdamW全状態を
+比較します。構造・型・shape・device・有限性、CE/非FP64/counter/設定のexact比較を維持。
+今回の登録/readinessは文書だけで、OWN7計275084bytesは修正sourceと完全一致します。
+学習実装、manifest、data/seed/rate/回数、ゲート、test IDs/除外、保存SHA/replayは不変です。
+旧105通常+105CP932等の作者検証はcommit済みレビュー記録に基づき、今回再実行したとは
+記載しません。新しいnative成功はユーザー側の完全Validateで確認します。
+
+## 独立レビューと最終readiness確認
+
+再開登録の3remote文書51617bytesを独立非作者がEOFまで取得し、API/Git/blob/SHA256/
+payload/worktree一致、親/tree/3path diff、attachment/契約を確認してPASSしました。
+旧HOLD handoff19928bytesは完全保存、8共有sectionとC272 sealを維持しています。
+最終readiness2文書についても独立したremote照合を行いました。
+
+| 確認記録 | SHA256 |
+| --- | --- |
+| 添付assertion独立照合 | 8407fe1b372025f6993accd5a9b762d5a64ada36cd6caa42f6c3226b501ddb6c |
+| 再開登録remoteレビュー | da4c4e2869ed65a1caf97fcc5375d83559d2e31ff25a5f03faba86006cb654c7 |
+| 最終readiness独立レビュー | 777a19c57c932f4b1788ffb3da2cd4a9350e4ccb05a064e9b620ea5da4302c09 |
+| 最終handoff/guard/source確認 | 07d1a10f2988f2b36ff742b9521f37b7731167e3391b5579858c76dc6bf83120 |
+| 正確なユーザーコマンドのPowerShell parse | 079ae8f070e848c6691a0529b06a7c8ea4f32016c9e58f397c52b581a616884f |
+
+最終commit上の11歴史handoff consumersは通常11/11、CP932条件11/11で成功。
+requested/started/success IDs一致、failure/error/skip/xfail/unexpected-success全0。
+actual C350 guardを前後で通し、7OWN/source99c205一致、clean tracked treeを確認しました。
+提示コマンド642bytes/SHA256bfdd1885e016499a35aaa53d2518404bb235059bbbdeb3ce9b2169c32158bf8bは
+実PowerShell7.5.4でparse error0です。コマンド自体は作者環境で実行していません。
+これらは作者側の限定確認で、Windows全7010件の代替ではありません。
+
+## 1回の実行契約と停止条件
+
+新UUIDのruns/c350-query-swap-aux-<id>/で、登録native runtime・cleanup・locks・親証拠を
+確認し、native objective preflightを1回、7010tests/251modules全件を1回実行します。
+以前のmodule成功prefix/receiptは流用しません。完了した同一attemptの507-file closureを
+Executeが再利用し、追加full regression/native preflightは0回です。
+その後は5paired seeds×2arms=10models、各2400updates（計24000）、保存/replay/別process
+検証と既存log publisherへ進みます。科学条件・判定は元preregistrationのままです。
+
+この1回制限は運用登録であり、launcherの永続per-HEAD lockではありません。
+error/SKIPPED/中断/終了不明なら再び止めて証拠を確認します。無断の手動反復や自動retryを
+認めず、公開だけ失敗した場合は既存ログを回収し、scienceをやり直しません。
+正式判定までC351へ進まず、受理済みC344..C349も再実行しません。
+
+## 既存mainの保持
+
+統合treeはfeature全2418pathsのmode/blobを一致させ、mainだけの6ファイルを旧mode/blobの
+まま保持します。新しい統合noteを加えたmainは2425pathsです。
+親順序は[旧main afe870247...,readiness 5ace50aa...]、non-force CASで公開します。
+旧note79929bytes/SHA2569e203a1e6e329d1b8277fadb7ae70cffd3d8a1b83f05ca042904b7321cb05236
+を以下にbyte単位でそのまま残します。以前のHOLD記述・古い実行HEADは履歴です。
+
+---
+
 # 2026-12-08 C350比較テスト修正・main統合（実行は保留）
 
 ## 現在の結論

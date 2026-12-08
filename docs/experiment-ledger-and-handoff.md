@@ -13,63 +13,75 @@ diagnostic evidence;C346/C344 remain ACCEPTED VALID NEGATIVE;C345 diagnostic.
 **C350 ACTIVE / NOT YET JUDGED.** Fixed query-swap auxiliary versus ordinary CE.
 C351 NOT REGISTERED. Do not rerun accepted C344..C349. No production adoption
 or broader gain.
-**C350 operational execution: HOLD — native failure attribution pending.**
-No new native validation resumption or execution ExpectedHead is registered.
-The earlier 85e89127c2d983a7422b6aef36173a8306fb929d command is historical and
-must not be retried. This documentation checkpoint is not readiness/activation.
+**C350 operational execution: READY — one registered full Validate resumption.**
+The missing assertion attribution is resolved and the separate committed
+resumption review has passed. This documentation-only readiness checkpoint permits
+one fresh full Validate followed by Execute only on that same successful receipt.
+Use this feature readiness commit as the fixed ExpectedHead after final checks
+and main integration. Earlier commands,including85e89127c2d983a7422b6aef36173a8306fb929d,
+remain historical. Native validation and scientific outcome are still unestablished.
 
-## Current C350 oracle repair and remaining evidence
+## Current C350 recovery and validation resumption
 
-Recovery: C350-TEST-ORACLE-R1. Scientific C350-R0 configuration is unchanged.
-Source correction:99c205b73a57527c90e33785790f7c907de685eb.
+Operational registration:C350-VALIDATION-RESUMPTION-1.
+Test-oracle correction:C350-TEST-ORACLE-R1;scientific revisionC350-R0 unchanged.
+Stage:V5-B-QUERY-SWAP-AUX. Record:docs/c350-validation-resumption-r1.md.
+Reviewed correction:99c205b73a57527c90e33785790f7c907de685eb.
 Tree:73963e472d09c21cc7b74f1687dd45f82dfd5c7f.
-Record:docs/c350-test-oracle-recovery-r1.md.
-Review:docs/c350-test-oracle-review-r1.md.
 post_authoring_review = PASS
 post_authoring_review_target = 99c205b73a57527c90e33785790f7c907de685eb
-Independent remote source-review receipt SHA256: a8a38daccfa61028975196cc5dd16b76a3b99884a193c7caaeeafa84d089f328.
-This PASS covers the repaired source bytes, not native Windows execution.
+validation_resumption_post_authoring_review = PASS
+validation_resumption_post_authoring_review_target = 7d560565401efaf8bc4ab335ad91750a22719ab8
+Independent registration-review receipt:10585bytes/SHA256
+ da4c4e2869ed65a1caf97fcc5375d83559d2e31ff25a5f03faba86006cb654c7.
+All3remote registration docs51617bytes fetched toEOF and checked against APIblob,
+Git,payload andworktree;parent/tree/diff,attachment,OWN7 andcontractPASS.
+This readiness changes only2documents. Before command issuance,final11historical
+handoff consumers,actualC350guard/OWNidentity andactualPowerShellcommand parse
+mustpass onthecommittedreadiness. Bindresultsinmainintegrationrecord;preserve
+sixmain-onlyfilesandthe79929bytepreviousnote. Source/reviewPASSisnotnativevalidation.
 
-User excerpts show native Validate stopped in regression, a70-test module had
-one hash assertion failure in90.050s, formal science did not execute, and formal
-log publication was not attempted. The issued ExpectedHead was85e89127...;
-actual local attempt HEAD/folder/complete module/plan identity is not yet bound.
-The missing FAIL header and assertion call site are still required to identify
-which test compared3261ff62... against8008f0e5.... Preserve the failed run files.
+The complete supplied module-249.log is3664bytes/SHA256
+faff6b23aab3ec42e4546844fa7101d7b4dcabe36ddca562ee942959719121b7.
+It identifies C350ScienceTests.test_11_query_swap_updates_match_independent_reference,
+70tests/90.050s/one failure. The old lines274->269->263 and productionoptimize312
+match the exact model-state SHA assertion replaced by the reviewed repair.
+Actual3261ff62... versus expected8008f0e5... matches the prior fragment.
+Independent attribution reviewPASS,receiptSHA256
+8407fe1b372025f6993accd5a9b762d5a64ada36cd6caa42f6c3226b501ddb6c.
+The earlier Validate remains operationalSKIPPED;science=False/publication=False.
 
-Separately, the unchanged original test_11 was reproduced failing on AVX2 and
-DEFAULT but passing AVX512. Scalar logaddexp and vector softplus yield small
-FP64 rounding differences; exact model-state SHA comparison was inappropriate
-for their independent arithmetic equivalence. At update4 the reproduced AVX2
-weight difference was8.673617379884035e-19. The user's exact hashes were not
-reproduced, so native cause attribution remains unconfirmed.
+This resolves test/callsite attribution. The attachment does not establish the
+full failed HEAD/plan/run UUID,runtime/kernel,update index or numerical difference.
+Separate Linux rounding reproduction supports the oracle explanation but is not
+Windows tensor evidence. Do not claim native success,hardware cause or capability.
+The old HOLD/source-review documents retain their historical evidence boundary;
+this registration and its reviewed readiness supersede their missing-attribution
+instruction. Preserve every failed native attempt locally;no fabricatedformal log.
 
-The repair changes only the unaccepted C350 science test among OWN7. Candidate
-FP64 uses atol1e-15/rtol1e-13; all structures/metadata/finiteness are checked.
-Loss, gradients before/after clipping, norm, weights and full AdamW state are
-compared at every one of4updates. CE and non-FP64/counters/config stay exact.
-A one-ULP test and seven rejecting mutations check the numerical oracle.
-Production learning and source/checkpoint/input SHA checks are unchanged.
+All7OWN files remain exact reviewed99c205 bytes,total275084. Repaired science
+test74022bytes/SHA256b5749baf15e91fc7a5835c1bda68e357eab3805e4925f942ba393a0a780d7ec7.
+The prior committed review records normal105/105 andCP932105/105PASS,targeted
+3kernel checks,static/free-name/actual-loader/PowerShell checks. This docs-only
+registration does not repeat those suites or claim access to old temporary receipts.
+Candidate FP64 numerical comparisonatol1e-15/rtol1e-13 checks loss,gradients,norm,
+weights and completeAdamWstate at each4updates;structures/finite values mandatory.
+CE/non-FP64/counters/config stayexact. Production learning,gates,IDs/exclusion,
+manifest,replay and source/input/checkpoint SHA protections are unchanged.
 
-Normal105/105PASS83.115171s;CP932105/105PASS82.452675s;all requested IDs started/
-succeeded with no failure/error/skip/xfail/unexpected success. Targeted actual
-10/11 tests PASS on AVX512/AVX2/DEFAULT2/2each; these omit unrelated full-fit
-class setup and are not Windows verification. Static/free-name/pyflakes/actual
-7010-ID251-module loader and PowerShell7.5.4 parsing pass. OWN7 total275084bytes,
-science test74022bytes/SHA256b5749baf15e91fc7a5835c1bda68e357eab3805e4925f942ba393a0a780d7ec7.
-Other6OWNfiles,manifest,all IDs/counts,inherited pins andscientific gates remain
-unchanged. The repaired OWN test has a new sourceblob bound at the sourceHEAD.
+This reviewed readiness permits one freshUUID invocation with one native objective
+preflight and one complete7010test/251module Validate. No old
+prefix/module receipt reuse. Execute may start only with that complete receipt,
+reusing507validation files with0extra fullsuites/nativepreflights. Error,SKIPPED,
+interruption or uncertain completion stops;no automatic or unreviewed manual
+repeat. The launcher does not implement a persistent one-attempt-per-HEAD lock.
+Freeze feature during userexecution;C351 remains unregistered.
 
-Operational HOLD is an instruction in this handoff, not a new launcher predicate.
-Do not run invoke_active_v2 with this source/status/main commit as ExpectedHead.
-After the missing native evidence is checked, register a separately reviewed
-one-attempt resumption at a new readinessHEAD. That attempt must use a new UUID
-folder and one complete7010test Validate; no prefix reuse or receipt splicing.
-Error/SKIPPED stops again. C351 remains unregistered.
-
-The previous authoritative handoff is retained byte-for-byte at
- docs/handoff-history/c350-pre-oracle-recovery.md:15883bytes/SHA256
-c43e4d28ce4d41460319345da7d4a4c9f99f9aa24e8e31f6c964f257c5c388a6.
+The preceding HOLD handoff is preserved exactly at
+ docs/handoff-history/c350-pre-validation-resumption-r1.md:19928bytes/SHA256
+ d7c405b742594cb21a94ec96c567e8043dc04af09950467244c55da700aaa685.
+The earlier pre-repair handoff remains atdocs/handoff-history/c350-pre-oracle-recovery.md:
+15883bytes/SHA256c43e4d28ce4d41460319345da7d4a4c9f99f9aa24e8e31f6c964f257c5c388a6.
 
 ## Latest accepted evidence
 
@@ -196,7 +208,7 @@ SHA256/worktree/finalpayloadidentity. Recomputedseal,actualinventory,freeglobals
 Python/PowerShell,parentwriter/ABI,protection,receipts,lifecycleandscientificmath
 reviewed. ReviewreceiptSHA:afe6a0d4e195e418cb4b984212fd350e752ef928547e91b1b44f97b4659cdef5.
 No acceptedsource/test changes atoriginalregistration. The laterValidatefailed
-before science;current operationalHOLD supersedes theoriginalreadiness.
+before science;the later recovery supersedes theoriginalreadiness.
 
 Acceptancehandoffarchivedexactlyatdocs/handoff-history/c350-pre-activation.md,
 8128bytes/SHA256bbb09c58d93435af2342afb228d873d2490ba41030b001e50da38caaf432a8d0.
