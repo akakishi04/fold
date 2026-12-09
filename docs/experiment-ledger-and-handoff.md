@@ -2,7 +2,7 @@
 
 Updated: 2026-12-09 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode: C352 accepted result and documented reference integration; the bounded pilot is closed.
+Current mode: C353 typed session persistence prepared after the user's explicit development-continuation request; independent remote source review pending.
 
 ## Formal state
 
@@ -13,10 +13,55 @@ Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT 
 C349 remains ACCEPTED PASS (DIAGNOSTIC INTEGRITY ONLY); C348 remains ACCEPTED VALID NEGATIVE.
 C347/C345 diagnostic acceptances and C346/C344 valid negatives remain fixed.
 
-There is **no ACTIVE scientific experiment**. C353 is **NOT REGISTERED**.
-The next decision is to retain the bounded C352 reference and close this pilot.
+**C353 PREPARED / NOT ACTIVE / NOT YET JUDGED.** Source authoring and review are separate from native execution.
+There is **no ACTIVE scientific experiment** until the committed C353 source passes independent review.
+The next decision is to test persistence and fresh-process continuation of the bounded C352 reference.
 Do not rerun C352, Q1 or accepted C344..C350, and do not invoke the deferred C351 command.
 No new training, Gate promotion or production adoption is authorized by this acceptance.
+
+## Prepared next work — C353
+
+Stage: **V5-F-SESSION-RESUME**. Experiment: **C353-v5f-session-resume**, revision **C353-R0**.
+Design: [session persistence preregistration](c353-session-resume-preregistration.md).
+Operation: [execution registration](c353-execution-registration.md).
+
+The new question is whether a complete current typed memory state can be saved,
+restored in a fresh Python process and continued with the same actual operations,
+state, answers and provenance, without historical text/model inference. The new
+reusable reference API is `fold_lm/v05/text_memory_session.py`. This is an explicit
+new development decision after acceptance, not a rerun of C352's saturated endpoint.
+
+C224..C230 already studied replay, ordinary retained state, checked-factor reuse,
+update/query costs and prepared capsules. C230 closed that local optimization track.
+C353 does not repeat it or claim an unmeasured speed/storage advantage.
+
+The intervention is typed persistence and restoration. All five C350 mean_ce seeds,
+three memory stacks, 120 C352 cases and existing learned/numerical components stay
+fixed. The 1800 sessions have five cuts each: HOT, COMMITTED, REPLACED, RETRACTED and
+ENDED_SCOPE, giving 9000 restorations. Each restored case is queried immediately
+and continues through its remaining lifecycle: 27000 resumed state observations,
+54000 fresh query decisions. Text inference is 4800 producer plus 3600 resumed-future
+calls, 8400 total/16800 rows. Historical text inference at restore must be zero.
+
+The gate is exact persistence/continuation fidelity and request guards, with the
+unchanged 1e-10 numerical tolerance. Original semantic accuracy is reported separately;
+an identically preserved wrong prediction does not become language capability.
+Fresh owners replace live request objects; no portable lease, durable latest-version
+registry, crash/fsync guarantee, concurrency or Gate F claim is made.
+
+Current tests comprise **127 tests in 4 modules**: unchanged C352 science 30, new
+session 30, scientific evidence 27 and executor 40. Counts and ordered IDs are sealed
+from actual loaders in the execution registration. The
+native path has seven supervised phases: four current test workers, producer,
+consumer and saved-only verifier. Reuse the accepted 7010 historical +80 shared
+test evidence without rerunning it. Consume the same nine protected model inputs.
+All fourteen post-Q1 additions and three original C352 files are explicitly pinned.
+
+No C353 scientific execution is authorized while this state is PREPARED. Review
+the complete committed source, tests, launcher and manifests from a fresh network
+checkout. A separate activation may change only existing mutable controls, leaving
+every reviewed noncontrol byte unchanged. After the native run, retrieve its remote
+console evidence before judging C353 or deciding further work. C354 is not registered.
 
 ## Latest accepted evidence — C352
 
@@ -157,21 +202,15 @@ Resumption requires an explicit research decision and review of a new invocation
 
 The two priorities in [research direction after C350](research-direction-after-c350.md)
 are completed: accepted reusable verification and accepted bounded text-to-memory
-connection. Integrate the result as the documented experimental reference above
-and in the acceptance addendum, then close this pilot. No production runtime changes.
+connection. C352 remains closed. The user subsequently asked to continue development;
+C353 fixes the new persistence decision, comparator, workload, accounting and gate
+before any native result. Preserve prior regression domains and all fixed model
+combinations; no new loss or favorable seed selection is introduced.
 
-Reopen research only when it changes a named decision: a representative full-history
-cost comparison needed for an application-scale memory design; learned names,
-operations or scope required by a defined task; or a concrete broader input contract.
-Before registration, fix independent evaluation inputs, comparator, accounting
-boundary and a discriminating criterion. Preserve prior regression domains and
-avoid choosing favorable seeds/coordinates after seeing results. Repeating this
-saturated endpoint or adding another loss solely to improve it has no decision value.
-
-Current user action is repository synchronization only; there is no new scientific
-execution command. The unchanged versioned dispatcher must resolve zero ACTIVE
-experiments and skip before logging/publication. An old ExpectedHead does not
-authorize another C352 attempt. Do not delete attempt markers or requalify automatically.
+Finish independent review of the published C353 source before activation or a native
+command. In the prepared state the unchanged versioned dispatcher must resolve zero
+ACTIVE experiments and skip before logging/publication. An old ExpectedHead never
+authorizes another C352 attempt. Retain all attempts and do not requalify automatically.
 
 Acceptance changes three existing mutable controls and adds one acceptance document
 at `docs/experiment-ledger-addendum-c352-acceptance.md`. That new document is a new

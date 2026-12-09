@@ -328,8 +328,9 @@ to the reviewed R1 source. At that R1 READY publication, native qualification wa
 The [acceptance addendum](experiment-ledger-addendum-c352-acceptance.md) records
 the scientific verdict, source/runtime protection, exact receipts, current work,
 scope limits and documented reference contract. The authoritative current state
-is [the handoff](experiment-ledger-and-handoff.md): no ACTIVE experiment, C353
-NOT REGISTERED, C351 DEFERRED UNEXECUTED, Gate F NOT PASSED.
+is [the handoff](experiment-ledger-and-handoff.md): C353 PREPARED / NOT ACTIVE,
+C351 DEFERRED UNEXECUTED, Gate F NOT PASSED. C353 preparation follows the user's
+subsequent explicit development-continuation request.
 
 | Identity | Value |
 | --- | --- |
@@ -413,12 +414,40 @@ both complete local run folders. Do not rerun Q1, C352 or accepted C350 science,
 delete attempt markers, or invoke deferred C351. C352's immutable design and
 execution registration retain their original authoring provenance.
 
-The current task is documented reference integration and closure. There is no
-ACTIVE experiment and no new scientific command. Research can resume only after
-a named design decision, workload, comparator and discriminating criterion are
-fixed as described in the acceptance addendum. Do not automatically register C353.
+The current task is C353 typed session persistence and fresh-process continuation,
+as fixed in its [preregistration](c353-session-resume-preregistration.md) and
+[execution registration](c353-execution-registration.md). It is PREPARED / NOT ACTIVE;
+committed remote-source review must pass before separate activation. No native
+C353 result exists. C354 is not automatically registered.
 
 Acceptance changes three existing mutable control files and adds one noncontrol
 acceptance document. Existing noncontrol sources and published logs stay unchanged.
 The new document must be explicitly pinned as an additive source path by any
 future consumer; the accepted C352 invocation/source registration is not widened.
+
+## C353 prepared consumer
+
+C353 declares fourteen post-Q1 additive frozen paths, including the C352 acceptance
+document, and pins those plus the original three C352 consumer files. All preexisting
+noncontrol source and published evidence remains unchanged. The actual loader plan
+contains 127 current tests in 4 modules: 30 affected C352 helper, 30 new session,
+27 scientific saved-evidence and 40 executor contracts. The ordered test-ID SHA256
+is `798fb6e4f6ad9953706db51f87f34dfec240a619ef1af6f68f5e9c332dae4db7`.
+
+The same nine protected native inputs supply five text models and twelve memory
+models. A separately supervised producer and consumer bind their closed outputs,
+receipt/log hashes and distinct invocation tokens. A saved-only independent verifier
+then reconstructs the evidence; it does not restore neural weights or run forwards.
+No new training, qualification or accepted historical scientific replay is requested.
+The final native source/runtime/certificate/input rereads and existing strict EOL
+policy remain mandatory. Review and activation details will be recorded here after
+the committed source passes independent review.
+
+Author-side combined software verification passed all127 tests in82.906 seconds,
+with zero failures/errors/skips/expected failures/unexpected successes. Compile
+and pyflakes checks passed for all six new Python files; Torch default dtype,
+intra-op and inter-op thread settings were preserved. Actual PowerShell7.5.4 AST
+parsing passed for the unchanged versioned dispatcher, new C353 launcher and
+unchanged publisher. The prepared handoff resolves zero ACTIVE experiment tokens.
+These are Linux author-side software checks, not native Windows qualification or
+a C353 scientific result. Fresh committed-source review is still pending here.
