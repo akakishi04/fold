@@ -9,8 +9,8 @@ reviewed_source_head = 1eb7d84f5f0174d318b1c0107aa6d36bdb20043c
 The user authorized the C350 strategy transition after confirming C351 was not
 executed. The implementation, scientific pilot design and local software checks
 were prepared before the native operation. The first native qualification is now
-accepted below. No new C350 cohort training, C351 diagnostic or C352 native
-experiment has been run.
+accepted below. Its first consumer, C352, has now completed and is accepted in
+the final section. No new C350 cohort training or C351 diagnostic was performed.
 
 ## Accepted native qualification — 2026-12-09
 
@@ -18,7 +18,7 @@ experiment has been run.
 and evidence qualification, not a new scientific capability result. C350 remains
 ACCEPTED VALID NEGATIVE and C351 remains DEFERRED UNEXECUTED / NOT JUDGED. At this
 qualification acceptance C352 was PREPARED / NOT ACTIVE; its subsequent reviewed
-activation is recorded in the current-operation section below. Gate F remains
+activation and accepted execution are recorded in the final section below. Gate F remains
 NOT PASSED.
 
 | Identity | Value |
@@ -322,43 +322,103 @@ The R1 source review passed with no blocker. This READY publication changes only
 the two mutable control documents; every noncontrol blob must remain identical
 to the reviewed R1 source. At that R1 READY publication, native qualification was still unexecuted/unaccepted.
 
-## Current next operation and stop boundary
+## First accepted consumer — C352
 
-The first native qualification is accepted. Do not invoke the Q1 launcher again,
-delete its attempt marker or replace its retained evidence. Its published log and
-local certificate remain the immutable baseline for registered consumers.
+**C352 ACCEPTED PASS (BOUNDED FROZEN TEXT-TO-MEMORY PILOT)**, execution valid.
+The [acceptance addendum](experiment-ledger-addendum-c352-acceptance.md) records
+the scientific verdict, source/runtime protection, exact receipts, current work,
+scope limits and documented reference contract. The authoritative current state
+is [the handoff](experiment-ledger-and-handoff.md): no ACTIVE experiment, C353
+NOT REGISTERED, C351 DEFERRED UNEXECUTED, Gate F NOT PASSED.
 
-C352's additive executor, launcher,29 new contracts and execution registration are
-published at `12b3509ead504f142c587ecc3da8b1df21881e61` and have passed independent review of freshly fetched
-remote bytes. The unchanged30 prepared science contracts and new29 contracts
-form the current59-test/2-module plan. The old7010 historical and80 shared tests
-are reused evidence and are not claimed as freshly executed C352 tests.
+| Identity | Value |
+| --- | --- |
+| Reviewed source HEAD | `12b3509ead504f142c587ecc3da8b1df21881e61` |
+| Scientific execution HEAD | `e9de96d7eba43ee8057c3c6427b34b82fd4641ce` |
+| C352 log publication HEAD | `ee1e83e2df66ee8a2242f0172f85bfe0ae203a75` |
+| Sealed execution registration | `93dbc874069112a0153540bc9010e43bb3070b295f4262165ce16eb627e8958a` |
+| Current ordered test-ID SHA256 | `3b72b24e928bc28e2040d01fe901cf0529c3bcc7f94c70e80d4f6578e1ae0fb7` |
+| Accepted context SHA256 | `8d7c03ca5f11bf0a57e08337c5fdf6f82f2609911dbb7a63605791101f280407` |
+
+The initial independent review of freshly fetched published source passed:
 
 | Published-source readiness evidence | SHA256 |
 | --- | --- |
 | Independent core/test/registration/input-closure review | `6d82ca80d90b4daabd138192b2e6d0e2c098ac59a1b693aa7a3744eaa968063b` |
 | Independent launcher/runtime/finalization review | `51cf8a0cad7d8be564e14798756df3d16cee279ab833533a76bd605a8c99436e` |
-| Current59 tests, source preservation, global state and pyflakes | `69fc4148df461d91b5f80a0c3397917e4e658264d4dfe8090f13080a6c9eb21d` |
-| Sealed execution registration | `93dbc874069112a0153540bc9010e43bb3070b295f4262165ce16eb627e8958a` |
-| Ordered current test IDs | `3b72b24e928bc28e2040d01fe901cf0529c3bcc7f94c70e80d4f6578e1ae0fb7` |
+| Current 59 tests, source preservation, global state and pyflakes | `69fc4148df461d91b5f80a0c3397917e4e658264d4dfe8090f13080a6c9eb21d` |
 
-All2114 Q1 frozen files and the original three unqualified C352 files remain
-unchanged. Exactly four new paths are allowed, and the consumer must provide the
-exact seven-source pin map. All tracked source, the current qualified runtime,
-the certificate and nine actually consumed scientific inputs are protected during
-the new deciding work. Six memory-side inputs are newly consumed and individually
-bound to accepted hashes; Q1 did not previously attest those six direct inputs.
+That source review and the later native execution are separate evidence. Native
+C352 executed **59 current tests in 2 modules**, unchanged science 30 plus
+executor 29, with exact started/success IDs and no failures/errors/skips. It reused
+**7010 historical plus 80 shared accepted test results without reexecution**.
+All 2114 Q1 frozen files and the original three C352 consumer files are preserved;
+exactly four preregistered additions were present. Source 2453 files, qualified
+runtime, certificate and nine direct scientific inputs were checked/protected.
+Six memory-side inputs were checked afresh; they were not in Q1's direct closure.
 
-A separate mutable-control commit activates C352 while retaining every reviewed
-noncontrol blob. The authoritative Formal section contains the sole C352 ACTIVE
-state and the exact reviewed source HEAD. The unchanged versioned dispatcher
-selects the new dedicated launcher. No native C352 run has been performed by the
-author checks or source reviews. C351 remains deferred unexecuted and Gate F
-remains NOT PASSED. The scientific design and work are fixed in
-`c352-text-memory-connection-design.md` and `c352-execution-registration.md`.
+Full context reconstruction matches the published hash. The runtime inventory
+has 18920 logical descriptors / 18919 unique paths, with a duplicated Python
+executable path; all runtime identities match Q1. Independent final rereads cover
+21397 files / 3787866039 bytes and parent rereads 21399 files / 3787869276 bytes.
+The two native lock probes pass; four supervised child exits are 0. Saved-only
+verification performs zero model forwards. Final summary/envelope follow the
+uncached rereads and terminal execution validity is true.
 
-C352 preflight failure skips before formal logging and publication. An attempted
-run is retained, including failures; no automatic retry, input repair, historical
-retraining or requalification is authorized. A valid scientific negative and an
-invalid execution are distinct. Judge the next published C352 log before deciding
-whether further research is warranted; do not automatically register C353.
+| Current native timing | Seconds |
+| --- | ---: |
+| Baseline/runtime/direct protection | 230.037376 |
+| Current C352 contracts | 57.592952 |
+| Frozen connection phase | 52.511400 |
+| Independent verifier supervised process | 65.433 |
+| Parent cache/lease elapsed at final-reread progress | 411.528 |
+
+The final interval is not complete launcher wall time, and nested phase times
+must not be double-counted. Q1 and C352 measured different work; no controlled
+speedup ratio is inferred. This first accepted consumer demonstrates actual
+qualified evidence reuse with new contract and input checks kept explicit.
+
+| Independent result acceptance review | SHA256 |
+| --- | --- |
+| Publication, receipts, candidate and envelope reconstruction | `4902d1c0c36561dcf86a59f48cfc0a3b44d772eb12a7f14313e2d581969978dc` |
+| Runtime, source, direct inputs and lease reconciliation | `44c1930b7aa10232b1dbbfee10378e24534fbe1650766353fa00b3f583509eb6` |
+| Scientific arithmetic, parent-task scope and closure decision | `468a20f1f6209aa32d132674b5dcd6964fdc6e642a5ee627749a6f3cb2783a3b` |
+
+All reviews pass. Remote reviewers reconstructed public evidence, source/context
+identities and arithmetic; raw native runtime binaries, checkpoint tensors and
+three scientific output files were not downloaded for independent rehash/replay.
+Their native integrity/lease checks remain bound to the reviewed executed source
+and public completion records. No tests/science were rerun during acceptance.
+
+## C352 metadata-EOL preflight recovery
+
+The first invocation at `e9de96d7eba43ee8057c3c6427b34b82fd4641ce` stopped before claim with
+`source byte/blob mismatch` on Q1 publication metadata
+`docs/verification-run-logs/c350-baseline/latest.json`, reporting
+C352_PREFLIGHT_FAILED, scientific_executed=False and execution_log_publish_attempted=False.
+
+The guarded one-file recovery verified the exact HEAD/index blob and normalized
+content, retained an exact backup under ignored runs/, and restored committed LF
+bytes. It did not change source policy, expected hashes, Git settings, certificate
+or scientific conditions. The mixed-EOL publisher behavior was reproduced, but
+the original failed user-machine bytes were not independently captured. The later
+successful native context binds this metadata specifically to the repaired LF
+representation. This operational skip was not a scientific result or a new
+qualification attempt. The immutable publication evidence is retained.
+
+## Current next operation and stop boundary
+
+The reusable baseline and C352 pilot are accepted. Retain Q1's certificate and
+both complete local run folders. Do not rerun Q1, C352 or accepted C350 science,
+delete attempt markers, or invoke deferred C351. C352's immutable design and
+execution registration retain their original authoring provenance.
+
+The current task is documented reference integration and closure. There is no
+ACTIVE experiment and no new scientific command. Research can resume only after
+a named design decision, workload, comparator and discriminating criterion are
+fixed as described in the acceptance addendum. Do not automatically register C353.
+
+Acceptance changes three existing mutable control files and adds one noncontrol
+acceptance document. Existing noncontrol sources and published logs stay unchanged.
+The new document must be explicitly pinned as an additive source path by any
+future consumer; the accepted C352 invocation/source registration is not widened.
