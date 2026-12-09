@@ -1,6 +1,6 @@
 # C350 verification baseline readiness
 
-Status: READY / NOT YET QUALIFIED.
+Status: QUALIFIED / ACCEPTED (C350-VERIFICATION-BASELINE-1).
 Date: 2026-12-09 Japan time.
 
 post_authoring_review = PASS
@@ -8,8 +8,108 @@ reviewed_source_head = 1eb7d84f5f0174d318b1c0107aa6d36bdb20043c
 
 The user authorized the C350 strategy transition after confirming C351 was not
 executed. The implementation, scientific pilot design and local software checks
-are prepared. During this transition, no native qualification, new C350 cohort
-training, C351 diagnostic or C352 native experiment has been run.
+were prepared before the native operation. The first native qualification is now
+accepted below. No new C350 cohort training, C351 diagnostic or C352 native
+experiment has been run.
+
+## Accepted native qualification — 2026-12-09
+
+**C350-VERIFICATION-BASELINE-1 QUALIFIED / ACCEPTED.** This is a reusable software
+and evidence qualification, not a new scientific capability result. C350 remains
+ACCEPTED VALID NEGATIVE, C351 remains DEFERRED UNEXECUTED / NOT JUDGED, C352 remains
+PREPARED / NOT ACTIVE, and Gate F remains NOT PASSED.
+
+| Identity | Value |
+| --- | --- |
+| Native invocation HEAD | `ddf81e1d1df34ab71fda7be17e700a4275839ad0` |
+| Independently reviewed source | `1eb7d84f5f0174d318b1c0107aa6d36bdb20043c` |
+| Log publication / sole parent | `8c1eddf87835877e32febc18376dd4d6f823fea3` / invocation HEAD |
+| Qualified certificate SHA256 | `c9f87e7913736da810ea651604ebe87510a8d39e8b40a8942a9aac7ca84d63f5` |
+| Qualified certificate canonical bytes | 4509070 |
+| Candidate SHA256 | `6f9b86e9b24a2857aa478597c9d90d8656408f4cac0fbdaedf90b21a3e43e856` |
+| Local retained certificate | `runs/verification-c350-baseline-9da01b66d24f48a785fa7abbb693f88b/qualification-certificate.json` |
+
+The immutable publication adds only `docs/verification-run-logs/c350-baseline/latest.log`
+and `latest.json`. Its metadata retains `NOT_YET_REVIEWED` as the publication-time
+state; this acceptance does not rewrite that original evidence. The full exact
+certificate record is in the published log and its canonical bytes reconstruct
+the pinned certificate hash. The local file is retained for later consumers.
+
+The Git LF log is 4867817 bytes / SHA256
+`67b8ed891fcc2f3f705020a0a97fee9497e9dc5f85ee7d4950a3ecf8b8e0aebf`.
+The reconstructed original CRLF log is 4870762 bytes / SHA256
+`ad556149a3a092f53887b5082596ebd15a34fc4540627c8071563c98a6de8830`.
+Both match the published metadata.
+
+| Newly executed native scope | Tests | Modules | Result |
+| --- | ---: | ---: | --- |
+| Exact historical C350 source | 7010 | 251 | PASS |
+| Current verification contracts | 80 | 4 | PASS |
+| Separate timeout cleanup probes | 6 | 2 repeated probe families | PASS; six cleanup barriers |
+
+For all 255 software modules, planned, started and successful test IDs match in
+order, with zero failures, errors, skips, expected failures or unexpected
+successes. All 255 module receipts and all 255 raw module logs were independently
+reconstructed to their exact recorded SHA256. Two historical module logs contain
+Git stderr LF warnings among CRLF Python lines; their mixed line endings were
+reconstructed exactly. All 261 supervised process exits are accounted for and 0.
+The historical ordered-ID digest remains
+`c3610cee07be9d4a7d654b29a0b5e5cef6e812f547f37d203ad3e0046eebc6b6`;
+the current digest is
+`3dbb9b4bbfdefb4ebea779e7a97bee43ac3e76c5a79f25bb768895ac1583f86a`.
+
+All 4865 source descriptors match their immutable Git trees, blobs and the
+permitted LF/CRLF SHA256/size representation: historical2418 plus current
+2114 frozen /330 controls /3 unqualified C352 files. The reviewed-source bridge
+passes. The direct input closure contains518 files /691450657 bytes, including
+the accepted507-file validation closure, original primary/envelope, six immediate
+science outputs and three canonical data files.
+
+The native runtime is Windows11 /Python3.13.15 /Torch2.10.0+cu130 /NumPy2.3.5,
+with registered CPU/explicit float64/intra-op threads2, PowerShell7.6.10 and
+Git2.44.0.windows.1. Actual default dtype=float32 and inter-op threads24 are
+separately recorded; not every historical operation is claimed to use float64
+or every kind of thread pool to have size2. The runtime inventory binds18920
+files /3622473468 bytes, including the actual Torch `_ops.py`/`_classes.py` files.
+
+All four native lock probes pass. Final uncached rereads cover518/518 history,
+518/518 verify-history,24818/24818 independent-verifier and24303/24303 qualification
+files. The independent verifier binds candidate bytes and the same invocation
+HEAD, with launcher75028 /worker78384 /parent75028, redirected-child relation.
+Its PASS and the parent final rereads precede the single certificate and terminal
+PASS/validity declarations.
+
+Saved C350 reconstruction has no neural forward or ancestor semantic rerun and
+matches accepted summary SHA256
+`ac91e84d02f88d9d711e968a04f77bdffc0a0b582720618c481b9e7f13ef1aec`.
+C350's scientific FAIL/gate false is preserved. Historical software tests may
+perform numerical/neural operations; they are not a rerun of C350 cohort training.
+
+| Measured phase | Seconds |
+| --- | ---: |
+| Historical software tests | 5435.221585 |
+| Current software tests | 222.007190 |
+| Runtime fingerprint | 273.539861 |
+| Historical evidence and direct inputs | 68.244231 |
+| Source protection | 45.369004 |
+| Independent verifier process | 195.952 |
+| Qualification cache/lease lifetime | 6262.397 |
+
+The cache/lease lifetime includes child execution and waiting. It is neither hash
+CPU time nor a complete launcher wall-clock measurement. This initial qualification
+does not demonstrate a speedup. Future consumers must separately measure the cost
+of current checks and declared baseline reuse.
+
+| Independent acceptance review | SHA256 |
+| --- | --- |
+| Publication/certificate/source/module evidence audit | `8ac11693efaf8adfaa7552044e400afdba66631fbffbc91e40f578f252ea4444` |
+| Runtime/direct-input/saved-semantics/final-order audit | `1d6b3b03e68ac671a8170ef6bbd6f84754c448a7bf7b87b0810c4050cc4abe8d` |
+
+Both reviews pass with no blocker. Remote reviewers reconstructed the public
+records and repository source identities; they did not independently download
+and hash the user's raw tensors, datasets or installed runtime binaries. Their
+byte/lease integrity is attested by the reviewed native execution and verifier.
+No tests, training or native qualification were rerun during this acceptance.
 
 ## Local source review and verification
 
@@ -218,33 +318,21 @@ owns their independent inspection and full current-contract execution.
 
 The R1 source review passed with no blocker. This READY publication changes only
 the two mutable control documents; every noncontrol blob must remain identical
-to the reviewed R1 source. Native qualification remains unexecuted/unaccepted.
+to the reviewed R1 source. At that R1 READY publication, native qualification was still unexecuted/unaccepted.
 
-## Authorized next operation and stop boundary
+## Current next operation and stop boundary
 
-The operation is **C350-VERIFICATION-BASELINE-1 READY / NOT YET QUALIFIED**.
-The final invocation HEAD is the published documentation-only descendant that
-contains this READY state. It must preserve every noncontrol blob from the
-reviewed source; the launcher checks that bridge before creating an attempt.
-Use that exact final HEAD, not the source-review commit, as ExpectedHead.
+The first native qualification is accepted. Do not invoke the Q1 launcher again,
+delete its attempt marker or replace its retained evidence. Its published log and
+local certificate remain the immutable baseline for registered consumers.
 
-Use the dedicated `tools/invoke_verification_baseline.ps1` entrypoint on
-`feat/sft-target-loss` in the user's existing `M:\asobiba\fold` checkout.
-The invocation block parses the launcher before running it. The operation
-executes the historical 7010/251 software inventory once in the isolated C350
-tree, verifies 518 direct inputs and the current runtime, and separately executes
-the current contracts derived from their actual loaders. C350 scientific training is not repeated.
+The next chosen work is the already prepared C352 frozen text-to-memory pilot.
+Its native executor, current tests, input closure and registration must be added
+without changing the Q1 frozen source. Additive paths and the existing three C352
+consumer files require exact current consumer pins. Current runtime and every
+newly consumed direct input must be checked under native read leases.
 
-Preflight checks the registered Windows Python3.13.15 / Torch2.10.0+cu130 /
-NumPy2.3.5 runtime, PowerShell Core >=7.3, exact HEAD/branch/clean tracked tree,
-review bridge and original retained parent artifacts. Missing evidence is a stop;
-no automatic download, regeneration or scientific rerun repairs it.
-
-Executed failure/interruption retains the existing attempt and evidence. Do not
-retry automatically. Log-only publication failure is recovered by publishing the
-existing log commit, without repeating qualification. After a reported PASS,
-review the published certificate before accepting the qualification.
-
-C351 remains deferred unexecuted, C352 remains PREPARED / NOT ACTIVE, and Gate F
-remains NOT PASSED. C352 requires separately reviewed activation after this
-qualification has been accepted. Source review is not qualification acceptance.
+Only after independently reviewing the committed remote C352 execution source
+may separate mutable controls activate C352 and supply its exact ExpectedHead.
+Until then C352 remains PREPARED / NOT ACTIVE. C351 remains deferred unexecuted;
+Gate F remains NOT PASSED. Q1 acceptance is not C352 or Gate F acceptance.
