@@ -422,7 +422,7 @@ reference API and its bounded contract, and close this validation series. No
 further persistence experiment is registered. The user subsequently requested
 C354 command-kind learning with a concrete interface decision. Its independent
 source review and native result acceptance are recorded below. C354 is now
-ACCEPTED VALID NEGATIVE; retain typed operation selection with no ACTIVE experiment.
+ACCEPTED VALID NEGATIVE; retain typed operation selection. C355 is prepared below for the next specific comparison.
 
 C353 acceptance changes three existing mutable control files and adds
 `docs/experiment-ledger-addendum-c353-acceptance.md`. Existing noncontrol sources,
@@ -670,7 +670,7 @@ result. Registered command training and full trajectories were not run in the
 author/reviewer environment. The later Windows invocation supplies native
 weight/runtime checks, with result acceptance recorded below.
 A later result must be retrieved from the published console evidence and judged
-against the unchanged prospective gate. No C355 is registered.
+against the unchanged prospective gate. The subsequent C354 acceptance and C355 preparation are recorded below.
 
 ## C354 accepted consumer
 
@@ -728,9 +728,70 @@ weights and five large science outputs remain native-only; their verification is
 bound to reviewed source, artifact/proof hashes and native final rereads. No tests,
 science, inference or qualification are rerun during acceptance.
 
-Keep the full native C354 folder and all earlier evidence. Close the flat five-class
-pilot, retain typed operation selection, and leave no ACTIVE experiment or C355
-registration. A factored execution-intent/operation representation is an untested
-next-design candidate requiring separate supervision controls and fresh prospective
-confirmation. Do not tune to these six errors or select the two perfect seeds.
-Acceptance-only documentation needs no separate local synchronization.
+Keep the full native C354 folder and all earlier evidence. The flat five-class
+pilot closed at acceptance, retaining typed operation selection. C355 below turns
+the previously named factored-intent/operation candidate into a specific next
+comparison with supervision controls and fresh prospective confirmation. Do not
+tune to the six exposed errors or select the two perfect seeds. C354 acceptance
+remains unchanged. Its synchronization is combined with the next reviewed run.
+
+
+## C355 prepared consumer
+
+Stage **V5-F-FACTORED-COMMAND-SELECTION**, experiment
+**C355-v5f-factored-command-selection**, revision **C355-R0**.
+The user's development-continuation instruction remains in effect after closing
+C354's failed pilot. This successor asks one named question about loss/decoding
+structure and does not repeat a fixed experiment merely to obtain a PASS.
+
+The [preregistration](c355-factored-command-selection-preregistration.md) compares
+flat, flat plus mentioned-operation supervision, and factored intent/operation
+prediction. Same paired initial states, training texts, sample weights, work and
+fresh confirmation examples are fixed. Factored versus flat_aux is the primary
+comparison; full selector correctness remains a separate flag. Memory integration,
+NOOP lifecycle state preservation, Gate F and production adoption are not claims.
+
+This selector-only worker has no inherited checkpoint/model input or memory
+trajectory. It consumes C354's immutable tracked publication as accepted parent
+history and the qualified Q1 certificate/source/runtime boundary. It never opens
+or replays C350/C223/C352/C353 native scientific archives or C354's native weights.
+The qualification's historical7010/shared80 software evidence is reused explicitly.
+New current tests and all deciding dependencies are checked as registered.
+
+Independent review of fresh committed remote bytes is pending. There is no ACTIVE
+scientific experiment during authoring/review, and no executable native command is
+issued at this stage. A separate controls-only activation will name the reviewed
+source HEAD after that review passes. Combine C354 acceptance synchronization with
+that eventual reviewed C355 invocation.
+
+
+### C355 author-side checks
+
+All **176 current tests in six modules** passed as one complete author suite,
+with identical planned/started/successful IDs and zero failures/errors/skips/
+expected failures/unexpected successes. Counts are 30 inherited selector,
+37 new selector, 20 data, 29 saved evidence, 18 scientific orchestration and
+42 executor contracts. The ordered ID SHA256 is
+`3eccb323505420585457b89bbfe4419897d4a199c57e9db240627e7fe4052c5a`.
+Actual current source bytes remained unchanged throughout the suite; Torch
+thread settings and default dtype were preserved. All ten new Python files
+compile and have zero pyflakes findings. The real PowerShell AST parser accepts
+the unchanged dispatcher, new launcher and unchanged publisher with zero errors.
+The prepared Formal state has zero ACTIVE scientific experiments.
+
+The author tests use small synthetic fits or marked zero-fit toy evidence, never
+the registered 64-TRAIN scientific fit. They exercise exact sample weighting,
+loss-selected head rows, actual optimizer/forward work, immutable unused head
+rows, complete saved tensors/logits, final JSON reload, comparative/absolute
+verdict separation, native-fixture rejection and closed worker/publisher ordering.
+The parameter inventory explicitly distinguishes all allocated backbone plus
+selected-head coordinates from nonzero-gradient activity or compute savings.
+
+| Author check | SHA256 |
+| --- | --- |
+| `author-current-audit.json` | `d07bc48310dc6c49762f3f520d62435742f900d72933723535bd93c2bd08a56a` |
+| `author-current-audit.log` | `c22b8acf72c7307367a92ecbd872c6f5182500653db2881463bfee1e86b87592` |
+| `author-powershell.json` | `bed03a5fdb9984ff0d5a23f82848b442dd18636368154320f09110d53308f78f` |
+
+These are author software checks, not a native C355 result. Independent review
+of freshly retrieved committed remote bytes remains required before activation.
