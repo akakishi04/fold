@@ -2,7 +2,7 @@
 
 Updated: 2026-12-09 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode: Operational transition. The user confirmed C351 has not been run and authorized the strategy change.
+Current mode: Reviewed C352 native execution preparation. The accepted strategy transition and C351 deferral remain in force.
 
 ## Formal state
 
@@ -11,8 +11,15 @@ Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; Gate F NOT PA
 C349 remains ACCEPTED PASS (DIAGNOSTIC INTEGRITY ONLY); C348 remains ACCEPTED VALID NEGATIVE.
 C347/C345 diagnostic acceptances and C346/C344 valid negatives remain fixed.
 **C351 DEFERRED UNEXECUTED / NOT JUDGED.** No scientific result or invalid attempt is implied by deferral.
-**C352 PREPARED / NOT ACTIVE.** Frozen text-to-memory connection pilot; no qualified native execution yet.
-There is no active scientific experiment. Do not run the previous C351 command or rerun accepted C344..C350.
+**C352 ACTIVE / NOT YET JUDGED.** Frozen text-to-memory connection pilot; native execution is pending.
+c352_post_authoring_review = PASS
+c352_reviewed_source_head = 12b3509ead504f142c587ecc3da8b1df21881e61
+c352_registration_sha256 = 93dbc874069112a0153540bc9010e43bb3070b295f4262165ce16eb627e8958a
+
+C352 is the sole current scientific operation. Its current plan is59 tests in2
+modules (unchanged science30 plus executor29), separate from the7090 accepted
+baseline tests reused without reexecution. Do not invoke Q1 again, run the old
+C351 command or rerun accepted C344..C350.
 
 ## Operational state
 
@@ -48,12 +55,12 @@ directclosure518files/691450657bytes. The historical software phase took
 5435.221585s, current222.007190s; cache/lease lifetime6262.397s is not purehash
 or complete launcher walltime. No speedup is inferred from initial qualification.
 
-Next decision: continue with the approved C352 frozen text-to-memory connection
-pilot. Prepare the additive native executor/launcher/current contracts and exact
-baseline/input/source registration, then independently review published bytes
-before a separate ACTIVE control commit. C352 remains PREPARED / NOT ACTIVE at
-this acceptance. No new training, changed scientific gate or automatic activation
-is implied. Qualification evidence and review receipt hashes are in
+Next decision: execute the approved bounded C352 frozen text-to-memory connection
+pilot after the now-completed independent review of published source. This
+separate mutable-control activation preserves every reviewed noncontrol blob.
+No new training or scientific gate change is authorized. Qualification acceptance,
+C352 source review and current native scientific result remain separate records.
+C352 has not been executed. Evidence and review hashes are recorded below and in
 docs/verification-baseline-readiness.md.
 
 ## Latest accepted evidence — C350
@@ -166,9 +173,9 @@ Adopted decision: docs/research-direction-after-c350.md.
 Verification contract: docs/verification-boundary-v1.md.
 C352 prepared scientific design: docs/c352-text-memory-connection-design.md.
 
-The next priority is qualification of a reusable verification baseline, followed
-by a bounded connection of the frozen C350 text reader to the existing corrected
-memory stack. Another paired-loss intervention is not automatically registered.
+The reusable verification baseline is now qualified and accepted. The next
+priority is the bounded connection of the frozen C350 text reader to the existing
+corrected memory stack. Another paired-loss intervention is not automatically registered.
 Future work must state the decision it can change, available evaluation headroom,
 and cost. The accepted C350 gate and verdict are not relaxed. Original6 remains
 an unresolved generalization stress condition, not a prerequisite added to Gate F.
@@ -190,14 +197,15 @@ SHA256 `93ace6146599ee670dc3df5496fb8732851add5140012a5d077691d0669a78ab`.
 The older pre-activation archive remains unchanged. To resume C351, explicitly
 reactivate its unchanged scientific conditions and review a new invocation HEAD.
 
-Both existing active dispatchers reject the no-ACTIVE state before logging.
+During the no-ACTIVE transition, both existing active dispatchers rejected that state before logging.
 The direct C351 launcher also rejects deferral; an old ExpectedHead is stale.
 Do not edit historical dispatcher/test/source hashes to force an old command.
 
-## Prepared C352 connection pilot
+## Active C352 connection pilot
 
-Stage: V5-F, text-derived semantic value to corrected memory. The code and design
-are prepared; execution is NOT ACTIVE and there is no native capability result.
+Stage: V5-F-TEXT-MEMORY-CONNECTION, text-derived semantic value to corrected memory.
+The independent source review is complete; native execution is ACTIVE but pending,
+so there is no native capability result.
 Use all five C350 ordinary-CE checkpoints without selecting successful seeds.
 Compare oracle descriptors with descriptors derived from full256-byte argmax;
 keep the same frozen memory Writer/Reader/Selector/Coverage stack and backend.
@@ -207,10 +215,77 @@ Write-time extraction must be independent of the future question. Unsupported
 predictions are rejected and counted; gold values do not repair candidate values.
 Later queries use the actual memory state. No new training, changed scientific
 C350 gate, arbitrary-ID discovery, general language claim or Gate F promotion.
-Exact prepared fixture/workload, direct input identities and boundaries are in
-the C352 design; they require a separately reviewed activation after qualification.
+The immutable scientific design remains docs/c352-text-memory-connection-design.md.
+The additive execution registration is docs/c352-execution-registration.md. The
+library's PREPARED authoring metadata is retained as provenance; this reviewed
+execution envelope and current Formal state govern native activation.
 
-## Operational execution and publication boundary
+## C352 reviewed execution and stopping boundary
+
+Published reviewed source: `12b3509ead504f142c587ecc3da8b1df21881e61`.
+Registration SHA256: `93dbc874069112a0153540bc9010e43bb3070b295f4262165ce16eb627e8958a`.
+Current ordered test-ID SHA256:
+`3b72b24e928bc28e2040d01fe901cf0529c3bcc7f94c70e80d4f6578e1ae0fb7`.
+
+| Review of freshly fetched published bytes | SHA256 |
+| --- | --- |
+| Independent core/test/registration/input-closure review | `6d82ca80d90b4daabd138192b2e6d0e2c098ac59a1b693aa7a3744eaa968063b` |
+| Independent launcher/runtime/finalization review | `51cf8a0cad7d8be564e14798756df3d16cee279ab833533a76bd605a8c99436e` |
+| Current59 test/source/global-state/pyflakes audit | `69fc4148df461d91b5f80a0c3397917e4e658264d4dfe8090f13080a6c9eb21d` |
+
+All reviews passed with no blocker. The reviewers covered different authors'
+work. All59 current software tests passed on the author Linux runtime; actual
+PowerShell AST checks passed. This is source readiness, not native Windows C352
+execution. The old2114 frozen source files and unchanged C352 OWN3 are preserved;
+exactly the four preregistered additive paths were published. The seven consumer
+pins and full tracked-source closure are checked again at native invocation.
+
+Route: unchanged `tools/invoke_active_v2.ps1` resolves this Formal state, parses
+`tools/invoke_c352.ps1`, then invokes the new `tools/c352_execution.py`.
+The caller's ExpectedHead must equal the current feature-branch activation HEAD;
+its noncontrol blobs must match the reviewed source above. Source review and
+activation are separate commits. The feature branch remains `feat/sft-target-loss`.
+
+Runtime: native Windows, project `.venv-py31315/Scripts/python.exe`, Python3.13.15,
+Torch2.10.0+cu130, NumPy2.3.5, intra-op threads2 and the exact accepted runtime
+inventory. Default dtype remains float32; text models and numerical banks use
+explicit float64, while learned memory models use float32. No environment repair
+or automatic requalification is performed.
+
+The accepted certificate is retained at the exact Q1 path recorded above. Nine
+science inputs are verified now: three C350 files already present in Q1's input
+closure and six newly consumed C223/C219/memory files with fixed accepted hashes.
+The inherited7010/251 and80/4 evidence is reused, while59 current C352 tests run in
+fresh module workers. A separate science process evaluates frozen models, then a
+fresh saved-only verifier reconstructs the five outputs without neural forward.
+The parent keeps source/runtime/input leases through all deciding work and the
+verifier, and completes uncached rereads before writing a valid final envelope.
+
+Registered work: all5 C350 ordinary-CE models,12 memory models in3 fixed stacks,
+96 primary plus24 original6 stress cases,360 oracle plus1800 candidate
+trajectories,1200 text forwards/2400 rows,8640 Writer slots,21600 current queries,
+17280 stale-request attempts and21600 numerical reference reads. New training,
+optimizer creation, gradients, checkpoint writes and scientific network calls are0.
+This is not the full Cartesian product of memory-model seeds.
+
+The criterion remains exact oracle behavior across all cases and exact candidate
+behavior across every primary trajectory. Candidate stress results are reported
+separately. A complete consistent semantic FAIL is a valid negative. Interrupted,
+malformed or protection-failed execution is invalid and cannot become a PASS or
+valid negative. No result promotes Gate F, establishes general language ability,
+proves cost superiority or authorizes production adoption.
+
+The dedicated launcher reserves once before formal logging. Existing C352 attempts
+or publications block another reserve even after a HEAD change. Preflight skip
+creates no formal log and does not call the publisher. After a claimed execution,
+the closed console is published through the unchanged scientific publisher to
+`docs/experiment-run-logs/c352/latest.log` and `latest.json`; full artifacts stay
+under `runs/c352-text-memory-connection-<32hex>/`. Preserve interrupted attempts.
+For publication-only failure, recover transport of the retained log instead of
+rerunning science. After completion, read the remote log and judge C352; no C353
+is automatically registered.
+
+## Accepted operational execution route (historical; do not rerun)
 
 Branch: feat/sft-target-loss. Native qualification runtime: Windows,
 .venv-py31315/Python3.13.15, Torch2.10.0+cu130, NumPy2.3.5,

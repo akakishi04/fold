@@ -16,8 +16,10 @@ experiment has been run.
 
 **C350-VERIFICATION-BASELINE-1 QUALIFIED / ACCEPTED.** This is a reusable software
 and evidence qualification, not a new scientific capability result. C350 remains
-ACCEPTED VALID NEGATIVE, C351 remains DEFERRED UNEXECUTED / NOT JUDGED, C352 remains
-PREPARED / NOT ACTIVE, and Gate F remains NOT PASSED.
+ACCEPTED VALID NEGATIVE and C351 remains DEFERRED UNEXECUTED / NOT JUDGED. At this
+qualification acceptance C352 was PREPARED / NOT ACTIVE; its subsequent reviewed
+activation is recorded in the current-operation section below. Gate F remains
+NOT PASSED.
 
 | Identity | Value |
 | --- | --- |
@@ -326,13 +328,37 @@ The first native qualification is accepted. Do not invoke the Q1 launcher again,
 delete its attempt marker or replace its retained evidence. Its published log and
 local certificate remain the immutable baseline for registered consumers.
 
-The next chosen work is the already prepared C352 frozen text-to-memory pilot.
-Its native executor, current tests, input closure and registration must be added
-without changing the Q1 frozen source. Additive paths and the existing three C352
-consumer files require exact current consumer pins. Current runtime and every
-newly consumed direct input must be checked under native read leases.
+C352's additive executor, launcher,29 new contracts and execution registration are
+published at `12b3509ead504f142c587ecc3da8b1df21881e61` and have passed independent review of freshly fetched
+remote bytes. The unchanged30 prepared science contracts and new29 contracts
+form the current59-test/2-module plan. The old7010 historical and80 shared tests
+are reused evidence and are not claimed as freshly executed C352 tests.
 
-Only after independently reviewing the committed remote C352 execution source
-may separate mutable controls activate C352 and supply its exact ExpectedHead.
-Until then C352 remains PREPARED / NOT ACTIVE. C351 remains deferred unexecuted;
-Gate F remains NOT PASSED. Q1 acceptance is not C352 or Gate F acceptance.
+| Published-source readiness evidence | SHA256 |
+| --- | --- |
+| Independent core/test/registration/input-closure review | `6d82ca80d90b4daabd138192b2e6d0e2c098ac59a1b693aa7a3744eaa968063b` |
+| Independent launcher/runtime/finalization review | `51cf8a0cad7d8be564e14798756df3d16cee279ab833533a76bd605a8c99436e` |
+| Current59 tests, source preservation, global state and pyflakes | `69fc4148df461d91b5f80a0c3397917e4e658264d4dfe8090f13080a6c9eb21d` |
+| Sealed execution registration | `93dbc874069112a0153540bc9010e43bb3070b295f4262165ce16eb627e8958a` |
+| Ordered current test IDs | `3b72b24e928bc28e2040d01fe901cf0529c3bcc7f94c70e80d4f6578e1ae0fb7` |
+
+All2114 Q1 frozen files and the original three unqualified C352 files remain
+unchanged. Exactly four new paths are allowed, and the consumer must provide the
+exact seven-source pin map. All tracked source, the current qualified runtime,
+the certificate and nine actually consumed scientific inputs are protected during
+the new deciding work. Six memory-side inputs are newly consumed and individually
+bound to accepted hashes; Q1 did not previously attest those six direct inputs.
+
+A separate mutable-control commit activates C352 while retaining every reviewed
+noncontrol blob. The authoritative Formal section contains the sole C352 ACTIVE
+state and the exact reviewed source HEAD. The unchanged versioned dispatcher
+selects the new dedicated launcher. No native C352 run has been performed by the
+author checks or source reviews. C351 remains deferred unexecuted and Gate F
+remains NOT PASSED. The scientific design and work are fixed in
+`c352-text-memory-connection-design.md` and `c352-execution-registration.md`.
+
+C352 preflight failure skips before formal logging and publication. An attempted
+run is retained, including failures; no automatic retry, input repair, historical
+retraining or requalification is authorized. A valid scientific negative and an
+invalid execution are distinct. Judge the next published C352 log before deciding
+whether further research is warranted; do not automatically register C353.
