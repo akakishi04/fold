@@ -1,0 +1,14 @@
+{
+  "schema": "fold-verification-run-log-v1",
+  "qualification_id": "C350-VERIFICATION-BASELINE-1",
+  "invocation_head": "ddf81e1d1df34ab71fda7be17e700a4275839ad0",
+  "historical_source_head": "5ace50aa451bca94f37e4b6438285b66c8b591a6",
+  "scientific_training_requested": false,
+  "log_sha256": "ad556149a3a092f53887b5082596ebd15a34fc4540627c8071563c98a6de8830",
+  "log_bytes": 4870762,
+  "normalized_lf_log_sha256": "67b8ed891fcc2f3f705020a0a97fee9497e9dc5f85ee7d4950a3ecf8b8e0aebf",
+  "normalized_lf_log_bytes": 4867817,
+  "reported_status": "PASS",
+  "reported_execution_valid": true,
+  "acceptance_status": "NOT_YET_REVIEWED"
+}
