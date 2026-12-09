@@ -2,7 +2,7 @@
 
 Updated: 2026-12-09 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode: C353 typed session persistence prepared after the user's explicit development-continuation request; independent remote source review pending.
+Current mode: C353 typed session persistence active after independent committed-source review; native execution not yet performed.
 
 ## Formal state
 
@@ -13,13 +13,14 @@ Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT 
 C349 remains ACCEPTED PASS (DIAGNOSTIC INTEGRITY ONLY); C348 remains ACCEPTED VALID NEGATIVE.
 C347/C345 diagnostic acceptances and C346/C344 valid negatives remain fixed.
 
-**C353 PREPARED / NOT ACTIVE / NOT YET JUDGED.** Source authoring and review are separate from native execution.
-There is **no ACTIVE scientific experiment** until the committed C353 source passes independent review.
+**C353 ACTIVE / NOT YET JUDGED.** Native scientific execution is pending.
+c353_post_authoring_review = PASS
+c353_reviewed_source_head = 032b86ad1dbd4c1f0a3121276dffb748b8c3d46e
 The next decision is to test persistence and fresh-process continuation of the bounded C352 reference.
 Do not rerun C352, Q1 or accepted C344..C350, and do not invoke the deferred C351 command.
 No new training, Gate promotion or production adoption is authorized by this acceptance.
 
-## Prepared next work — C353
+## Active next work — C353
 
 Stage: **V5-F-SESSION-RESUME**. Experiment: **C353-v5f-session-resume**, revision **C353-R0**.
 Design: [session persistence preregistration](c353-session-resume-preregistration.md).
@@ -57,11 +58,24 @@ consumer and saved-only verifier. Reuse the accepted 7010 historical +80 shared
 test evidence without rerunning it. Consume the same nine protected model inputs.
 All fourteen post-Q1 additions and three original C352 files are explicitly pinned.
 
-No C353 scientific execution is authorized while this state is PREPARED. Review
-the complete committed source, tests, launcher and manifests from a fresh network
-checkout. A separate activation may change only existing mutable controls, leaving
-every reviewed noncontrol byte unchanged. After the native run, retrieve its remote
-console evidence before judging C353 or deciding further work. C354 is not registered.
+Independent review of the complete committed source, tests, launcher and manifests
+passed at `032b86ad1dbd4c1f0a3121276dffb748b8c3d46e`, tree
+`b3c4d6bb5a333c8f532ef46bcd6692310a0ebc9a`, retrieved in a fresh network checkout.
+The remote software suite passed all 127 tests in 71.869 seconds with no excluded
+tests or failure categories. Its tested source was `5f060041461aaf149579ce66f50d98f941afb7f4`;
+the subsequent reviewed correction changes only the preregistration's numeric-audit
+unit. Every code/test/launcher byte and all registration seals remain identical.
+
+Three independent reviews cover runtime/launcher, session/science and source/input
+closure. [Readiness](verification-baseline-readiness.md#c353-reviewed-active-consumer)
+records their exact receipts, source preservation and review limits. No native
+weights, science or qualification were executed by these software reviews.
+
+This activation changes only README, this handoff and readiness, preserving the
+entire reviewed noncontrol blob map. Use the unchanged `tools/invoke_active_v2.ps1`
+with the exact activation commit as ExpectedHead, from `feat/sft-target-loss`.
+After the native run, retrieve the published C353 console evidence before judging
+the result or deciding further work. C354 is not registered.
 
 ## Latest accepted evidence — C352
 
@@ -207,10 +221,13 @@ C353 fixes the new persistence decision, comparator, workload, accounting and ga
 before any native result. Preserve prior regression domains and all fixed model
 combinations; no new loss or favorable seed selection is introduced.
 
-Finish independent review of the published C353 source before activation or a native
-command. In the prepared state the unchanged versioned dispatcher must resolve zero
-ACTIVE experiments and skip before logging/publication. An old ExpectedHead never
-authorizes another C352 attempt. Retain all attempts and do not requalify automatically.
+Source review has passed and C353 is now the unique ACTIVE experiment. The unchanged
+versioned dispatcher resolves C353 from Formal state and validates the exact
+ExpectedHead before execution. An old ExpectedHead never authorizes another C352
+attempt. Retain all attempts and do not requalify or rerun automatically. A preflight
+skip requires inspection of its reported cause; a claimed invalid attempt stays
+preserved for same-C recovery. Publication-only failure transports the retained
+closed log without repeating science.
 
 Acceptance changes three existing mutable controls and adds one acceptance document
 at `docs/experiment-ledger-addendum-c352-acceptance.md`. That new document is a new
