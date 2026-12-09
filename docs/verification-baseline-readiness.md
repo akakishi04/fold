@@ -328,7 +328,7 @@ to the reviewed R1 source. At that R1 READY publication, native qualification wa
 The [acceptance addendum](experiment-ledger-addendum-c352-acceptance.md) records
 the scientific verdict, source/runtime protection, exact receipts, current work,
 scope limits and documented reference contract. The authoritative current state
-is [the handoff](experiment-ledger-and-handoff.md): C353 PREPARED / NOT ACTIVE,
+is [the handoff](experiment-ledger-and-handoff.md): C353 ACTIVE / NOT YET JUDGED,
 C351 DEFERRED UNEXECUTED, Gate F NOT PASSED. C353 preparation follows the user's
 subsequent explicit development-continuation request.
 
@@ -416,16 +416,16 @@ execution registration retain their original authoring provenance.
 
 The current task is C353 typed session persistence and fresh-process continuation,
 as fixed in its [preregistration](c353-session-resume-preregistration.md) and
-[execution registration](c353-execution-registration.md). It is PREPARED / NOT ACTIVE;
-committed remote-source review must pass before separate activation. No native
-C353 result exists. C354 is not automatically registered.
+[execution registration](c353-execution-registration.md). Independent committed-source
+review has passed and C353 is ACTIVE / NOT YET JUDGED. No native C353 result exists.
+C354 is not automatically registered.
 
 Acceptance changes three existing mutable control files and adds one noncontrol
 acceptance document. Existing noncontrol sources and published logs stay unchanged.
 The new document must be explicitly pinned as an additive source path by any
 future consumer; the accepted C352 invocation/source registration is not widened.
 
-## C353 prepared consumer
+## C353 reviewed active consumer
 
 C353 declares fourteen post-Q1 additive frozen paths, including the C352 acceptance
 document, and pins those plus the original three C352 consumer files. All preexisting
@@ -440,14 +440,57 @@ receipt/log hashes and distinct invocation tokens. A saved-only independent veri
 then reconstructs the evidence; it does not restore neural weights or run forwards.
 No new training, qualification or accepted historical scientific replay is requested.
 The final native source/runtime/certificate/input rereads and existing strict EOL
-policy remain mandatory. Review and activation details will be recorded here after
-the committed source passes independent review.
+policy remain mandatory. Runtime identity is checked before claim; the complete
+qualified runtime-file inventory is checked after claim under read leases.
 
-Author-side combined software verification passed all127 tests in82.906 seconds,
+Author-side combined software verification passed all 127 tests in 82.906 seconds,
 with zero failures/errors/skips/expected failures/unexpected successes. Compile
 and pyflakes checks passed for all six new Python files; Torch default dtype,
-intra-op and inter-op thread settings were preserved. Actual PowerShell7.5.4 AST
+intra-op and inter-op thread settings were preserved. Actual PowerShell 7.5.4 AST
 parsing passed for the unchanged versioned dispatcher, new C353 launcher and
 unchanged publisher. The prepared handoff resolves zero ACTIVE experiment tokens.
 These are Linux author-side software checks, not native Windows qualification or
-a C353 scientific result. Fresh committed-source review is still pending here.
+a C353 scientific result.
+
+Independent post-authoring review is **PASS** at source
+`032b86ad1dbd4c1f0a3121276dffb748b8c3d46e`, tree
+`b3c4d6bb5a333c8f532ef46bcd6692310a0ebc9a`. Both the original prepared source and the
+corrected source were freshly cloned from the network. The original prepared
+publication `5f060041461aaf149579ce66f50d98f941afb7f4` passed the complete 127-test
+remote suite in 71.869 seconds, with zero failures, errors, skips, expected failures
+or unexpected successes. Compile/pyflakes checks passed for all six new Python
+files, and Torch dtype/thread settings were preserved.
+
+The sole correction changes five added/three removed preregistration lines:
+45000 counts snapshot-level numeric descriptor audits, each checking a two-value
+vector against both read paths. It does not count individual scalar comparisons.
+All code, tests, launchers, manifests and ordered IDs are byte-identical across
+that correction, verified independently before review PASS. The complete suite
+was not rerun for that documentation-only change.
+
+| Independent published-source evidence | SHA256 |
+| --- | --- |
+| Runtime, launcher, receipts and finalization | `5bc9224d65b30dfe9d28cca6040292b633dfac0c5d1fdb1cb8393765f5dbd4e5` |
+| Session, science, saved verifier and claim boundary | `09681a0ab25a70aab3cb2fc385cd0e0edac55eee43b080d2f4169cac07985c36` |
+| Source/input closure and feature/main preservation | `6e844dcbce95e8098f7430adbd3340288e782a741d22feaf1787cce79a364c63` |
+| Remote 127 tests, actual IDs, global state, compile and pyflakes | `0d894351d7f8fc9bb2e1992066847b18e27ba3f937992ec67b55118fcac838d1` |
+
+All 2122 preexisting noncontrol blobs, including 2114 Q1 qualified frozen anchors,
+are preserved. The feature tree has 2465 files: 2128 frozen, 334 controls and 3 original
+unqualified C352 consumer files. The exact post-Q1 difference is 14 declared frozen
+additions, and 17 consumer paths are pinned. All 183 repository module origins
+observed after real Torch/lazy dependency imports are within protected tracked
+source. Main has 2472 files: the exact feature tree plus its seven preserved extras.
+
+The source review host uses LF bytes. Of Q1's frozen descriptors, 2102 describe the
+native Windows CRLF representation. Review verified the frozen Git blobs and exact
+uniform-CRLF reconstruction in memory; no repository file was normalized and no
+raw-byte condition was waived. Native complete-descriptor/runtime/WinAPI/input
+checks remain required. Native weights and scientific outputs were not loaded or
+executed by this review.
+
+The actual prepared dispatcher was observed to stop with zero ACTIVE matches,
+`experiment_executed = False` and `execution_log_publish_attempted = False`.
+The separate activation changes only README, handoff and this readiness document;
+the complete reviewed noncontrol blob map remains fixed. C353 is now the sole
+ACTIVE experiment, still NOT YET JUDGED, and must use the exact activation HEAD.
