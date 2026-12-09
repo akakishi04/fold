@@ -2,7 +2,7 @@
 
 Updated: 2026-12-10 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode: C354 remains accepted and closed; prepare the explicitly requested next development as C355, a selector-only loss/decoding comparison. No scientific experiment is ACTIVE during source review.
+Current mode: C354 remains accepted and closed. Independent committed-source review passed; C355 is the only ACTIVE scientific experiment, a selector-only loss/decoding comparison. Native scientific execution is not yet performed.
 
 ## Formal state
 
@@ -18,9 +18,10 @@ C347/C345 diagnostic acceptances and C346/C344 valid negatives remain fixed.
 c354_post_authoring_review = PASS
 c354_reviewed_source_head = a4156bad81e9a1aa1c4bbaccad4130e671694f68
 c354_result_acceptance = ACCEPTED
-**C355 PREPARED / NOT ACTIVE / NOT YET JUDGED.**
-c355_post_authoring_review = PENDING
-No ACTIVE scientific experiment until committed-source review and a separate activation.
+**C355 ACTIVE / NOT YET JUDGED.**
+c355_post_authoring_review = PASS
+c355_reviewed_source_head = 013773e520d108b0dfd663424c18d5876068fe7b
+Controls-only activation preserves every reviewed noncontrol blob. Native science is not yet executed.
 Retain the C352/C353 typed reference; the new learned operation selector is not adopted.
 Do not rerun C354, C353, C352, Q1 or accepted C344..C350, and do not invoke deferred C351.
 Gate promotion and production adoption are not claimed.
@@ -57,9 +58,10 @@ Registered work is 15 fits, 45 total selector constructions, 15 optimizers,
 weights are loaded or trained, and no memory trajectories or old science are
 rerun. Native protection, saved-only independent verification and publication
 remain required. The current software plan is 176 tests in six modules, plus one
-scientific worker and one saved-only verifier. Author software checks pass; the
-separate committed-source review is pending. No user execution command is issued
-before source review PASS.
+scientific worker and one saved-only verifier. Author checks and the fresh remote
+176-test suite pass. Three independent committed-source reviews pass for science,
+runtime and source closure; readiness records their receipts. The existing
+versioned dispatcher now resolves C355 under the reviewed-source bridge.
 
 ## Latest accepted evidence — C354
 
@@ -292,10 +294,11 @@ closed C354's flat-selector trial and retained its negative; it did not revoke
 the user's instruction to advance development. C355 separates the primary
 comparison from the extra-label control and uses fresh prospective frames.
 
-Prepare and review all source/tests/runner/launcher/registrations before activation.
-An unreviewed prepared tree has no ACTIVE experiment and the unchanged dispatcher
-must skip before science or publication. After independent review, activate only
-C355 with the exact reviewed-source bridge and current execution HEAD. Synchronize
+All source/tests/runner/launcher/registrations were committed and independently
+reviewed before this controls-only activation. The prepared dispatcher was observed
+to skip with zero ACTIVE entries, without science, run-folder creation or log
+publication. C355 alone is now ACTIVE with the exact reviewed-source bridge. Use
+the current activation HEAD through the unchanged versioned dispatcher. Synchronize
 once for that execution, including C354 acceptance; no separate acceptance pull.
 
 A valid negative is accepted without automatic retry or gate changes. An invalid

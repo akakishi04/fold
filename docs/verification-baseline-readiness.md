@@ -736,7 +736,7 @@ tune to the six exposed errors or select the two perfect seeds. C354 acceptance
 remains unchanged. Its synchronization is combined with the next reviewed run.
 
 
-## C355 prepared consumer
+## C355 reviewed active consumer
 
 Stage **V5-F-FACTORED-COMMAND-SELECTION**, experiment
 **C355-v5f-factored-command-selection**, revision **C355-R0**.
@@ -758,11 +758,10 @@ or replays C350/C223/C352/C353 native scientific archives or C354's native weigh
 The qualification's historical7010/shared80 software evidence is reused explicitly.
 New current tests and all deciding dependencies are checked as registered.
 
-Independent review of fresh committed remote bytes is pending. There is no ACTIVE
-scientific experiment during authoring/review, and no executable native command is
-issued at this stage. A separate controls-only activation will name the reviewed
-source HEAD after that review passes. Combine C354 acceptance synchronization with
-that eventual reviewed C355 invocation.
+Independent review of fresh committed remote bytes has passed. C355 is activated
+by a separate change to README, authoritative handoff and this readiness document
+only. Every reviewed noncontrol blob remains fixed. No native scientific result
+is implied. Combine C354 acceptance synchronization with the reviewed C355 invocation.
 
 
 ### C355 author-side checks
@@ -793,5 +792,62 @@ selected-head coordinates from nonzero-gradient activity or compute savings.
 | `author-current-audit.log` | `c22b8acf72c7307367a92ecbd872c6f5182500653db2881463bfee1e86b87592` |
 | `author-powershell.json` | `bed03a5fdb9984ff0d5a23f82848b442dd18636368154320f09110d53308f78f` |
 
-These are author software checks, not a native C355 result. Independent review
-of freshly retrieved committed remote bytes remains required before activation.
+These are author software checks, not a native C355 result. The separately
+performed review of freshly retrieved committed bytes is recorded below.
+
+
+### C355 independent committed-source review and activation
+
+Reviewed source HEAD: `013773e520d108b0dfd663424c18d5876068fe7b`.
+Reviewed feature tree: `16f8f5f8eb87a0e619de0a5b63732b399a009e08`.
+Prepared main integration: `4317460b8362f3511b8d0705eb736beb6797dd88`.
+The prepared remote feature was freshly cloned after publication; reviews read
+those committed bytes rather than an in-memory authoring copy. Independent science,
+runtime and closure reviews all report PASS, with no source corrections required.
+
+All 176 current tests in six modules also passed on that clean remote HEAD in
+39.067 seconds. Planned, started and successful ID sequences are identical, with
+zero failures, errors, skips, expected failures or unexpected successes. The ten
+new Python files compile and pass pyflakes with zero findings; source hashes and
+Torch process settings stay unchanged. Actual PowerShell 7.5.4 AST parsing accepts
+dispatcher, C355 launcher and publisher. The prepared dispatcher exits 0 with
+ACTIVE_EXPERIMENT_UNRESOLVED, experiment_executed=False and
+execution_log_publish_attempted=False, creating no run directory.
+
+Source closure is 2498 feature files: 2157 frozen, 338 mutable controls and three
+original unqualified consumers. All 2147 prior noncontrol blobs and all 2114 Q1
+frozen blobs remain exact; 43 post-Q1 additions and three original consumers form
+46 distinct pins. Main preserves all feature blobs plus its seven existing extra
+files (2505 total). Every imported repository module is tracked and protected,
+including actual lazy/direct scientific dependencies. The complete loader produces
+the registered 176 IDs; source-string/count contracts and free-name bindings were
+independently checked. Historical 7010/251 and shared 80/4 evidence is reused,
+never represented as newly executed tests.
+
+Review confirms C354's tracked accepted-negative identity and writer semantics,
+zero inherited scientific weight inputs, exact model/optimizer ownership and
+work accounting, final JSON reload, saved-only zero-model/zero-forward verification,
+source/runtime/certificate leases, final uncached rereads and guarded publication.
+The scientific gate and absolute-readiness flag remain separate. The registered
+64-TRAIN fits, native Windows locking and qualified native runtime were not executed
+here. Small synthetic software fits and marked zero-fit evidence do not constitute
+a scientific C355 result. No parent science or qualification was rerun.
+
+| Remote check / independent review | SHA256 |
+| --- | --- |
+| `remote-science-review.json` | `0b3ef9cae044d3bd4935644b2a68952b877cfb080f22aac62dc1ac08259f4f5a` |
+| `remote-runtime-review.json` | `b68625daacebc8d6c7528af9f4a5cdd9ba598ba6565d68e5821b9d53ea028694` |
+| `remote-closure-review.json` | `d70493140872fd626b43dea003b2981fde642a23d7a349f79aa1bffb985e6b65` |
+| `remote-current-audit.json` | `3ca6c0b3c1b39a8da247165b8f25464730780e03495d67bb765e723a505c0079` |
+| `remote-current-audit.log` | `2bd1cfeb3bb3467e0c80ff86639071f58468dda7eb14241803f27ea12e7c0d09` |
+| `remote-powershell.json` | `bed03a5fdb9984ff0d5a23f82848b442dd18636368154320f09110d53308f78f` |
+| `remote-dispatch-skip.json` | `7b7e682ba026d78cfec962b8441ea251d390f91f17a116fb164c7aff7f620df8` |
+
+The controls-only activation names this reviewed source HEAD in the authoritative
+Formal state. Native preflight verifies its ancestry and exact noncontrol bridge
+before reserving an attempt or opening a formal log. C355 is ACTIVE / NOT YET
+JUDGED; C354 remains accepted negative, C351 remains deferred, and Gate F remains
+not passed. A valid comparative FAIL does not cause an automatic retry. Invalid
+execution retains its attempt and is inspected as the same C; publication recovery
+does not repeat science. The next research decision is made from the fixed
+comparative result, absolute readiness and component evidence.
