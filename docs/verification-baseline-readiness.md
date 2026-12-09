@@ -328,9 +328,10 @@ to the reviewed R1 source. At that R1 READY publication, native qualification wa
 The [acceptance addendum](experiment-ledger-addendum-c352-acceptance.md) records
 the scientific verdict, source/runtime protection, exact receipts, current work,
 scope limits and documented reference contract. The authoritative current state
-is [the handoff](experiment-ledger-and-handoff.md): C353 ACTIVE / NOT YET JUDGED,
-C351 DEFERRED UNEXECUTED, Gate F NOT PASSED. C353 preparation follows the user's
-subsequent explicit development-continuation request.
+is [the handoff](experiment-ledger-and-handoff.md): C353 ACCEPTED PASS for bounded
+session persistence, C351 DEFERRED UNEXECUTED, Gate F NOT PASSED. C353 followed the
+user's explicit development-continuation request and is now closed. No scientific
+experiment is ACTIVE; C354 is NOT REGISTERED.
 
 | Identity | Value |
 | --- | --- |
@@ -409,23 +410,25 @@ qualification attempt. The immutable publication evidence is retained.
 
 ## Current next operation and stop boundary
 
-The reusable baseline and C352 pilot are accepted. Retain Q1's certificate and
-both complete local run folders. Do not rerun Q1, C352 or accepted C350 science,
-delete attempt markers, or invoke deferred C351. C352's immutable design and
-execution registration retain their original authoring provenance.
+The reusable baseline, C352 pilot and C353 persistence result are accepted. Retain
+Q1's certificate and all complete native run folders, including C350, C352 and C353.
+Do not rerun Q1 or accepted science, delete attempt markers, or invoke deferred
+C351. Immutable designs and execution registrations retain their authoring provenance.
 
-The current task is C353 typed session persistence and fresh-process continuation,
-as fixed in its [preregistration](c353-session-resume-preregistration.md) and
-[execution registration](c353-execution-registration.md). Independent committed-source
-review has passed and C353 is ACTIVE / NOT YET JUDGED. No native C353 result exists.
-C354 is not automatically registered.
+C353's typed session persistence and fresh-process continuation passed its fixed
+[preregistration](c353-session-resume-preregistration.md) and
+[execution registration](c353-execution-registration.md). Retain the experimental
+reference API and its bounded contract, and close this validation series. No
+scientific experiment is ACTIVE; C354 is NOT REGISTERED. A future development step
+must identify a concrete new application contract or design decision.
 
-Acceptance changes three existing mutable control files and adds one noncontrol
-acceptance document. Existing noncontrol sources and published logs stay unchanged.
-The new document must be explicitly pinned as an additive source path by any
-future consumer; the accepted C352 invocation/source registration is not widened.
+C353 acceptance changes three existing mutable control files and adds
+`docs/experiment-ledger-addendum-c353-acceptance.md`. Existing noncontrol sources,
+tests, launchers and published logs stay unchanged. This new noncontrol document
+must be explicitly pinned by any future Q1 consumer; the accepted C353 invocation
+and its fourteen-addition source registration are not widened.
 
-## C353 reviewed active consumer
+## C353 reviewed source history
 
 C353 declares fourteen post-Q1 additive frozen paths, including the C352 acceptance
 document, and pins those plus the original three C352 consumer files. All preexisting
@@ -491,6 +494,75 @@ executed by this review.
 
 The actual prepared dispatcher was observed to stop with zero ACTIVE matches,
 `experiment_executed = False` and `execution_log_publish_attempted = False`.
-The separate activation changes only README, handoff and this readiness document;
-the complete reviewed noncontrol blob map remains fixed. C353 is now the sole
-ACTIVE experiment, still NOT YET JUDGED, and must use the exact activation HEAD.
+The separate activation at `2e297b415bfbbd99d297666ab2a0fa6541bcff0b` changed only
+README, handoff and this readiness document, preserving the complete reviewed
+noncontrol blob map. That was the unique active invocation HEAD. Its native result
+has since been accepted below, and the current handoff closes C353.
+
+## C353 accepted consumer
+
+Accepted: 2026-12-10 Japan time. **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE
+FIDELITY)**, native execution valid. The complete
+[acceptance report and reference contract](experiment-ledger-addendum-c353-acceptance.md)
+record the deciding metrics, source/runtime closure, receipts, resource accounting,
+remote-review limits and stopping decision.
+
+| Identity | Value |
+| --- | --- |
+| Reviewed source HEAD | `032b86ad1dbd4c1f0a3121276dffb748b8c3d46e` |
+| Scientific execution HEAD | `2e297b415bfbbd99d297666ab2a0fa6541bcff0b` |
+| Log publication HEAD; sole parent is execution HEAD | `c84ff1dddd0136efcc8e9b7644f0b86a27e4e6d1` |
+| Execution registration SHA256 | `e0fd53a7dd0d04c9fcea93b9bd1b8b29fe486788ebbcdad642c2507ab7e54b3c` |
+| Accepted context SHA256 | `e6c8f90212b190e2cc9f0fbfd2d2868379d3bf1b49d3b8701d06714bf7c0c1f6` |
+| Execution summary SHA256 | `c93c19682e818e90fd27f79429f132c4c015a6ffaf68cbbae91bbfe122c53405` |
+| Final envelope SHA256 | `bb431ac5fa8653af0d9816650e2695b1dcd9df97ec5fe7ed0603efb63be55dec` |
+
+The publication adds only `docs/experiment-run-logs/c353/latest.log` and `latest.json`.
+The 261508-byte Git LF log reconstructs exactly to the 261678-byte native CRLF log,
+SHA256 `72ee2636a57cb68ffff2d89b65aa622b243e9eba7d3b0b433fde99fe1595bd50`,
+matching its metadata. The final native record is PASS with `run_execution_valid = true`.
+
+All 1800 new uninterrupted sessions match unchanged C352.World. All 9000 saved
+current states and restored continuations match, in all 750 registered groups.
+The resumed paths contain 27000 state observations and 54000/54000 correct fresh
+query decisions. Stale/foreign-owner guards pass. Every restore-only model-family
+forward counter is zero; training and model checkpoint writes are zero, and frozen
+fingerprints are unchanged. These are alternative cuts of 1800 fixed sessions,
+not 9000 independent language samples. The broader C350 negative remains fixed.
+
+All 127 current native tests in four modules pass with exact planned/started/success
+IDs and no failure categories. The 7010 historical and 80 shared Q1 tests are reused
+accepted evidence, not rerun. All seven supervised processes exit 0. The producer
+and fresh consumer have distinct bound tokens and preserve the closed prepared outputs.
+
+The 3356293-byte native context reconstructs exactly. All 2114 qualified frozen
+descriptors, the fourteen declared additions and seventeen consumer pins match.
+The execution closure is 2465 source files: 2128 frozen, 334 controls and three
+original unqualified C352 consumer files. Runtime identity matches Q1 and the
+18920 logical descriptors resolve to 18919 unique paths. Both phases load the
+same nine direct inputs totaling 8945459 bytes. Both native lock probes pass.
+Independent final uncached rereading covers 21416 files /3915002216 unique bytes;
+parent final rereading covers 21418 /3915005173. The extra verifier receipt and log
+account for exactly two files /2957 bytes.
+
+| Independent result acceptance review | SHA256 |
+| --- | --- |
+| Publication, receipts, candidate and envelope | `0f432bace12b4511450da8aa15c383225efa8ab29e76ac0f1bb0d123cecb6733` |
+| Runtime, source, direct inputs and lease totals | `d984ecdf5dc94c8e1be3671b627ff9a2170d7e20dbc0c6fcff9c00446f4f59c2` |
+| Scientific arithmetic, scope and stopping decision | `bc7bdcf9b838f5c3f0a057b674368aaa9ef2da488183035a7c154070f2fb3a72` |
+
+All three reviews pass. They independently reconstruct the context, plan, validation
+summary, module/science receipts and six child logs to their published hashes.
+The verifier receipt reconstructs fully; its log has no standalone published hash,
+so its CRLF span and exact byte delta are checked without claiming an independent
+hash match. Native runtime binaries, model tensors and four large raw science
+outputs were not downloaded for independent rehash/replay. Their checks remain
+bound to the executed reviewed source and published native verification records.
+No tests, models, qualification or scientific cohort were rerun during acceptance.
+
+Retain `runs/c353-session-resume-9870a9a98b1a4f849d1b6834b9c3909b/` in full.
+The experimental reference preserves current typed state, provenance, clocks,
+retractions and ended scopes with a fresh request owner. It does not establish
+durable latest-version enforcement, crash/fsync behavior, concurrency, long-history
+cost advantage, production adoption or Gate F. Current state: no ACTIVE scientific
+experiment, C354 NOT REGISTERED, C351 DEFERRED UNEXECUTED.
