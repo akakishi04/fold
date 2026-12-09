@@ -329,9 +329,9 @@ The [acceptance addendum](experiment-ledger-addendum-c352-acceptance.md) records
 the scientific verdict, source/runtime protection, exact receipts, current work,
 scope limits and documented reference contract. The authoritative current state
 is [the handoff](experiment-ledger-and-handoff.md): C353 ACCEPTED PASS for bounded
-session persistence, C351 DEFERRED UNEXECUTED, Gate F NOT PASSED. C353 followed the
-user's explicit development-continuation request and is now closed. No scientific
-experiment is ACTIVE; C354 is NOT REGISTERED.
+session persistence, C354 PREPARED / NOT ACTIVE, C351 DEFERRED UNEXECUTED and Gate F
+NOT PASSED. C353 is closed; the next explicitly requested development removes
+trusted operation kind from the bounded text/memory interface.
 
 | Identity | Value |
 | --- | --- |
@@ -419,8 +419,9 @@ C353's typed session persistence and fresh-process continuation passed its fixed
 [preregistration](c353-session-resume-preregistration.md) and
 [execution registration](c353-execution-registration.md). Retain the experimental
 reference API and its bounded contract, and close this validation series. No
-scientific experiment is ACTIVE; C354 is NOT REGISTERED. A future development step
-must identify a concrete new application contract or design decision.
+scientific experiment is ACTIVE during source review. The user subsequently
+requested C354 command-kind learning, prepared below with a concrete interface
+decision; its committed-source review must pass before activation.
 
 C353 acceptance changes three existing mutable control files and adds
 `docs/experiment-ledger-addendum-c353-acceptance.md`. Existing noncontrol sources,
@@ -565,4 +566,68 @@ The experimental reference preserves current typed state, provenance, clocks,
 retractions and ended scopes with a fresh request owner. It does not establish
 durable latest-version enforcement, crash/fsync behavior, concurrency, long-history
 cost advantage, production adoption or Gate F. Current state: no ACTIVE scientific
-experiment, C354 NOT REGISTERED, C351 DEFERRED UNEXECUTED.
+experiment during C354 source review; C351 remains DEFERRED UNEXECUTED.
+
+## C354 prepared consumer
+
+Prepared: 2026-12-10 Japan time. Stage **V5-F-TEXT-MEMORY-COMMANDS**; revision
+**C354-R0**. The user explicitly requested development after C353 acceptance.
+The new [preregistration](c354-text-memory-commands-preregistration.md) tests a
+command-text-only learned operation selector, keeping C350 value extraction,
+all memory models and the accepted C353 session unchanged.
+
+The 128 authored commands have a prospective 64/64 compositional split. Five
+fresh 9221-parameter models train for 400 updates each. Their actual five-class
+predictions drive independent candidate sessions; oracle-kind sessions are a
+separate comparator. The fixed registered cohort has 1800 pairs, 14400 learned
+command decisions, 32400 post-step states, 64800 fresh queries and 64800 request
+probes. Correct NOOP dispatch is required to preserve state and leases with no
+downstream neural forward. Learned command-adapter persistence is not claimed.
+
+The [execution registration](c354-execution-registration.md) seals the exact
+manifest, 246 actual loader tests in eight modules and ordered test IDs. The
+native plan has ten supervised phases: eight tests, one science worker and one
+independent saved verifier. Historical 7010/shared 80 evidence is reused. Only
+new CommandSelector parameters may enter an optimizer; all seventeen inherited
+models remain frozen. Full selector checkpoints use canonical JSON, with strict
+final-state replay. The saved-only verifier runs no neural forwards or training.
+
+The source closure adds fourteen paths and preserves all 2132 existing noncontrol
+blobs. All fifteen prior post-Q1 additions plus fourteen new paths are declared:
+29 additions and 32 explicit consumer pins. The feature tree has 2482 files
+(2143 frozen, 336 controls and three original unqualified consumer files). Main
+retains its seven additional files. Q1 runtime/input/certificate leases, exact
+source byte policy, unchanged dispatcher/publisher and final uncached rereads
+remain required. The new schema publishes the saved verifier's standalone log
+hash as well as its receipt hash.
+
+Independent review of freshly retrieved committed source is still pending.
+There is no ACTIVE experiment or native result at this prepared stage. Do not
+request a separate acceptance-document pull: combine synchronization with the
+next reviewed executable command. C350's negative, C351's deferral, C352/C353's
+bounded acceptances and Gate F NOT PASSED remain fixed.
+
+### C354 author-side checks
+
+The complete author working-tree suite passed **246/246** in eight modules;
+planned, started and successful test IDs are identical, with zero failures,
+errors, skips, expected failures or unexpected successes. Torch default dtype
+and intra/inter-op thread state are preserved. All eleven new Python files
+compile with zero pyflakes findings. Actual PowerShell 7.5.4 AST parsing passes
+for the unchanged dispatcher/publisher and the new C354 launcher. The prepared
+Formal state has zero ACTIVE tokens. These synthetic software checks do not fit
+the registered native command cohort or load native scientific weights.
+
+| Author check | SHA256 |
+| --- | --- |
+| `author-current-audit.json` | `8019c842aaa188a172ef1aeeffd71d2a79c5d4371ef4bfe91fd68c7f24f5e450` |
+| `author-current-audit.log` | `7f7346784c2401d7bed92a656df00c8aa86b5877a598a7f4e01137a48e6a5af1` |
+| `author-powershell.json` | `17f5161404c577baefdce5aa27163d130d2d75b195a4693e8755fccedc51869b` |
+| `author-closure-audit.json` | `649eea6b56a625569cc2112a722e4dde146654ca7c3f73c070f39a58c1be43c6` |
+
+The separate closure audit verifies all 2114 Q1 frozen blobs and all 2132
+preexisting noncontrol blobs, 29 additions/32 pins, 195 loaded repository origins,
+and the seven unchanged main-only paths. Exact native Q1 descriptors reconstruct
+from the allowed source EOL representations; Linux checkout bytes are not
+represented as native raw-file evidence. Fresh committed-remote review remains
+required before activation.

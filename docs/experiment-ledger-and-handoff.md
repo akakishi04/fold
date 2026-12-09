@@ -2,7 +2,7 @@
 
 Updated: 2026-12-10 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode: C353 accepted; bounded experimental session reference integrated and this validation series closed.
+Current mode: C353 remains accepted and closed; C354 command-kind learning is prepared for independent committed-source review.
 
 ## Formal state
 
@@ -14,10 +14,71 @@ Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT 
 C349 remains ACCEPTED PASS (DIAGNOSTIC INTEGRITY ONLY); C348 remains ACCEPTED VALID NEGATIVE.
 C347/C345 diagnostic acceptances and C346/C344 valid negatives remain fixed.
 
-**No ACTIVE scientific experiment. C354 NOT REGISTERED.**
-Retain the C353 experimental reference and its bounded contract; close this answered persistence question.
+**C354 PREPARED / NOT ACTIVE / NOT EXECUTED.**
+c354_post_authoring_review = PENDING
+The user explicitly requested advancing development after C353 acceptance.
+Retain the accepted C353 persistence reference; the new question is command-kind learning.
 Do not rerun C353, C352, Q1 or accepted C344..C350, and do not invoke deferred C351.
-No new training, Gate promotion or production adoption follows from this acceptance.
+C354 registers training of five new command selectors only; the accepted text and memory models remain frozen.
+Gate promotion and production adoption are not claimed.
+
+## Prepared next work — C354
+
+Stage: **V5-F-TEXT-MEMORY-COMMANDS**. Experiment: **C354-v5f-text-memory-commands**, revision **C354-R0**.
+Design: [command-kind preregistration](c354-text-memory-commands-preregistration.md).
+Operation: [execution registration](c354-execution-registration.md).
+
+C352/C353 still receive the operation kind from the caller. The new decision is
+whether a bounded learned command-text selector can replace that trusted field
+while driving the existing frozen value/memory path correctly. The selector sees
+only command UTF-8 bytes. The two-fact payload, known names, source, time and
+scope/target authorization remain separate trusted inputs. Existing C350 value
+prompts, all five mean_ce text states, three fixed memory stacks and C353 session
+methods stay unchanged.
+
+Outputs are ASSERT, REPLACE, RETRACT, END_SCOPE and NOOP. The latter includes
+negated instructions, quoted descriptions and questions about operation meanings.
+Actual predicted classes drive the session, including wrong choices and logical
+rejections; there is no gold correction or fallback. COMMIT remains explicit
+storage maintenance. The oracle-kind comparator runs in a separate session after
+the candidate, and cannot supply its state or answers to the candidate.
+
+The prospective 128 authored EN/JA commands split into 64 TRAIN and 64 HOLDOUT
+combinations of familiar phrases and frames. Each split has four examples per
+mutating class and 48 NOOP examples. Class-balanced CE weights are
+`[1,1,1,1,1/12]`. Five fresh 9221-parameter selectors (seeds 354001..354005) train
+for 400 full-batch Adam updates each: 2000 updates, 128000 command presentations,
+5688000 nonpadding tokens. The existing uncompressed FOLD byte/core architecture
+has width 16, two modules, two internal steps, 128 fixed byte slots and a new
+instance-local five-class output. No shared-core advantage is claimed.
+
+Selector/text seeds pair by index; all three memory stacks and all 120 unchanged
+C352 cases are retained. This gives 1800 candidate/oracle pairs, eight commands
+plus an explicit commit per arm, 32400 post-step states, 64800 fresh queries and
+64800 prebound request probes. The candidate makes 14400 command predictions.
+The 640 direct command-evaluation rows are replayed from final JSON selector
+states in another 640 rows. These are structured combinations, not independent
+new language samples or all 25 selector/text seed combinations.
+
+The fixed gate requires every seed's held-out command to be correct, all runtime
+command choices correct, complete state/action/answer/provenance parity, no false
+mutation or downstream model work on NOOP dispatch, and actual-generation request
+guards. Original value/Writer/memory accuracy remains separately reported. A
+well-formed negative stays valid; source/protection/schema/incomplete-work faults
+remain invalid same-C recovery. New command text/selector identity are not added
+to C353 checkpoints; command-adapter persistence is outside this experiment.
+
+Current software plan: **246 tests in 8 modules**, followed by one scientific
+worker and one saved-only verifier: ten supervised phases. Reuse the accepted
+7010 historical and 80 shared tests without rerunning them. Q1's native runtime,
+certificate and the same nine protected input files remain required. All 2132
+preexisting noncontrol blobs are preserved; fourteen new C354 paths make the
+complete post-Q1 addition set 29 paths, with 32 explicit consumer pins.
+
+Source is published prepared, with no ACTIVE experiment. Only a separate
+mutable-control activation after fresh committed-source review may authorize a
+native command. No native C354 scientific result exists. Keep every native
+parent folder and attempt marker; C355 is not automatically registered.
 
 ## Latest accepted evidence — C353
 
@@ -192,27 +253,27 @@ Resumption requires an explicit research decision and review of a new invocation
 
 ## Next decision and stop boundary
 
-The reusable verification baseline, bounded text-to-memory connection and new
-session persistence contract are accepted. Integrate the C353 experimental reference
-contract in README/handoff/readiness and close this answered validation question.
-C354 is not automatically registered. A later development step must identify a
-concrete new application contract or design decision before another experiment.
-C224..C230 already studied replay, ordinary retained state, checked-factor reuse,
-update/query costs and prepared capsules; C230 closed that local optimization track.
-This acceptance does not reopen it or infer an unmeasured cost advantage.
+The user requested the next development after C353 was accepted and closed.
+C354 addresses the still-trusted operation-kind input. A PASS would support an
+opt-in adapter for this bounded command/payload interface; a negative retains
+trusted typed operation selection and must identify a concrete next design
+choice before another experiment. C224..C230's earlier cost/replay track and
+C131..C132's storage-fencing work are not repeated.
 
-Current user operation is repository synchronization only. There is no new
-scientific command or ExpectedHead. With zero ACTIVE experiment tokens the
-unchanged versioned dispatcher must skip before scientific logging or publication.
-Retain all attempts and complete native output folders. Do not reuse an old
-ExpectedHead, requalify, rerun accepted science or invoke deferred C351 automatically.
+Acceptance-only documentation updates do not require a separate local pull.
+Synchronize once as part of the next reviewed execution command. Until C354's
+independent committed-source review passes, there is no authorized scientific
+launcher command and the unchanged dispatcher must resolve zero ACTIVE tokens.
+Activation changes existing mutable controls only, preserving the reviewed
+noncontrol map. Do not reuse an old ExpectedHead, requalify, rerun accepted
+science, delete attempts or invoke deferred C351 automatically.
 
-Acceptance changes only README, this handoff and readiness, and adds
-`docs/experiment-ledger-addendum-c353-acceptance.md`. Every preexisting noncontrol
-blob, test, launcher, publication log and registration remains unchanged. The
-new acceptance document is a post-run noncontrol path. A future Q1 consumer must
-explicitly pin it alongside the fourteen existing post-Q1 additions; never widen
-the accepted C353 registration or label this later tree identical to its invocation.
+C354 adds fourteen source/test/launcher/registration paths and updates only README,
+this handoff and readiness. Existing accepted source, tests, launchers, logs and
+registrations stay unchanged. All fifteen prior post-Q1 additions, including both
+C352/C353 acceptance documents, are explicitly pinned by the new consumer.
+No old registration is widened and no later tree is called identical to an
+accepted invocation. C355 is not registered automatically.
 
 ## Inherited regression compatibility seals
 
