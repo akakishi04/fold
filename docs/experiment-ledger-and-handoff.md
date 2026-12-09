@@ -2,7 +2,7 @@
 
 Updated: 2026-12-10 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode: C353 remains accepted and closed; C354 command-kind learning passed independent committed-source review and is ready for one native invocation.
+Current mode: C354 is accepted as a valid negative and closed; retain explicit typed operation selection. No scientific experiment is ACTIVE.
 
 ## Formal state
 
@@ -14,80 +14,69 @@ Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT 
 C349 remains ACCEPTED PASS (DIAGNOSTIC INTEGRITY ONLY); C348 remains ACCEPTED VALID NEGATIVE.
 C347/C345 diagnostic acceptances and C346/C344 valid negatives remain fixed.
 
-**C354 ACTIVE / NOT YET JUDGED.**
+**C354 ACCEPTED VALID NEGATIVE (BOUNDED FLAT COMMAND-KIND SELECTOR).** Native execution valid; fixed scientific gate FAIL.
 c354_post_authoring_review = PASS
 c354_reviewed_source_head = a4156bad81e9a1aa1c4bbaccad4130e671694f68
-The user explicitly requested advancing development after C353 acceptance.
-Retain the accepted C353 persistence reference; the new question is command-kind learning.
-Do not rerun C353, C352, Q1 or accepted C344..C350, and do not invoke deferred C351.
-C354 registers training of five new command selectors only; the accepted text and memory models remain frozen.
+c354_result_acceptance = ACCEPTED
+**C355 NOT REGISTERED.** No ACTIVE scientific experiment.
+Retain the C352/C353 typed reference; the new learned operation selector is not adopted.
+Do not rerun C354, C353, C352, Q1 or accepted C344..C350, and do not invoke deferred C351.
 Gate promotion and production adoption are not claimed.
 
-## Active work — C354
+## Latest accepted evidence — C354
 
 Stage: **V5-F-TEXT-MEMORY-COMMANDS**. Experiment: **C354-v5f-text-memory-commands**, revision **C354-R0**.
-Design: [command-kind preregistration](c354-text-memory-commands-preregistration.md).
-Operation: [execution registration](c354-execution-registration.md).
+Acceptance: [negative result, evidence and decision](experiment-ledger-addendum-c354-acceptance.md).
+Unchanged [preregistration](c354-text-memory-commands-preregistration.md) and
+[execution registration](c354-execution-registration.md).
 
-C352/C353 still receive the operation kind from the caller. The new decision is
-whether a bounded learned command-text selector can replace that trusted field
-while driving the existing frozen value/memory path correctly. The selector sees
-only command UTF-8 bytes. The two-fact payload, known names, source, time and
-scope/target authorization remain separate trusted inputs. Existing C350 value
-prompts, all five mean_ce text states, three fixed memory stacks and C353 session
-methods stay unchanged.
+Scientific execution: `64dac3f830a3d741f52554a90f7e84a621018dfe`.
+Log publication: `dace265c962764d72a2fb6bce7765218262e5c9c`; its sole parent is the execution HEAD.
+Execution summary SHA256: `19f04f4ac6001fe95de9c0c5b74c745df07e4c485a7b3d13703d9be53cd223c7`.
+Envelope SHA256: `91ab77ff7795c66de317f67e8087db3bcb5c9e51e4c5a4e85e149beaddcd9e59`.
+Native CRLF log 130161 bytes matches publication metadata; terminal FAIL is execution-valid.
 
-Outputs are ASSERT, REPLACE, RETRACT, END_SCOPE and NOOP. The latter includes
-negated instructions, quoted descriptions and questions about operation meanings.
-Actual predicted classes drive the session, including wrong choices and logical
-rejections; there is no gold correction or fallback. COMMIT remains explicit
-storage maintenance. The oracle-kind comparator runs in a separate session after
-the candidate, and cannot supply its state or answers to the candidate.
+| Selector seed | TRAIN | HOLDOUT | Runtime command decisions | Complete candidate/oracle trajectories |
+| --- | ---: | ---: | ---: | ---: |
+| 354001 | 64/64 | 62/64 | 2760/2880 | 270/360 |
+| 354002 | 64/64 | 62/64 | 2700/2880 | 180/360 |
+| 354003 | 64/64 | 64/64 | 2880/2880 | 360/360 |
+| 354004 | 64/64 | 64/64 | 2880/2880 | 360/360 |
+| 354005 | 64/64 | 62/64 | 2700/2880 | 180/360 |
 
-The prospective 128 authored EN/JA commands split into 64 TRAIN and 64 HOLDOUT
-combinations of familiar phrases and frames. Each split has four examples per
-mutating class and 48 NOOP examples. Class-balanced CE weights are
-`[1,1,1,1,1/12]`. Five fresh 9221-parameter selectors (seeds 354001..354005) train
-for 400 full-batch Adam updates each: 2000 updates, 128000 command presentations,
-5688000 nonpadding tokens. The existing uncompressed FOLD byte/core architecture
-has width 16, two modules, two internal steps, 128 fixed byte slots and a new
-instance-local five-class output. No shared-core advantage is claimed.
+All TRAIN 320/320 are correct; HOLDOUT 314/320 (98.125%), with only 2/5 exact seeds.
+All six heldout errors are English, five DO and one NEGATED. Runtime choices are
+13920/14400, full trajectory parity 1350/1800 and fresh query correctness 28530/32400.
+Primary exact paths 1080/1440 and original6 stress 270/360 contrast with an exact
+oracle-kind comparator. All 150 registered groups reconcile to those totals.
 
-Selector/text seeds pair by index; all three memory stacks and all 120 unchanged
-C352 cases are retained. This gives 1800 candidate/oracle pairs, eight commands
-plus an explicit commit per arm, 32400 post-step states, 64800 fresh queries and
-64800 prebound request probes. The candidate makes 14400 command predictions.
-The 640 direct command-evaluation rows are replayed from final JSON selector
-states in another 640 rows. These are structured combinations, not independent
-new language samples or all 25 selector/text seed combinations.
+NOOP has 30 false mutating proposals and 90 downstream model calls. Its zero adopted
+MemoryOps does not mean unchanged session state: the executed observe path retains
+observations/index/work and publishes generation even after rejected paired writes.
+This effect is inferred from exact aggregate work and source; raw per-step native
+trajectories were not independently replayed. Each NOOP string is assigned to one
+of four lifecycle positions, not tested at every position. Actual-generation lease
+guards pass in 1800/1800 trajectories per arm; this does not repair wrong commands.
 
-The fixed gate requires every seed's held-out command to be correct, all runtime
-command choices correct, complete state/action/answer/provenance parity, no false
-mutation or downstream model work on NOOP dispatch, and actual-generation request
-guards. Original value/Writer/memory accuracy remains separately reported. A
-well-formed negative stays valid; source/protection/schema/incomplete-work faults
-remain invalid same-C recovery. New command text/selector identity are not added
-to C353 checkpoints; command-adapter persistence is outside this experiment.
+All 246 native current tests in 8 modules pass with exact IDs and zero failures/errors/
+skips. Historical 7010 and shared 80 evidence is reused without rerunning. All 10
+supervised processes exit 0 and both native lock probes pass. The 2482-file source
+closure, 18920 logical runtime descriptors, certificate and 9 direct inputs are bound.
+Fifteen new selector instances include exactly 5 trained owners/optimizers and 2000
+updates; all 17 inherited models stay frozen. Final saved verification runs 0 neural
+forwards. Exact final rereads cover 21441/3950852368 and 21443/3950855900 files/bytes.
+Three independent acceptance audits pass; [readiness](verification-baseline-readiness.md#c354-accepted-consumer)
+records their hashes and limits. No native science or tests are rerun for acceptance.
 
-Current software plan: **246 tests in 8 modules**, followed by one scientific
-worker and one saved-only verifier: ten supervised phases. Reuse the accepted
-7010 historical and 80 shared tests without rerunning them. Q1's native runtime,
-certificate and the same nine protected input files remain required. All 2132
-preexisting noncontrol blobs are preserved; fourteen new C354 paths make the
-complete post-Q1 addition set 29 paths, with 32 explicit consumer pins.
+Keep `runs/c354-text-memory-commands-992a0d7007c04abf9380efd39ea91abb/` in full,
+including all 8 science outputs, weights, context, receipts/logs, candidate,
+verifier evidence, summary and envelope. Separately retain
+`runs/c354-attempts/64dac3f830a3d741f52554a90f7e84a621018dfe.json`.
+Native weights/runtime and 5 large
+raw science outputs were not independently downloaded; exact public evidence and
+reviewed native validation remain the stated acceptance boundary.
 
-Prepared source `a4156bad81e9a1aa1c4bbaccad4130e671694f68` passed three independent
-committed-remote reviews. The complete remote software suite passed 246/246,
-with exact planned/started/successful IDs, zero failures/errors/skips and preserved
-Torch global settings. All eleven new Python files compile with no free-name
-findings; dispatcher, new launcher and publisher pass actual PowerShell AST parsing.
-The observed prepared dispatcher skipped without science or publication. See
-[review receipts](verification-baseline-readiness.md#c354-committed-source-review).
-This separate activation changes the three mutable controls only; the reviewed
-noncontrol map is exact. No native C354 scientific result exists. Keep every
-native parent folder and attempt marker; C355 is not automatically registered.
-
-## Latest accepted evidence — C353
+## Prior accepted evidence — C353
 
 Stage: **V5-F-SESSION-RESUME**. Experiment: **C353-v5f-session-resume**, revision **C353-R0**.
 Acceptance: [result, evidence and reference contract](experiment-ledger-addendum-c353-acceptance.md).
@@ -260,30 +249,29 @@ Resumption requires an explicit research decision and review of a new invocation
 
 ## Next decision and stop boundary
 
-The user requested the next development after C353 was accepted and closed.
-C354 addresses the still-trusted operation-kind input. A PASS would support an
-opt-in adapter for this bounded command/payload interface; a negative retains
-trusted typed operation selection and must identify a concrete next design
-choice before another experiment. C224..C230's earlier cost/replay track and
-C131..C132's storage-fencing work are not repeated.
+Close C354's flat five-class command-selector pilot as a valid negative. Retain
+explicit typed operation selection and the accepted C352/C353 experimental
+reference; do not install the learned selector as mutation authority. C354's
+source and failed evidence remain intact for future comparison.
 
-Acceptance-only documentation updates do not require a separate local pull.
-Synchronize once as part of this reviewed execution command. The unchanged
-versioned dispatcher must resolve exactly C354, with ExpectedHead equal to this
-activation commit and review bridge to the source HEAD above. Only the three
-existing mutable controls change after review. A preflight skip claims no attempt
-and publishes no log. A claimed failure retains its folder/marker for same-C
-inspection; publication-only failure never reruns science. Do not reuse an old
-ExpectedHead, requalify, rerun accepted science, delete attempts or invoke
-deferred C351 automatically. After the run, retrieve the remote console evidence
-before accepting any scientific result or choosing another experiment.
+The named next design candidate separates execution intent from mentioned
+operation kind. It is an untested hypothesis, with no C355 registration. Before
+another comparison, separate the effect of output factorization from extra
+operation-label supervision on NOOP examples, define fresh template/composition
+confirmation rather than tuning to these six errors, and cover NOOP across
+lifecycle states with complete observation/index/generation accounting. This
+records a research decision; it does not start another fit or alter C354's gate.
 
-C354 adds fourteen source/test/launcher/registration paths and updates only README,
-this handoff and readiness. Existing accepted source, tests, launchers, logs and
-registrations stay unchanged. All fifteen prior post-Q1 additions, including both
-C352/C353 acceptance documents, are explicitly pinned by the new consumer.
-No old registration is widened and no later tree is called identical to an
-accepted invocation. C355 is not registered automatically.
+No ACTIVE experiment remains. The unchanged dispatcher must skip before science
+or publication. No accepted science or qualification is rerun, no attempt is
+deleted, and deferred C351 remains untouched. Acceptance-only documentation does
+not require a separate local pull; synchronize with the next reviewed executable
+preparation. There is no additional user execution task for this acceptance.
+
+This acceptance changes README, this handoff and readiness, and adds only the
+C354 acceptance document. All previously tracked noncontrol source/tests/launchers/
+registrations/logs remain byte-exact. Main also incorporates the two published
+C354 logs while retaining its seven additional files.
 
 ## Inherited regression compatibility seals
 
