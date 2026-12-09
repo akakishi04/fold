@@ -16,45 +16,45 @@ There is no active scientific experiment. Do not run the previous C351 command o
 
 ## Operational state
 
-**C350-VERIFICATION-BASELINE-1 READY / NOT YET QUALIFIED**
+**C350-VERIFICATION-BASELINE-1 QUALIFIED / ACCEPTED**
 post_authoring_review = PASS
 reviewed_source_head = 1eb7d84f5f0174d318b1c0107aa6d36bdb20043c
+qualification_acceptance = ACCEPTED
+accepted_certificate_sha256 = c9f87e7913736da810ea651604ebe87510a8d39e8b40a8942a9aac7ca84d63f5
+qualification_invocation_head = ddf81e1d1df34ab71fda7be17e700a4275839ad0
+qualification_log_publication_head = 8c1eddf87835877e32febc18376dd4d6f823fea3
 
-This is a one-time software/evidence qualification, separate from the C-series.
-No C350 training and no C351 diagnostic will be executed. A dedicated reviewed
-launcher will run the historical 7010 tests in an isolated exact C350 source tree
-and current verification contracts in the current tree. Executed historical-source
-tests, original C350 evidence and current-tree tests have separate identities.
+The native one-time software/evidence qualification completed and its published
+certificate, all255 module receipts/logs, source maps, runtime/direct-input
+bindings, independent verifier and final rereads passed independent review.
+Historical7010/251 and current80/4 tests passed with exact planned started/success
+IDs and zero failures/errors/skips. Separate native cleanup probes passed6/6.
+All261 supervised processes exited0. This is not a scientific capability verdict.
 
-The initial source review passed at
-`c8bb9cf7bd1edbe3c867c7f680cd8d675bffac90`; its final READY invocation head was
-`da5eced5c77cff8ca24c056fe85e7577157de189`. The user's invocation stopped at
-source preflight: a virtual Torch namespace's inherited `_ops.py` display label
-was mistaken for a repository file. Qualification and log publication did not
-start, and no attempt marker or qualification folder was claimed.
+Retain certificate
+`runs/verification-c350-baseline-9da01b66d24f48a785fa7abbb693f88b/qualification-certificate.json`,
+canonical4509070bytes with the pinned SHA above. Publication metadata's
+NOT_YET_REVIEWED value is preserved as its original publication-time state; this
+handoff and docs/verification-baseline-readiness.md record the subsequent acceptance.
 
-Operational recovery R1 corrects both module-origin audits and adds actual
-Torch/cwd integration coverage while preserving real untracked-import rejection.
-The previous 71-test source review did not cover that import/cwd combination;
-its evidence remains attributed to the original source.
+The initial da5eced preflight skip and R1 correction remain recorded in the
+readiness history. That skip created no qualification attempt; the later ddf81e1
+native execution is the accepted run. Do not repeat Q1 or delete its retained
+attempt. Original C350 scientific training, C351 and C352 were not executed.
 
-Corrected source `1eb7d84f5f0174d318b1c0107aa6d36bdb20043c`, exact tree
-`5737a1f2c43876b09a72547d5e5800c241af1d91`, was published through the connected
-GitHub app, retrieved in a fresh network clone and independently reviewed.
-All 80 current contracts passed with exact planned started/success IDs and zero
-failures/errors/skips. The actual Torch import followed by source_snapshot with
-cwd at the repository root passed. The changed 58 contracts also passed in
-CP932 author checks against the identical source tree. AST/import/free-name,
-PowerShell syntax and the unchanged reserve/publication boundary passed review.
-Historical 7010/251 was enumerated only, and historical code and five fixed
-helper identities are preserved. No native qualification or scientific run was
-performed. Evidence, receipt hashes and recovery details are in
+Runtime: Windows11/Python3.13.15/Torch2.10.0+cu130/NumPy2.3.5, registered
+CPU/explicit float64/intra-op threads2. Inventory18920files/3622473468bytes;
+directclosure518files/691450657bytes. The historical software phase took
+5435.221585s, current222.007190s; cache/lease lifetime6262.397s is not purehash
+or complete launcher walltime. No speedup is inferred from initial qualification.
+
+Next decision: continue with the approved C352 frozen text-to-memory connection
+pilot. Prepare the additive native executor/launcher/current contracts and exact
+baseline/input/source registration, then independently review published bytes
+before a separate ACTIVE control commit. C352 remains PREPARED / NOT ACTIVE at
+this acceptance. No new training, changed scientific gate or automatic activation
+is implied. Qualification evidence and review receipt hashes are in
 docs/verification-baseline-readiness.md.
-
-The final invocation HEAD is the published documentation-only READY descendant
-of the reviewed source. Its noncontrol blobs must remain identical. Invoke only
-the dedicated operational launcher with that final ExpectedHead. A reported
-operational PASS still requires independent certificate acceptance before reuse.
 
 ## Latest accepted evidence — C350
 
