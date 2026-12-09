@@ -6,7 +6,8 @@
 C350は有効なnegativeとして受理済みです。2026-12-09の方針見直しで未実行C351を保留し、
 [初回の検証基盤資格確認を受理](docs/verification-baseline-readiness.md)しました。
 C352の凍結モデルによる文字列→訂正可能な記憶の接続は、限定した登録範囲で **ACCEPTED PASS** として受理しました。主評価1,440/1,440経路、original6ストレス評価360/360経路が完全一致です。
-[受理記録と参照契約](docs/experiment-ledger-addendum-c352-acceptance.md)を残して、このpilotを終了しました。現在ACTIVEな科学実験はなく、C353は未登録です。Gate Fは未通過のままです。
+[受理記録と参照契約](docs/experiment-ledger-addendum-c352-acceptance.md)を残して、このpilotを終了しました。
+ユーザーの開発継続指示により、[C353：記憶sessionの保存・別プロセス復元](docs/c353-session-resume-preregistration.md)を **PREPARED / NOT ACTIVE** として準備しています。登録済みremote sourceの独立レビュー後に起動を有効にします。Gate Fは未通過のままです。
 判断の根拠は [C350後の研究方針](docs/research-direction-after-c350.md) にまとめています。
 
 目標は、実用的な言語理解・推論を少ない保存容量と実用的な速度で成立させ、自宅環境で構築・学習・更新できるモデルです。既存モデルは教材・材料・比較対象に使えますが、その内部構造を完成形の制約にはしません。
