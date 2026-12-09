@@ -329,9 +329,9 @@ The [acceptance addendum](experiment-ledger-addendum-c352-acceptance.md) records
 the scientific verdict, source/runtime protection, exact receipts, current work,
 scope limits and documented reference contract. The authoritative current state
 is [the handoff](experiment-ledger-and-handoff.md): C353 ACCEPTED PASS for bounded
-session persistence, C354 ACTIVE / NOT YET JUDGED, C351 DEFERRED UNEXECUTED and Gate F
-NOT PASSED. C353 is closed; the next explicitly requested development removes
-trusted operation kind from the bounded text/memory interface.
+session persistence, C354 ACCEPTED VALID NEGATIVE, C351 DEFERRED UNEXECUTED and Gate F
+NOT PASSED. C353 and C354 are closed. The attempted command-kind replacement
+failed its fixed gate; retain trusted typed operation selection.
 
 | Identity | Value |
 | --- | --- |
@@ -421,7 +421,8 @@ C353's typed session persistence and fresh-process continuation passed its fixed
 reference API and its bounded contract, and close this validation series. No
 further persistence experiment is registered. The user subsequently requested
 C354 command-kind learning with a concrete interface decision. Its independent
-committed-source review passed below; C354 is now ACTIVE / NOT YET JUDGED.
+source review and native result acceptance are recorded below. C354 is now
+ACCEPTED VALID NEGATIVE; retain typed operation selection with no ACTIVE experiment.
 
 C353 acceptance changes three existing mutable control files and adds
 `docs/experiment-ledger-addendum-c353-acceptance.md`. Existing noncontrol sources,
@@ -565,8 +566,8 @@ Retain `runs/c353-session-resume-9870a9a98b1a4f849d1b6834b9c3909b/` in full.
 The experimental reference preserves current typed state, provenance, clocks,
 retractions and ended scopes with a fresh request owner. It does not establish
 durable latest-version enforcement, crash/fsync behavior, concurrency, long-history
-cost advantage, production adoption or Gate F. C354's source review has passed
-and it is ACTIVE / NOT YET JUDGED; C351 remains DEFERRED UNEXECUTED.
+cost advantage, production adoption or Gate F. C354 has since been accepted as a
+valid negative below; C351 remains DEFERRED UNEXECUTED.
 
 ## C354 registered consumer
 
@@ -601,9 +602,9 @@ source byte policy, unchanged dispatcher/publisher and final uncached rereads
 remain required. The new schema publishes the saved verifier's standalone log
 hash as well as its receipt hash.
 
-Independent review of freshly retrieved committed source passed below. C354
-is ACTIVE / NOT YET JUDGED; no native scientific result is claimed. Combine
-synchronization with its one reviewed executable command. C350's negative,
+Independent committed-source review passed before activation. C354's later
+native execution is now accepted below as a valid negative; it is no longer
+ACTIVE. No acceptance-only synchronization is requested. C350's negative,
 C351's deferral, C352/C353's bounded acceptances and Gate F NOT PASSED remain fixed.
 
 ### C354 author-side checks
@@ -664,8 +665,72 @@ The reviews check actual action adoption, independent comparator execution,
 negative-result validity, strict data splits, source/parent bindings, current
 loader IDs, training ownership, frozen model preservation, saved-only
 reconstruction, worker receipts, native leases and final uncached rereads.
-This is source/software readiness, not a native C354 result. The registered
-command training and full trajectory cohort have not been run here. Native
-weights/runtime files remain to be checked by the reviewed Windows invocation.
+At that source-review stage this was software readiness, not a native C354
+result. Registered command training and full trajectories were not run in the
+author/reviewer environment. The later Windows invocation supplies native
+weight/runtime checks, with result acceptance recorded below.
 A later result must be retrieved from the published console evidence and judged
 against the unchanged prospective gate. No C355 is registered.
+
+## C354 accepted consumer
+
+Accepted 2026-12-10 Japan time: **C354 ACCEPTED VALID NEGATIVE**. Execution valid,
+scientific gate FAIL. See the [acceptance and decision](experiment-ledger-addendum-c354-acceptance.md).
+Invocation `64dac3f830a3d741f52554a90f7e84a621018dfe`; log publication `dace265c962764d72a2fb6bce7765218262e5c9c`.
+Summary `19f04f4ac6001fe95de9c0c5b74c745df07e4c485a7b3d13703d9be53cd223c7`;
+envelope `91ab77ff7795c66de317f67e8087db3bcb5c9e51e4c5a4e85e149beaddcd9e59`; context `b61c4e31ee088b99e799105442ad1a0a883c3988460f9641be6bb2923d670b60`.
+The exact native 130161-byte CRLF log matches its metadata hash. Publication adds
+only the two permitted logs and has the invocation as sole parent.
+
+TRAIN is 320/320, HOLDOUT 314/320 (only 2/5 exact seeds), runtime commands 13920/14400,
+and complete trajectory parity 1350/1800. Candidate fresh decisions 28530/32400
+contrast with oracle 32400/32400. Primary exact paths 1080/1440 and original6
+stress 270/360 remain separate. All six heldout errors are English, five affirmative
+DO instructions and one negation; no exact failed text is inferred from aggregates.
+
+Thirty true NOOP commands produce false mutating proposals and 90 downstream forwards.
+Zero adopted MemoryOps does not mean unchanged history/index/generation: the
+executed observation path publishes those effects even when writes are rejected.
+That statement is a source/aggregate inference; raw per-step outputs were not
+independently replayed. Each NOOP string appears at one fixed lifecycle position.
+All actual-generation lease guards pass, while five of six scientific criteria fail.
+
+All 246 native current tests in 8 modules pass with exact planned/started/success IDs
+and zero failures/errors/skips/expected failures/unexpected successes. The 7010
+historical and 80 shared tests are explicitly reused. Ten supervised exits are 0,
+both native lock probes pass, and saved verification runs 0 neural forwards. Only
+the five new selectors are trained: 15 total instances, 5 optimizers, 2000 updates.
+All 17 inherited models remain frozen and fingerprint-identical.
+
+The 2482 execution sources split 2143 frozen/336 controls/3 original consumers,
+with 29 additions and 32 pins. Q1's 2114 frozen native descriptors and all prior 2132
+noncontrol blobs reconcile. Complete context 3362099 bytes matches its published
+hash; runtime identity remains Q1 with 18920 logical descriptors/18919 unique paths.
+Nine direct inputs total 8945459 bytes; five bundles load 10 validated text states,
+5 actual text models and 12 memory models with 0 forwards or parent replay.
+
+Independent final rereads cover 21441 files/3950852368 unique bytes; parent rereads
+21443/3950855900. The extra 3532 bytes exactly equal verifier receipt 551 plus log 2981,
+both with explicitly published hashes. The attempt is source-checked and retained;
+no standalone published attempt-marker hash is claimed.
+
+| Independent acceptance review | SHA256 |
+| --- | --- |
+| `evidence-audit.json` | `47101620f4acf2b3fcdccd9a7d2cbbc9902d845e752a7b602a32cd0c1b8cd183` |
+| `runtime-source-audit.json` | `df963850909b58a4c10a8fd5baafe14766bdc3795f2e2282e79179af3ab2d594` |
+| `scientific-interpretation-review.json` | `749980fbc4ab4906c4c408a3d8846910a720b4ea538516c0a72375380db1f72a` |
+
+All reviews pass. The evidence audit reconstructs 28 files, including eight module
+receipts/logs, scientific receipt/log, candidate, summary/envelope, verifier
+receipt/log and three scientific JSON outputs. Runtime review reconstructs the
+complete context/source binding and final inventories. Native runtime binaries,
+weights and five large science outputs remain native-only; their verification is
+bound to reviewed source, artifact/proof hashes and native final rereads. No tests,
+science, inference or qualification are rerun during acceptance.
+
+Keep the full native C354 folder and all earlier evidence. Close the flat five-class
+pilot, retain typed operation selection, and leave no ACTIVE experiment or C355
+registration. A factored execution-intent/operation representation is an untested
+next-design candidate requiring separate supervision controls and fresh prospective
+confirmation. Do not tune to these six errors or select the two perfect seeds.
+Acceptance-only documentation needs no separate local synchronization.
