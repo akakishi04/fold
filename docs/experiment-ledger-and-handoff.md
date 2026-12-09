@@ -2,7 +2,7 @@
 
 Updated: 2026-12-10 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode: C354 is accepted as a valid negative and closed; retain explicit typed operation selection. No scientific experiment is ACTIVE.
+Current mode: C354 remains accepted and closed; prepare the explicitly requested next development as C355, a selector-only loss/decoding comparison. No scientific experiment is ACTIVE during source review.
 
 ## Formal state
 
@@ -18,10 +18,48 @@ C347/C345 diagnostic acceptances and C346/C344 valid negatives remain fixed.
 c354_post_authoring_review = PASS
 c354_reviewed_source_head = a4156bad81e9a1aa1c4bbaccad4130e671694f68
 c354_result_acceptance = ACCEPTED
-**C355 NOT REGISTERED.** No ACTIVE scientific experiment.
+**C355 PREPARED / NOT ACTIVE / NOT YET JUDGED.**
+c355_post_authoring_review = PENDING
+No ACTIVE scientific experiment until committed-source review and a separate activation.
 Retain the C352/C353 typed reference; the new learned operation selector is not adopted.
 Do not rerun C354, C353, C352, Q1 or accepted C344..C350, and do not invoke deferred C351.
 Gate promotion and production adoption are not claimed.
+
+## Current work — C355
+
+Stage: **V5-F-FACTORED-COMMAND-SELECTION**.
+Experiment: **C355-v5f-factored-command-selection**, revision **C355-R0**.
+Design: [prospective loss/decoding comparison](c355-factored-command-selection-preregistration.md).
+Operation: [native execution registration](c355-execution-registration.md).
+
+Closing C354's failed flat-selector pilot does not close the user's already
+requested development of FOLD. The concrete next question compares factored
+execution-intent/mentioned-operation prediction against a flat classifier given
+that same mentioned-operation supervision. A third flat-only arm controls for the
+extra supervision. The existing typed reference remains unchanged.
+
+All three arms use identical 9323-parameter initial states within each of five
+new seeds, the same 64 TRAIN texts, the same example weights, and 400 full-batch
+Adam updates. The objective and decoder differ; active head coordinates differ
+and remain explicitly reported. Each model sees command bytes only. Existing
+64 HOLDOUT texts become exposed REGRESSION, and 128 new-frame commands provide
+prospective CONFIRMATION. There is no native fit during authoring or review.
+
+The primary gate requires per-seed confirmation macro nonregression versus
+flat_aux, strict pooled macro improvement and zero factored false-NOOP proposals
+in all five seeds. Exact integer numerators decide the comparison. Full
+REGRESSION+CONFIRMATION correctness is a separate readiness flag. Neither implies
+memory integration or Gate F, and this does not relax C354's unchanged gate.
+
+Registered work is 15 fits, 45 total selector constructions, 15 optimizers,
+6000 updates, 384000 training row presentations, 17064000 nonpadding tokens,
+3840 direct final evaluation rows and 3840 final-JSON replay rows. No inherited
+weights are loaded or trained, and no memory trajectories or old science are
+rerun. Native protection, saved-only independent verification and publication
+remain required. The current software plan is 176 tests in six modules, plus one
+scientific worker and one saved-only verifier. Author software checks pass; the
+separate committed-source review is pending. No user execution command is issued
+before source review PASS.
 
 ## Latest accepted evidence — C354
 
@@ -249,29 +287,27 @@ Resumption requires an explicit research decision and review of a new invocation
 
 ## Next decision and stop boundary
 
-Close C354's flat five-class command-selector pilot as a valid negative. Retain
-explicit typed operation selection and the accepted C352/C353 experimental
-reference; do not install the learned selector as mutation authority. C354's
-source and failed evidence remain intact for future comparison.
+Continue development with the specific C355 question above. The prior decision
+closed C354's flat-selector trial and retained its negative; it did not revoke
+the user's instruction to advance development. C355 separates the primary
+comparison from the extra-label control and uses fresh prospective frames.
 
-The named next design candidate separates execution intent from mentioned
-operation kind. It is an untested hypothesis, with no C355 registration. Before
-another comparison, separate the effect of output factorization from extra
-operation-label supervision on NOOP examples, define fresh template/composition
-confirmation rather than tuning to these six errors, and cover NOOP across
-lifecycle states with complete observation/index/generation accounting. This
-records a research decision; it does not start another fit or alter C354's gate.
+Prepare and review all source/tests/runner/launcher/registrations before activation.
+An unreviewed prepared tree has no ACTIVE experiment and the unchanged dispatcher
+must skip before science or publication. After independent review, activate only
+C355 with the exact reviewed-source bridge and current execution HEAD. Synchronize
+once for that execution, including C354 acceptance; no separate acceptance pull.
 
-No ACTIVE experiment remains. The unchanged dispatcher must skip before science
-or publication. No accepted science or qualification is rerun, no attempt is
-deleted, and deferred C351 remains untouched. Acceptance-only documentation does
-not require a separate local pull; synchronize with the next reviewed executable
-preparation. There is no additional user execution task for this acceptance.
+A valid negative is accepted without automatic retry or gate changes. An invalid
+attempt retains its folder/marker for same-C inspection. A publication failure
+never restarts science. Keep all earlier evidence; do not invoke deferred C351,
+requalify Q1 or repeat accepted scientific work. The post-result decision must use
+C355's comparative verdict, absolute readiness and component evidence; no automatic
+C356 registration or production mutation authority follows.
 
-This acceptance changes README, this handoff and readiness, and adds only the
-C354 acceptance document. All previously tracked noncontrol source/tests/launchers/
-registrations/logs remain byte-exact. Main also incorporates the two published
-C354 logs while retaining its seven additional files.
+All existing noncontrol sources, tests, registrations, launchers and logs remain
+byte-exact. Only new C355 paths and the three mutable controls are authored; main
+retains its seven additional files. The C354 acceptance remains immutable history.
 
 ## Inherited regression compatibility seals
 
