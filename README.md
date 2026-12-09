@@ -8,7 +8,7 @@ C350は有効なnegativeとして受理済みです。2026-12-09の方針見直�
 C352の凍結モデルによる文字列→訂正可能な記憶の接続は、限定した登録範囲で **ACCEPTED PASS** として受理しました。主評価1,440/1,440経路、original6ストレス評価360/360経路が完全一致です。
 [受理記録と参照契約](docs/experiment-ledger-addendum-c352-acceptance.md)を残して、このpilotを終了しました。
 [C353：記憶sessionの保存・別プロセス復元](docs/experiment-ledger-addendum-c353-acceptance.md)も、Windows native実行と独立した結果照合を終え、限定した保存・復元の一致性について **ACCEPTED PASS** として受理しました。9,000/9,000復元ケースで現在状態と残りの操作が一致し、復元時のモデル推論は全5系統で0回でした。実装は実験用の参照APIとして保持し、この検証を終了します。[127件の現在テストと受理証拠](docs/verification-baseline-readiness.md#c353-accepted-consumer)を記録しています。Gate Fは未通過のままです。
-次の開発として、[C354：文章から記憶操作を選ぶ学習器](docs/c354-text-memory-commands-preregistration.md)を準備しています。既存の値抽出・記憶モデルを固定し、追加・置換・撤回・スコープ終了・何もしない、の5種類を文章だけから選ぶ接続を検証します。現在は **PREPARED / NOT ACTIVE / NOT EXECUTED** で、公開sourceの独立レビュー後に実行を有効にします。
+次の開発として、[C354：文章から記憶操作を選ぶ学習器](docs/c354-text-memory-commands-preregistration.md)を登録しました。既存の値抽出・記憶モデルを固定し、追加・置換・撤回・スコープ終了・何もしない、の5種類を文章だけから選ぶ接続を検証します。公開sourceの独立レビューと246件の対象テストを通過し、現在は **ACTIVE / NOT YET JUDGED** です。学習・科学評価のnative実行結果はまだありません。[レビューと実行境界](docs/verification-baseline-readiness.md#c354-committed-source-review)を記録しています。受理結果の同期は、この実行前の1回にまとめます。
 判断の根拠は [C350後の研究方針](docs/research-direction-after-c350.md) にまとめています。
 
 目標は、実用的な言語理解・推論を少ない保存容量と実用的な速度で成立させ、自宅環境で構築・学習・更新できるモデルです。既存モデルは教材・材料・比較対象に使えますが、その内部構造を完成形の制約にはしません。

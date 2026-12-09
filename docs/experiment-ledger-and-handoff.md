@@ -2,7 +2,7 @@
 
 Updated: 2026-12-10 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode: C353 remains accepted and closed; C354 command-kind learning is prepared for independent committed-source review.
+Current mode: C353 remains accepted and closed; C354 command-kind learning passed independent committed-source review and is ready for one native invocation.
 
 ## Formal state
 
@@ -14,15 +14,16 @@ Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT 
 C349 remains ACCEPTED PASS (DIAGNOSTIC INTEGRITY ONLY); C348 remains ACCEPTED VALID NEGATIVE.
 C347/C345 diagnostic acceptances and C346/C344 valid negatives remain fixed.
 
-**C354 PREPARED / NOT ACTIVE / NOT EXECUTED.**
-c354_post_authoring_review = PENDING
+**C354 ACTIVE / NOT YET JUDGED.**
+c354_post_authoring_review = PASS
+c354_reviewed_source_head = a4156bad81e9a1aa1c4bbaccad4130e671694f68
 The user explicitly requested advancing development after C353 acceptance.
 Retain the accepted C353 persistence reference; the new question is command-kind learning.
 Do not rerun C353, C352, Q1 or accepted C344..C350, and do not invoke deferred C351.
 C354 registers training of five new command selectors only; the accepted text and memory models remain frozen.
 Gate promotion and production adoption are not claimed.
 
-## Prepared next work — C354
+## Active work — C354
 
 Stage: **V5-F-TEXT-MEMORY-COMMANDS**. Experiment: **C354-v5f-text-memory-commands**, revision **C354-R0**.
 Design: [command-kind preregistration](c354-text-memory-commands-preregistration.md).
@@ -75,10 +76,16 @@ certificate and the same nine protected input files remain required. All 2132
 preexisting noncontrol blobs are preserved; fourteen new C354 paths make the
 complete post-Q1 addition set 29 paths, with 32 explicit consumer pins.
 
-Source is published prepared, with no ACTIVE experiment. Only a separate
-mutable-control activation after fresh committed-source review may authorize a
-native command. No native C354 scientific result exists. Keep every native
-parent folder and attempt marker; C355 is not automatically registered.
+Prepared source `a4156bad81e9a1aa1c4bbaccad4130e671694f68` passed three independent
+committed-remote reviews. The complete remote software suite passed 246/246,
+with exact planned/started/successful IDs, zero failures/errors/skips and preserved
+Torch global settings. All eleven new Python files compile with no free-name
+findings; dispatcher, new launcher and publisher pass actual PowerShell AST parsing.
+The observed prepared dispatcher skipped without science or publication. See
+[review receipts](verification-baseline-readiness.md#c354-committed-source-review).
+This separate activation changes the three mutable controls only; the reviewed
+noncontrol map is exact. No native C354 scientific result exists. Keep every
+native parent folder and attempt marker; C355 is not automatically registered.
 
 ## Latest accepted evidence — C353
 
@@ -261,12 +268,15 @@ choice before another experiment. C224..C230's earlier cost/replay track and
 C131..C132's storage-fencing work are not repeated.
 
 Acceptance-only documentation updates do not require a separate local pull.
-Synchronize once as part of the next reviewed execution command. Until C354's
-independent committed-source review passes, there is no authorized scientific
-launcher command and the unchanged dispatcher must resolve zero ACTIVE tokens.
-Activation changes existing mutable controls only, preserving the reviewed
-noncontrol map. Do not reuse an old ExpectedHead, requalify, rerun accepted
-science, delete attempts or invoke deferred C351 automatically.
+Synchronize once as part of this reviewed execution command. The unchanged
+versioned dispatcher must resolve exactly C354, with ExpectedHead equal to this
+activation commit and review bridge to the source HEAD above. Only the three
+existing mutable controls change after review. A preflight skip claims no attempt
+and publishes no log. A claimed failure retains its folder/marker for same-C
+inspection; publication-only failure never reruns science. Do not reuse an old
+ExpectedHead, requalify, rerun accepted science, delete attempts or invoke
+deferred C351 automatically. After the run, retrieve the remote console evidence
+before accepting any scientific result or choosing another experiment.
 
 C354 adds fourteen source/test/launcher/registration paths and updates only README,
 this handoff and readiness. Existing accepted source, tests, launchers, logs and

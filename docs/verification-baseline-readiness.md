@@ -329,7 +329,7 @@ The [acceptance addendum](experiment-ledger-addendum-c352-acceptance.md) records
 the scientific verdict, source/runtime protection, exact receipts, current work,
 scope limits and documented reference contract. The authoritative current state
 is [the handoff](experiment-ledger-and-handoff.md): C353 ACCEPTED PASS for bounded
-session persistence, C354 PREPARED / NOT ACTIVE, C351 DEFERRED UNEXECUTED and Gate F
+session persistence, C354 ACTIVE / NOT YET JUDGED, C351 DEFERRED UNEXECUTED and Gate F
 NOT PASSED. C353 is closed; the next explicitly requested development removes
 trusted operation kind from the bounded text/memory interface.
 
@@ -419,9 +419,9 @@ C353's typed session persistence and fresh-process continuation passed its fixed
 [preregistration](c353-session-resume-preregistration.md) and
 [execution registration](c353-execution-registration.md). Retain the experimental
 reference API and its bounded contract, and close this validation series. No
-scientific experiment is ACTIVE during source review. The user subsequently
-requested C354 command-kind learning, prepared below with a concrete interface
-decision; its committed-source review must pass before activation.
+further persistence experiment is registered. The user subsequently requested
+C354 command-kind learning with a concrete interface decision. Its independent
+committed-source review passed below; C354 is now ACTIVE / NOT YET JUDGED.
 
 C353 acceptance changes three existing mutable control files and adds
 `docs/experiment-ledger-addendum-c353-acceptance.md`. Existing noncontrol sources,
@@ -565,10 +565,10 @@ Retain `runs/c353-session-resume-9870a9a98b1a4f849d1b6834b9c3909b/` in full.
 The experimental reference preserves current typed state, provenance, clocks,
 retractions and ended scopes with a fresh request owner. It does not establish
 durable latest-version enforcement, crash/fsync behavior, concurrency, long-history
-cost advantage, production adoption or Gate F. Current state: no ACTIVE scientific
-experiment during C354 source review; C351 remains DEFERRED UNEXECUTED.
+cost advantage, production adoption or Gate F. C354's source review has passed
+and it is ACTIVE / NOT YET JUDGED; C351 remains DEFERRED UNEXECUTED.
 
-## C354 prepared consumer
+## C354 registered consumer
 
 Prepared: 2026-12-10 Japan time. Stage **V5-F-TEXT-MEMORY-COMMANDS**; revision
 **C354-R0**. The user explicitly requested development after C353 acceptance.
@@ -601,11 +601,10 @@ source byte policy, unchanged dispatcher/publisher and final uncached rereads
 remain required. The new schema publishes the saved verifier's standalone log
 hash as well as its receipt hash.
 
-Independent review of freshly retrieved committed source is still pending.
-There is no ACTIVE experiment or native result at this prepared stage. Do not
-request a separate acceptance-document pull: combine synchronization with the
-next reviewed executable command. C350's negative, C351's deferral, C352/C353's
-bounded acceptances and Gate F NOT PASSED remain fixed.
+Independent review of freshly retrieved committed source passed below. C354
+is ACTIVE / NOT YET JUDGED; no native scientific result is claimed. Combine
+synchronization with its one reviewed executable command. C350's negative,
+C351's deferral, C352/C353's bounded acceptances and Gate F NOT PASSED remain fixed.
 
 ### C354 author-side checks
 
@@ -629,5 +628,44 @@ The separate closure audit verifies all 2114 Q1 frozen blobs and all 2132
 preexisting noncontrol blobs, 29 additions/32 pins, 195 loaded repository origins,
 and the seven unchanged main-only paths. Exact native Q1 descriptors reconstruct
 from the allowed source EOL representations; Linux checkout bytes are not
-represented as native raw-file evidence. Fresh committed-remote review remains
-required before activation.
+represented as native raw-file evidence. The independent committed-remote
+review described below completed the required separate review before activation.
+
+### C354 committed-source review
+
+Post-authoring review: **PASS**, 2026-12-10 Japan time.
+Reviewed source HEAD: `a4156bad81e9a1aa1c4bbaccad4130e671694f68`.
+Reviewed tree: `66947a3ae9268284e1dbf493d428d8dba71d82a9`.
+Source was retrieved again from GitHub after publication and reviewed independently
+across execution/protection, command learning/runtime/evidence, and closure/docs.
+No blocker or source correction remained. The activation preserves this complete
+noncontrol map and changes only README, the handoff and this readiness control.
+
+The complete remote suite passed **246/246 in eight modules** with identical
+planned/started/success IDs, zero failures/errors/skips/expected failures/unexpected
+successes, and unchanged Torch default dtype and thread settings. All eleven new
+Python files compile with zero pyflakes findings. Real PowerShell AST parsing
+passes all three scripts. On the prepared commit, the unchanged dispatcher
+returned ACTIVE_EXPERIMENT_UNRESOLVED with matches=0 and no scientific execution,
+publication or run artifacts. The exact source snapshot succeeds with 2482 files
+and all 195 loaded repository module origins protected. Main's complete feature
+overlay and seven unchanged additional files are verified.
+
+| Independent review/check | SHA256 |
+| --- | --- |
+| `remote-execution-review.json` | `de8a6aa4d8c4ce2a4cf9a8216f738ef6b648cd6354919ec6f138cc533de78260` |
+| `remote-science-review.json` | `915fe1efefc257290669d5e4f1d5727c1abae309c8b6967001db610eb25d9728` |
+| `remote-closure-review.json` | `346f73630196acf2b017c29265d37e2d5014e986a6c2e2eea1cb42a548cf4bcf` |
+| `remote-current-audit.json` | `3220a19c735777289560d4fbcc24591c753ed904661888044ad4c73c9ebc26ae` |
+| `remote-current-audit.log` | `7cd6f1b9e2ecbd20c78e9574818f4a21d671f19979c140bec0e869d31f9c654b` |
+| `remote-powershell.json` | `17f5161404c577baefdce5aa27163d130d2d75b195a4693e8755fccedc51869b` |
+
+The reviews check actual action adoption, independent comparator execution,
+negative-result validity, strict data splits, source/parent bindings, current
+loader IDs, training ownership, frozen model preservation, saved-only
+reconstruction, worker receipts, native leases and final uncached rereads.
+This is source/software readiness, not a native C354 result. The registered
+command training and full trajectory cohort have not been run here. Native
+weights/runtime files remain to be checked by the reviewed Windows invocation.
+A later result must be retrieved from the published console evidence and judged
+against the unchanged prospective gate. No C355 is registered.
