@@ -187,9 +187,11 @@ records the complete work inventory, including reference/uninterrupted work,
 semantic rejections, stale/foreign probes and actual per-family forward hooks.
 Downstream Writer/Selector/Reader counts may depend on real semantic rejections
 and suppression; counts must reconcile with actual saved actions.
-Each complete saved verification also performs 45000 scalar descriptor checks
-and 27000 typed checkpoint aggregate decodes. These are validation work, separate
-from the producer/consumer's neural forwards and current query decisions.
+Each complete saved verification also performs 45000 snapshot-level numeric
+descriptor audits and 27000 typed checkpoint aggregate decodes. Each numeric
+audit checks a two-value vector against both read paths; 45000 counts snapshots,
+not individual scalar comparisons. These are validation work, separate from
+the producer/consumer's neural forwards and current query decisions.
 
 Retain the six science outputs under the unique native run folder:
 
