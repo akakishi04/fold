@@ -1,7 +1,7 @@
 {
   "schema": "fold-experiment-run-log-v1",
   "experiment_id": "C357",
-  "execution_head": "b6a7ff21b1857d6c857a7fe1e1607b68208411bf",
-  "log_sha256": "1d08bcde9fd46462a1acb78203912e5e3f7a0a7b102e934b19da0f64ff9f2165",
-  "log_bytes": 46953
+  "execution_head": "220405fcd8baa02192ab04dd28e46799284cb147",
+  "log_sha256": "153cbb364e46bae69fc5bee17a2f73e75ffa71b756d2684d842dc70f74d2e6fe",
+  "log_bytes": 1142825
 }

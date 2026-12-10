@@ -1,8 +1,9 @@
 # FOLD experiment ledger and handoff
 
-Updated: 2026-12-10 Japan time.
+Updated: 2026-12-11 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C357-R0 invalid. C357-R1 is the only active recovery.
+Current mode — C357-R1 accepted valid negative. Narrow allocation series closed.
+Next work is broader language-evaluation design; no active scientific experiment.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
 ## Formal state
@@ -27,35 +28,63 @@ c355_result_acceptance = ACCEPTED
 c356_post_authoring_review = PASS
 c356_reviewed_source_head = e25c9e10a4d9d91a80799ea129a012e0d737d203
 c356_result_acceptance = ACCEPTED
-**C357-R0 INVALID EXECUTION / RETRY SAME C357.**
+**C357-R0 INVALID EXECUTION (HISTORICAL ATTEMPT; R1 NOW ACCEPTED).**
 c357_r0_reviewed_source_head = 0d2cd2755eea7067a0fbda72e2fd0aea43c5442a
 c357_r0_execution_head = b6a7ff21b1857d6c857a7fe1e1607b68208411bf
 c357_r0_invalid_publication = 33211d3f6f9a56bdd8d0a79b174e06e121ee7bcb
-**C357 ACTIVE / INVALID ATTEMPT RECOVERY.**
+**C357 ACCEPTED VALID NEGATIVE (COMPLEMENTARY COMMAND COVERAGE).** Native execution valid.
 c357_post_authoring_review = PASS
 c357_reviewed_source_head = 1009778579a543f0fd1045c207371bda9d26c72b
+c357_result_acceptance = ACCEPTED
 No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## C357 — Complementary command coverage
+## Latest accepted evidence — C357
 
 Stage **V5-F-COMMAND-COVERAGE**, experiment **C357-v5f-command-coverage**,
-revision **C357-R1**. [R0 evidence and recovery](experiment-ledger-addendum-c357-execution-recovery.md). [Preregistration](c357-command-coverage-preregistration.md)
-and [execution contract](c357-execution-registration.md).
+revision **C357-R1**. [Accepted result and decision](experiment-ledger-addendum-c357-acceptance.md).
+[R0 evidence and recovery](experiment-ledger-addendum-c357-execution-recovery.md),
+[preregistration](c357-command-coverage-preregistration.md) and
+[execution contract](c357-execution-registration.md) remain fixed.
 
-At seeds 357001–357005 compare A+A, B+B and A+B at 128 rows per update.
-Require a strict fresh macro gain against both controls, preserve pooled
-false-proposal, correct-instruction and regression performance against each,
-and match or exceed the fresh control mean on at least four seeds.
-Report absolute correctness separately. No downstream memory operation.
+Native invocation `220405fcd8baa02192ab04dd28e46799284cb147`.
+Log publication `eef9b6862d56cd829fcde69dca3127f229bf5918`.
+Execution summary SHA256 `205eaa2ec1e6a7341f15952dc71648adcb573600b8e179e10755492420aa0e80`.
+Envelope SHA256 `836e94acee91f5edf9103282b557fc7cccf57054710e70af3575d52f8ac84c22`.
+Native CRLF log SHA256 `153cbb364e46bae69fc5bee17a2f73e75ffa71b756d2684d842dc70f74d2e6fe`,
+1,142,825 bytes. The publication changes only the two log files.
+
+At seeds 357001–357005, A+A, B+B and A+B each use 128 training rows and
+6,128 nonpadding tokens per update. Union reaches 318/320 exposed regression
+correct, compared with 279 and 285. Fresh macro falls to 1141/2400 against
+1171 and 1203. False proposals improve to 35/480 against 41 and 45, but
+correct DO falls to 58/160 against 61 and 64. Union reaches the paired
+control mean on two seeds, short of the required four. Only two of five
+gates pass. Absolute readiness is false, with 821/960 correct union
+regression plus confirmation decisions. There are no memory operations.
+
+All 364 current tests in 14 modules passed. All 16 supervised children
+exited zero, both native lock probes passed, and all 4,800 direct decisions
+match final JSON reload with zero maximum logit drift. The independent
+saved verifier constructs no model and runs no neural forwards.
+Three independent acceptance audits pass. Public error lists reconstruct
+all 4,800 final choices and the five gates. Raw learned states, training
+records, logits and native binaries were not reverified remotely.
+[Review and limits](verification-baseline-readiness.md#c357-r1-accepted-consumer).
+
+Retain `runs/c357-command-coverage-59809044be7343fb8b9e0a099de306a8/` and
+`runs/c357-r1-attempts/220405fcd8baa02192ab04dd28e46799284cb147.json`,
+together with the invalid R0 folder, marker and publication. Do not rerun
+either attempt. The narrow allocation comparison is closed under the
+preregistered valid-FAIL rule.
 
 Science manifest SHA256 `6f15a7107b176373ce47ad4d6da9129b748eaea99767d672db467d866352a08d`.
 Cases SHA256 `952926831c89ae0f406ea51ac4c88b05015edfde3397cf39ced41c1c48161e78`.
 Execution registration SHA256 `aa9335da7586701f1c4a893d9c14f5ab601498618daeb89e4830431bb92465b3`.
 Q1 certificate SHA256 `c9f87e7913736da810ea651604ebe87510a8d39e8b40a8942a9aac7ca84d63f5`.
 
-## Latest accepted evidence — C356
+## Prior accepted evidence — C356
 
 Stage **V5-F-COMMAND-FRAME-TRANSFER**, experiment **C356-v5f-command-frame-transfer**,
 revision **C356-R0**. [Decision and evidence](experiment-ledger-addendum-c356-acceptance.md),
@@ -337,17 +366,29 @@ unauthorized offers left session state unchanged. These checks used toy model
 weights, not native learned session inference. Host approval can still be
 wrong. Do not grant mutation authority to a selector.
 
-The C357-R0 direct evaluation failed strict duplicate verification after
-all fit and reload progress markers. No scientific verdict is available.
-Preserve the old marker, log and folder. [Independent R1 review](verification-baseline-readiness.md#c357-r1-independent-review)
-passed. Use one fast-forward from the R0 publication on `feat/sft-target-loss`
-in the existing qualified Windows checkout. Parse and invoke
-`tools/invoke_active_v2.ps1` with PowerShell 7.3+ and the new activated
-feature HEAD. Retain Q1 and both attempt directories. Expect 364 tests in
-fourteen modules, 15 fresh fits and 4800 direct plus 4800 reload decisions.
-Inspect any skip or failure before acting. Recover publication failures
-from retained evidence. Review the remote result before any verdict.
-No C358 is registered.
+C357-R1 is accepted as a valid negative. The initial R0 failure is historical;
+preserve both attempts and Q1. Close the narrow allocation comparison as
+specified in the preregistration. No scientific experiment is active and
+no C358 is registered. The versioned dispatcher must stop before scientific
+execution or publication when there is no active match.
+
+The [next evaluation design](command-understanding-evaluation-after-c357.md)
+prepares independent language groups, unseen frame/phrase strata,
+intent-changing contrasts, error-direction scoring and total resource
+accounting. Existing C354–C357 examples and errors are exposed development
+material. Select one research intervention only after its evaluation and
+comparator can distinguish a useful design decision.
+
+The [next-generation direction agreed on 2026-12-10](https://github.com/akakishi04/fold/blob/dcf6351bf38764cb34aaad454f77f2d46f45ae4b/docs/proposals/next-generation-fold-design-direction-2026-12-10.md)
+is preserved. Hierarchical shared bases, structural growth/contraction,
+heterogeneous computation and FFN-equivalent redesign are research
+directions. Particular formulas, layouts and names are undecided.
+This does not revise the v0.5 gates or authorize a new run.
+
+The current deliverables are the acceptance and evaluation design.
+No acceptance-only local pull is required. Combine synchronization with
+the next reviewed executable operation, when one is registered. Keep the
+qualified Windows checkout and its retained native artifacts.
 
 ## Inherited regression compatibility seals
 
