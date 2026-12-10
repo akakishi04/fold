@@ -878,3 +878,14 @@ bound receipts and final rereads. There was no independent scientific rerun.
 | `evidence-audit.json` | `7e1e2108fc1b17e274ae4a618405a17b6cf22c9347ce184ce5f9ebd7fd3ac8b6` |
 | `runtime-source-audit.json` | `88b18dc0d1feb671b57ceeeba471eadd339588a3675642092a49062d65d081d0` |
 | `scientific-interpretation-review.json` | `e0d8dfb42dade376b904898503841a6ffe6229f95a409e424d22c662b1b4c266` |
+
+
+## Typed memory proposal review
+
+The [bounded integration](confirmed-memory-commands.md) adds one adapter, one
+test module and one document after C355 acceptance. The 77 software contracts
+passed. A separate deterministic check under toy models exercised 11520
+unapproved offers derived from public C355 decisions at six session cuts.
+It observed zero downstream calls and no session changes. No registered
+scientific model was fitted or loaded. Include all three paths and the C355
+acceptance in the next explicit post-Q1 addition map.
