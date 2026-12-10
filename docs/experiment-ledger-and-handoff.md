@@ -2,7 +2,7 @@
 
 Updated: 2026-12-10 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C357-R0 invalid. C357-R1 prepared for review. No experiment is active.
+Current mode — C357-R0 invalid. C357-R1 is the only active recovery.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
 ## Formal state
@@ -31,8 +31,9 @@ c356_result_acceptance = ACCEPTED
 c357_r0_reviewed_source_head = 0d2cd2755eea7067a0fbda72e2fd0aea43c5442a
 c357_r0_execution_head = b6a7ff21b1857d6c857a7fe1e1607b68208411bf
 c357_r0_invalid_publication = 33211d3f6f9a56bdd8d0a79b174e06e121ee7bcb
-**C357 PREPARED / NOT ACTIVE / NOT YET JUDGED.**
-c357_post_authoring_review = PENDING
+**C357 ACTIVE / INVALID ATTEMPT RECOVERY.**
+c357_post_authoring_review = PASS
+c357_reviewed_source_head = 1009778579a543f0fd1045c207371bda9d26c72b
 No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
@@ -338,8 +339,14 @@ wrong. Do not grant mutation authority to a selector.
 
 The C357-R0 direct evaluation failed strict duplicate verification after
 all fit and reload progress markers. No scientific verdict is available.
-Preserve the old marker, log and folder. Only a separate same-C recovery
-may proceed. Review is pending. No scientific command is authorized.
+Preserve the old marker, log and folder. [Independent R1 review](verification-baseline-readiness.md#c357-r1-independent-review)
+passed. Use one fast-forward from the R0 publication on `feat/sft-target-loss`
+in the existing qualified Windows checkout. Parse and invoke
+`tools/invoke_active_v2.ps1` with PowerShell 7.3+ and the new activated
+feature HEAD. Retain Q1 and both attempt directories. Expect 364 tests in
+fourteen modules, 15 fresh fits and 4800 direct plus 4800 reload decisions.
+Inspect any skip or failure before acting. Recover publication failures
+from retained evidence. Review the remote result before any verdict.
 No C358 is registered.
 
 ## Inherited regression compatibility seals
