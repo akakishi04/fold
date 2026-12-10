@@ -1027,3 +1027,13 @@ These are source and software checks. Native runtime identity, locking,
 registered training, actual evaluation and publication require the Windows
 invocation. No historical science or qualification was repeated. Neither
 a Gate F decision nor authorization to apply proposals follows.
+
+## C357-R0 invalid attempt and R1 preparation
+
+The earlier C357 checks refer to R0. See the [failure and repair record](experiment-ledger-addendum-c357-execution-recovery.md).
+R1 preserves Q1 and C356 and adds the recovery document to the protected set.
+The two R0 publication files are checked as current controls. R1 retains the
+original attempt, requires its native log and claims its own directory.
+The current 364 tests include nine additional regression checks covering
+position effects, exact equality, saved call layout and recovery. No earlier
+accepted test or source changed. R1 review is recorded separately.

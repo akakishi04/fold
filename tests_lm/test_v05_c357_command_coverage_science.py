@@ -113,7 +113,7 @@ class C357CommandCoverageScienceTests(unittest.TestCase):
         self.assertEqual(work["training_optimizer_steps"], owners * selector.STEPS)
         self.assertEqual(work["training_row_presentations"], owners * selector.STEPS * 128)
         self.assertEqual(work["training_nonpadding_tokens"], len(selector.SEEDS) * selector.STEPS * sum(train_tokens))
-        self.assertEqual(work["direct_evaluation_forwards"], owners * len(data.SPLITS))
+        self.assertEqual(work["direct_evaluation_forwards"], owners * 4)
         self.assertEqual(work["direct_evaluation_rows"], owners * work["commands_per_arm"])
         self.assertEqual(work["direct_evaluation_nonpadding_tokens"], len(selector.SEEDS) * sum(eval_tokens))
         self.assertEqual(work["saved_replay_nonpadding_tokens"], work["direct_evaluation_nonpadding_tokens"])
@@ -164,7 +164,7 @@ class C357CommandCoverageScienceTests(unittest.TestCase):
     def test_08_actual_fixture_constructor_forward_and_reload_counts_match_scope(self):
         kinds = [event[0] for event in self.events]
         self.assertEqual(kinds.count("construct"), 45)
-        self.assertEqual(kinds.count("forward"), 90)
+        self.assertEqual(kinds.count("forward"), 120)
         self.assertEqual(kinds.count("reload"), 15)
         self.assertEqual(sum(event[3] for event in self.events if event[0] == "forward"), 9600)
         self.assertTrue(all(event[3] is True for event in self.events if event[0] == "reload"))
@@ -173,7 +173,7 @@ class C357CommandCoverageScienceTests(unittest.TestCase):
         self.assertTrue(all(event[0] == "construct" for event in self.events[:15]))
         first_reload = next(index for index, event in enumerate(self.events) if event[0] == "reload")
         before = self.events[:first_reload]
-        self.assertEqual(sum(event[0] == "forward" for event in before), 45)
+        self.assertEqual(sum(event[0] == "forward" for event in before), 60)
         self.assertEqual(sum(event[0] == "construct" for event in before), 31)
         reloaded = [(event[1], event[2]) for event in self.events if event[0] == "reload"]
         self.assertEqual(reloaded, [(seed, arm) for seed in selector.SEEDS for arm in selector.ARMS])
@@ -192,7 +192,7 @@ class C357CommandCoverageScienceTests(unittest.TestCase):
         self.assertEqual({row["prediction"] for row in result["records"]}, {"ASSERT"})
         self.assertTrue(any(row["label"] == "NOOP" for row in data.rows("CONFIRMATION", "repeat_a")))
         self.assertEqual(before, selector.model_fingerprint(model))
-        self.assertEqual(result["work"]["forward_calls"], 3)
+        self.assertEqual(result["work"]["forward_calls"], 4)
 
     def test_12_native_summary_scope_never_claims_memory_or_population_adoption(self):
         for name in ("automatic_operation_adoption", "memory_integration", "full_session_noop_state_preservation",
@@ -275,6 +275,71 @@ class C357CommandCoverageScienceTests(unittest.TestCase):
         self.assertEqual(set(science.manifest()["primary_gate"]), set(self.summary["gates"]))
         self.assertTrue(all(science.manifest()["primary_gate"].values()))
         self.assertTrue(science.manifest()["nonpadding_tokens_matched"])
+
+    def test_22_position_dependent_roundoff_requires_matched_train_slots(self):
+        # A single 128-row TRAIN call makes duplicates differ by one ULP.
+        # Two actual 64-row calls must preserve both independent outputs.
+        for arm in selector.ARMS:
+            model = FixtureSelector(selector.SEEDS[0], arm)
+            original = model.forward
+            calls = []
+
+            def positioned(tokens):
+                values = original(tokens)
+                calls.append(tokens.tolist())
+                tail = values[64:, 10]
+                tail.copy_(torch.nextafter(tail, torch.zeros_like(tail)))
+                return values
+
+            train = data.rows("TRAIN", arm)
+            if arm in evidence.CONTROLS:
+                old = positioned(selector.encode_commands([r["text"] for r in train]))
+                self.assertNotEqual(old[0].tolist(), old[64].tolist())
+                calls.clear()
+            with patch.object(model, "forward", positioned):
+                value = science.evaluate(model, arm)
+            self.assertEqual(value["batch_rows"], [64, 64, 64, 128])
+            expected = [train[:64], train[64:], data.rows("REGRESSION", arm), data.rows("CONFIRMATION", arm)]
+            self.assertEqual(calls, [selector.encode_commands([r["text"] for r in batch]).tolist()
+                                     for batch in expected])
+            self.assertEqual(len(evidence._evaluation(value, evidence.evaluation_rows(arm), arm)), 320)
+
+    def test_23_second_forward_one_ulp_drift_rejected_before_more_fits(self):
+        model = FixtureSelector(selector.SEEDS[0], "repeat_b")
+        original = model.forward
+        calls = []
+
+        def changed(tokens):
+            values = original(tokens)
+            calls.append(len(tokens))
+            if len(calls) == 2:
+                values[0, 10] = math.nextafter(values[0, 10].item(), 0.0)
+            return values
+
+        with patch.object(model, "forward", changed):
+            with self.assertRaisesRegex(ValueError, "positions=0,64 same_id=True same_prediction=True"):
+                science.evaluate(model, "repeat_b")
+        self.assertEqual(calls, [64, 64])
+        self.assertFalse(model._forward_hooks)
+
+    def test_24_real_untrained_selector_on_varied_synthetic_bytes(self):
+        # Exercise the native CPU tensor path without fitting or scoring the research cohort.
+        def toy(split, arm):
+            size = 64 if split == "REGRESSION" else 128
+            distinct = 64 if split == "TRAIN" else size
+            return [dict(text=f"{split}-{i % distinct}-" + "文" * (i % 32), id=f"{split}-{i % distinct}")
+                    for i in range(size)]
+
+        with science.torch_context(), patch.object(data, "rows", toy):
+            model = selector.CommandSelector(selector.SEEDS[0], "repeat_a")
+            direct = science.evaluate(model, model.arm)
+            restored = selector.CommandSelector(selector.SEEDS[0], model.arm)
+            restored.load_state_dict(science.tensor_state(science.state_record(model)), strict=True)
+            replay = science.evaluate(restored, model.arm)
+            self.assertTrue(evidence.same(direct["records"], replay["records"]))
+            self.assertEqual(direct["batch_rows"], [64, 64, 64, 128])
+            for result in (direct, replay):
+                self.assertEqual(len(evidence._evaluation(result, evidence.evaluation_rows(model.arm), model.arm)), 320)
 
 
 if __name__ == "__main__":

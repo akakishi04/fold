@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import math
 from pathlib import Path
 import tempfile
 import unittest
@@ -384,6 +385,18 @@ class C357CommandEvidenceTests(unittest.TestCase):
         paired = evidence.comparative_decision(rows)["paired_comparison"]
         self.assertEqual([s["twice_union_minus_controls"] for s in paired["seeds"]], [-1, 0, 0, 0, 0])
         self.assertEqual(paired["seeds_at_least_control_mean"], 4)
+
+
+    def test_38_equal_replay_does_not_excuse_one_ulp_duplicate_difference(self):
+        def mutate(values):
+            for mode in ("direct", "replay"):
+                logits = values[4]["records"][0][mode]["records"][64]["logits"]
+                logits[10] = math.nextafter(logits[10], 0.0)
+        self.rejected(mutate, "inconsistent repeated text")
+
+    def test_39_forward_layout_cannot_report_an_unsplit_or_shifted_batch(self):
+        for mode, rows in (("direct", [128, 64, 128]), ("replay", [63, 65, 64, 128])):
+            self.rejected(lambda v: v[4]["records"][0][mode].update(batch_rows=rows), "batch layout")
 
 
 if __name__ == "__main__":

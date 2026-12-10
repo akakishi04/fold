@@ -23,11 +23,13 @@ artifact_descriptor, read_json = prior.artifact_descriptor, prior.read_json
 
 EXPERIMENT_ID = "C357-v5f-command-coverage"
 STAGE = "V5-F-COMMAND-COVERAGE"
-REVISION = "C357-R0"
+REVISION = "C357-R1"
 SUMMARY_SCHEMA = "fold-c357-command-coverage-summary-v1"
 ARMS = ("repeat_a", "repeat_b", "union")
 CONTROLS = ARMS[:2]
 TRAIN_ROWS, EVAL_ROWS = 128, 320
+# Post-fit only. Both TRAIN halves occupy the same positions in independent calls.
+EVAL_BATCHES = (("TRAIN", 0, 64), ("TRAIN", 64, 128), ("REGRESSION", 0, 64), ("CONFIRMATION", 0, 128))
 SEEDS = tuple(range(357001, 357006))
 OWNERS = len(SEEDS) * len(ARMS)
 SPLITS = ("TRAIN", "REGRESSION", "CONFIRMATION")
@@ -120,8 +122,8 @@ def work_inventory():
         optimizer_creations=OWNERS, training_forward_calls=OWNERS * STEPS,
         training_backward_calls=OWNERS * STEPS, training_optimizer_steps=OWNERS * STEPS,
         training_row_presentations=TRAIN_ROWS * OWNERS * STEPS, training_nonpadding_tokens=train_tokens,
-        direct_evaluation_forwards=3 * OWNERS, direct_evaluation_rows=EVAL_ROWS * OWNERS,
-        direct_evaluation_nonpadding_tokens=tokens, saved_replay_forwards=3 * OWNERS,
+        direct_evaluation_forwards=len(EVAL_BATCHES) * OWNERS, direct_evaluation_rows=EVAL_ROWS * OWNERS,
+        direct_evaluation_nonpadding_tokens=tokens, saved_replay_forwards=len(EVAL_BATCHES) * OWNERS,
         saved_replay_rows=EVAL_ROWS * OWNERS, saved_replay_nonpadding_tokens=tokens,
         saved_verifier_model_constructions=0, saved_verifier_neural_forwards=0,
         parent_weight_loads=0, parent_neural_forwards=0, memory_session_constructions=0,
@@ -171,9 +173,22 @@ def comparative_decision(per_seed):
             union_fresh_false_noop_zero=pooled["union_false_noop_proposals"] == 0))
 
 
+def check_repeat(seen, text, row_id, prediction, logits, index, arm):
+    """Demand exact canonical agreement even below the separate JSON replay tolerance."""
+    binding = (row_id, prediction, logits)
+    previous, first = seen.setdefault(text, (binding, index))
+    if not same(previous, binding):
+        delta = max(abs(x - y) for x, y in zip(previous[2], logits, strict=True))
+        raise ValueError(f"inconsistent repeated text evidence arm={arm} positions={first},{index} "
+                         f"same_id={previous[0] == row_id} same_prediction={previous[1] == prediction} "
+                         f"max_abs_error={delta:.17g}")
+
+
 def _evaluation(entry, expected_rows, arm):
     """Bind each occurrence by position, including both copies of each repeated command."""
-    keys(entry, ("records", "work", "wall_seconds"), "evaluation")
+    keys(entry, ("records", "work", "wall_seconds", "batch_rows"), "evaluation")
+    require(same(entry["batch_rows"], [stop - start for _, start, stop in EVAL_BATCHES]),
+            "measured post-fit evaluation batch layout")
     duration(entry["wall_seconds"], "evaluation")
     require(type(entry["records"]) is list and len(entry["records"]) == len(expected_rows) == EVAL_ROWS,
             "complete evaluation cohort")
@@ -184,10 +199,9 @@ def _evaluation(entry, expected_rows, arm):
                 "evaluation row membership/order")
         prediction = decode(saved["logits"], arm)
         require(saved["prediction"] == prediction, "saved decision differs from actual decoded logits")
-        binding = (row["id"], prediction, saved["logits"])
-        require(same(seen.setdefault(row["text"], binding), binding), "inconsistent repeated text evidence")
+        check_repeat(seen, row["text"], row["id"], prediction, saved["logits"], index, arm)
         scored.append(dict(row, logits=saved["logits"], prediction=prediction))
-    expected_work = dict(forward_calls=len(SPLITS), rows=EVAL_ROWS, nonpadding_tokens=_tokens(expected_rows))
+    expected_work = dict(forward_calls=len(EVAL_BATCHES), rows=EVAL_ROWS, nonpadding_tokens=_tokens(expected_rows))
     keys(entry["work"], expected_work, "evaluation work")
     for value in entry["work"].values():
         natural(value, "evaluation work")
