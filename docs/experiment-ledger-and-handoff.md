@@ -2,8 +2,8 @@
 
 Updated: 2026-12-10 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C355 accepted. C356 prepared for independent remote source review.
-No experiment is ACTIVE during review.
+Current mode — C355 accepted. The only active experiment is C356.
+Use one fast-forward update from the C355 publication before the native run.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
 ## Formal state
@@ -24,8 +24,9 @@ c354_result_acceptance = ACCEPTED
 c355_post_authoring_review = PASS
 c355_reviewed_source_head = 013773e520d108b0dfd663424c18d5876068fe7b
 c355_result_acceptance = ACCEPTED
-**C356 PREPARED / NOT ACTIVE / NOT YET JUDGED.**
-c356_post_authoring_review = PENDING
+**C356 ACTIVE / NOT YET JUDGED.**
+c356_post_authoring_review = PASS
+c356_reviewed_source_head = e25c9e10a4d9d91a80799ea129a012e0d737d203
 No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C355, earlier accepted science, qualification or deferred C351.
@@ -311,7 +312,13 @@ unauthorized offers left session state unchanged. These checks used toy model
 weights, not native learned session inference. Host approval can still be
 wrong. Do not grant mutation authority to a selector.
 
-Wait for independent review of committed C356 source before activation.
+[Independent source review](verification-baseline-readiness.md#c356-independent-review-and-activation)
+passed. Run only through `tools/invoke_active_v2.ps1` under PowerShell 7.3+
+using the exact activation HEAD on `feat/sft-target-loss`. Parse the dispatcher
+first. Expect 260 current tests in ten modules, ten fresh 400-step fits,
+direct and JSON replay, independent verification and a dedicated log commit.
+Retain the Q1 certificate and existing qualified checkout. On a skip inspect
+the reason. If publication fails recover the existing log without a rerun.
 Combine C355 acceptance and the new comparison in one user synchronization.
 No model is authorized to change memory. Keep new attempts and native evidence.
 After publication, verify the text log and metadata before deciding on C356.
