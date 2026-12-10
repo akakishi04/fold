@@ -887,5 +887,22 @@ test module and one document after C355 acceptance. The 77 software contracts
 passed. A separate deterministic check under toy models exercised 11520
 unapproved offers derived from public C355 decisions at six session cuts.
 It observed zero downstream calls and no session changes. No registered
-scientific model was fitted or loaded. Include all three paths and the C355
-acceptance in the next explicit post-Q1 addition map.
+scientific model was fitted or loaded. The C356 addition map includes all three paths and the C355 acceptance.
+
+## C356 author-side checks
+
+The [registered comparison](c356-execution-registration.md) starts from
+`a9225d8813e2a15b7b8c60412af4836111414651`. Thirteen new files are added to the
+feature branch. Only README, the handoff and this record change in place.
+The consumer list has 60 post-Q1 additions and three original files.
+
+The author software suite passed 260/260 tests in ten modules in loader order,
+without skips, expected failures or unexpected successes. Compilation and
+pyflakes passed for all ten new Python files. Torch thread and dtype settings
+were preserved. PowerShell 7.5.4 parsed the dispatcher, launcher and publisher
+without errors. The ordered test ID SHA256 is
+`02177fffaed5a9e310cb38c9ad5f5dc3504dc49e0834269663d891410cfbf258`.
+
+These checks use software fixtures. Native training, accepted Q1 verification
+workloads and historical scientific runs were not executed. Activation
+requires a separate review of the committed remote source.

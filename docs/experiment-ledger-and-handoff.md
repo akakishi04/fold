@@ -2,8 +2,8 @@
 
 Updated: 2026-12-10 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C355 accepted. The typed dispatcher now has a separate
-experimental review interface. No scientific experiment is currently ACTIVE.
+Current mode — C355 accepted. C356 prepared for independent remote source review.
+No experiment is ACTIVE during review.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
 ## Formal state
@@ -24,9 +24,30 @@ c354_result_acceptance = ACCEPTED
 c355_post_authoring_review = PASS
 c355_reviewed_source_head = 013773e520d108b0dfd663424c18d5876068fe7b
 c355_result_acceptance = ACCEPTED
-C356 NOT REGISTERED. No authorization for automatic memory updates.
+**C356 PREPARED / NOT ACTIVE / NOT YET JUDGED.**
+c356_post_authoring_review = PENDING
+No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C355, earlier accepted science, qualification or deferred C351.
+
+## C356 — Command frame transfer
+
+Stage **V5-F-COMMAND-FRAME-TRANSFER**, experiment **C356-v5f-command-frame-transfer**,
+revision **C356-R0**.
+[Prospective comparison](c356-command-frame-transfer-preregistration.md)
+and [execution contract](c356-execution-registration.md).
+
+The only intervention is the allocation of 64 training sentences. Compare
+C355 flat_aux with the original rows against the same architecture with 32
+rows replaced by already exposed C355 sentences. Pair seeds 356001–356005.
+Both arms see the same exposed regression set of 64 and the same 128 new
+confirmation texts at evaluation. Check all five registered constraints,
+then report absolute correctness separately. Gate F remains open.
+
+Science manifest SHA256 `82031b82616b80572fa11a7834ac9f1b323daa8d2fbf1d337557fd172250ea1c`.
+Cases SHA256 `c8da3fee0ab0c734cf5ce4b711cb05a44f6f2299517432bb421c6d9cf8a7d5cc`.
+Registration SHA256 `62c896fc53cafedb5378991d9d1ab45048ba6f4f100420ebc337e9f8af48dfad`.
+Q1 certificate SHA256 `c9f87e7913736da810ea651604ebe87510a8d39e8b40a8942a9aac7ca84d63f5`.
 
 ## Latest accepted evidence — C355
 
@@ -290,11 +311,11 @@ unauthorized offers left session state unchanged. These checks used toy model
 weights, not native learned session inference. Host approval can still be
 wrong. Do not grant mutation authority to a selector.
 
-The next research question is whether varying the training frames while
-holding the classifier and example budget fixed improves both instruction
-handling and restraint on new frames. A prospective comparison requires
-new confirmation texts and separate source review. No retraining of the
-accepted comparison or acceptance-only sync is needed.
+Wait for independent review of committed C356 source before activation.
+Combine C355 acceptance and the new comparison in one user synchronization.
+No model is authorized to change memory. Keep new attempts and native evidence.
+After publication, verify the text log and metadata before deciding on C356.
+A broken execution stays within C356. No C357 is registered.
 
 ## Inherited regression compatibility seals
 
