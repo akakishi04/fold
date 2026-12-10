@@ -1,0 +1,459 @@
+execution_role = C357-COMMAND-COVERAGE
+scientific_execution_requested = True
+scientific_training_requested = True
+existing_model_training_requested = False
+parent_models_loaded = 0
+direct_scientific_weight_inputs = 0
+memory_sessions_requested = False
+scientific_execution_head = b6a7ff21b1857d6c857a7fe1e1607b68208411bf
+native_lock_probe = {"phase":"c357-execution","result":{"delete_access_denied":true,"native_lock_probe":"PASS","read_compatible":true,"released_after_close":true,"write_access_denied":true}}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":0.044,"final_reference_rechecks":0,"hash_calls":1,"logical_reference_bytes":0,"phase":"parent_validation","reference_bytes":0,"stage":"c357-execution","stream_bytes":1048576,"unique_files":0}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":22.778,"final_reference_rechecks":0,"hash_calls":2535,"logical_reference_bytes":135868585,"phase":"parent_validation","reference_bytes":135868585,"stage":"c357-execution","stream_bytes":135913633,"unique_files":2534}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":32.778,"final_reference_rechecks":0,"hash_calls":8559,"logical_reference_bytes":837483827,"phase":"parent_validation","reference_bytes":837483827,"stage":"c357-execution","stream_bytes":837483827,"unique_files":8559}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":42.779,"final_reference_rechecks":0,"hash_calls":14232,"logical_reference_bytes":905978795,"phase":"parent_validation","reference_bytes":905978795,"stage":"c357-execution","stream_bytes":905980012,"unique_files":14231}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":52.781,"final_reference_rechecks":0,"hash_calls":19647,"logical_reference_bytes":925233608,"phase":"parent_validation","reference_bytes":925233608,"stage":"c357-execution","stream_bytes":925234414,"unique_files":19646}
+verification_hash_progress = {"cache_hits":652,"elapsed_seconds":62.786,"final_reference_rechecks":0,"hash_calls":22105,"logical_reference_bytes":3764747616,"phase":"parent_validation","reference_bytes":3758086853,"stage":"c357-execution","stream_bytes":3758086853,"unique_files":21453}
+c357_baseline_reuse = {"accepted_parent":{"acceptance_head":"a621c9c8588b2814ebe3c1577542b52d16704636","envelope_sha256":"d34a91e994401b7ee2ec84af30d42ff88ed561b3645e720f0aeeec08e23300ec","execution_head":"ac08757b5f4c496c0757966060d663b7edc3e2c8","log_blob":"04b288b312fca830a74de047f9e3068c71bc1029","log_path":"docs/experiment-run-logs/c356/latest.log","metadata_blob":"9c1e88a313143f3067048fd64c1fa36257df936f","metadata_path":"docs/experiment-run-logs/c356/latest.json","parent_raw_archives_read":false,"parent_science_reexecuted":false,"publication_head":"55fd7e0958ebf0e1549af1e7206009e44efe4f94","scientific_execution_valid":true,"scientific_status":"FAIL","summary_sha256":"73d8a8f601888c5caf5448e0718eaea5e0b4e6dcc5c55abffea7074573355502"},"certificate_sha256":"c9f87e7913736da810ea651604ebe87510a8d39e8b40a8942a9aac7ca84d63f5","current_shared_tests":80,"current_source_files":2533,"direct_scientific_inputs":0,"historical_tests":7010,"runtime_files":18920,"tests_reexecuted":false}
+c357_test_progress = {"completed":0,"index":0,"module":"tests_lm.test_v05_c354_memory_command_selector","total":355}
+qualification_heartbeat = {"elapsed_seconds":10.054,"phase":"C357-contract:tests_lm.test_v05_c354_memory_command_selector"}
+c357_module_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":0,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c354_memory_command_selector","parent_pid":79812,"pid":85124,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":30}
+..............................
+----------------------------------------------------------------------
+Ran 30 tests in 0.353s
+
+OK
+c357_module_complete = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":0,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c354_memory_command_selector","parent_pid":79812,"pid":85124,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":30}
+qualification_process_exit = {"exit_code":0,"launcher_pid":79812,"phase":"C357-contract:tests_lm.test_v05_c354_memory_command_selector","seconds":15.68}
+c357_test_progress = {"completed":30,"index":1,"module":"tests_lm.test_v05_c355_factored_command_selector","total":355}
+qualification_heartbeat = {"elapsed_seconds":10.057,"phase":"C357-contract:tests_lm.test_v05_c355_factored_command_selector"}
+c357_module_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":1,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c355_factored_command_selector","parent_pid":74472,"pid":77252,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":37}
+.....................................
+----------------------------------------------------------------------
+Ran 37 tests in 2.234s
+
+OK
+c357_module_complete = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":1,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c355_factored_command_selector","parent_pid":74472,"pid":77252,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":37}
+qualification_process_exit = {"exit_code":0,"launcher_pid":74472,"phase":"C357-contract:tests_lm.test_v05_c355_factored_command_selector","seconds":17.499}
+c357_test_progress = {"completed":67,"index":2,"module":"tests_lm.test_v05_c355_command_data","total":355}
+qualification_heartbeat = {"elapsed_seconds":10.052,"phase":"C357-contract:tests_lm.test_v05_c355_command_data"}
+c357_module_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":2,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c355_command_data","parent_pid":82900,"pid":46336,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":20}
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.079s
+
+OK
+c357_module_complete = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":2,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c355_command_data","parent_pid":82900,"pid":46336,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":20}
+qualification_process_exit = {"exit_code":0,"launcher_pid":82900,"phase":"C357-contract:tests_lm.test_v05_c355_command_data","seconds":15.075}
+c357_test_progress = {"completed":87,"index":3,"module":"tests_lm.test_v05_c355_command_evidence","total":355}
+qualification_heartbeat = {"elapsed_seconds":10.048,"phase":"C357-contract:tests_lm.test_v05_c355_command_evidence"}
+c357_module_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":3,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c355_command_evidence","parent_pid":41304,"pid":65340,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":29}
+............qualification_heartbeat = {"elapsed_seconds":20.098,"phase":"C357-contract:tests_lm.test_v05_c355_command_evidence"}
+.................
+----------------------------------------------------------------------
+Ran 29 tests in 14.087s
+
+OK
+c357_module_complete = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":3,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c355_command_evidence","parent_pid":41304,"pid":65340,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":29}
+qualification_process_exit = {"exit_code":0,"launcher_pid":41304,"phase":"C357-contract:tests_lm.test_v05_c355_command_evidence","seconds":29.142}
+c357_test_progress = {"completed":116,"index":4,"module":"tests_lm.test_v05_c355_factored_commands_science","total":355}
+qualification_heartbeat = {"elapsed_seconds":10.056,"phase":"C357-contract:tests_lm.test_v05_c355_factored_commands_science"}
+c357_module_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":4,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c355_factored_commands_science","parent_pid":89628,"pid":90248,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":18}
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 2.173s
+
+OK
+c357_module_complete = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":4,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c355_factored_commands_science","parent_pid":89628,"pid":90248,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":18}
+qualification_process_exit = {"exit_code":0,"launcher_pid":89628,"phase":"C357-contract:tests_lm.test_v05_c355_factored_commands_science","seconds":16.483}
+c357_test_progress = {"completed":134,"index":5,"module":"tests_lm.test_v05_c356_frame_transfer_selector","total":355}
+qualification_heartbeat = {"elapsed_seconds":10.058,"phase":"C357-contract:tests_lm.test_v05_c356_frame_transfer_selector"}
+c357_module_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":5,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c356_frame_transfer_selector","parent_pid":89636,"pid":46336,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":15}
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.730s
+
+OK
+c357_module_complete = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":5,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c356_frame_transfer_selector","parent_pid":89636,"pid":46336,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":15}
+qualification_process_exit = {"exit_code":0,"launcher_pid":89636,"phase":"C357-contract:tests_lm.test_v05_c356_frame_transfer_selector","seconds":14.579}
+c357_test_progress = {"completed":149,"index":6,"module":"tests_lm.test_v05_c356_command_data","total":355}
+qualification_heartbeat = {"elapsed_seconds":10.054,"phase":"C357-contract:tests_lm.test_v05_c356_command_data"}
+c357_module_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":6,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c356_command_data","parent_pid":7312,"pid":89584,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":14}
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.030s
+
+OK
+c357_module_complete = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":6,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c356_command_data","parent_pid":7312,"pid":89584,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":14}
+qualification_process_exit = {"exit_code":0,"launcher_pid":7312,"phase":"C357-contract:tests_lm.test_v05_c356_command_data","seconds":13.77}
+c357_test_progress = {"completed":163,"index":7,"module":"tests_lm.test_v05_c356_command_evidence","total":355}
+qualification_heartbeat = {"elapsed_seconds":10.058,"phase":"C357-contract:tests_lm.test_v05_c356_command_evidence"}
+c357_module_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":7,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c356_command_evidence","parent_pid":37004,"pid":80024,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":33}
+.................................
+----------------------------------------------------------------------
+Ran 33 tests in 9.335s
+
+OK
+qualification_heartbeat = {"elapsed_seconds":20.11,"phase":"C357-contract:tests_lm.test_v05_c356_command_evidence"}
+c357_module_complete = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":7,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c356_command_evidence","parent_pid":37004,"pid":80024,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":33}
+qualification_process_exit = {"exit_code":0,"launcher_pid":37004,"phase":"C357-contract:tests_lm.test_v05_c356_command_evidence","seconds":23.628}
+c357_test_progress = {"completed":196,"index":8,"module":"tests_lm.test_v05_c356_command_frame_transfer_science","total":355}
+qualification_heartbeat = {"elapsed_seconds":10.055,"phase":"C357-contract:tests_lm.test_v05_c356_command_frame_transfer_science"}
+c357_module_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":8,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c356_command_frame_transfer_science","parent_pid":83192,"pid":60932,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":19}
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 1.870s
+
+OK
+c357_module_complete = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":8,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c356_command_frame_transfer_science","parent_pid":83192,"pid":60932,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":19}
+qualification_process_exit = {"exit_code":0,"launcher_pid":83192,"phase":"C357-contract:tests_lm.test_v05_c356_command_frame_transfer_science","seconds":17.994}
+c357_test_progress = {"completed":215,"index":9,"module":"tests_lm.test_v05_c357_coverage_selector","total":355}
+qualification_heartbeat = {"elapsed_seconds":10.06,"phase":"C357-contract:tests_lm.test_v05_c357_coverage_selector"}
+c357_module_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":9,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c357_coverage_selector","parent_pid":26596,"pid":83504,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":17}
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.704s
+
+OK
+c357_module_complete = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":9,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c357_coverage_selector","parent_pid":26596,"pid":83504,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":17}
+qualification_process_exit = {"exit_code":0,"launcher_pid":26596,"phase":"C357-contract:tests_lm.test_v05_c357_coverage_selector","seconds":14.382}
+c357_test_progress = {"completed":232,"index":10,"module":"tests_lm.test_v05_c357_command_data","total":355}
+c357_module_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":10,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c357_command_data","parent_pid":83880,"pid":2628,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":17}
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.058s
+
+OK
+qualification_heartbeat = {"elapsed_seconds":10.055,"phase":"C357-contract:tests_lm.test_v05_c357_command_data"}
+c357_module_complete = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":10,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c357_command_data","parent_pid":83880,"pid":2628,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":17}
+qualification_process_exit = {"exit_code":0,"launcher_pid":83880,"phase":"C357-contract:tests_lm.test_v05_c357_command_data","seconds":13.472}
+c357_test_progress = {"completed":249,"index":11,"module":"tests_lm.test_v05_c357_command_evidence","total":355}
+qualification_heartbeat = {"elapsed_seconds":10.054,"phase":"C357-contract:tests_lm.test_v05_c357_command_evidence"}
+c357_module_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":11,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c357_command_evidence","parent_pid":68848,"pid":49356,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":37}
+.........qualification_heartbeat = {"elapsed_seconds":20.102,"phase":"C357-contract:tests_lm.test_v05_c357_command_evidence"}
+......................qualification_heartbeat = {"elapsed_seconds":30.153,"phase":"C357-contract:tests_lm.test_v05_c357_command_evidence"}
+......
+----------------------------------------------------------------------
+Ran 37 tests in 20.785s
+
+OK
+c357_module_complete = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":11,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c357_command_evidence","parent_pid":68848,"pid":49356,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":37}
+qualification_process_exit = {"exit_code":0,"launcher_pid":68848,"phase":"C357-contract:tests_lm.test_v05_c357_command_evidence","seconds":35.278}
+c357_test_progress = {"completed":286,"index":12,"module":"tests_lm.test_v05_c357_command_coverage_science","total":355}
+qualification_heartbeat = {"elapsed_seconds":10.056,"phase":"C357-contract:tests_lm.test_v05_c357_command_coverage_science"}
+c357_module_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":12,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c357_command_coverage_science","parent_pid":81036,"pid":60932,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":21}
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 4.060s
+
+OK
+c357_module_complete = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":12,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c357_command_coverage_science","parent_pid":81036,"pid":60932,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":21}
+qualification_process_exit = {"exit_code":0,"launcher_pid":81036,"phase":"C357-contract:tests_lm.test_v05_c357_command_coverage_science","seconds":18.698}
+c357_test_progress = {"completed":307,"index":13,"module":"tests_lm.test_v05_c357_execution","total":355}
+c357_module_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":13,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c357_execution","parent_pid":83152,"pid":88360,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":48}
+qualification_heartbeat = {"elapsed_seconds":10.054,"phase":"C357-contract:tests_lm.test_v05_c357_execution"}
+.......qualification_heartbeat = {"elapsed_seconds":20.101,"phase":"C357-contract:tests_lm.test_v05_c357_execution"}
+.....qualification_heartbeat = {"elapsed_seconds":30.149,"phase":"C357-contract:tests_lm.test_v05_c357_execution"}
+........qualification_heartbeat = {"elapsed_seconds":40.197,"phase":"C357-contract:tests_lm.test_v05_c357_execution"}
+.......qualification_heartbeat = {"elapsed_seconds":50.248,"phase":"C357-contract:tests_lm.test_v05_c357_execution"}
+.......qualification_heartbeat = {"elapsed_seconds":60.296,"phase":"C357-contract:tests_lm.test_v05_c357_execution"}
+.............qualification_heartbeat = {"elapsed_seconds":70.343,"phase":"C357-contract:tests_lm.test_v05_c357_execution"}
+.
+----------------------------------------------------------------------
+Ran 48 tests in 62.073s
+
+OK
+c357_module_complete = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","index":13,"invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","module":"tests_lm.test_v05_c357_execution","parent_pid":83152,"pid":88360,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122","tests":48}
+qualification_process_exit = {"exit_code":0,"launcher_pid":83152,"phase":"C357-contract:tests_lm.test_v05_c357_execution","seconds":75.868}
+c357_science_begin = {"context_sha256":"a04faf1a65eab7fffd2816c5e19446a6aa2b9397a9b28894fa0ada967ead4f8d","invocation_head":"b6a7ff21b1857d6c857a7fe1e1607b68208411bf","parent_pid":75076,"pid":45720,"runtime_identity_sha256":"15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122"}
+scientific_executed = true
+[C357] seed=357001 arm=repeat_a phase=fit start
+qualification_heartbeat = {"elapsed_seconds":10.059,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":20.114,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":30.164,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357001 arm=repeat_a step=100/400 train_loss=0.091819533
+qualification_heartbeat = {"elapsed_seconds":40.219,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":50.275,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357001 arm=repeat_a step=200/400 train_loss=0.002407388
+qualification_heartbeat = {"elapsed_seconds":60.326,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":70.381,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357001 arm=repeat_a step=300/400 train_loss=0.000702645
+qualification_heartbeat = {"elapsed_seconds":80.435,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":90.492,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":100.543,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357001 arm=repeat_a step=400/400 train_loss=0.000388459
+[C357] seed=357001 arm=repeat_b phase=fit start
+qualification_heartbeat = {"elapsed_seconds":110.598,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":120.653,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357001 arm=repeat_b step=100/400 train_loss=0.066182406
+qualification_heartbeat = {"elapsed_seconds":130.709,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":140.767,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":150.824,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357001 arm=repeat_b step=200/400 train_loss=0.001239165
+qualification_heartbeat = {"elapsed_seconds":160.88,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":170.936,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357001 arm=repeat_b step=300/400 train_loss=0.000539730
+qualification_heartbeat = {"elapsed_seconds":180.985,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":191.038,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":201.093,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357001 arm=repeat_b step=400/400 train_loss=0.000327696
+[C357] seed=357001 arm=union phase=fit start
+qualification_heartbeat = {"elapsed_seconds":211.144,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":221.195,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357001 arm=union step=100/400 train_loss=0.092016459
+qualification_heartbeat = {"elapsed_seconds":231.247,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":241.303,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357001 arm=union step=200/400 train_loss=0.001492484
+qualification_heartbeat = {"elapsed_seconds":251.36,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":261.415,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":271.469,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357001 arm=union step=300/400 train_loss=0.000666760
+qualification_heartbeat = {"elapsed_seconds":281.522,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":291.573,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357001 arm=union step=400/400 train_loss=0.000405553
+[C357] seed=357002 arm=repeat_a phase=fit start
+qualification_heartbeat = {"elapsed_seconds":301.627,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":311.684,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357002 arm=repeat_a step=100/400 train_loss=0.880804010
+qualification_heartbeat = {"elapsed_seconds":321.739,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":331.799,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":341.855,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357002 arm=repeat_a step=200/400 train_loss=0.037377025
+qualification_heartbeat = {"elapsed_seconds":351.909,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":361.96,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357002 arm=repeat_a step=300/400 train_loss=0.102912788
+qualification_heartbeat = {"elapsed_seconds":372.014,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":382.068,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":392.123,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357002 arm=repeat_a step=400/400 train_loss=0.021783611
+[C357] seed=357002 arm=repeat_b phase=fit start
+qualification_heartbeat = {"elapsed_seconds":402.175,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":412.232,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357002 arm=repeat_b step=100/400 train_loss=0.317207645
+qualification_heartbeat = {"elapsed_seconds":422.287,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":432.342,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":442.396,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357002 arm=repeat_b step=200/400 train_loss=0.003082459
+qualification_heartbeat = {"elapsed_seconds":452.447,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":462.502,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357002 arm=repeat_b step=300/400 train_loss=0.000595427
+qualification_heartbeat = {"elapsed_seconds":472.556,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":482.608,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357002 arm=repeat_b step=400/400 train_loss=0.000349716
+[C357] seed=357002 arm=union phase=fit start
+qualification_heartbeat = {"elapsed_seconds":492.658,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":502.713,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357002 arm=union step=100/400 train_loss=0.885413589
+qualification_heartbeat = {"elapsed_seconds":512.767,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":522.823,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":532.877,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357002 arm=union step=200/400 train_loss=0.062180192
+qualification_heartbeat = {"elapsed_seconds":542.93,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":552.981,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357002 arm=union step=300/400 train_loss=0.000772417
+qualification_heartbeat = {"elapsed_seconds":563.032,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":573.083,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":583.132,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357002 arm=union step=400/400 train_loss=0.000337272
+[C357] seed=357003 arm=repeat_a phase=fit start
+qualification_heartbeat = {"elapsed_seconds":593.185,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":603.236,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357003 arm=repeat_a step=100/400 train_loss=0.381465962
+qualification_heartbeat = {"elapsed_seconds":613.293,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":623.345,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":633.399,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357003 arm=repeat_a step=200/400 train_loss=0.054193456
+qualification_heartbeat = {"elapsed_seconds":643.453,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":653.505,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357003 arm=repeat_a step=300/400 train_loss=0.014499749
+qualification_heartbeat = {"elapsed_seconds":663.557,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":673.613,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357003 arm=repeat_a step=400/400 train_loss=0.001521223
+[C357] seed=357003 arm=repeat_b phase=fit start
+qualification_heartbeat = {"elapsed_seconds":683.664,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":693.72,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":703.776,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357003 arm=repeat_b step=100/400 train_loss=0.897586436
+qualification_heartbeat = {"elapsed_seconds":713.831,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":723.885,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357003 arm=repeat_b step=200/400 train_loss=0.826053065
+qualification_heartbeat = {"elapsed_seconds":733.937,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":743.991,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":754.048,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357003 arm=repeat_b step=300/400 train_loss=0.029049307
+qualification_heartbeat = {"elapsed_seconds":764.099,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":774.157,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357003 arm=repeat_b step=400/400 train_loss=0.002567796
+[C357] seed=357003 arm=union phase=fit start
+qualification_heartbeat = {"elapsed_seconds":784.21,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":794.266,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":804.32,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357003 arm=union step=100/400 train_loss=0.435337011
+qualification_heartbeat = {"elapsed_seconds":814.379,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":824.434,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357003 arm=union step=200/400 train_loss=0.063804133
+qualification_heartbeat = {"elapsed_seconds":834.491,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":844.546,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357003 arm=union step=300/400 train_loss=0.026103461
+qualification_heartbeat = {"elapsed_seconds":854.602,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":864.655,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":874.709,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357003 arm=union step=400/400 train_loss=0.000674942
+[C357] seed=357004 arm=repeat_a phase=fit start
+qualification_heartbeat = {"elapsed_seconds":884.763,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":894.817,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357004 arm=repeat_a step=100/400 train_loss=0.339911269
+qualification_heartbeat = {"elapsed_seconds":904.87,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":914.927,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357004 arm=repeat_a step=200/400 train_loss=0.005993355
+qualification_heartbeat = {"elapsed_seconds":924.979,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":935.033,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":945.087,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357004 arm=repeat_a step=300/400 train_loss=0.000991903
+qualification_heartbeat = {"elapsed_seconds":955.137,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":965.194,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357004 arm=repeat_a step=400/400 train_loss=0.000473972
+[C357] seed=357004 arm=repeat_b phase=fit start
+qualification_heartbeat = {"elapsed_seconds":975.243,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":985.299,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357004 arm=repeat_b step=100/400 train_loss=0.390408899
+qualification_heartbeat = {"elapsed_seconds":995.349,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1005.401,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1015.454,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357004 arm=repeat_b step=200/400 train_loss=0.022142256
+qualification_heartbeat = {"elapsed_seconds":1025.504,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1035.556,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357004 arm=repeat_b step=300/400 train_loss=0.001407376
+qualification_heartbeat = {"elapsed_seconds":1045.61,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1055.661,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357004 arm=repeat_b step=400/400 train_loss=0.000620590
+[C357] seed=357004 arm=union phase=fit start
+qualification_heartbeat = {"elapsed_seconds":1065.712,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1075.764,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1085.818,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357004 arm=union step=100/400 train_loss=0.349403198
+qualification_heartbeat = {"elapsed_seconds":1095.87,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1105.924,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357004 arm=union step=200/400 train_loss=0.011913067
+qualification_heartbeat = {"elapsed_seconds":1115.978,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1126.028,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357004 arm=union step=300/400 train_loss=0.001349757
+qualification_heartbeat = {"elapsed_seconds":1136.082,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1146.134,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1156.185,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357004 arm=union step=400/400 train_loss=0.000621012
+[C357] seed=357005 arm=repeat_a phase=fit start
+qualification_heartbeat = {"elapsed_seconds":1166.239,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1176.289,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357005 arm=repeat_a step=100/400 train_loss=0.132425815
+qualification_heartbeat = {"elapsed_seconds":1186.358,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1196.408,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357005 arm=repeat_a step=200/400 train_loss=0.017766322
+qualification_heartbeat = {"elapsed_seconds":1206.46,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1216.513,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357005 arm=repeat_a step=300/400 train_loss=0.000684215
+qualification_heartbeat = {"elapsed_seconds":1226.564,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1236.618,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1246.67,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357005 arm=repeat_a step=400/400 train_loss=0.000375135
+[C357] seed=357005 arm=repeat_b phase=fit start
+qualification_heartbeat = {"elapsed_seconds":1256.724,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1266.775,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357005 arm=repeat_b step=100/400 train_loss=0.026896703
+qualification_heartbeat = {"elapsed_seconds":1276.827,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1286.882,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357005 arm=repeat_b step=200/400 train_loss=0.000971272
+qualification_heartbeat = {"elapsed_seconds":1296.939,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1306.991,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1317.044,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357005 arm=repeat_b step=300/400 train_loss=0.000472630
+qualification_heartbeat = {"elapsed_seconds":1327.099,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1337.154,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357005 arm=repeat_b step=400/400 train_loss=0.000289431
+[C357] seed=357005 arm=union phase=fit start
+qualification_heartbeat = {"elapsed_seconds":1347.206,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1357.262,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357005 arm=union step=100/400 train_loss=0.073120067
+qualification_heartbeat = {"elapsed_seconds":1367.316,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1377.367,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1387.421,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357005 arm=union step=200/400 train_loss=0.001013829
+qualification_heartbeat = {"elapsed_seconds":1397.471,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1407.528,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357005 arm=union step=300/400 train_loss=0.000494421
+qualification_heartbeat = {"elapsed_seconds":1417.581,"phase":"C357-train-and-compare-selectors"}
+qualification_heartbeat = {"elapsed_seconds":1427.638,"phase":"C357-train-and-compare-selectors"}
+[C357 selector] seed=357005 arm=union step=400/400 train_loss=0.000307714
+[C357] seed=357001 arm=repeat_a direct_rows=320 replay_rows=320 max_abs_error=0
+[C357] seed=357001 arm=repeat_b direct_rows=320 replay_rows=320 max_abs_error=0
+[C357] seed=357001 arm=union direct_rows=320 replay_rows=320 max_abs_error=0
+[C357] seed=357002 arm=repeat_a direct_rows=320 replay_rows=320 max_abs_error=0
+[C357] seed=357002 arm=repeat_b direct_rows=320 replay_rows=320 max_abs_error=0
+[C357] seed=357002 arm=union direct_rows=320 replay_rows=320 max_abs_error=0
+[C357] seed=357003 arm=repeat_a direct_rows=320 replay_rows=320 max_abs_error=0
+[C357] seed=357003 arm=repeat_b direct_rows=320 replay_rows=320 max_abs_error=0
+[C357] seed=357003 arm=union direct_rows=320 replay_rows=320 max_abs_error=0
+[C357] seed=357004 arm=repeat_a direct_rows=320 replay_rows=320 max_abs_error=0
+qualification_heartbeat = {"elapsed_seconds":1437.69,"phase":"C357-train-and-compare-selectors"}
+[C357] seed=357004 arm=repeat_b direct_rows=320 replay_rows=320 max_abs_error=0
+[C357] seed=357004 arm=union direct_rows=320 replay_rows=320 max_abs_error=0
+[C357] seed=357005 arm=repeat_a direct_rows=320 replay_rows=320 max_abs_error=0
+[C357] seed=357005 arm=repeat_b direct_rows=320 replay_rows=320 max_abs_error=0
+[C357] seed=357005 arm=union direct_rows=320 replay_rows=320 max_abs_error=0
+Traceback (most recent call last):
+  File "M:\asobiba\fold\tools\c357_execution.py", line 1121, in <module>
+    main()
+    ~~~~^^
+  File "M:\asobiba\fold\tools\c357_execution.py", line 1115, in main
+    science_worker(root, folder, head, args.context_sha256)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "M:\asobiba\fold\tools\c357_execution.py", line 824, in science_worker
+    summary = science.run(Path(folder) / "science", commit_sha=head,
+                          source_pins=context["source_pins"], emit=print, zero_fit=False)
+  File "M:\asobiba\fold\fold_lm\v05_benchmarks\model_c357_command_coverage.py", line 219, in run
+    summary = evidence.summarize(*values, artifacts, expected_commit_sha=commit_sha, source_pins=source_pins,
+                                 allow_test_fixture=zero_fit)
+  File "M:\asobiba\fold\fold_lm\v05_benchmarks\c357_command_evidence.py", line 293, in summarize
+    direct = _evaluation(evaluation["direct"], expected_rows[arm], arm)
+  File "M:\asobiba\fold\fold_lm\v05_benchmarks\c357_command_evidence.py", line 188, in _evaluation
+    require(same(seen.setdefault(row["text"], binding), binding), "inconsistent repeated text evidence")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "M:\asobiba\fold\fold_lm\v05_benchmarks\c355_command_evidence.py", line 42, in require
+    raise ValueError(message)
+ValueError: inconsistent repeated text evidence
+qualification_process_exit = {"exit_code":1,"launcher_pid":75076,"phase":"C357-train-and-compare-selectors","seconds":1440.305}
+Traceback (most recent call last):
+  File "M:\asobiba\fold\tools\c357_execution.py", line 1107, in main
+    run(root, folder, head)
+    ~~~^^^^^^^^^^^^^^^^^^^^
+  File "M:\asobiba\fold\tools\c357_execution.py", line 1026, in run
+    science, proof = run_science(root, folder, head, context, context_sha)
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "M:\asobiba\fold\tools\c357_execution.py", line 872, in run_science
+    launcher = shared.run_logged(root, fresh_command(root, folder, head, "science", context_sha=context_sha),
+run_execution_valid = false
+                                 logfile, "C357-train-and-compare-selectors", timeout=PHASE_TIMEOUT_SECONDS)
+  File "M:\asobiba\fold\tools\verification_baseline.py", line 262, in run_logged
+    boundary.require(process.returncode == 0, "qualification " + phase + " failed; preserve attempt; no automatic retry")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "M:\asobiba\fold\tools\verification_boundary.py", line 71, in require
+    raise ValueError(message)
+ValueError: qualification C357-train-and-compare-selectors failed; preserve attempt; no automatic retry
+Traceback (most recent call last):
+  File "M:\asobiba\fold\tools\c357_execution.py", line 1121, in <module>
+    main()
+    ~~~~^^
+  File "M:\asobiba\fold\tools\c357_execution.py", line 1107, in main
+    run(root, folder, head)
+    ~~~^^^^^^^^^^^^^^^^^^^^
+  File "M:\asobiba\fold\tools\c357_execution.py", line 1026, in run
+    science, proof = run_science(root, folder, head, context, context_sha)
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "M:\asobiba\fold\tools\c357_execution.py", line 872, in run_science
+    launcher = shared.run_logged(root, fresh_command(root, folder, head, "science", context_sha=context_sha),
+                                 logfile, "C357-train-and-compare-selectors", timeout=PHASE_TIMEOUT_SECONDS)
+  File "M:\asobiba\fold\tools\verification_baseline.py", line 262, in run_logged
+    boundary.require(process.returncode == 0, "qualification " + phase + " failed; preserve attempt; no automatic retry")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "M:\asobiba\fold\tools\verification_boundary.py", line 71, in require
+    raise ValueError(message)
+ValueError: qualification C357-train-and-compare-selectors failed; preserve attempt; no automatic retry
