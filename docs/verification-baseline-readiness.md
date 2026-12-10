@@ -985,3 +985,45 @@ errors. A synthetic check exercised 45 selector instances, 15 Adam owners,
 two steps per toy fit and exact repeated rows and reloads. No registered
 data were fitted or scored by a trained model. Author checks do not
 authorize native execution.
+
+## C357 independent review and activation
+
+The science, runtime and source closure reviews passed on the freshly
+retrieved feature commit `0d2cd2755eea7067a0fbda72e2fd0aea43c5442a`,
+tree `673d11a5601cb22d456f0c48211cb8b83b330d7f`. The corresponding prepared main
+merge is `dc1091fd72d515eb0e1f5dc23f4de61d1bad0bae`. The activation only
+changes README, the handoff and this record.
+
+Remote checks passed 355/355 tests in 14 actual modules in
+108.742 seconds. Planned, started and successful IDs
+matched in order. There were no exclusions, skips, errors, failures or
+unexpected results. The ten new Python files compiled with zero pyflakes
+findings. PowerShell 7.5.4 parsed the dispatcher, launcher and publisher.
+The prepared dispatcher had no active match, attempted no publication and
+started no experiment. Synthetic two-step fits checked the complete 45
+instance order, 15 Adam owners, ordered input hashes, duplicate rows and
+exact reload on toy texts.
+
+The source inventory binds 2533 feature files including 2188 frozen,
+342 mutable controls and three original consumers. All 2178 prior
+noncontrol blobs are unchanged. In a disposable checkout the C356 native
+source byte representation was reconstructed before a single fast-forward
+from its publication to the reviewed commit. All 2114 Q1 descriptors and
+77 consumer pins passed. Keep the existing qualified checkout and its line
+endings. Main preserves the feature contents plus seven existing extras.
+
+| Review receipt | SHA256 |
+| --- | --- |
+| Science review | `4dd9d02fdfde17c5a377aa227ceadc465a0178d0de54ee0ff98290bd84949d28` |
+| Runtime review | `b2a8f4131679a79ab75cff8cb5d8d34b100074ebbfe04a371d1e78abe206eaeb` |
+| Closure review | `0e21ac6c403d7635597e9426e44a1a139cba84ae834d15082a109a1b9b9f3c35` |
+| Current tests | `7d096efbb4c00b1e8134fae8ad3a4975d6c887a561f28af06e5bdaa1b54662a4` |
+| Source inventory | `0dff6decded37bdbc35654b9e82de00a5aa55765e5bb70735baf34272678b47f` |
+| PowerShell parse | `a0f652af59ad9b6a6f2df78fa314f510022f313018d84dabf0976e2734d38208` |
+| Simulated update | `3d3410fad38701d52f80d1697c14d25166d7e5bb8683ed4dc18c25e1a1f42c8c` |
+| Synthetic check | `a17fda14af3ff8eda5ab14f59725fc786c33d7fd7bf6e3bbfeead6f6a5d9dce6` |
+
+These are source and software checks. Native runtime identity, locking,
+registered training, actual evaluation and publication require the Windows
+invocation. No historical science or qualification was repeated. Neither
+a Gate F decision nor authorization to apply proposals follows.

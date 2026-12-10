@@ -2,7 +2,7 @@
 
 Updated: 2026-12-10 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C356 accepted. C357 prepared for review. No experiment is active.
+Current mode — C356 accepted. C357 is the only active experiment.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
 ## Formal state
@@ -27,8 +27,9 @@ c355_result_acceptance = ACCEPTED
 c356_post_authoring_review = PASS
 c356_reviewed_source_head = e25c9e10a4d9d91a80799ea129a012e0d737d203
 c356_result_acceptance = ACCEPTED
-**C357 PREPARED / NOT ACTIVE / NOT YET JUDGED.**
-c357_post_authoring_review = PENDING
+**C357 ACTIVE / NOT YET JUDGED.**
+c357_post_authoring_review = PASS
+c357_reviewed_source_head = 0d2cd2755eea7067a0fbda72e2fd0aea43c5442a
 No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
@@ -334,8 +335,15 @@ wrong. Do not grant mutation authority to a selector.
 
 The replacement comparison is closed. Test whether retaining complementary
 examples can preserve older combinations while improving new forms at fixed
-training cost. Reuse existing evidence and combine acceptance with the next
-reviewed synchronization. No scientific command is authorized yet.
+training cost. [Independent review](verification-baseline-readiness.md#c357-independent-review-and-activation)
+passed. Use one fast-forward from C356 publication on `feat/sft-target-loss`.
+Use PowerShell 7.3+ to parse and invoke `tools/invoke_active_v2.ps1` with
+the activated feature HEAD. Expect 355 current tests in fourteen modules,
+fifteen fresh fits, 4800 direct decisions and 4800 reloaded decisions.
+Keep the Q1 certificate and current Windows checkout. Retain the entire
+attempt directory and marker. Inspect a skip reason before acting. Recover
+failed publication from the retained log without rerunning the experiment.
+Review the remote publication before deciding on C357. No C358 is registered.
 
 ## Inherited regression compatibility seals
 
