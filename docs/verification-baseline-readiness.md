@@ -1179,3 +1179,73 @@ Common initial tensors are exactly paired; actual stored parameter counts
 are 9323 versus 5995. Work and logical/serialized storage are recorded
 per arm. Process RSS is lifetime high water and never an isolated arm peak.
 No parent checkpoint, memory session or actual memory write is used.
+
+## C358 post-authoring review passed — 2026-12-11
+
+**C358 ACTIVE / NOT YET JUDGED.** This supersedes the preparation state
+above. No native scientific result is claimed.
+
+c358_post_authoring_review = PASS
+c358_reviewed_source_head = `a0f60832357f18a1eb2e4f12808110e07470a894`
+
+The GitHub-committed preparation was fetched again into a clean checkout.
+Its exact tree is `180ec6545a27a87d465366c4132fe0eb458d8397`. Three independent
+post-authoring reviews pass with no remaining findings: scientific
+contract, source/protection and execution/proof. The activation changes
+only README, authoritative handoff and this readiness record; all reviewed
+scientific code, tests, registrations and launchers remain byte-identical.
+
+| Review receipt | SHA256 |
+| --- | --- |
+| Source and protection | `ab79d13ea9230045cd52766783b887ae2bab0ebca91091edb7bfd9b128567649` |
+| Scientific contract | `2bbd6b557e1f8ae70f76f53979114be7c0e729bc3f64cfbd20ee19c8befd9c5d` |
+| Execution and proof | `8182a0d2fbf3476c8dd75e2e9c65bab56e14cd7fb692e0fdf289b7cbf16546d2` |
+| Complete remote software suite | `8c1e68ec79acdbf7d3228a9b9b24147a32d754cc4bd2c1693ee6a3a7218469fb` |
+
+The complete remote-source software run passed **221/221 tests in seven
+separate module processes** in 199.648 seconds. Counts were 30, 37, 24, 18,
+37, 24 and 51. Actual planned, started and successful IDs agree in order;
+failures, errors, skips, expected failures and unexpected successes are
+all zero. Ordered-ID SHA256:
+`8c1c2da679770cb6a79d185c5ee9d09b95c73693940d5796fb2fbdc5ceb6c076`.
+These are author-environment software checks, distinct from the current
+native checks that the user invocation will run.
+
+All 11 new Python files compile and have zero Pyflakes findings.
+The closure protects 32 loaded repository files and 35 recursive import
+files, including lazy helpers. The 2552-path tree, 94 consumer pins,
+2194 unchanged accepted noncontrol blobs and all 2114 Q1 frozen native
+byte descriptors reconcile. A disposable Windows byte projection
+preserves 2531 existing descriptors and projects 21 new/changed paths.
+Actual source-reuse, accepted-parent and clean-tree checks pass on it.
+The accepted baseline JSON keeps its repaired LF representation.
+
+Actual PowerShell 7.5.4 ParseFile checks pass for the unchanged dispatcher,
+new C358 launcher and unchanged publisher. The actual PREPARED dispatcher
+returns ACTIVE_EXPERIMENT_UNRESOLVED, matches=0, experiment_executed=False
+and execution_log_publish_attempted=False, without changing the checkout.
+That console SHA256 is `fa9a4d22013ae9d5fe552d82a0e60a69ce5cc1b288817dc90475a6ea1572df55`.
+
+Scientific review confirms common INITIAL copies before either fit,
+independent storage, TRAIN-only token inputs, held-out primary frame
+families and secondary cold-semantic diagnostics. Independent synthetic
+prediction arithmetic checks the +96/4800 versus +95 boundary, TRAIN
+912/960 versus 911 threshold, seed-specific quartets and secondary exclusion.
+Saved evidence enforces per-arm states, unchanged inactive parameters,
+complete work, exact labels and bounded raw-logit replay. Poor finite
+TRAIN fit stays a valid negative with a trainability limitation.
+
+Execution review confirms ten trainable new owners, thirty total
+constructions, ten optimizers and 4000 updates, with owner and effective
+optimizer guards. Reservation precedes formal logging; stale/preflight
+skips cannot publish. Child logs close before hashing, process exit status
+is verified, and protected final uncached rereads precede valid artifacts.
+The all-wrong synthetic inventory and a conservative native-overhead
+calculation fit the existing 6 MiB summary and 10 MiB console limits.
+
+No registered C358 fit or registered-text neural inference, parent
+scientific run, Q1 requalification or production mutation was performed
+by these reviews. Native Windows runtime, physical read leases and the
+retained local certificate are checked again at invocation. RSS remains
+process-lifetime high water; this review establishes no per-arm peak RAM,
+speed superiority, Gate F result or general language capability.
