@@ -2,15 +2,15 @@
 
 Updated: 2026-12-11 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C358 core ablation prepared; independent remote source review pending.
+Current mode — C358 reviewed and ready for native execution; scientific result not yet judged.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
 ## Formal state
 
-**C358 PREPARED / NOT ACTIVE (GROUPED COMMAND CORE ABLATION).** Scientific execution not started.
-c358_post_authoring_review = PENDING
-c358_reviewed_source_head = PENDING
+**C358 ACTIVE / NOT YET JUDGED (GROUPED COMMAND CORE ABLATION).** Scientific execution not started.
+c358_post_authoring_review = PASS
+c358_reviewed_source_head = a0f60832357f18a1eb2e4f12808110e07470a894
 c358_result_acceptance = NOT_JUDGED
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
@@ -45,14 +45,18 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Prepared comparison — C358
+## Current comparison — C358
 
 Stage **V5-F-COMMAND-CORE-ABLATION**, experiment
 **C358-v5f-command-core-ablation**, revision **C358-R0**.
 [Scientific preregistration](c358-command-core-ablation-preregistration.md) and
 [execution contract](c358-execution-registration.md) fix the comparison.
-The committed remote source must pass independent post-authoring review
-before this preparation can become active. No execution command is authorized yet.
+Three independent post-authoring reviews of the re-fetched committed source
+pass, and all 221 current software tests pass without skips or exclusions.
+Reviewed source: `a0f60832357f18a1eb2e4f12808110e07470a894`.
+[Review evidence and limits](verification-baseline-readiness.md#c358-post-authoring-review-passed--2026-12-11).
+Activation changes only README, readiness and this handoff. Invoke through
+the unchanged versioned dispatcher using the exact activated feature HEAD.
 
 The single intervention removes the existing iterative core from the command
 selector. Full and GRU-only models share exactly copied surviving INITIAL
@@ -80,7 +84,7 @@ An execution-valid FAIL closes this comparison; poor TRAIN fit is a
 trainability confound, not an integrity failure. An invalid execution
 requires same-C recovery and retained evidence. Neither outcome grants
 memory mutation authority or passes Gate F. The acceptance synchronization
-will be bundled with the next reviewed execution pull.
+is bundled with this reviewed invocation's single pull.
 
 ## Latest accepted evidence — C357
 
@@ -410,10 +414,10 @@ wrong. Do not grant mutation authority to a selector.
 
 C357-R1 is accepted as a valid negative. The initial R0 failure is historical;
 preserve both attempts and Q1. Its narrow allocation comparison is closed.
-C358 is prepared as the distinct core-contribution question above. There
-is no active scientific experiment until independent remote source review
-passes. The versioned dispatcher must stop before science or publication
-while no active match exists.
+C358 is active as the distinct, independently reviewed core-contribution
+question above. Run it once through the versioned dispatcher. A stale HEAD,
+wrong branch, source change or prior attempt must stop before science;
+never bypass the guard or automatically rerun.
 
 The [next evaluation design](command-understanding-evaluation-after-c357.md)
 prepares independent language groups, unseen frame/phrase strata,
@@ -431,8 +435,8 @@ This does not revise the v0.5 gates or authorize a new run.
 
 The current deliverables are the C358 corpus, two-arm implementation,
 saved-evidence reconstruction, software checks, preregistration and native
-launcher. Finish independent review of re-fetched committed source before
-activation. No acceptance-only local pull is required. Combine synchronization
+launcher. Independent review of re-fetched committed source and all 221 software
+checks pass. No acceptance-only local pull is required. Combine synchronization
 with the reviewed C358 invocation. Keep the qualified Windows checkout and
 its retained native artifacts. Do not automatically launch C359.
 
