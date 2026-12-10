@@ -2,8 +2,8 @@
 
 Updated: 2026-12-10 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C355 accepted. Integrate a review step ahead of the typed
-memory dispatcher. No scientific experiment is currently ACTIVE.
+Current mode — C355 accepted. The typed dispatcher now has a separate
+experimental review interface. No scientific experiment is currently ACTIVE.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
 ## Formal state
@@ -283,14 +283,18 @@ Resumption requires an explicit research decision and review of a new invocation
 
 ## Next decision and stop boundary
 
-Integrate proposal review with the typed reference. A prediction may propose
-a change but gets no authority to execute it. Require a separate decision on
-the original message, exact operation and live session generation. Reject a
-stale, altered, denied or repeated request before any memory work. Verify the
-full session, raw history, source index, operation log, work, generation and
-outstanding query leases before and after unapproved proposals. Compare approved
-commands against the typed reference. No automatic scientific retry or separate
-acceptance synchronization. Retain the full evidence chain and seven main extras.
+[Explicit review](confirmed-memory-commands.md) is implemented as a serial
+in-process adapter on the typed reference. The software check used 77 tests
+and a separate replay of 1920 public decisions at six session cuts. All 11520
+unauthorized offers left session state unchanged. These checks used toy model
+weights, not native learned session inference. Host approval can still be
+wrong. Do not grant mutation authority to a selector.
+
+The next research question is whether varying the training frames while
+holding the classifier and example budget fixed improves both instruction
+handling and restraint on new frames. A prospective comparison requires
+new confirmation texts and separate source review. No retraining of the
+accepted comparison or acceptance-only sync is needed.
 
 ## Inherited regression compatibility seals
 
