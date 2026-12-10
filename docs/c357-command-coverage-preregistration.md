@@ -1,6 +1,6 @@
 # C357 — Does retaining complementary examples help on unseen instructions?
 
-**V5-F-COMMAND-COVERAGE** · **C357-v5f-command-coverage** · **C357-R0**
+**V5-F-COMMAND-COVERAGE** · **C357-v5f-command-coverage** · **C357-R1**
 
 The [execution contract](c357-execution-registration.md) freezes the checks
 and source identities. Only the current [handoff](experiment-ledger-and-handoff.md)
@@ -103,10 +103,13 @@ argmax over the five executed logits alone determines the proposal.
 
 Fifteen fits use 6000 updates, 768000 row presentations, 98304000 padded slots
 and 36768000 nonpadding tokens. Initial audit, training and reload construct
-15 selectors each. Each direct and reloaded pass uses 45 forwards, 4800 rows
+15 selectors each. Each direct and reloaded pass uses 60 forwards, 4800 rows
 and 243300 nonpadding tokens. Per pass this covers 1920 training occurrences,
-960 regression decisions and 1920 confirmation decisions. Bind each saved
-row by position and ID. Require identical repeated-text predictions and all
+960 regression decisions and 1920 confirmation decisions. [R1 recovery](experiment-ledger-addendum-c357-execution-recovery.md)
+changes only the post-fit TRAIN batch layout, its evidence and operational
+protections. Evaluate TRAIN in two independent ordered 64-row calls in
+every arm. REGRESSION and CONFIRMATION keep their single 64- and 128-row
+calls. Record all four sizes and bind each saved row by position and ID. Require identical repeated-text predictions and all
 eleven logits within a pass. Require direct and final JSON reload labels to
 match with maximum absolute logit drift at most 1e-12. The separate saved
 verifier reconstructs evidence without a neural forward or model construction.

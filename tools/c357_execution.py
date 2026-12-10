@@ -25,16 +25,16 @@ boundary = shared.boundary
 b = boundary
 EXPERIMENT_ID = "C357-v5f-command-coverage"
 STAGE = "V5-F-COMMAND-COVERAGE"
-EXECUTION_REVISION = "C357-R0"
+EXECUTION_REVISION = "C357-R1"
 BRANCH = b.BRANCH
 BASELINE_HEAD = "ddf81e1d1df34ab71fda7be17e700a4275839ad0"
 BASELINE_REVIEWED_HEAD = "1eb7d84f5f0174d318b1c0107aa6d36bdb20043c"
 BASELINE_PUBLICATION = "8c1eddf87835877e32febc18376dd4d6f823fea3"
 CERTIFICATE_SHA = "c9f87e7913736da810ea651604ebe87510a8d39e8b40a8942a9aac7ca84d63f5"
 CERTIFICATE_PATH = "runs/verification-c350-baseline-9da01b66d24f48a785fa7abbb693f88b/qualification-certificate.json"
-SCIENCE_MANIFEST_SHA = "a190f930a5ff76f80f29abbde928879191802d9d7bbfd36415a963c2ab909018"
+SCIENCE_MANIFEST_SHA = "6f15a7107b176373ce47ad4d6da9129b748eaea99767d672db467d866352a08d"
 CASES_SHA = "952926831c89ae0f406ea51ac4c88b05015edfde3397cf39ced41c1c48161e78"
-REGISTRATION_SHA = "cd89937bb919c2e1b57772ed568ce443e9445687bd768ddb2f418cd43cff8bb0"
+REGISTRATION_SHA = "aa9335da7586701f1c4a893d9c14f5ab601498618daeb89e4830431bb92465b3"
 C356_ACCEPTANCE_HEAD = "a621c9c8588b2814ebe3c1577542b52d16704636"
 C356_EXECUTION_HEAD = "ac08757b5f4c496c0757966060d663b7edc3e2c8"
 C356_PUBLICATION_HEAD = "55fd7e0958ebf0e1549af1e7206009e44efe4f94"
@@ -44,6 +44,15 @@ C356_LOG_BLOB = "04b288b312fca830a74de047f9e3068c71bc1029"
 C356_METADATA_BLOB = "9c1e88a313143f3067048fd64c1fa36257df936f"
 C356_LOG_PATH = "docs/experiment-run-logs/c356/latest.log"
 C356_METADATA_PATH = "docs/experiment-run-logs/c356/latest.json"
+R0_HEAD = "b6a7ff21b1857d6c857a7fe1e1607b68208411bf"
+R0_PUBLICATION = "33211d3f6f9a56bdd8d0a79b174e06e121ee7bcb"
+R0_LOG_PATH = "docs/experiment-run-logs/c357/latest.log"
+R0_METADATA_PATH = "docs/experiment-run-logs/c357/latest.json"
+R0_LOG_BLOB = "222fc732e2f5d44974c697f80b8531f6e9f1691a"
+R0_METADATA_BLOB = "5d628bd1415f2d54510eed26f905bd52feeb21d3"
+R0_LOG_SHA = "1d08bcde9fd46462a1acb78203912e5e3f7a0a7b102e934b19da0f64ff9f2165"
+R0_LOG_BYTES = 46953
+R0_ATTEMPT_DIRECTORY = "runs/c357-attempts"
 TRAINING_POLICY = "paired-new-command-coverage-selectors-only-v1"
 ADDITIONS = (
     "tools/c352_execution.py", "tools/invoke_c352.ps1",
@@ -100,6 +109,7 @@ ADDITIONS = (
     "tests_lm/test_v05_c357_execution.py",
     "tools/c357_execution.py", "tools/invoke_c357.ps1",
     "docs/c357-command-coverage-preregistration.md", "docs/c357-execution-registration.md",
+    "docs/experiment-ledger-addendum-c357-execution-recovery.md",
 )
 ORIGINAL_CONSUMER = tuple(sorted(b.NON_BASELINE_CONSUMER_FILES))
 TEST_MODULES = (
@@ -120,7 +130,7 @@ TEST_MODULES = (
 )
 RUN_PREFIX = "c357-command-coverage-"
 MODES = ("reserve", "run", "module", "science", "verify")
-ATTEMPT_DIRECTORY = "runs/c357-attempts"
+ATTEMPT_DIRECTORY = "runs/c357-r1-attempts"
 PHASE_TIMEOUT_SECONDS = 7200
 MODULE_TIMEOUT_SECONDS = 1800
 MAX_LOCKED_FILES = shared.MAX_LOCKED_FILES
@@ -214,6 +224,11 @@ def registration():
                               reviewed_source_head=BASELINE_REVIEWED_HEAD, publication_head=BASELINE_PUBLICATION,
                               certificate_path=CERTIFICATE_PATH, certificate_sha256=CERTIFICATE_SHA),
                 parent_acceptance=parent_registration(), allowed_additions=list(ADDITIONS),
+                recovery=dict(invalid_execution_head=R0_HEAD, invalid_publication=R0_PUBLICATION,
+                              log_path=R0_LOG_PATH, log_blob=R0_LOG_BLOB, metadata_path=R0_METADATA_PATH,
+                              metadata_blob=R0_METADATA_BLOB, native_log_sha256=R0_LOG_SHA,
+                              native_log_bytes=R0_LOG_BYTES, retained_attempt_directory=R0_ATTEMPT_DIRECTORY,
+                              attempt_directory=ATTEMPT_DIRECTORY, automatic_retry=False),
                 original_unqualified_consumer=list(ORIGINAL_CONSUMER), scientific_own=list(science.OWN),
                 current_test_modules=list(TEST_MODULES), historical_tests_reexecuted=False,
                 shared_baseline_tests_reexecuted=False, scientific_training_requested=True,
@@ -253,7 +268,7 @@ def validate_registration():
               and work["training_row_presentations"] == owners * selector.STEPS * 128
               and work["training_nonpadding_tokens"] == owners * selector.STEPS * 6128
               and work["direct_evaluation_rows"] == work["saved_replay_rows"] == owners * (128 + 64 + 128)
-              and work["direct_evaluation_forwards"] == work["saved_replay_forwards"] == owners * 3,
+              and work["direct_evaluation_forwards"] == work["saved_replay_forwards"] == owners * 4,
               "C357 complete three-arm training and evaluation budgets")
     b.require(b.digest(value) == REGISTRATION_SHA, "C357 execution registration seal changed")
     return value
@@ -268,8 +283,8 @@ def active_guard(root, head):
     b.require(len(sections) == 1, "unique Formal state required")
     section = sections[0]
     active = re.findall(r"\bC(\d{3}) ACTIVE\b(?: / ([A-Z ]+))?", section)
-    b.require([(number, status.strip()) for number, status in active] == [("357", "NOT YET JUDGED")],
-              "C357 uniquely ACTIVE / NOT YET JUDGED required")
+    b.require([(number, status.strip()) for number, status in active] == [("357", "INVALID ATTEMPT RECOVERY")],
+              "C357 uniquely ACTIVE / INVALID ATTEMPT RECOVERY required")
     review = re.findall(r"(?m)^c357_post_authoring_review = (\S+)\s*$", section)
     reviewed = re.findall(r"(?m)^c357_reviewed_source_head = ([0-9a-f]{40})\s*$", section)
     b.require(review == ["PASS"] and len(reviewed) == 1, "C357 independent source review has not passed")
@@ -331,12 +346,46 @@ def attempt_path(root, head):
     return Path(root).resolve() / ATTEMPT_DIRECTORY / (head + ".json")
 
 
-def no_prior_attempt(root):
+def retained_invalid_attempt(root, head, hash_file=b.sha256_file):
+    """Bind only the reviewed R0 failure. Never load its training or evaluation data."""
     root = Path(root).resolve()
-    publication = root / "docs/experiment-run-logs/c357"
-    b.require(not any((publication / name).exists() for name in ("latest.log", "latest.json")),
-              "existing C357 publication requires review; no automatic retry")
-    b.require(not (root / ATTEMPT_DIRECTORY).exists(), "existing C357 attempt requires review; no automatic retry")
+    b.git(root, "merge-base", "--is-ancestor", R0_PUBLICATION, head)
+    tree = b.tree_blobs(root, head)
+    records = {}
+    for name, oid in ((R0_LOG_PATH, R0_LOG_BLOB), (R0_METADATA_PATH, R0_METADATA_BLOB)):
+        b.require(tree.get(name) == oid, "C357 R0 publication blob changed: " + name)
+        path = b.regular_path(root, name)
+        expected = hash_file(path)
+        raw = b.verify_source_bytes(path, oid)
+        b.require(hashlib.sha256(raw).hexdigest() == expected, "C357 R0 publication changed while reading")
+        records[name] = raw
+    native = records[R0_LOG_PATH].replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    metadata = b.strict_loads(records[R0_METADATA_PATH].decode("utf-8"))
+    b.require(metadata == dict(schema="fold-experiment-run-log-v1", experiment_id="C357",
+                               execution_head=R0_HEAD, log_sha256=R0_LOG_SHA, log_bytes=R0_LOG_BYTES)
+              and len(native) == R0_LOG_BYTES and hashlib.sha256(native).hexdigest() == R0_LOG_SHA
+              and native.splitlines().count(b"run_execution_valid = false") == 1
+              and b"ValueError: inconsistent repeated text evidence" in native.splitlines(),
+              "C357 R0 invalid publication identity")
+    name = R0_HEAD + ".json"
+    marker = b.regular_path(root, R0_ATTEMPT_DIRECTORY + "/" + name)
+    b.require([p.name for p in marker.parent.iterdir()] == [name], "unexpected C357 R0 attempt inventory")
+    marker_sha = hash_file(marker)
+    record = b.read_json(marker)
+    relative = b.safe_relative(record["folder"])
+    _folder_contract(root, root / relative)
+    expected = dict(schema="fold-c357-attempt-v1", experiment_id=EXPERIMENT_ID, invocation_head=R0_HEAD,
+                    folder=relative, certificate_sha256=CERTIFICATE_SHA, automatic_retry=False)
+    b.require(record == expected and marker_sha == b.digest(expected), "C357 R0 marker binding")
+    log = b.regular_path(root, relative + "/execution.log")
+    b.require(log.stat().st_size == R0_LOG_BYTES and hash_file(log) == R0_LOG_SHA,
+              "C357 R0 local execution log changed")
+    return marker_sha
+
+
+def no_prior_attempt(root):
+    b.require(not (Path(root) / ATTEMPT_DIRECTORY).exists(),
+              "existing C357 R1 attempt requires review; no automatic retry")
 
 
 def preflight(root, head, folder):
@@ -355,7 +404,9 @@ def preflight(root, head, folder):
     source = check_source_reuse(root, head, certificate)
     inputs = direct_inputs(root)
     session = accepted_parent(root, head)
-    return dict(reviewed_source_head=reviewed, runtime_identity_sha256=b.digest(identity),
+    retained = retained_invalid_attempt(root, head)
+    return dict(reviewed_source_head=reviewed, retained_r0_marker_sha256=retained,
+                runtime_identity_sha256=b.digest(identity),
                 source_sha256=b.digest(source), direct_inputs_sha256=b.digest(inputs),
                 certificate_sha256=CERTIFICATE_SHA, accepted_parent_sha256=b.digest(session))
 
@@ -365,11 +416,12 @@ def claim_attempt(root, head, folder):
     folder = _folder_contract(root, folder)
     no_prior_attempt(root)
     b.require(not folder.exists(), "C357 output folder already exists")
-    (root / "runs").mkdir(exist_ok=True)
+    retained = retained_invalid_attempt(root, head)
     # The exclusive directory is the durable cross-HEAD claim. Even a crash
     # before its JSON write must block a second invocation.
     (root / ATTEMPT_DIRECTORY).mkdir(exist_ok=False)
-    marker = dict(schema="fold-c357-attempt-v1", experiment_id=EXPERIMENT_ID,
+    marker = dict(schema="fold-c357-attempt-v2", experiment_id=EXPERIMENT_ID,
+                  execution_revision=EXECUTION_REVISION, retained_r0_marker_sha256=retained,
                   invocation_head=head, folder=folder.relative_to(root).as_posix(),
                   certificate_sha256=CERTIFICATE_SHA, automatic_retry=False)
     b.write_new_json(attempt_path(root, head), marker)
@@ -381,7 +433,8 @@ def check_attempt(root, head, folder):
     root = Path(root).resolve()
     folder = _folder_contract(root, folder)
     marker = b.read_json(b.regular_path(root, attempt_path(root, head).relative_to(root).as_posix()))
-    expected = dict(schema="fold-c357-attempt-v1", experiment_id=EXPERIMENT_ID,
+    expected = dict(schema="fold-c357-attempt-v2", experiment_id=EXPERIMENT_ID,
+                    execution_revision=EXECUTION_REVISION, retained_r0_marker_sha256=retained_invalid_attempt(root, head),
                     invocation_head=head, folder=folder.relative_to(root).as_posix(),
                     certificate_sha256=CERTIFICATE_SHA, automatic_retry=False)
     b.require(marker == expected and folder.is_dir(), "C357 attempt binding")
@@ -997,11 +1050,14 @@ def check_parent_runtime(head, runtime):
 def run(root, folder, head):
     root, folder = Path(root).resolve(), Path(folder).absolute()
     reviewed = active_guard(root, head)
-    check_attempt(root, head, folder)
+    marker = check_attempt(root, head, folder)
     b.write_new_json(folder / "execution-started.json", dict(invocation_head=head, experiment_id=EXPERIMENT_ID))
     phase_seconds = {}
     with shared.locked_cache(root, folder, "c357-execution") as cache:
         started = time.monotonic()
+        b.require(retained_invalid_attempt(root, head, cache.sha) == marker["retained_r0_marker_sha256"],
+                  "C357 R0 marker changed after reservation")
+        emit("c357_r1_recovery", dict(registration()["recovery"], retained_r0_marker_sha256=marker["retained_r0_marker_sha256"]))
         certificate = b.load_verified_baseline(root, root / CERTIFICATE_PATH, CERTIFICATE_SHA,
             expected_head=head, allowed_additions=ADDITIONS, consumer_source_pins=consumer_pins(root, head), hash_file=cache.sha)
         source = b.source_snapshot(root, head, cache.sha)

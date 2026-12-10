@@ -68,7 +68,7 @@ class C357ExecutionTests(unittest.TestCase):
         self.head = self.git("rev-parse", "HEAD")
 
 
-    def handoff(self, *, formal="C357 ACTIVE / NOT YET JUDGED", review="PASS", extra=""):
+    def handoff(self, *, formal="C357 ACTIVE / INVALID ATTEMPT RECOVERY", review="PASS", extra=""):
         reviewed = self.head
         text = ("# fixture\n## Formal state\n" + formal + "\n"
                 + "c357_post_authoring_review = " + review + "\n"
@@ -80,6 +80,33 @@ class C357ExecutionTests(unittest.TestCase):
         (self.root / "docs/experiment-ledger-and-handoff.md").write_text(text, encoding="utf-8")
         self.commit()
         return reviewed
+
+
+    def recovery_fixture(self):
+        # Use public bytes from the immutable failed invocation. The disposable
+        # history substitutes only its own publication commit for the ancestry check.
+        for name in (runner.R0_LOG_PATH, runner.R0_METADATA_PATH):
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(subprocess.check_output([
+                "git", "-C", str(ROOT), "show", runner.R0_PUBLICATION + ":" + name]))
+        self.commit()
+        publication, original = self.head, b.git
+        def fixture_git(root, *args):
+            if args[:3] == ("merge-base", "--is-ancestor", runner.R0_PUBLICATION):
+                args = (*args[:2], publication, *args[3:])
+            return original(root, *args)
+        self.enterContext(patch.object(b, "git", fixture_git))
+        previous = self.root / "runs" / (runner.RUN_PREFIX + "0" * 32)
+        previous.mkdir(parents=True)
+        log = previous / "execution.log"
+        log.write_bytes((self.root / runner.R0_LOG_PATH).read_bytes().replace(b"\n", b"\r\n"))
+        marker = self.root / runner.R0_ATTEMPT_DIRECTORY / (runner.R0_HEAD + ".json")
+        marker.parent.mkdir()
+        b.write_new_json(marker, dict(schema="fold-c357-attempt-v1", experiment_id=runner.EXPERIMENT_ID,
+            invocation_head=runner.R0_HEAD, folder=previous.relative_to(self.root).as_posix(),
+            certificate_sha256=runner.CERTIFICATE_SHA, automatic_retry=False))
+        return marker, log
 
 
     def source_fixture(self):
@@ -155,6 +182,7 @@ class C357ExecutionTests(unittest.TestCase):
         assertion about Windows locking or native model execution.
         """
         self.source_fixture()
+        self.recovery_fixture()
         certificate_path = self.root / runner.CERTIFICATE_PATH
         certificate_path.parent.mkdir(parents=True, exist_ok=True)
         certificate_path.write_bytes(b.canonical_bytes(accepted_q1_certificate()))
@@ -295,7 +323,7 @@ class C357ExecutionTests(unittest.TestCase):
         earlier = {name for name in accepted_tree if name not in q1_tree and not b.mutable_control(name)}
         new_sources = set(runner.spec().OWN) | {"tools/c357_execution.py", "tools/invoke_c357.ps1",
             "tests_lm/test_v05_c357_execution.py", "docs/c357-command-coverage-preregistration.md",
-            "docs/c357-execution-registration.md"}
+            "docs/c357-execution-registration.md", "docs/experiment-ledger-addendum-c357-execution-recovery.md"}
         self.assertEqual(set(runner.ADDITIONS), earlier | new_sources)
         self.assertEqual(len(runner.ADDITIONS), len(set(runner.ADDITIONS)))
         selector = runner.selector_spec()
@@ -310,8 +338,11 @@ class C357ExecutionTests(unittest.TestCase):
         self.assertEqual(work["training_nonpadding_tokens"], owners * selector.STEPS * 6128)
         self.assertEqual(work["direct_evaluation_rows"], owners * 320)
         self.assertEqual(work["saved_replay_rows"], owners * 320)
+        self.assertEqual(work["direct_evaluation_forwards"], owners * 4)
+        self.assertEqual(work["saved_replay_forwards"], owners * 4)
 
     def test_worker_rejects_resealed_missing_extra_or_wrong_source_pin(self):
+        self.recovery_fixture()
         self.handoff()
         runner.claim_attempt(self.root, self.head, self.folder)
         pins = b.tree_blobs(self.root, self.head)
@@ -405,7 +436,7 @@ class C357ExecutionTests(unittest.TestCase):
                  "C351 ACTIVE / NOT YET JUDGED",
                  "C357 ACTIVE / NOT YET JUDGED\nC351 ACTIVE / NOT YET JUDGED",
                  "C357 ACTIVE / NOT YET JUDGED\nC351 ACTIVE / UNKNOWN",
-                 "C357 ACTIVE / INVALID ATTEMPT RECOVERY")
+                 "C357 ACTIVE / NOT YET JUDGED")
         for formal in cases:
             with self.subTest(formal=formal):
                 self.handoff(formal=formal)
@@ -442,10 +473,70 @@ class C357ExecutionTests(unittest.TestCase):
             runner.active_guard(self.root, self.head)
 
 
+    def test_recovery_preserves_original_marker_and_log_with_separate_exclusive_claim(self):
+        marker, log = self.recovery_fixture()
+        original = marker.read_bytes(), log.read_bytes()
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            runner.claim_attempt(self.root, self.head, log.parent)
+        receipt = runner.claim_attempt(self.root, self.head, self.folder)
+        self.assertEqual(receipt["execution_revision"], "C357-R1")
+        self.assertEqual(receipt["retained_r0_marker_sha256"], b.sha256_file(marker))
+        self.assertEqual((marker.read_bytes(), log.read_bytes()), original)
+        self.assertEqual(runner.check_attempt(self.root, self.head, self.folder), receipt)
+        log.write_bytes(log.read_bytes()[:-1] + b"x")
+        with self.assertRaisesRegex(ValueError, "R0 local execution log"):
+            runner.check_attempt(self.root, self.head, self.folder)
+
+    def test_recovery_demands_pinned_publication_and_native_bytes(self):
+        self.recovery_fixture()
+        publication = self.root / runner.R0_LOG_PATH
+        raw = publication.read_bytes()
+        for data in (raw, raw.replace(b"\n", b"\r\n")):
+            publication.write_bytes(data)
+            runner.retained_invalid_attempt(self.root, self.head)
+        publication.write_bytes(raw.replace(b"\n", b"\r\n", 1))
+        with self.assertRaisesRegex(ValueError, "source byte/blob mismatch"):
+            runner.claim_attempt(self.root, self.head, self.folder)
+        publication.write_bytes(raw + b"new attempt\n")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "R0 publication blob"):
+            runner.claim_attempt(self.root, self.head, self.folder)
+        self.assertFalse((self.root / runner.ATTEMPT_DIRECTORY).exists())
+
+    def test_recovery_rejects_relocated_or_unknown_prior_marker(self):
+        marker, log = self.recovery_fixture()
+        extra = marker.parent / "unknown.json"
+        extra.write_bytes(marker.read_bytes())
+        with self.assertRaisesRegex(ValueError, "R0 attempt inventory"):
+            runner.claim_attempt(self.root, self.head, self.folder)
+        extra.unlink()
+        record = b.read_json(marker)
+        for update in (dict(folder="../elsewhere"), dict(invocation_head=self.head), dict(automatic_retry=True)):
+            marker.write_bytes(b.canonical_bytes(dict(record, **update)))
+            with self.assertRaises(ValueError):
+                runner.claim_attempt(self.root, self.head, self.folder)
+        marker.write_bytes(b.canonical_bytes(record))
+        log.unlink()
+        with self.assertRaisesRegex(ValueError, "missing protected file"):
+            runner.claim_attempt(self.root, self.head, self.folder)
+        self.assertFalse((self.root / runner.ATTEMPT_DIRECTORY).exists())
+
+    def test_recovery_rejects_unrelated_history_and_partial_r1_claim(self):
+        self.recovery_fixture()
+        with patch.object(runner, "R0_PUBLICATION", self.head):
+            before = self.git("rev-parse", "HEAD^")
+            with self.assertRaises(subprocess.CalledProcessError):
+                runner.retained_invalid_attempt(self.root, before)
+        (self.root / runner.ATTEMPT_DIRECTORY).mkdir()
+        with self.assertRaisesRegex(ValueError, "existing C357 R1"):
+            runner.claim_attempt(self.root, self.head, self.folder)
+        self.assertFalse(self.folder.exists())
+
     def test_attempt_marker_blocks_repeating_or_relocating_an_attempt(self):
+        self.recovery_fixture()
         runner.claim_attempt(self.root, self.head, self.folder)
         runner.check_attempt(self.root, self.head, self.folder)
-        marker = self.root / "runs/c357-attempts" / (self.head + ".json")
+        marker = self.root / "runs/c357-r1-attempts" / (self.head + ".json")
         before = marker.read_bytes()
         self.assertTrue(self.folder.is_dir())
         self.assertFalse((self.folder / "execution.log").exists())
@@ -459,6 +550,7 @@ class C357ExecutionTests(unittest.TestCase):
 
 
     def test_existing_attempt_prevents_automatic_retry_after_head_changes(self):
+        self.recovery_fixture()
         runner.claim_attempt(self.root, self.head, self.folder)
         (self.root / "docs/experiment-ledger-and-handoff.md").write_text("updated control\n", encoding="utf-8")
         self.commit()
@@ -480,7 +572,7 @@ class C357ExecutionTests(unittest.TestCase):
         preflight.assert_called_once_with(self.root.resolve(), self.head, self.folder.resolve())
         claim.assert_not_called()
         self.assertFalse(self.folder.exists())
-        self.assertFalse((self.root / "runs/c357-attempts").exists())
+        self.assertFalse((self.root / runner.ATTEMPT_DIRECTORY).exists())
 
 
     def test_actual_reserve_preflight_rejects_changed_qualified_runtime_before_claim(self):
@@ -499,7 +591,7 @@ class C357ExecutionTests(unittest.TestCase):
             runner.main()
         claim.assert_not_called()
         source.assert_not_called()
-        self.assertFalse((self.root / "runs/c357-attempts").exists())
+        self.assertFalse((self.root / runner.ATTEMPT_DIRECTORY).exists())
 
 
     def test_actual_reserve_preflight_rejects_missing_baseline_ancestry_before_claim(self):
@@ -518,7 +610,7 @@ class C357ExecutionTests(unittest.TestCase):
             runner.main()
         claim.assert_not_called()
         source.assert_not_called()
-        self.assertFalse((self.root / "runs/c357-attempts").exists())
+        self.assertFalse((self.root / runner.ATTEMPT_DIRECTORY).exists())
 
 
     def test_isolated_real_entry_rejects_stale_head_without_reserving(self):

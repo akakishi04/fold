@@ -57,24 +57,29 @@ def manifest():
         parent_weight_loads=0, parent_scientific_training_steps=0, memory_session_constructions=0,
         memory_trajectory_count=0, gate_f_candidate=False, automatic_operation_adoption=False,
         supervision_input="128 ordered arm-specific TRAIN rows with executed and mentioned operation labels",
+        post_fit_batches=[dict(split=split, start=start, stop=stop) for split, start, stop in evidence.EVAL_BATCHES],
         final_step_only=True, confirmation_tuning=False, little_endian_tensors=True,
         outputs=list(OUTPUTS), own=list(OWN))
 
 
 def evaluate(model, arm):
-    """One observed forward per split. Only the text-token tensor enters forward."""
+    """Evaluate both TRAIN halves independently at matched positions. No output reuse."""
     require(getattr(model, "arm", None) == arm and arm in ARMS, "evaluation model arm")
     model.eval()
     result, work = [], dict(forward_calls=0, rows=0, nonpadding_tokens=0)
+    seen, batch_rows = {}, []
+    cohorts = {split: data.rows(split, arm) for split in data.SPLITS}
     started = time.perf_counter()
     with torch.inference_mode():
-        for split in data.SPLITS:
-            rows = data.rows(split, arm)
+        for split, start, stop in evidence.EVAL_BATCHES:
+            rows = cohorts[split][start:stop]
+            require(len(rows) == stop - start, "complete post-fit batch")
             tokens = selector.encode_commands([row["text"] for row in rows])
             observed = dict(calls=0)
 
             def counted(_model, args, _result):
                 require(len(args) == 1 and args[0] is tokens, "evaluation sees only fixed command tokens")
+                batch_rows.append(len(tokens))
                 observed["calls"] += 1
                 work["forward_calls"] += 1
                 work["rows"] += len(tokens)
@@ -92,10 +97,11 @@ def evaluate(model, arm):
             for row, logits in zip(rows, output.tolist(), strict=True):
                 prediction = selector.decode(logits, arm)
                 require(prediction == evidence.decode(logits, arm), "runtime/data-only decoder agreement")
+                evidence.check_repeat(seen, row["text"], row["id"], prediction, logits, len(result), arm)
                 result.append(dict(index=len(result), id=row["id"], logits=logits, prediction=prediction))
     elapsed = float(time.perf_counter() - started)
     evidence.duration(elapsed, "direct or reload evaluation")
-    return dict(records=result, work=work, wall_seconds=elapsed)
+    return dict(records=result, work=work, batch_rows=batch_rows, wall_seconds=elapsed)
 
 
 def _zero_fit_receipt(model, seed, arm, train_rows):
