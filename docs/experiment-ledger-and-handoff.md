@@ -2,7 +2,9 @@
 
 Updated: 2026-12-10 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode: C354 remains accepted and closed. Independent committed-source review passed; C355 is the only ACTIVE scientific experiment, a selector-only loss/decoding comparison. Native scientific execution is not yet performed.
+Current mode — C355 accepted. Integrate a review step ahead of the typed
+memory dispatcher. No scientific experiment is currently ACTIVE.
+Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
 ## Formal state
 
@@ -18,52 +20,44 @@ C347/C345 diagnostic acceptances and C346/C344 valid negatives remain fixed.
 c354_post_authoring_review = PASS
 c354_reviewed_source_head = a4156bad81e9a1aa1c4bbaccad4130e671694f68
 c354_result_acceptance = ACCEPTED
-**C355 ACTIVE / NOT YET JUDGED.**
+**C355 ACCEPTED VALID NEGATIVE (FACTORED COMMAND SELECTION).** Native execution valid.
 c355_post_authoring_review = PASS
 c355_reviewed_source_head = 013773e520d108b0dfd663424c18d5876068fe7b
-Controls-only activation preserves every reviewed noncontrol blob. Native science is not yet executed.
-Retain the C352/C353 typed reference; the new learned operation selector is not adopted.
-Do not rerun C354, C353, C352, Q1 or accepted C344..C350, and do not invoke deferred C351.
-Gate promotion and production adoption are not claimed.
+c355_result_acceptance = ACCEPTED
+C356 NOT REGISTERED. No authorization for automatic memory updates.
+Retain the C352/C353 typed reference. Keep all earlier evidence and do not
+repeat C355, earlier accepted science, qualification or deferred C351.
 
-## Current work — C355
+## Latest accepted evidence — C355
 
-Stage: **V5-F-FACTORED-COMMAND-SELECTION**.
-Experiment: **C355-v5f-factored-command-selection**, revision **C355-R0**.
-Design: [prospective loss/decoding comparison](c355-factored-command-selection-preregistration.md).
-Operation: [native execution registration](c355-execution-registration.md).
+Stage **V5-F-FACTORED-COMMAND-SELECTION**, experiment
+**C355-v5f-factored-command-selection**, revision **C355-R0**.
+[Accepted result and interpretation](experiment-ledger-addendum-c355-acceptance.md),
+[comparison](c355-factored-command-selection-preregistration.md),
+[execution registration](c355-execution-registration.md).
 
-Closing C354's failed flat-selector pilot does not close the user's already
-requested development of FOLD. The concrete next question compares factored
-execution-intent/mentioned-operation prediction against a flat classifier given
-that same mentioned-operation supervision. A third flat-only arm controls for the
-extra supervision. The existing typed reference remains unchanged.
+Scientific invocation `4732587f660c159b748e8a7d4e58447b8f882285`.
+Log publication `dba2917677e4cc25f1e560da3f7dda37cbe1dc9f`.
+Summary SHA256 `419360b99c51f5865a6eabf32dbdfbb84df24c15c0a08525c5815a3e038e2d3b`.
+Envelope SHA256 `ac1e83a4d0ebf25e15bbce5980b2abf4f1e1e29e4dbf353e91298b2d134e3e3b`.
 
-All three arms use identical 9323-parameter initial states within each of five
-new seeds, the same 64 TRAIN texts, the same example weights, and 400 full-batch
-Adam updates. The objective and decoder differ; active head coordinates differ
-and remain explicitly reported. Each model sees command bytes only. Existing
-64 HOLDOUT texts become exposed REGRESSION, and 128 new-frame commands provide
-prospective CONFIRMATION. There is no native fit during authoring or review.
+All three gates fail. Paired fresh macro numerators differ by +58, −55,
++61, −41, −74. Factored scores 1476/2400 vs flat_aux 1527/2400 with
+168/480 false action proposals vs 165/480. Factored gets 320/320 TRAIN,
+318/320 exposed regression and 409/640 fresh decisions correct. It misses 56
+instructions and selects the wrong operation on seven others. Japanese
+meaning questions score 0/80. Absolute readiness is false. No model was
+connected to memory in this run. False proposals are not applied operations.
 
-The primary gate requires per-seed confirmation macro nonregression versus
-flat_aux, strict pooled macro improvement and zero factored false-NOOP proposals
-in all five seeds. Exact integer numerators decide the comparison. Full
-REGRESSION+CONFIRMATION correctness is a separate readiness flag. Neither implies
-memory integration or Gate F, and this does not relax C354's unchanged gate.
+All 176 current tests in six modules passed. Fifteen fits completed with
+6000 updates and zero maximum logit drift on 3840 final JSON replay rows.
+Saved verification and three independent acceptance audits pass.
+[Readiness](verification-baseline-readiness.md#c355-accepted-consumer)
+records the proof and its limits. Retain the complete native directory
+`runs/c355-factored-command-selection-1ec5528465d748f48094b8546e49d6aa/`
+and separate `runs/c355-attempts/4732587f660c159b748e8a7d4e58447b8f882285.json`.
 
-Registered work is 15 fits, 45 total selector constructions, 15 optimizers,
-6000 updates, 384000 training row presentations, 17064000 nonpadding tokens,
-3840 direct final evaluation rows and 3840 final-JSON replay rows. No inherited
-weights are loaded or trained, and no memory trajectories or old science are
-rerun. Native protection, saved-only independent verification and publication
-remain required. The current software plan is 176 tests in six modules, plus one
-scientific worker and one saved-only verifier. Author checks and the fresh remote
-176-test suite pass. Three independent committed-source reviews pass for science,
-runtime and source closure; readiness records their receipts. The existing
-versioned dispatcher now resolves C355 under the reviewed-source bridge.
-
-## Latest accepted evidence — C354
+## Prior accepted evidence — C354
 
 Stage: **V5-F-TEXT-MEMORY-COMMANDS**. Experiment: **C354-v5f-text-memory-commands**, revision **C354-R0**.
 Acceptance: [negative result, evidence and decision](experiment-ledger-addendum-c354-acceptance.md).
@@ -289,28 +283,14 @@ Resumption requires an explicit research decision and review of a new invocation
 
 ## Next decision and stop boundary
 
-Continue development with the specific C355 question above. The prior decision
-closed C354's flat-selector trial and retained its negative; it did not revoke
-the user's instruction to advance development. C355 separates the primary
-comparison from the extra-label control and uses fresh prospective frames.
-
-All source/tests/runner/launcher/registrations were committed and independently
-reviewed before this controls-only activation. The prepared dispatcher was observed
-to skip with zero ACTIVE entries, without science, run-folder creation or log
-publication. C355 alone is now ACTIVE with the exact reviewed-source bridge. Use
-the current activation HEAD through the unchanged versioned dispatcher. Synchronize
-once for that execution, including C354 acceptance; no separate acceptance pull.
-
-A valid negative is accepted without automatic retry or gate changes. An invalid
-attempt retains its folder/marker for same-C inspection. A publication failure
-never restarts science. Keep all earlier evidence; do not invoke deferred C351,
-requalify Q1 or repeat accepted scientific work. The post-result decision must use
-C355's comparative verdict, absolute readiness and component evidence; no automatic
-C356 registration or production mutation authority follows.
-
-All existing noncontrol sources, tests, registrations, launchers and logs remain
-byte-exact. Only new C355 paths and the three mutable controls are authored; main
-retains its seven additional files. The C354 acceptance remains immutable history.
+Integrate proposal review with the typed reference. A prediction may propose
+a change but gets no authority to execute it. Require a separate decision on
+the original message, exact operation and live session generation. Reject a
+stale, altered, denied or repeated request before any memory work. Verify the
+full session, raw history, source index, operation log, work, generation and
+outstanding query leases before and after unapproved proposals. Compare approved
+commands against the typed reference. No automatic scientific retry or separate
+acceptance synchronization. Retain the full evidence chain and seven main extras.
 
 ## Inherited regression compatibility seals
 

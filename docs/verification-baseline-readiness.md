@@ -736,7 +736,7 @@ tune to the six exposed errors or select the two perfect seeds. C354 acceptance
 remains unchanged. Its synchronization is combined with the next reviewed run.
 
 
-## C355 reviewed active consumer
+## C355 reviewed source history
 
 Stage **V5-F-FACTORED-COMMAND-SELECTION**, experiment
 **C355-v5f-factored-command-selection**, revision **C355-R0**.
@@ -758,7 +758,7 @@ or replays C350/C223/C352/C353 native scientific archives or C354's native weigh
 The qualification's historical7010/shared80 software evidence is reused explicitly.
 New current tests and all deciding dependencies are checked as registered.
 
-Independent review of fresh committed remote bytes has passed. C355 is activated
+Independent review of fresh committed remote bytes passed. C355 was activated
 by a separate change to README, authoritative handoff and this readiness document
 only. Every reviewed noncontrol blob remains fixed. No native scientific result
 is implied. Combine C354 acceptance synchronization with the reviewed C355 invocation.
@@ -845,9 +845,36 @@ a scientific C355 result. No parent science or qualification was rerun.
 
 The controls-only activation names this reviewed source HEAD in the authoritative
 Formal state. Native preflight verifies its ancestry and exact noncontrol bridge
-before reserving an attempt or opening a formal log. C355 is ACTIVE / NOT YET
-JUDGED; C354 remains accepted negative, C351 remains deferred, and Gate F remains
+before reserving an attempt or opening a formal log. At activation C355 was awaiting a native verdict; C354 remains accepted negative, C351 remains deferred, and Gate F remains
 not passed. A valid comparative FAIL does not cause an automatic retry. Invalid
 execution retains its attempt and is inspected as the same C; publication recovery
 does not repeat science. The next research decision is made from the fixed
 comparative result, absolute readiness and component evidence.
+
+
+## C355 accepted consumer
+
+**ACCEPTED VALID NEGATIVE.** See the [decision and error breakdown](experiment-ledger-addendum-c355-acceptance.md).
+The log publication `dba2917677e4cc25f1e560da3f7dda37cbe1dc9f` is a direct child of
+`4732587f660c159b748e8a7d4e58447b8f882285`. The exact 1147299-byte CRLF log
+matches native metadata. The runtime and proof audits reconstruct 2498 execution
+sources and the 3365169-byte context. Both native lock probes pass. The six
+test workers cover 176 exact successful IDs. Science and saved verification
+bring the supervised process count to eight, all exit zero. Historical and
+shared evidence is reused. Final uncached rereads cover 21442/3770437898 and
+21444/3770442350 files/bytes. The difference of 4452 bytes matches the verifier
+receipt and log. All 15 owners completed 400 updates and all saved final model
+replays report zero logit drift. The independent verifier uses zero model calls.
+
+The evidence audit reconstructs 24 files. The scientific audit independently
+reconstructs 3840 final decisions from the registered dataset and published
+per-seed errors, verifying 54 aggregates and 1242 subgroups. Full logits,
+model states, loss traces and native runtime binaries remain on the native
+host. Verification of those private bytes relies on the reviewed native path,
+bound receipts and final rereads. There was no independent scientific rerun.
+
+| Independent review | SHA256 |
+| --- | --- |
+| `evidence-audit.json` | `7e1e2108fc1b17e274ae4a618405a17b6cf22c9347ce184ce5f9ebd7fd3ac8b6` |
+| `runtime-source-audit.json` | `88b18dc0d1feb671b57ceeeba471eadd339588a3675642092a49062d65d081d0` |
+| `scientific-interpretation-review.json` | `e0d8dfb42dade376b904898503841a6ffe6229f95a409e424d22c662b1b4c266` |
