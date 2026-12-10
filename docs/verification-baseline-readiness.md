@@ -1150,3 +1150,32 @@ tree stayed clean. The console SHA256 is
 These are control-flow checks in the Linux author runtime, not another
 native scientific execution. The deciding tables, identities and 23 new
 or changed document links were checked against the reconstructed evidence.
+
+## C358 prepared consumer — 2026-12-11
+
+**C358 PREPARED / NOT ACTIVE.** No scientific invocation or outcome exists.
+The [preregistration](c358-command-core-ablation-preregistration.md) and
+[execution contract](c358-execution-registration.md) define the new
+V5-F grouped-command core ablation. Independent review of re-fetched
+committed source is pending; authoring checks are not remote review.
+
+C357 remains accepted valid negative. The new runner verifies its accepted
+publication and preserves all 2194 accepted noncontrol blobs. Its Q1 closure
+has 2552 tracked paths, 2205 frozen files, 344 controls, three original
+consumers and 94 consumer pins. Fourteen new paths implement C358.
+It reuses Q1's 7010 historical and 80 shared checks; no native qualification
+or accepted scientific cohort is rerun.
+
+The planned current loader has 221 tests in seven modules: 30, 37, 24,
+18, 37, 24 and 51. All planned IDs must pass without skips or exclusions.
+The native operation uses seven test children, one scientific producer
+and a separate saved-only verifier. Synthetic authoring fixtures replace
+every command text, forbid fitting, and cannot be accepted as native science.
+
+The scientific budget is ten new fitted owners, 4000 Adam updates,
+1024000 row presentations and 58528000 nonpadding training tokens.
+Direct and final JSON reload each use 180 forwards and 11520 decisions.
+Common initial tensors are exactly paired; actual stored parameter counts
+are 9323 versus 5995. Work and logical/serialized storage are recorded
+per arm. Process RSS is lifetime high water and never an isolated arm peak.
+No parent checkpoint, memory session or actual memory write is used.
