@@ -2,7 +2,7 @@
 
 Updated: 2026-12-10 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C356 accepted. No experiment is active.
+Current mode — C356 accepted. C357 prepared for review. No experiment is active.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
 ## Formal state
@@ -27,10 +27,28 @@ c355_result_acceptance = ACCEPTED
 c356_post_authoring_review = PASS
 c356_reviewed_source_head = e25c9e10a4d9d91a80799ea129a012e0d737d203
 c356_result_acceptance = ACCEPTED
-C357 NOT REGISTERED.
+**C357 PREPARED / NOT ACTIVE / NOT YET JUDGED.**
+c357_post_authoring_review = PENDING
 No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
+
+## C357 — Complementary command coverage
+
+Stage **V5-F-COMMAND-COVERAGE**, experiment **C357-v5f-command-coverage**,
+revision **C357-R0**. [Preregistration](c357-command-coverage-preregistration.md)
+and [execution contract](c357-execution-registration.md).
+
+At seeds 357001–357005 compare A+A, B+B and A+B at 128 rows per update.
+Require a strict fresh macro gain against both controls, preserve pooled
+false-proposal, correct-instruction and regression performance against each,
+and match or exceed the fresh control mean on at least four seeds.
+Report absolute correctness separately. No downstream memory operation.
+
+Science manifest SHA256 `a190f930a5ff76f80f29abbde928879191802d9d7bbfd36415a963c2ab909018`.
+Cases SHA256 `952926831c89ae0f406ea51ac4c88b05015edfde3397cf39ced41c1c48161e78`.
+Execution registration SHA256 `cd89937bb919c2e1b57772ed568ce443e9445687bd768ddb2f418cd43cff8bb0`.
+Q1 certificate SHA256 `c9f87e7913736da810ea651604ebe87510a8d39e8b40a8942a9aac7ca84d63f5`.
 
 ## Latest accepted evidence — C356
 

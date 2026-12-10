@@ -971,3 +971,17 @@ rerun inference, fitting, qualification or historical tests.
 | source | `a6af85fdae7fc88b1b2a7f0266d2bf00834cef728840444a1b7d1a79b780b329` |
 | science | `e92e93d3adfd5a3f58e817449ac82f651952c172cff93e00f31a61cb4b6f9dfa` |
 | evidence | `e6d11a74f948a14645c5d0c456a0300307d943f2bcf257ab962d815940275971` |
+
+## C357 author checks
+
+[Registration](c357-execution-registration.md) starts from the C356
+acceptance `a621c9c8588b2814ebe3c1577542b52d16704636`. Only the three
+controls change in place. The thirteen additions include the scientific
+contract and execution registration. The 14 actual modules yielded
+355/355 successful tests in order. Source bytes and Torch settings were
+preserved. All ten new Python files compiled and passed pyflakes.
+PowerShell 7.5.4 parsed the dispatcher, launcher and publisher without
+errors. A synthetic check exercised 45 selector instances, 15 Adam owners,
+two steps per toy fit and exact repeated rows and reloads. No registered
+data were fitted or scored by a trained model. Author checks do not
+authorize native execution.
