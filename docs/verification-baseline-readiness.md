@@ -1037,3 +1037,41 @@ original attempt, requires its native log and claims its own directory.
 The current 364 tests include nine additional regression checks covering
 position effects, exact equality, saved call layout and recovery. No earlier
 accepted test or source changed. R1 review is recorded separately.
+
+## C357-R1 independent review
+
+Reviewed the freshly fetched feature commit `1009778579a543f0fd1045c207371bda9d26c72b`
+with tree `81e18bdc11413c46efd89e736251af887e610e98`. Prepared main commit
+`ba9d16a056febc3caee517b22f45defc32146094` includes the R0 publication.
+Science, execution and source closure each passed independent review.
+Activation changes only README, the handoff and this review record.
+
+The author and remote checks both passed 364/364 tests. The remote check
+took 113.122 seconds. The fourteen actual loaders matched
+the planned, started and successful IDs in order. There were no exclusions,
+skips, errors or failures. All ten Python files compiled with no pyflakes
+findings. The three PowerShell scripts parsed. The prepared dispatcher
+found no active experiment and attempted no execution or publication.
+
+The R1 stress case used the synthetic input that reproduced the R0 error
+under Linux AVX2 with three threads. Duplicate outputs and strict reload
+were exactly equal. The two-thread check also passed. No registered fit
+was performed. Native Windows runtime, actual local R0 marker and log,
+locking and a full new R1 run remain subject to native verification.
+
+The 2536-file source inventory preserves all 2178 noncontrol blobs from
+the C356 acceptance. The simulated update from R0 publication checked
+all 2114 Q1 descriptors and 78 pins. A synthetic local marker and restored
+native log passed the R0 retention check in a disposable copy.
+
+| Review receipt | SHA256 |
+| --- | --- |
+| Science | `1f62f3261456ec0e9e38c8513acbc10d9e2b4fd750c8a5dc02f9eb597a3ee4a3` |
+| Runtime | `1e2499ea914904197714eb8055e91ce4d5d60277a7c537803dd3c58934af705a` |
+| Closure review | `8853f56e2cf658894ac5f43241f9dd76125cac3dc51dd457bd9e0d609a1224f1` |
+| Ordered tests | `2342d8e7b8d03aeee613b2c67e379b7c1fc348ef7d3a44e3304360594a3372e9` |
+| Source inventory | `bb668c89dcb139c4e210010df129b41ee261413ba4333886bb29c31ad706cf97` |
+| PowerShell | `a0f652af59ad9b6a6f2df78fa314f510022f313018d84dabf0976e2734d38208` |
+| Simulated synchronization | `001c2b0e38b12e123cdb4911f671ec67c7edfbef0338e3b7d764fe6a6bed8e86` |
+| Two-thread synthetic test | `6d82361b389ca90a695eb8ee9fa454a30bc7fb456c73d0833e57fd000d44a1f1` |
+| AVX2 stress test | `7ea981c72cd73e45821f0079a4f2c6c3980f35ad2357a7b782ff16a978a7e568` |
