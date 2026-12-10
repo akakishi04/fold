@@ -949,3 +949,25 @@ These checks establish source readiness only. Native Windows runtime identity,
 locking, registered model fitting, evaluation and publication remain for the
 qualified invocation. No earlier scientific experiment or Q1 workload was
 rerun. Gate F remains open and C351 remains deferred.
+
+## C356 accepted consumer
+
+[Accepted valid negative](experiment-ledger-addendum-c356-acceptance.md).
+The ten current modules passed all 260 planned tests in order. The twelve
+supervised children exited zero. The two native lock probes passed. The
+2517-entry source map includes all 2114 frozen Q1 files, 60 additions, three
+original consumer files and 340 controls. The 63 consumer pins match.
+The 3371409-byte native context was reconstructed. The independent verifier
+reread 21469 files / 3768404867 bytes and the parent reread 21471 files /
+3768407866 bytes. Their difference matches the verifier receipt and log.
+
+Independent reviews reproduced the public bindings, per-process evidence,
+final decisions and registered gates. The three raw files for training,
+model states and evaluations remain native only. The remote review did not
+rerun inference, fitting, qualification or historical tests.
+
+| Acceptance audit | Receipt SHA256 |
+| --- | --- |
+| source | `a6af85fdae7fc88b1b2a7f0266d2bf00834cef728840444a1b7d1a79b780b329` |
+| science | `e92e93d3adfd5a3f58e817449ac82f651952c172cff93e00f31a61cb4b6f9dfa` |
+| evidence | `e6d11a74f948a14645c5d0c456a0300307d943f2bcf257ab962d815940275971` |

@@ -2,8 +2,7 @@
 
 Updated: 2026-12-10 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C355 accepted. The only active experiment is C356.
-Use one fast-forward update from the C355 publication before the native run.
+Current mode — C356 accepted. No experiment is active.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
 ## Formal state
@@ -24,33 +23,36 @@ c354_result_acceptance = ACCEPTED
 c355_post_authoring_review = PASS
 c355_reviewed_source_head = 013773e520d108b0dfd663424c18d5876068fe7b
 c355_result_acceptance = ACCEPTED
-**C356 ACTIVE / NOT YET JUDGED.**
+**C356 ACCEPTED VALID NEGATIVE (COMMAND FRAME TRANSFER).** Native execution valid.
 c356_post_authoring_review = PASS
 c356_reviewed_source_head = e25c9e10a4d9d91a80799ea129a012e0d737d203
+c356_result_acceptance = ACCEPTED
+C357 NOT REGISTERED.
 No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
-repeat C355, earlier accepted science, qualification or deferred C351.
+repeat C356, earlier accepted science, qualification or deferred C351.
 
-## C356 — Command frame transfer
+## Latest accepted evidence — C356
 
 Stage **V5-F-COMMAND-FRAME-TRANSFER**, experiment **C356-v5f-command-frame-transfer**,
-revision **C356-R0**.
-[Prospective comparison](c356-command-frame-transfer-preregistration.md)
-and [execution contract](c356-execution-registration.md).
+revision **C356-R0**. [Decision and evidence](experiment-ledger-addendum-c356-acceptance.md),
+[design](c356-command-frame-transfer-preregistration.md) and
+[execution contract](c356-execution-registration.md).
 
-The only intervention is the allocation of 64 training sentences. Compare
-C355 flat_aux with the original rows against the same architecture with 32
-rows replaced by already exposed C355 sentences. Pair seeds 356001–356005.
-Both arms see the same exposed regression set of 64 and the same 128 new
-confirmation texts at evaluation. Check all five registered constraints,
-then report absolute correctness separately. Gate F remains open.
+Native invocation `ac08757b5f4c496c0757966060d663b7edc3e2c8`.
+Log publication `55fd7e0958ebf0e1549af1e7206009e44efe4f94`.
+Summary SHA256 `73d8a8f601888c5caf5448e0718eaea5e0b4e6dcc5c55abffea7074573355502`.
+Envelope SHA256 `d34a91e994401b7ee2ec84af30d42ff88ed561b3645e720f0aeeec08e23300ec`.
 
-Science manifest SHA256 `82031b82616b80572fa11a7834ac9f1b323daa8d2fbf1d337557fd172250ea1c`.
-Cases SHA256 `c8da3fee0ab0c734cf5ce4b711cb05a44f6f2299517432bb421c6d9cf8a7d5cc`.
-Registration SHA256 `62c896fc53cafedb5378991d9d1ab45048ba6f4f100420ebc337e9f8af48dfad`.
-Q1 certificate SHA256 `c9f87e7913736da810ea651604ebe87510a8d39e8b40a8942a9aac7ca84d63f5`.
+Mixed reduces false proposals from 106 to 68 but loses six correct instructions.
+Fresh macro falls from 1490 to 1456 out of 2400. Regression falls from 1181
+to 1050 out of 1200. Only one gate passes. Absolute readiness is false.
+All 260 current tests passed. Saved replay matches on all 2560 decisions.
+Retain `runs/c356-command-frame-transfer-b31e92e1519e45079a6c8b71b73411ca/`
+and `runs/c356-attempts/ac08757b5f4c496c0757966060d663b7edc3e2c8.json`.
+[Review and limits](verification-baseline-readiness.md#c356-accepted-consumer).
 
-## Latest accepted evidence — C355
+## Prior accepted evidence — C355
 
 Stage **V5-F-FACTORED-COMMAND-SELECTION**, experiment
 **C355-v5f-factored-command-selection**, revision **C355-R0**.
@@ -312,17 +314,10 @@ unauthorized offers left session state unchanged. These checks used toy model
 weights, not native learned session inference. Host approval can still be
 wrong. Do not grant mutation authority to a selector.
 
-[Independent source review](verification-baseline-readiness.md#c356-independent-review-and-activation)
-passed. Run only through `tools/invoke_active_v2.ps1` under PowerShell 7.3+
-using the exact activation HEAD on `feat/sft-target-loss`. Parse the dispatcher
-first. Expect 260 current tests in ten modules, ten fresh 400-step fits,
-direct and JSON replay, independent verification and a dedicated log commit.
-Retain the Q1 certificate and existing qualified checkout. On a skip inspect
-the reason. If publication fails recover the existing log without a rerun.
-Combine C355 acceptance and the new comparison in one user synchronization.
-No model is authorized to change memory. Keep new attempts and native evidence.
-After publication, verify the text log and metadata before deciding on C356.
-A broken execution stays within C356. No C357 is registered.
+The replacement comparison is closed. Test whether retaining complementary
+examples can preserve older combinations while improving new forms at fixed
+training cost. Reuse existing evidence and combine acceptance with the next
+reviewed synchronization. No scientific command is authorized yet.
 
 ## Inherited regression compatibility seals
 
