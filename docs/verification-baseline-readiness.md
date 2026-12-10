@@ -1075,3 +1075,78 @@ native log passed the R0 retention check in a disposable copy.
 | Simulated synchronization | `001c2b0e38b12e123cdb4911f671ec67c7edfbef0338e3b7d764fe6a6bed8e86` |
 | Two-thread synthetic test | `6d82361b389ca90a695eb8ee9fa454a30bc7fb456c73d0833e57fd000d44a1f1` |
 | AVX2 stress test | `7ea981c72cd73e45821f0079a4f2c6c3980f35ad2357a7b782ff16a978a7e568` |
+
+
+## C357-R1 accepted consumer
+
+2026-12-11 Japan time. [ACCEPTED VALID NEGATIVE](experiment-ledger-addendum-c357-acceptance.md).
+This result supersedes the waiting-for-native-verification state above.
+R0 remains an invalid historical attempt; the R1 source review is unchanged.
+
+Execution `220405fcd8baa02192ab04dd28e46799284cb147` published at
+`eef9b6862d56cd829fcde69dca3127f229bf5918`. The publication has the execution
+as its sole parent and changes only C357 latest.log and latest.json.
+The exact 1,142,825-byte native CRLF console matches metadata:
+`153cbb364e46bae69fc5bee17a2f73e75ffa71b756d2684d842dc70f74d2e6fe`.
+Terminal scientific status FAIL is execution-valid.
+
+All 364 tests in the fourteen registered modules passed in exact loader
+order. The module counts are 30, 37, 20, 29, 18, 15, 14, 33, 19, 17, 17,
+39, 24 and 52. Ordered test-ID SHA256 is
+`954229db7c4dcc033864cc8a865693f6729ac280be8eec226550b118cfe0c924`.
+Every module receipt and closed native child log reconstructs to its
+published hash. The science receipt/log, independent verifier receipt/log,
+candidate, execution summary and final envelope reconstruct exactly.
+All sixteen supervised exits are zero; the two native lock probes pass.
+Historical 7,010 and shared 80 tests are reused qualification evidence.
+
+The 2,536-entry source inventory contains 2,189 frozen files, 344 controls
+and three original consumers. All 78 consumer pins match, all 2,114 frozen
+Q1 files remain preserved, and all 2,178 C356 noncontrol blobs are unchanged.
+The dependency audit covers direct and lazy repository-local imports and
+the fixed locking helper. The native context was reconstructed from Git,
+Q1 descriptors and matching LF/CRLF variants, with SHA256
+`5936409934eff4e66b403b96472d6846e7e041d8638785a9fbec50d54d5fbfda`.
+All 31 runtime identity markers agree with Q1 identity
+`15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122`.
+The independent final reread covers 21,496 files / 3,773,819,360 unique
+bytes; the parent's final reread covers 21,500 / 3,773,873,345.
+
+Fifteen fresh owners perform 6,000 optimizer steps and 768,000 training
+row presentations. Direct and final JSON reload each cover 4,800 rows in
+60 forwards, with zero maximum logit drift. The saved verifier performs
+zero model constructions and zero neural forwards. No prior weights,
+memory session or memory operation are used.
+
+Public final decisions reconstruct from 502 error entries and the known
+correct complement. All 54 full distributions, 1,242 subgroup tables,
+paired transitions and five gates match. Plan, dataset and scientific
+validation summary reconstruct byte-for-byte. Only two gates pass; the
+preregistered narrow allocation series is closed. The current work is
+the [next evaluation design](command-understanding-evaluation-after-c357.md).
+
+| Independent acceptance audit | Receipt SHA256 |
+| --- | --- |
+| Source and protection | `a0bf165e5d2e5a13dd8445d56fc216e1b5d451655013877ae9d868ed226f7be5` |
+| Scientific reconstruction | `e23c6269b38ab3fb5b551341ee1111039b9d242dff6c1c3422ef641eb278e18c` |
+| Execution evidence | `0793c74870424a297b59e0248fca0556457c2cadba9138b7845aad8b3f3f1dbe` |
+
+These reviews inspect public records and reconstructible source/evidence.
+Native training records, raw learned states and logits stay local; actual
+fit, duplicate-output equality and reload rely on reviewed native evidence.
+Auxiliary mention counts were checked for range and pooling, not fully
+reconstructed. Native binaries/physical files and locks were not reopened
+remotely. R0 metadata, public log and retention source were checked, but
+its original local marker body was not downloaded. The review ran no
+registered science, native qualification, neural inference or test suite.
+Its loader inspection enumerated the original 364 IDs without running them.
+
+The documentation closure was checked in a clean author checkout with
+PowerShell 7.5.4. The unchanged versioned dispatcher parsed and returned
+ACTIVE_EXPERIMENT_UNRESOLVED with matches=0, experiment_executed=False and
+execution_log_publish_attempted=False. No files were created and the tracked
+tree stayed clean. The console SHA256 is
+`b751a6f511829c55d7868fc703dbde0422d3119078bbb2eba3d5bfe307a2a6cb`.
+These are control-flow checks in the Linux author runtime, not another
+native scientific execution. The deciding tables, identities and 23 new
+or changed document links were checked against the reconstructed evidence.
