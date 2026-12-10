@@ -906,3 +906,46 @@ without errors. The ordered test ID SHA256 is
 These checks use software fixtures. Native training, accepted Q1 verification
 workloads and historical scientific runs were not executed. Activation
 requires a separate review of the committed remote source.
+
+## C356 independent review and activation
+
+The three independent reviews passed on the freshly retrieved prepared
+feature commit `e25c9e10a4d9d91a80799ea129a012e0d737d203`, tree `5594700539a65a88c8fcb2ad3f1bd94cfed16394`.
+The corresponding prepared main merge is `81c26bdb0a51e067234ac8647ea9e0d81e441964`.
+The activation changes only README, this record and the handoff.
+
+All 260 tests in ten modules passed again in 52.487 seconds on
+the clean remote checkout. The planned, started and successful IDs matched
+in order. There were no exclusions, skips, errors, failures or unexpected
+outcomes. The ten added Python files compiled and passed pyflakes. PowerShell
+7.5.4 parsed all three scripts. The prepared dispatcher exited successfully
+with zero active matches and without scientific execution or publication.
+
+The checks covered the fixed data placement and labels, nonpadding work,
+paired initialization, Adam ownership, decoding and metric arithmetic,
+execution and verification order, source dependencies, parent evidence
+and loader identity. Synthetic optimizer updates and gate checks passed.
+The earlier 2164 noncontrol blobs are unchanged. The feature tree has
+2517 paths and main has the same files plus seven pre-existing extras.
+
+A separate checkout using uniform Git CRLF conversion matched 2102 of 2114
+Q1 frozen byte descriptors. Twelve original files required LF. In a disposable
+simulation, reconstructing the recorded mix before a fast-forward from the
+C355 publication preserved all 2114 descriptors and passed source reuse,
+including the 63 consumer pins. Keep the qualified checkout on Windows.
+Changing line endings globally could invalidate it.
+
+| Review receipt | SHA256 |
+| --- | --- |
+| Science review | `2ea6092f7a9fd4fb1173ac266c5cc8521cbf46623a67ff44e1507179ad1c22d9` |
+| Runtime review | `e6626d951bef669504ae143ec6c3f6e483afcdb8b7096d102fe288fcc5c51007` |
+| Closure review | `84032271e27e36153a198cc1e6a061dc1506fadfac23ce1292b47fae76b5bd88` |
+| Current tests | `9a72b2e20873d0f07ff46b97df6d251b611b01d4752db5eecb5c944128414375` |
+| Source inventory | `486d2dd81d68b3999127d087b055903a74ba8a11291a7a808563e3a90a05910a` |
+| PowerShell parse | `bb56c23a549440e0f5ad2d7590c4893deeec41e35caa9f09f081c523d825e4b8` |
+| Simulated update | `15ac9458be958eb6f78999ab3972d49816bd1927800f0911749e7a68f66432ec` |
+
+These checks establish source readiness only. Native Windows runtime identity,
+locking, registered model fitting, evaluation and publication remain for the
+qualified invocation. No earlier scientific experiment or Q1 workload was
+rerun. Gate F remains open and C351 remains deferred.
