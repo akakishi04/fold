@@ -1468,9 +1468,10 @@ No registered corpus was used for model construction, fitting or neural
 inference. Duplicate checks establish the registered mechanical criterion,
 not general semantic independence; this corpus is bounded English only.
 
-A separate disposable checkout projected the accepted Q1 raw-byte anchors
-(2102 CRLF and 12 LF frozen entries), retained the same Git tree and clean
-tracked status, and passed the actual source/accepted-parent guards. Loaded
+A separate disposable CRLF checkout matched 2102 Q1 frozen raw-byte entries
+without changes; the remaining 12 were projected to their certificate-exact
+LF bytes. It retained the same Git tree and clean tracked status, and passed
+the actual source/accepted-parent guards. Loaded
 repository module origins and lazy dependencies are all protected. The feature
 closure is **2571 paths = 2222 frozen + 346 controls + 3 original consumers**,
 with **108 additions and 111 explicit consumer pins**. All **2210 accepted
