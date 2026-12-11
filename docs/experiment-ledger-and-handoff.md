@@ -585,8 +585,19 @@ and [14 invented-fixture tests](../tests_lm/test_v05_c360_cpu_reference.py) now
 preserve the original C360 calculation and input/state semantics. Author-side
 checks pass 14/14 under Linux/Python 3.12.16/Torch 2.10.0+cpu/NumPy 2.3.5.
 [Implementation and review evidence](c360-cpu-reference-adapter-review.md)
-records the scope and remaining work. Independent review of committed remote
-adapter bytes is pending; the new native 14-case check has not yet been reported.
+records the scope and remaining work. Independent review of exact remote source
+`06040e916ba71e1fbdab6e0efa713a596cce9c79` is PASS: actual enumeration and
+execution pass 22/22 (8 loader + 14 adapter), Pyflakes has zero findings, import
+performs no model construction, and accepted source/tests remain unchanged.
+The new native 14-case adapter check has not yet been reported.
+
+adapter_post_authoring_review = PASS
+adapter_reviewed_source_head = 06040e916ba71e1fbdab6e0efa713a596cce9c79
+
+Next: run only `tests_lm.test_v05_c360_cpu_reference` under the retained native
+Python after a guarded fast-forward to the review-publication HEAD. This is a
+software fixture command, not the C360 launcher or a C361 execution. Following
+that check, continue the separate float32/device paths and fixed execution contract.
 No actual C360 weights, corpus, fit, evaluation or scientific launcher was used.
 Accepted sources/tests are unchanged. Parent protection, numerical contracts,
 float32/GPU paths and complete execution accounting remain future work.

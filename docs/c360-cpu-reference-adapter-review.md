@@ -1,7 +1,7 @@
 # C360 frozen CPU reference adapter: software preparation
 
 2026-12-12 (Japan time). Stage: **V5-F support / operational transition**.
-Status: **PREPARED / SOFTWARE CHECKED / REMOTE REVIEW PENDING**.
+Status: **PREPARED / SOFTWARE REVIEW PASS / NATIVE ADAPTER CHECK PENDING**.
 No scientific experiment is ACTIVE; C361 is not registered.
 
 ## Implemented boundary
@@ -55,8 +55,8 @@ The [new adapter fixtures](../tests_lm/test_v05_c360_cpu_reference.py) ran
 **14/14 PASS in 7.817 seconds** under the existing author environment:
 Linux / Python 3.12.16 / Torch 2.10.0+cpu / NumPy 2.3.5, two CPU threads.
 The suite restores the prior thread setting. Pyflakes reported zero findings
-for the new adapter and test file. Independent review of committed remote
-adapter bytes remains pending until recorded below.
+for the new adapter and test file. The independent review below separately
+checks committed remote bytes and executes the combined 22-case suite.
 
 These tests construct freshly initialized models with `fixture=True`, using
 native dimensions and invented byte sequences. They cover all nine seed/arm
@@ -77,13 +77,31 @@ check has not yet been reported.
 
 ## Post-authoring review
 
-adapter_post_authoring_review = PENDING
-adapter_reviewed_source_head = NOT_YET_PUBLISHED
+adapter_post_authoring_review = PASS
+adapter_reviewed_source_head = 06040e916ba71e1fbdab6e0efa713a596cce9c79
 
-The review must refetch the committed remote source, enumerate the actual test
-suite, check free-name/import bindings, compare the original C360 forward and
-writer semantics, and verify that accepted files are unchanged. Record the
-reviewed source HEAD and distinguish it from any following documentation commit.
+A reviewer who authored neither implementation nor tests independently cloned the
+remote repository and checked out this exact source HEAD. Actual unittest loader
+enumeration found 8 loader cases and 14 adapter cases. Their combined execution
+passed **22/22 in 12.266 seconds**, under Linux x86_64 / Python 3.12.16 /
+Torch 2.10.0+cpu / NumPy 2.3.5. There were no failures, errors or skips.
+Pyflakes reported zero findings for the adapter, its fixtures, the parent loader
+and its fixtures, and the three called implementation dependencies. Import also
+succeeded while `torch.nn.Module.__init__` was patched to reject construction.
+
+| Reviewed file | Git blob | SHA256 |
+| --- | --- | --- |
+| `fold_lm/v05/c360_cpu_reference.py` | `35cc284270ea54e0143ffa8413dd7329c7084f40` | `ba9429b6a1f7507227cdb35bf7a3eb621b4f7ad563b772f890da3c7a58342540` |
+| `tests_lm/test_v05_c360_cpu_reference.py` | `8e017a64b6a544703e294b4ecead4a2dd3038230` | `1fb17349dd96502ebedd50ae606ac7fff3cf4984d7cb71a966bdfba9b09635e0` |
+
+The review compared the actual forward, packer, core and parent-writer semantics;
+checked input/state ownership, generator cleanup, provenance boundaries and the
+repository import closure; and found no blocker within this software scope.
+Remote comparison showed exactly the two new code/test paths, this document and
+the handoff. Accepted source/tests were unchanged, and the independent checkout
+was clean after checks. This PASS permits the proposed native 14-case software
+check, not native learned-model evaluation or scientific activation.
+The subsequent review/handoff publication changes documentation only.
 
 ## Remaining work before a scientific precision/runtime run
 
@@ -95,8 +113,8 @@ reviewed source HEAD and distinguish it from any following documentation commit.
    current call path uses `c360_final_parent.py`, `c360_core_evidence.py`,
    `causal_byte_core_ablation.py`, `modules.py` and their package initializers;
    it does not call the evidence module's lazy corpus/specification helper.
-5. Complete the independent implementation review and a separately registered
-   execution contract/launcher. Keep [the bridge design](runtime-precision-bridge-design-after-c360.md)
+5. Complete the full precision/runtime consumer's independent implementation
+   review and a separately registered execution contract/launcher. Keep [the bridge design](runtime-precision-bridge-design-after-c360.md)
    unregistered until those conditions are complete.
 
 There is no numerical result for native learned weights, speed result, GPU
