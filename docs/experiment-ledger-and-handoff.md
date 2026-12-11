@@ -2,16 +2,18 @@
 
 Updated: 2026-12-11 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C358 reviewed and ready for native execution; scientific result not yet judged.
+Current mode — C358 accepted valid negative; registered comparison closed; design and integration.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
 ## Formal state
 
-**C358 ACTIVE / NOT YET JUDGED (GROUPED COMMAND CORE ABLATION).** Scientific execution not started.
+**C358 ACCEPTED VALID NEGATIVE (GROUPED COMMAND CORE ABLATION).** Native execution valid; all six fixed conditions FAIL.
 c358_post_authoring_review = PASS
 c358_reviewed_source_head = a0f60832357f18a1eb2e4f12808110e07470a894
-c358_result_acceptance = NOT_JUDGED
+c358_result_acceptance = ACCEPTED
+active_experiment = NONE
+C358 comparison closed. C359 is NOT REGISTERED / NOT ACTIVE.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -45,48 +47,50 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current comparison — C358
+## Latest accepted evidence — C358
 
 Stage **V5-F-COMMAND-CORE-ABLATION**, experiment
 **C358-v5f-command-core-ablation**, revision **C358-R0**.
-[Scientific preregistration](c358-command-core-ablation-preregistration.md) and
-[execution contract](c358-execution-registration.md) fix the comparison.
-Three independent post-authoring reviews of the re-fetched committed source
-pass, and all 221 current software tests pass without skips or exclusions.
-Reviewed source: `a0f60832357f18a1eb2e4f12808110e07470a894`.
-[Review evidence and limits](verification-baseline-readiness.md#c358-post-authoring-review-passed--2026-12-11).
-Activation changes only README, readiness and this handoff. Invoke through
-the unchanged versioned dispatcher using the exact activated feature HEAD.
+[Accepted result and decision](experiment-ledger-addendum-c358-acceptance.md),
+[scientific preregistration](c358-command-core-ablation-preregistration.md) and
+[execution contract](c358-execution-registration.md).
+Native execution HEAD: `65a72fea7afe257ddf3b48bb88da86f5f2ae6743`.
+Log publication: `08b046ccbacb5fcb57b3e0c1bbe5f7c619de3c3a`.
+Execution summary SHA256: `b973203606c377256b7d62d514608f6afdb4db848e4d9490c4b90608ffaaa6c7`.
+Envelope SHA256: `90126e03a646cbc2539596c64763f3a1f1bc320aa296c1702eb361bde221937a`.
 
-The single intervention removes the existing iterative core from the command
-selector. Full and GRU-only models share exactly copied surviving INITIAL
-weights, independent storage, the same 256 TRAIN rows and 400 Adam updates.
-Five paired seeds give ten fitted owners and 4000 updates. The new primary
-256-row FRESH_FRAME set holds out complete frame families with taught
-operation phrases. Cold-phrase and exposed regression strata are separate
-diagnostics. These designed short templates do not establish general language.
+All 221 current tests pass in seven modules; all nine supervised children
+exit zero. Historical 7010 and shared 80 checks are reused Q1 evidence.
+The two native lock probes pass, with final uncached rereads of 21498/21498
+and 21500/21500. Source protection covers 2552 paths and 94 consumer pins;
+all 2194 accepted C357 noncontrol blobs remain unchanged.
+Three independent acceptance audits pass. Public errors independently
+reconstruct all 11520 decisions and 72 metric sets. Native raw states,
+logits, complete loss traces and installed binaries were not reopened remotely.
+[Acceptance review evidence and limits](verification-baseline-readiness.md#c358-accepted-consumer).
 
-Require all six criteria: every arm/seed qualifies TRAIN at >=95% macro
-with decreasing recorded loss, pooled primary macro gain >=2 percentage
-points, no increase in false NOOP proposals, no reduction in correct DO
-or correct contrast pairs, and primary nonregression on at least four seeds.
-The ablation changes capacity and computation; it is not parameter- or
-compute-matched. Report actual work, storage, time and cumulative process RSS.
+The primary FRESH_FRAME macro is full 2258/4800 (47.0417%) versus
+GRU-only 2505/4800 (52.1875%), a -5.1458 percentage-point difference.
+False NOOP proposals are 226/960 versus 171/960, correct DO 127/320 versus
+143/320, and correct contrast pairs 242/960 versus 312/960.
+Primary nonregression holds on only two of five paired seeds.
+Full seed358004 has TRAIN macro 880/960 (91.6667%), below 95%; the other
+nine owners have perfect TRAIN decisions. All six scientific conditions fail.
 
-The registered current loader has 221 tests in seven modules; the native
-run has nine supervised children including science and saved verification.
-Historical 7010 and shared 80 checks are reused Q1 evidence. Source protection
-covers 2552 paths and 94 consumer pins; all 2194 accepted C357 noncontrol
-blobs remain unchanged. Keep the qualified Windows environment and Q1.
-C358 reads accepted C357 public evidence, not its native checkpoints or R0 marker.
+The result is a valid negative with a fixed-recipe trainability confound.
+Do not discard or retrain the failed owner. This ablation uses the uncompressed
+HighPrecisionFixedRoutingCore, not SharedBasisFixedRoutingCore; parameter
+capacity and compute differ. It does not rank all cores or reject Shared Basis.
+The 256-text primary set and five repetitions are a finite template comparison.
+Cold-phrase and exposed regression results cannot replace the primary gate.
+Gate F remains NOT PASSED and neither selector receives mutation authority.
 
-An execution-valid FAIL closes this comparison; poor TRAIN fit is a
-trainability confound, not an integrity failure. An invalid execution
-requires same-C recovery and retained evidence. Neither outcome grants
-memory mutation authority or passes Gate F. The acceptance synchronization
-is bundled with this reviewed invocation's single pull.
+Retain `runs/c358-command-core-ablation-a9e2a9183d1b4afa9ec3db0f1ddc32a9/`,
+`runs/c358-attempts/65a72fea7afe257ddf3b48bb88da86f5f2ae6743.json`, all native
+artifacts, Q1 and earlier accepted evidence. The prospective valid-FAIL rule
+closes this comparison. No active science or C359 is registered.
 
-## Latest accepted evidence — C357
+## Prior accepted evidence — C357
 
 Stage **V5-F-COMMAND-COVERAGE**, experiment **C357-v5f-command-coverage**,
 revision **C357-R1**. [Accepted result and decision](experiment-ledger-addendum-c357-acceptance.md).
@@ -414,17 +418,18 @@ wrong. Do not grant mutation authority to a selector.
 
 C357-R1 is accepted as a valid negative. The initial R0 failure is historical;
 preserve both attempts and Q1. Its narrow allocation comparison is closed.
-C358 is active as the distinct, independently reviewed core-contribution
-question above. Run it once through the versioned dispatcher. A stale HEAD,
-wrong branch, source change or prior attempt must stop before science;
-never bypass the guard or automatically rerun.
+C358 is also accepted valid negative and its registered core-contribution
+comparison is closed. Its six conditions all fail, with a full-arm TRAIN
+limitation. No scientific experiment is active. Do not tune, exclude seeds,
+rerun C358 or automatically register C359 to seek a passing result.
 
 The [next evaluation design](command-understanding-evaluation-after-c357.md)
 prepares independent language groups, unseen frame/phrase strata,
 intent-changing contrasts, error-direction scoring and total resource
 accounting. Existing C354–C357 examples and errors are exposed development
-material. C358 implements the first prospective frame comparison and simple
-GRU control. Its cold semantic strata remain secondary; a designed short
+material. C358 completed the first prospective frame comparison and simple
+GRU control; its corpus and errors are now exposed development material too.
+Its cold semantic strata remain secondary; a designed short
 corpus does not fulfill the whole broader-language evaluation program.
 
 The [next-generation direction agreed on 2026-12-10](https://github.com/akakishi04/fold/blob/dcf6351bf38764cb34aaad454f77f2d46f45ae4b/docs/proposals/next-generation-fold-design-direction-2026-12-10.md)
@@ -433,12 +438,23 @@ heterogeneous computation and FFN-equivalent redesign are research
 directions. Particular formulas, layouts and names are undecided.
 This does not revise the v0.5 gates or authorize a new run.
 
-The current deliverables are the C358 corpus, two-arm implementation,
-saved-evidence reconstruction, software checks, preregistration and native
-launcher. Independent review of re-fetched committed source and all 221 software
-checks pass. No acceptance-only local pull is required. Combine synchronization
-with the reviewed C358 invocation. Keep the qualified Windows checkout and
-its retained native artifacts. Do not automatically launch C359.
+The [post-C358 decision](research-direction-after-c358.md) moves to design
+and integration: inventory the existing causal byte-LM and v0.5 components,
+specify a finite real-language dataset and document split, and prepare a
+single-intervention fixed-structure comparison with explicit quality,
+resource, causality and resume contracts. Language learning, current-core
+usefulness and Shared Basis compression are separate questions.
+The [hypothesis review](https://github.com/akakishi04/fold/blob/eefc6311bb63e6df38ca284b0535c16db33b0a0a/docs/proposals/hypothesis-review-2026-12-11.md)
+supplies design conditions; specific formulas and new architectures remain
+undecided. No new dataset acquisition, training or C359 implementation is
+claimed. Registration requires concrete data, budget, deciding gates,
+protected source and independent review of committed implementation.
+
+Current deliverables are the accepted C358 record, independent acceptance
+reviews and the post-C358 design decision with component inventory and
+registration conditions. Keep the qualified Windows checkout and native
+artifacts. No acceptance-only local pull is required; combine synchronization
+with the next necessary step. Do not invoke C358 at the documentation HEAD.
 
 ## Inherited regression compatibility seals
 
