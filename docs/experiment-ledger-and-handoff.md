@@ -571,21 +571,26 @@ SHA256 `92f40ccd1fb9f6844089332a724ac4926ecabd460066825039f0417336bec0e6`.
 Acceptance commit: `0aaa39e65e267ba0f3a46e04cd8b5423f6077cf3`.
 The result and this subsequent integration/design are separate commits.
 
-Parent loader implementation has begun without scientific registration.
-[Read-only FINAL loader](../fold_lm/v05_benchmarks/c360_final_parent.py)
-and [invented software fixtures](../tests_lm/test_v05_c360_final_parent.py)
-were added at `d8c3eb513bf4c80171fbc4807f587c2e27dd26ba` and
-`b69e9b140cf83033b4ff4150bc71d6c27336001b`. Remote source was reread and
-compared with the C360 writer and saved-only validator. Only these two
-new paths were added; no accepted source was modified. Software checks
-have not yet been executed. The loader binds the accepted models.json
-byte count and SHA256 before parsing, validates both state phases and
-returns only nine ordered FINAL records. It does not establish native
-artifact availability, runtime leases, source qualification, numerical
-equivalence or GPU readiness. Next: run invented fixture tests only,
-then implement the separate CPU reference adapter and its fixture checks.
-No actual C360 weights, corpus, fit, evaluation or science launcher is
-needed for the fixture checks. Do not activate a new C from this work.
+Parent loader and CPU reference adapter are prepared without scientific registration.
+The [read-only FINAL loader](../fold_lm/v05_benchmarks/c360_final_parent.py) and
+its eight fixtures remain at `d8c3eb513bf4c80171fbc4807f587c2e27dd26ba` /
+`b69e9b140cf83033b4ff4150bc71d6c27336001b`. On 2026-12-12 (Japan time), the user
+reported completion of those eight tests; no native console log was supplied.
+An independent review of exact remote source at
+`2affd1e6b109ce63e3aa30f4a4835237a6fdd794` separately passed all eight fixtures
+on Linux/Python 3.12.16/NumPy 2.3.5 and found no prepared-loader blocker.
+
+The [separate frozen CPU float64 adapter](../fold_lm/v05/c360_cpu_reference.py)
+and [14 invented-fixture tests](../tests_lm/test_v05_c360_cpu_reference.py) now
+preserve the original C360 calculation and input/state semantics. Author-side
+checks pass 14/14 under Linux/Python 3.12.16/Torch 2.10.0+cpu/NumPy 2.3.5.
+[Implementation and review evidence](c360-cpu-reference-adapter-review.md)
+records the scope and remaining work. Independent review of committed remote
+adapter bytes is pending; the new native 14-case check has not yet been reported.
+No actual C360 weights, corpus, fit, evaluation or scientific launcher was used.
+Accepted sources/tests are unchanged. Parent protection, numerical contracts,
+float32/GPU paths and complete execution accounting remain future work.
+Do not activate a new C from these software checks.
 
 No scientific experiment is active. No next C number is registered by this
 integration or design. The existing dispatcher must skip when it finds no ACTIVE token.
