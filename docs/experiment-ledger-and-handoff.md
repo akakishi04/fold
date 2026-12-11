@@ -1,8 +1,8 @@
 # FOLD experiment ledger and handoff
 
-Updated: 2026-12-11 Japan time.
+Updated: 2026-12-12 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C359 accepted PASS; C360 fixed-core comparison independently reviewed and ready for one native invocation.
+Current mode — C360 accepted valid negative; fixed-core comparison closed; no active scientific experiment.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -12,17 +12,18 @@ Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 c358_post_authoring_review = PASS
 c358_reviewed_source_head = a0f60832357f18a1eb2e4f12808110e07470a894
 c358_result_acceptance = ACCEPTED
-active_experiment = C360
+active_experiment = NONE
 C358 comparison closed.
 **C359 ACCEPTED PASS (CAUSAL BYTE LEARNING BASELINE).** Native execution valid; all three fixed conditions PASS.
 c359_post_authoring_review = PASS
 c359_reviewed_source_head = 9460e74c85dd53bc699f593cd509b3fda883650f
 c359_result_acceptance = ACCEPTED
 C359 comparison closed.
-**C360 ACTIVE / NOT YET JUDGED (CAUSAL BYTE FIXED-CORE COMPARISON).** No scientific execution or result.
+**C360 ACCEPTED VALID NEGATIVE (CAUSAL BYTE FIXED-CORE COMPARISON).** Native execution valid; three of four joint conditions pass; scientific gate FAIL.
 c360_post_authoring_review = PASS
 c360_reviewed_source_head = 60687c73124954fc52642736ddef195ff8db39f5
-c360_result_acceptance = NOT_JUDGED
+c360_result_acceptance = ACCEPTED
+C360 fixed comparison closed. No scientific experiment is active.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -56,71 +57,57 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current comparison — C360
+## Latest accepted evidence — C360
 
 Stage **V5-F-CAUSAL-BYTE-CORE-COMPARISON**, experiment
 **C360-v5f-causal-byte-core-comparison**, revision **C360-R0**.
-[Preregistration](c360-causal-byte-core-preregistration.md),
-[data contract](c360-data-contract.md), [execution contract](c360-execution-registration.md).
-No C360 scientific result exists. The question is whether a fixed two-step
-HighPrecisionFixedRoutingCore improves fresh held-out byte NLL beyond both
-same-width gru64 and the slightly larger-capacity gru88 control.
+[Accepted result](experiment-ledger-addendum-c360-acceptance.md),
+[immutable preregistration](c360-causal-byte-core-preregistration.md),
+[data contract](c360-data-contract.md) and
+[execution contract](c360-execution-registration.md).
 
-The three arms contain 58499, 91971 and 93011 trainable parameters. Use CPU
-float64, two threads, seeds360001/360002/360003, nine independent owners and
-exactly512 Adam updates each. Copy candidate/common gru64 initial backbone
-tensors into independent storage; the wide control shares seeds only. Pair
-training windows and rotate fit order across seeds. All nine FINAL states
-are saved and reread before any INITIAL/FINAL neural evaluation.
+Scientific execution HEAD `5b8c7dc9f8aa53e3dabfd86b0c2e53d53e892e1a`;
+publication `93d333981392096de44eab7ae79cdcc75dcf5535` adds only the two C360
+log files. Native execution is valid; **ACCEPTED VALID NEGATIVE**.
+All nine owners learn and beat the TRAIN-only unigram. Every paired seed's
+core beats both controls. Pooled TEST byte NLL is gru64 **2.0888412346951966**,
+core64 **2.0210520966379852**, gru88 **2.0256393771194054**. The core improves
+**3.2452987298052405%** over gru64 but only **0.22646086629415883%** over gru88;
+the preregistered 1% improvement over both controls fails. Three of four
+conditions pass. The threshold and registered recipe remain unchanged.
 
-Reuse the same TRAIN/probe/DEV prefix bytes as C359; DEV is exposed and purely
-descriptive. Primary TEST selects next16 original TEST articles, hash ranks
-16:32, explicitly excluding C359's observed16. Prepared manifest SHA256:
-`715268f2866d3e05183b160efb351e0edfcc375accdca2f02e249ed1d4770f21`.
-No registered-corpus model has been fitted or evaluated in author/review.
+All 156 current native tests pass in five fresh modules (44/29/20/28/35),
+with exact planned/started/success IDs and zero bad counters. All seven
+supervised children exit zero. Both native lease probes pass. All 27 FINAL
+split replays have identical labels/raw-logit hashes, zero drift and unchanged
+saved state. The saved-only verifier performs no model construction or neural
+forward. Full science receipt, including its measured duration, is published
+once after child closure and independently digest-checked.
 
-Four joint conditions require every owner to learn, every arm/owner to beat
-the TRAIN-only unigram, pooled core loss to improve both controls by at least
-1%, and every seed's core loss to be no worse than either control. Report
-EOS separately and quality alongside actual resource cost. Near parameter
-counts and equal updates do not make a compute-matched comparison. Valid
-negative closes this fixed recipe without retuning; invalid execution needs
-same-C repair. No Shared Basis, hierarchy, Gate F or memory-write claim.
+All 2227 accepted C359 noncontrol blobs remain unchanged. Execution source
+closure is 2590 paths: 2239 frozen, 348 controls and three original consumers;
+125 additions / 128 explicit pins cover deciding dependencies. Q1's 7010
+historical and 80 shared checks remain reused qualification evidence.
+[Readiness](verification-baseline-readiness.md#c360-accepted-consumer--2026-12-12)
+records independent acceptance audits and their exact evidence boundaries.
 
-The selected current contracts use five fresh processes; producer and saved
-verifier give seven native children. Expected work is27 model constructions,
-9 optimizers,4608 updates,5418 neural forwards and3612 actual immutable-core
-calls. Complete local raw logits total918376704 bytes within a1536MiB science
-bound. The saved verifier constructs no model or runs no forward. Full
-science receipt including monotonic duration is publicly digest-bound once.
+Mean per-fit update-loop times are 32.478485 / 46.549628 / 36.195437 seconds
+for gru64 / core64 / gru88. Core time is 28.6063% longer than the capacity
+control under this CPU float64 scope. Equal update counts are not equal
+compute. Process-lifetime RSS is not an isolated model peak. The 69 local
+science outputs total 996018963 bytes, including 918376704 bytes of raw logits.
+No GPU, broad-language, Shared Basis, structural-growth or Gate F claim follows.
+C360's TEST articles are now exposed; C359/C360 use different TEST blocks.
 
-All 2227 accepted C359 noncontrol blobs remain unchanged. Verified source
-closure is 2590 paths, 2239 frozen, 348 controls, three original consumers,
-125 additions and 128 explicit pins. Q1's 7010 historical/80 shared checks
-are reused evidence. Three independent reviews of the exact re-fetched
-committed source pass with no unresolved blockers. All 156 current tests pass
-in five fresh processes (44/29/20/28/35), with planned/started/success IDs
-identical and zero bad counters. Ordered test-ID SHA256:
-`a1ce965d7ff095780903af01cc0d1e44eda423bd1f90b5494f5c41da1de97975`.
-Reviewed source HEAD: `60687c73124954fc52642736ddef195ff8db39f5`.
+Native weights, checkpoints, raw logits and runtime binaries were not remotely
+reopened. Acceptance checks public records against the reviewed native closed
+proof, without another scientific fit, neural replay or qualification run.
+Retain `runs/c360-causal-byte-core-comparison-82cbf729ed194a38b4ae467d5e647aec/`
+in full and
+`runs/c360-attempts/5b8c7dc9f8aa53e3dabfd86b0c2e53d53e892e1a.json`.
+Preserve Q1, all earlier native evidence and the immutable C360 source.
 
-All 11 new Python files pass strict UTF-8, compile and Pyflakes checks. Actual
-PowerShell parsing of the launcher, dispatcher and publisher has zero errors.
-The qualified-source projection passes the real source and accepted-parent
-guards; this is not native Windows runtime qualification. The native invocation
-checks qualified runtime, prepared inputs and source again. Activation changes
-only README, this handoff and the readiness control after the reviewed HEAD.
-No acceptance-only pull is required; synchronize once with this invocation.
-
-The proof review reproduced a public-log framing problem: the inherited live
-relay can insert a heartbeat inside a long child record. The C360 child now
-emits only a compact closed-receipt hash/size marker; after the child relay
-ends and proof validation succeeds, the parent emits the full receipt once.
-All receipt fields including elapsed seconds remain bound. The complete
-69-output byte limit and precise RSS/lease scopes were also checked before
-activation. See the final [readiness record](verification-baseline-readiness.md#c360-reviewed-consumer--2026-12-11).
-
-## Latest accepted evidence — C359
+## Prior accepted evidence — C359
 
 Stage **V5-F-CAUSAL-BYTE-BASELINE**, experiment
 **C359-v5f-causal-byte-baseline**, revision **C359-R0**.
@@ -555,18 +542,20 @@ undecided. The bounded archive was acquired and its deterministic data manifest
 verified during authoring, without model construction, fitting or inference
 on the registered text. C359 software uses invented fixtures for its checks.
 
-C359 implementation and evidence are accepted and immutable. The
-[post-C359 decision](research-direction-after-c359.md) selects preparation of
-C360, a fixed two-step core comparison against width64 and slightly
-larger-capacity width88 GRUs, with a new primary TEST article block. Its
-separate preregistration and source have passed independent re-fetched-source
-review and all 156 current software checks. No C360 scientific fit or
-evaluation has occurred. The next operation is one native C360 invocation
-through the unchanged versioned active dispatcher, followed by independent
-result acceptance. Keep the qualified Windows checkout and all native artifacts.
-No acceptance-only pull is required; synchronization will be bundled with
-the next reviewed invocation. Do not rerun C359 or earlier accepted science.
-Preserve any failed attempt; no automatic scientific retry.
+C359 and C360 implementation and evidence are accepted and immutable.
+C360 closes the fixed two-step core recipe as a valid negative. Do not widen,
+lengthen, add seeds or rerun the same comparison to seek PASS. The small gain
+over the capacity control and the additional update time are retained together.
+GRU controls remain comparison references; this core is not adopted as the
+default language path. All observed C360 TEST data are exposed development
+material. A later scientific comparison needs its own question, data policy,
+budget, preregistration and independent review.
+
+No scientific experiment is active. No next C number is registered by this
+acceptance. The existing dispatcher must skip when it finds no ACTIVE token.
+Do not reuse the C360 command. No acceptance-only user pull is required;
+repository synchronization can be combined with the next reviewed operation.
+Preserve failed attempts and all accepted native artifacts; no automatic retry.
 
 ## Inherited regression compatibility seals
 

@@ -1695,3 +1695,76 @@ uncached rereads precede valid publication. Retain all native evidence and
 attempt markers. Scientific PASS, valid FAIL and invalid execution are still
 undecided. Gate F remains NOT PASSED; no Shared Basis, broad language,
 production adoption or automatic memory-write authority follows from readiness.
+
+
+## C360 accepted consumer — 2026-12-12
+
+**C360 ACCEPTED VALID NEGATIVE.** This supersedes the historical ACTIVE state
+above. The [acceptance addendum](experiment-ledger-addendum-c360-acceptance.md)
+fixes metrics, identities, resource scopes and evidence limits. Scientific
+execution HEAD `5b8c7dc9f8aa53e3dabfd86b0c2e53d53e892e1a` published at
+`93d333981392096de44eab7ae79cdcc75dcf5535`; only the two C360 log files changed.
+Three of four scientific conditions pass. Core pooled TEST byte NLL improves
+3.2452987298% over gru64 and 0.2264608663% over gru88; the registered 1% minimum
+over both controls is not met. The fixed comparison is closed.
+
+Three independent acceptance audits pass with no blocking findings:
+
+| Audit | Receipt bytes | SHA256 |
+| --- | ---: | --- |
+| Public execution proof, 68 checks | 9375 | `bb4fa6c5754d17918c3d860139b60bc0552cdbab034df137f5304bfb691193ce` |
+| Scientific arithmetic, 29 grouped checks | 13343 | `57959356218cd750ebae86ac91e9efe356fac7bf46d5792c5eb3fb8c58357a61` |
+| Source and claim boundary, 22 checks | 30207 | `25998fa529af3b13eb7deddf8373caed6eafe974be0fa00b84d12dffd2e0ea47` |
+
+The arithmetic audit reconstructs 57 public metric blocks and 912 document
+records, with maximum aggregate NLL-sum difference 7.275957614183426e-12.
+It independently reproduces all four gates, the SHA-based training sampler,
+all 22 work fields, 27 replay descriptors and all science output byte totals.
+The public unigram aggregates were checked; its counts were not independently
+recomputed from the unavailable native corpus during this acceptance.
+
+The proof audit reconstructs the exact summary, envelope, candidate,
+3394831-byte complete context, 228846-byte full science receipt including its
+`seconds` field, independent receipt, five test receipts and all seven
+process-local child logs. The full science receipt is emitted exactly once
+after child exit. Actual loader enumeration matches all 156 ordered test IDs;
+it does not rerun the tests. This C360 publication contains the full science
+receipt, unlike the partial public receipt boundary of C359.
+
+Both native lease probes pass. Independent final uncached rereads cover
+21598 files / 4768112020 bytes; parent closure covers
+21600 files / 4768116009 bytes. The two-file, 3989-byte difference equals
+the independent receipt and log. Final parent closure precedes the valid
+summary/envelope and terminal valid status. Source reconstruction reproduces
+all three native aggregate hashes, preserving Q1 descriptors and the
+historical LF baseline metadata exception.
+
+Execution source closure contains 2590 paths: 2239 frozen, 348 controls and
+three original consumers. All 2227 accepted C359 noncontrol blobs remain
+unchanged. There are 125 additions and 128 explicit pins; conservative
+static/lazy traversal covers 38 protected local Python modules with no
+unprotected deciding dependency. Q1 runtime metadata has 18920 logical
+entries / 18919 unique paths and the qualified runtime identity remains
+`15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122`.
+
+All 156 current native checks pass in five fresh modules (44/29/20/28/35)
+with exact planned/started/success IDs and zero bad counters. All seven
+supervised children exit zero. Historical 7010/shared 80 remain reused
+qualification evidence. The saved verifier constructs no models and performs
+no neural forwards. All 27 FINAL replay raw hashes, labels and saved states
+match with zero logit drift. No scientific model, native test or Q1
+qualification is rerun for acceptance.
+
+The 69 local scientific outputs total 996018963 bytes, including 918376704
+raw-logit bytes, below the 1536 MiB bound. Mean update-loop seconds are
+32.478485 / 46.549628 / 36.195437 for gru64 / core64 / gru88. The core costs
+28.6063% more update time than the capacity control in this CPU float64 run.
+Cumulative RSS does not support per-arm memory comparisons. GPU execution,
+compression, structural growth, Gate F and production adoption remain
+unestablished. Native tensors/raw logits/runtime binaries/lease behavior and
+the marker were not independently reopened remotely; their reviewed native
+closed proof is explicitly the acceptance boundary.
+
+Retain the complete C360 native folder and attempt marker specified in the
+addendum, Q1 and all earlier accepted/invalid evidence. No scientific
+experiment is active and no new C is registered by this acceptance.
