@@ -1351,3 +1351,41 @@ isolated speed benchmark; cumulative process RSS is not per-arm RAM.
 Gate F remains NOT PASSED. The typed, independently confirmed memory
 reference remains; no production adoption or automatic write is authorized.
 Retain the native C358 folder, attempt marker, Q1 and prior accepted evidence.
+
+## C359 prepared consumer — 2026-12-11
+
+**C359 PREPARED / NOT ACTIVE.** No registered scientific fit, neural evaluation
+or result exists. The [preregistration](c359-causal-byte-baseline-preregistration.md),
+[data contract](c359-data-contract.md) and
+[execution contract](c359-execution-registration.md) define the first bounded
+real-language causal-byte learning control after accepted C358.
+
+The new model is a CPU float64 GRU baseline with 58499 parameters, not a
+FOLD-core or Shared Basis comparison. Three seeds each have 512 updates,
+an exact midpoint JSON continuation and fixed final-step selection.
+All fitted states freeze before held-out evaluation. The separate saved
+verifier rebuilds NLL from all local raw logits with no model or forward.
+
+The 4721645-byte source archive was acquired once and verified during data
+authoring. The prepared manifest is 263658 bytes with SHA256
+`18bd139d355dffcdb056805b3b7933e34d678df00f073d270562719e5ff230b3`.
+Original article splits, bounded prefixes, title removal, target alignment,
+cross-split duplicate checks and source metadata are fixed. This is a data
+preparation check, not a scientific or native runtime qualification result.
+Dataset bodies stay ignored and local; software checks use invented examples.
+
+Fifteen explicit new source/test/launcher/registration paths extend C358's
+91 additions and two acceptance/decision documents. All 2210 accepted C358
+noncontrol blobs remain unchanged. The planned qualified closure has 2571
+tracked paths, 2222 frozen paths, 346 controls, three original unqualified
+consumers and 111 consumer pins. Direct and lazy dependencies are protected.
+
+The native operation performs bounded data preparation before its exclusive
+scientific reservation. It reuses Q1's 7010 historical / 80 shared checks
+and runs five current contract modules, one science process and one separate
+saved verifier. Native runtime bytes, actual CPU/dtype ownership, current
+source, all three prepared input files and complete saved outputs are checked.
+Final uncached rereads precede valid summary/envelope publication.
+
+Independent review of the re-fetched committed source is pending. Authoring
+checks are not a substitute for that review or for native execution.
