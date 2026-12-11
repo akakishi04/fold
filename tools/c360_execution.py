@@ -87,6 +87,7 @@ MODES = ("reserve", "run", "module", "science", "verify")
 MODULE_TIMEOUT_SECONDS = 1800
 PHASE_TIMEOUT_SECONDS = 7200
 MAX_PUBLIC_SUMMARY_BYTES = 1024 * 1024
+MAX_SCIENCE_OUTPUT_BYTES = 1536 * 1024 * 1024
 REGISTRATION_SHA = "235be4b76b1c86fcf8de2333b46490ba5722ca644a26a4b5271a6ff9a623bfc7"
 
 
@@ -717,6 +718,8 @@ def output_inventory(root, folder, hash_file=b.sha256_file):
     path = b.regular_path(root, (directory / "validation-summary.json").relative_to(Path(root).resolve()).as_posix())
     rows.append(dict(path="validation-summary.json", sha256=hash_file(path), bytes=path.stat().st_size))
     b.require({p.name for p in directory.iterdir()} == {row["path"] for row in rows}, "unregistered science output file")
+    b.require(sum(row["bytes"] for row in rows) <= MAX_SCIENCE_OUTPUT_BYTES,
+              "complete science output byte budget exceeded")
     return rows
 
 

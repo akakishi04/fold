@@ -189,8 +189,15 @@ budget is 1536 MiB. The byte corpus and logits remain local.
 
 The consumer checks every output hash, exact size and complete directory
 inventory. Unexpected or duplicate names, missing bytes and changed content
-fail closed. Parent read leases cover deciding source, runtime, prepared data
-and closed outputs while a fresh process verifies them again.
+fail closed. The complete 1536 MiB limit is checked over all 69 output
+descriptors, including the manifest and validation summary.
+
+The parent retains native read leases on deciding source, runtime, prepared
+data, context and candidate throughout the fresh verifier. The verifier
+acquires its own leases on closed test/science proof files and outputs before
+saved reconstruction. After the verifier closes, the parent acquires those
+closed-file leases and repeats proof validation before its final uncached
+reread.
 
 The complete canonical science receipt is emitted once as
 `c360_science_receipt_record`, including elapsed seconds, identity, observed

@@ -311,6 +311,14 @@ class ExecutionTests(unittest.TestCase):
         ex.b.write_new_json(directory / "validation-summary.json", {"synthetic": True})
         rows = ex.output_inventory(self.root, self.folder)
         self.assertEqual({r["path"] for r in rows}, {"payload.f64", "artifacts-manifest.json", "validation-summary.json"})
+        # The complete-output bound includes both metadata files; the payload
+        # alone fits even when the actual closed directory is one byte over.
+        total = sum(row["bytes"] for row in rows)
+        with patch.object(ex, "MAX_SCIENCE_OUTPUT_BYTES", total):
+            self.assertEqual(ex.output_inventory(self.root, self.folder), rows)
+        with patch.object(ex, "MAX_SCIENCE_OUTPUT_BYTES", total - 1):
+            with self.assertRaisesRegex(ValueError, "complete science output byte budget"):
+                ex.output_inventory(self.root, self.folder)
         (directory / "unexpected.bin").write_bytes(b"x")
         with self.assertRaisesRegex(ValueError, "unregistered science output"):
             ex.output_inventory(self.root, self.folder)

@@ -194,7 +194,10 @@ time, replay forward/comparison time, total native science-phase time and
 logical parameter/optimizer bytes. Final-state JSON I/O and other unassigned
 bookkeeping are included in total science-phase time, not presented as an
 isolated speed measurement. Record process-lifetime high-water RSS with its
-source and availability; it is not isolated per-model peak memory. Rotating
+source and availability. Samples occur before fitting, after each fit and
+after evaluation/export. The final sample precedes saved-only reconstruction;
+it is not the peak across the complete science child or independent verifier,
+and is not isolated per-model peak memory. Rotating
 fit order reduces a simple order confound but does not create a controlled
 hardware throughput benchmark. Equal updates and near parameter counts do
 not establish equal computation or total cost.
