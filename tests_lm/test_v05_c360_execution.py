@@ -432,7 +432,7 @@ class ExecutionTests(unittest.TestCase):
                 core(torch.zeros(1, 1, 64, dtype=torch.float64),
                      torch.zeros(1, 1, 64, dtype=torch.float64), route_index=0)
 
-    def test_science_worker_publishes_exact_closed_receipt_once(self):
+    def test_science_worker_emits_only_compact_closed_receipt_once(self):
         self.folder.mkdir(parents=True)
         context = {"source_pins": {}, "source": {}, "direct_inputs": []}
         identity = {"pid": 12, "parent_pid": 1, "invocation_head": HEAD, "runtime_identity_sha256": SHA}
@@ -455,12 +455,13 @@ class ExecutionTests(unittest.TestCase):
             ex.science_worker(self.root, self.folder, HEAD, SHA)
         record = ex.b.read_json(self.folder / "science-receipt.json")
         publications = [args.args[1] for args in emitted.call_args_list
-                        if args.args[0] == "c360_science_receipt_record"]
-        self.assertEqual(publications, [record])
+                        if args.args[0] == "c360_science_receipt_closed"]
+        self.assertEqual(publications, [dict(bytes=len(ex.b.canonical_bytes(record)), sha256=ex.b.digest(record))])
+        self.assertNotIn("c360_science_receipt_record", [args.args[0] for args in emitted.call_args_list])
         self.assertEqual(ex.b.digest(record), ex.b.sha256_file(self.folder / "science-receipt.json"))
         self.assertIn("seconds", record)
 
-    def test_science_proof_requires_matching_unique_public_receipt(self):
+    def test_science_proof_requires_matching_unique_closed_receipt_marker(self):
         self.folder.mkdir(parents=True)
         identity = {"pid": 10, "parent_pid": 1}
         context = {"invocation_head": HEAD, "runtime": {}}
@@ -470,8 +471,9 @@ class ExecutionTests(unittest.TestCase):
                   "summary": {"work": {"model_forwards": 5418, "core_calls": 3612}}, "seconds": .125}
         ex.b.write_new_json(self.folder / "science-receipt.json", record)
         event = dict(context_sha256=SHA, **identity)
+        closed = dict(bytes=len(ex.b.canonical_bytes(record)), sha256=ex.b.digest(record))
         lines = [("c360_science_begin", event), ("c360_science_complete", event),
-                 ("c360_science_receipt_record", record)]
+                 ("c360_science_receipt_closed", closed)]
         logfile = self.folder / "science.log"
         def write(rows):
             logfile.write_text("".join(name + " = " + ex.b.canonical_bytes(value).decode() for name, value in rows))
@@ -483,10 +485,57 @@ class ExecutionTests(unittest.TestCase):
              patch.object(ex, "validate_scientific_summary", side_effect=lambda value, context: value):
             write(lines)
             self.assertEqual(ex.validate_science_proof(self.root, self.folder, record, proof(), context, SHA), record["summary"])
-            for rows in (lines[:2], lines + [lines[-1]], lines[:2] + [(lines[-1][0], dict(record, seconds=.126))]):
+            for rows in (lines[:2], lines + [lines[-1]],
+                         lines[:2] + [(lines[-1][0], dict(closed, bytes=closed["bytes"] + 1))],
+                         lines[:2] + [(lines[-1][0], dict(closed, sha256="0" * 64))]):
                 write(rows)
                 with self.assertRaisesRegex(ValueError, "unique log marker"):
                     ex.validate_science_proof(self.root, self.folder, record, proof(), context, SHA)
+
+    def test_parent_publishes_full_receipt_once_after_child_and_validation(self):
+        self.folder.mkdir(parents=True)
+        record = {"identity": {"pid": 10, "parent_pid": 1}, "seconds": .125, "invented": "x" * 32768}
+        ex.b.write_new_json(self.folder / "science-receipt.json", record)
+        (self.folder / "science.log").write_text("synthetic closed child log\n")
+        events = []
+        def child(*args, **kwargs):
+            events.append("child-closed")
+            return 10
+        def validate(*args, **kwargs):
+            self.assertEqual(events, ["child-closed"])
+            self.assertEqual(args[2], record)
+            events.append("validated")
+        def publish(name, value):
+            self.assertEqual(events, ["child-closed", "validated"])
+            self.assertEqual(name, "c360_science_receipt_record")
+            self.assertEqual(value, record)
+            events.append("published")
+        with patch.object(ex.shared, "run_logged", side_effect=child), \
+             patch.object(ex.shared, "check_phase_identity", return_value="direct"), \
+             patch.object(ex, "validate_science_proof", side_effect=validate), \
+             patch.object(ex, "emit", side_effect=publish) as emitted:
+            actual, proof = ex.run_science(self.root, self.folder, HEAD, {"runtime": {}}, SHA)
+        self.assertEqual(actual, record)
+        self.assertEqual(proof["receipt_sha256"], ex.b.digest(record))
+        self.assertEqual(events, ["child-closed", "validated", "published"])
+        emitted.assert_called_once_with("c360_science_receipt_record", record)
+
+    def test_parent_does_not_publish_full_receipt_on_child_or_proof_failure(self):
+        self.folder.mkdir(parents=True)
+        record = {"identity": {"pid": 10, "parent_pid": 1}, "seconds": .125}
+        ex.b.write_new_json(self.folder / "science-receipt.json", record)
+        (self.folder / "science.log").write_text("synthetic closed child log\n")
+        for failed_stage in ("child", "proof"):
+            with self.subTest(failed_stage=failed_stage), \
+                 patch.object(ex.shared, "run_logged", return_value=10,
+                              side_effect=ValueError("child rejected") if failed_stage == "child" else None), \
+                 patch.object(ex.shared, "check_phase_identity", return_value="direct"), \
+                 patch.object(ex, "validate_science_proof", side_effect=ValueError("proof rejected")) as validation, \
+                 patch.object(ex, "emit") as emitted:
+                with self.assertRaisesRegex(ValueError, failed_stage + " rejected"):
+                    ex.run_science(self.root, self.folder, HEAD, {"runtime": {}}, SHA)
+                emitted.assert_not_called()
+                self.assertEqual(validation.call_count, int(failed_stage == "proof"))
 
     def test_powershell_launcher_and_dispatcher_parse(self):
         executable = os.environ.get("FOLD_TEST_PWSH") or shutil.which("pwsh") or shutil.which("pwsh.exe")

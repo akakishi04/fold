@@ -744,8 +744,9 @@ def science_worker(root, folder, head, context_sha):
     receipt = dict(schema="fold-c360-science-receipt-v1", invocation_head=head, context_sha256=context_sha,
                    registration_sha256=REGISTRATION_SHA, identity=identity, training_scope=training,
                    outputs=outputs, summary=summary, seconds=round(time.monotonic()-started, 6))
-    b.write_new_json(Path(folder) / "science-receipt.json", receipt)
-    emit("c360_science_receipt_record", receipt)
+    receipt_path = Path(folder) / "science-receipt.json"
+    b.write_new_json(receipt_path, receipt)
+    emit("c360_science_receipt_closed", dict(bytes=receipt_path.stat().st_size, sha256=b.sha256_file(receipt_path)))
     emit("c360_science_complete", event)
     emit("c360_science_result", dict(scientific_status=summary["status"], optimizer_updates=training["optimizer_updates"]))
 
@@ -761,7 +762,10 @@ def validate_science_proof(root, folder, record, proof, context, context_sha, ha
     event = dict(context_sha256=context_sha, **record["identity"])
     marker(Path(folder)/"science.log", "c360_science_begin", event)
     marker(Path(folder)/"science.log", "c360_science_complete", event)
-    marker(Path(folder)/"science.log", "c360_science_receipt_record", record)
+    receipt_bytes = len(b.canonical_bytes(record))
+    b.require((Path(folder)/"science-receipt.json").stat().st_size == receipt_bytes, "closed science receipt canonical length")
+    marker(Path(folder)/"science.log", "c360_science_receipt_closed",
+           dict(bytes=receipt_bytes, sha256=b.digest(record)))
     validate_training_scope(record["training_scope"])
     b.require(record["training_scope"]["evaluation_forwards"] + record["training_scope"]["training_forwards"]
               == record["summary"]["work"]["model_forwards"]
@@ -780,6 +784,8 @@ def run_science(root, folder, head, context, context_sha):
     proof = dict(launcher_pid=launcher, process_relation=relation, exit_code=0,
                  receipt_sha256=b.sha256_file(path), log_sha256=b.sha256_file(logfile))
     validate_science_proof(root, folder, record, proof, context, context_sha)
+    # The child relay has closed; no heartbeat writer can splice this full JSON line.
+    emit("c360_science_receipt_record", record)
     return record, proof
 
 

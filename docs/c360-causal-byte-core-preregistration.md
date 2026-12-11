@@ -209,9 +209,11 @@ forward. It reconstructs target order, all losses from complete local raw
 logits, unigram, paired initialization records, sample schedules, checkpoint
 schemas, counts and gates. Native source/runtime/data/output hashes, read
 leases, process identities, actual work counters and final uncached rereads
-bind those records to the registered execution. The exact full science
-receipt is emitted once, including its duration, so later public proof
-reconstruction can bind it without omitting an unpublished field.
+bind those records to the registered execution. The child emits a compact
+closed-receipt byte-count/hash marker. After child exit and closed-proof
+validation, the parent emits the exact full science receipt once, including
+its duration. This avoids interleaving worker-heartbeat text inside the long
+public record and leaves every receipt field available for reconstruction.
 
 Software tests use invented bytes or a completely replaced synthetic corpus.
 Mechanical parsing/hashing of the exact corpus is permitted during authoring

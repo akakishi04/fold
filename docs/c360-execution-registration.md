@@ -199,14 +199,18 @@ saved reconstruction. After the verifier closes, the parent acquires those
 closed-file leases and repeats proof validation before its final uncached
 reread.
 
-The complete canonical science receipt is emitted once as
-`c360_science_receipt_record`, including elapsed seconds, identity, observed
-training scope, output descriptors and the validation summary. The parent
-and independent verifier require that unique public record to equal the closed
-`science-receipt.json`; its digest is bound in the candidate proof. This makes
-the complete receipt reconstructible from the published log. It does not
-publish raw checkpoints, weights or logits, and does not imply those raw files
-were reopened remotely during later acceptance.
+After closing `science-receipt.json`, the worker emits only the compact,
+unique `c360_science_receipt_closed` record with its canonical byte length and
+SHA256. The parent and independent verifier bind this marker to the closed
+receipt. After the child process and its console relay have closed, and only
+after science-proof validation succeeds, the parent emits the complete receipt
+once as `c360_science_receipt_record`. That full line therefore has no concurrent
+worker-heartbeat writer. It includes elapsed seconds, identity, observed work,
+output descriptors and the validation summary; the candidate proof binds its
+canonical digest. A child or proof failure emits no full receipt record. This
+makes the complete receipt reconstructible from the published log. Raw
+checkpoints, weights and logits remain local, so receipt publication does not
+imply those raw files were reopened remotely during later acceptance.
 
 `c360_core_evidence.validate_saved` reconstructs targets, masks, training
 schedule, checkpoint states, byte NLL, unigram, per-document metrics, replay
