@@ -1546,3 +1546,40 @@ comparison. EOS loss worsens from INITIAL and is explicitly nondeciding.
 Gate F is not passed. Retain native C359 folder, marker and complete local
 artifacts. The next fixed-core comparison is a separate design decision;
 this acceptance commit activates no experiment.
+
+
+## C360 prepared consumer — 2026-12-11
+
+**C360 PREPARED / NOT ACTIVE.** No scientific fit, neural evaluation or result
+exists. The [preregistration](c360-causal-byte-core-preregistration.md),
+[data contract](c360-data-contract.md) and
+[execution registration](c360-execution-registration.md) fix a three-arm
+causal-byte comparison after accepted C359. The 15 additive paths preserve
+all2227 accepted C359 noncontrol blobs. The planned closure is2590 tracked
+paths,2239 frozen,348 controls,3 original consumers,125 additions and128 pins.
+
+The three arms are gru64/core64/gru88, with58499/91971/93011 parameters.
+Three seeds use nine independent512-update fits, paired windows, candidate/
+base initial backbone equality, rotated fit order and all final states frozen
+before evaluation. The new primary TEST block excludes all16 exposed C359
+TEST articles. Mechanical author preparation yields the fixed302128-byte
+manifest SHA256
+`715268f2866d3e05183b160efb351e0edfcc375accdca2f02e249ed1d4770f21`.
+It does not constitute native qualification or neural evaluation.
+
+The science specification SHA256 is
+`97583f0af3334caacb2047c5a8e87655c79f1d7c0a6a189252b349442cd9982d`;
+execution registration SHA256 is
+`235be4b76b1c86fcf8de2333b46490ba5722ca644a26a4b5271a6ff9a623bfc7`.
+Actual model/optimizer/core counters, complete raw logits, separate saved
+reconstruction, seven child processes, protected byte leases and final
+uncached rereads retain the prior execution guarantees. Publishing the full
+science receipt including duration makes that canonical record reconstructible
+from public output. Raw weights/checkpoints/logits remain local.
+
+Selected current tests use only invented fixtures. Q1 historical7010/shared80
+are reused, not rerun. Independent reviews and selected software verification
+of the re-fetched committed source are pending. PREPARED is correctly nonactive;
+only the three mutable controls may activate after review. Gate F remains
+NOT PASSED. A valid quality result will be reported with measured cost and
+will not establish Shared Basis, broad language or memory mutation authority.
