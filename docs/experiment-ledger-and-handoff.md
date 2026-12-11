@@ -2,7 +2,7 @@
 
 Updated: 2026-12-11 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C358 accepted valid negative; registered comparison closed; design and integration.
+Current mode — C359 causal-byte baseline independently reviewed and ready for one native invocation.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -12,8 +12,12 @@ Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 c358_post_authoring_review = PASS
 c358_reviewed_source_head = a0f60832357f18a1eb2e4f12808110e07470a894
 c358_result_acceptance = ACCEPTED
-active_experiment = NONE
-C358 comparison closed. C359 is NOT REGISTERED / NOT ACTIVE.
+active_experiment = C359
+C358 comparison closed.
+**C359 ACTIVE / NOT YET JUDGED (CAUSAL BYTE LEARNING BASELINE).** No scientific execution or result.
+c359_post_authoring_review = PASS
+c359_reviewed_source_head = 9460e74c85dd53bc699f593cd509b3fda883650f
+c359_result_acceptance = NOT_JUDGED
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -46,6 +50,53 @@ c357_result_acceptance = ACCEPTED
 No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
+
+## Current comparison — C359
+
+Stage **V5-F-CAUSAL-BYTE-BASELINE**, experiment **C359-v5f-causal-byte-baseline**,
+revision **C359-R0**. [Preregistration](c359-causal-byte-baseline-preregistration.md),
+[data contract](c359-data-contract.md), [execution contract](c359-execution-registration.md).
+The single question is whether a small causal GRU can improve held-out
+document byte NLL over TRAIN-only unigram frequencies under a fixed budget.
+This establishes the control for later FOLD component comparisons. It does
+not test a core or Shared Basis and does not pass Gate F.
+
+WikiText-2 raw v1 is bounded to one exact 4721645-byte archive, preserving
+the original article splits. Select 128 TRAIN excerpts at 2048 bytes and
+16 DEV / 16 TEST excerpts at 512 bytes. TRAIN_PROBE uses the first 16 TRAIN
+prefixes at 512 bytes. Body-hash ordering, member hashes, cross-split exact
+and near-duplicate checks, UTF-8 boundaries and every target position are
+fixed before learning. Dataset bodies stay local. Prepared manifest SHA256:
+`18bd139d355dffcdb056805b3b7933e34d678df00f073d270562719e5ff230b3`.
+
+Use CPU float64, two threads, three new 58499-parameter GRUs and exactly
+512 Adam updates per seed. Each window has at most 128 targets and resets
+its hidden state. The checkpoint at step256 is strictly reloaded into the
+same owner. All final states freeze before INITIAL/FINAL held-out evaluation.
+No DEV checkpoint selection or test-guided additional fit is allowed.
+
+PASS requires every seed's TRAIN_PROBE byte NLL to improve by at least
+0.05 nats over INITIAL, pooled TEST NLL to beat the TRAIN-only unigram by
+at least 5%, and every seed's TEST NLL to beat that unigram. EOS is scored
+separately from byte NLL. Poor finite learning remains a valid negative.
+Complete local raw logits allow the separate saved-only verifier to
+reconstruct logsumexp, document losses and all gates independently.
+
+The native invocation prepares/validates bounded data before reserving its
+one scientific attempt, so acquisition failure consumes no scientific attempt.
+It reuses Q1's 7010 historical / 80 shared checks, executes the five selected
+current contract modules, runs the producer and a separate verifier, and
+finishes protected uncached rereads before publishing valid artifacts.
+All 2210 accepted C358 noncontrol blobs remain unchanged. No registered
+WikiText fit or neural evaluation has been performed during authoring.
+Three independent reviews of re-fetched committed source pass. All 115 current
+software checks pass in five fresh module processes (34/19/16/19/27), with no
+skips or failures. Ordered test-ID SHA256:
+`c37edea9b31952747a913f3ce41f87e56cc358a2afd68ae92e81a90ca3a11467`.
+These Linux author checks are not native Windows qualification or a scientific
+result. The existing qualified runtime is checked again by the invocation.
+Only README, this handoff and the readiness control change after reviewed
+source HEAD `9460e74c85dd53bc699f593cd509b3fda883650f`.
 
 ## Latest accepted evidence — C358
 
@@ -88,7 +139,7 @@ Gate F remains NOT PASSED and neither selector receives mutation authority.
 Retain `runs/c358-command-core-ablation-a9e2a9183d1b4afa9ec3db0f1ddc32a9/`,
 `runs/c358-attempts/65a72fea7afe257ddf3b48bb88da86f5f2ae6743.json`, all native
 artifacts, Q1 and earlier accepted evidence. The prospective valid-FAIL rule
-closes this comparison. No active science or C359 is registered.
+closes this comparison. C359 is a separate active learning-baseline question.
 
 ## Prior accepted evidence — C357
 
@@ -420,8 +471,9 @@ C357-R1 is accepted as a valid negative. The initial R0 failure is historical;
 preserve both attempts and Q1. Its narrow allocation comparison is closed.
 C358 is also accepted valid negative and its registered core-contribution
 comparison is closed. Its six conditions all fail, with a full-arm TRAIN
-limitation. No scientific experiment is active. Do not tune, exclude seeds,
-rerun C358 or automatically register C359 to seek a passing result.
+limitation. Do not tune, exclude seeds or rerun C358 to seek a passing result.
+C359 separately tests a real-language learning control; it is not a revised
+C358 comparison and it has no scientific result yet.
 
 The [next evaluation design](command-understanding-evaluation-after-c357.md)
 prepares independent language groups, unseen frame/phrase strata,
@@ -438,23 +490,26 @@ heterogeneous computation and FFN-equivalent redesign are research
 directions. Particular formulas, layouts and names are undecided.
 This does not revise the v0.5 gates or authorize a new run.
 
-The [post-C358 decision](research-direction-after-c358.md) moves to design
-and integration: inventory the existing causal byte-LM and v0.5 components,
-specify a finite real-language dataset and document split, and prepare a
-single-intervention fixed-structure comparison with explicit quality,
-resource, causality and resume contracts. Language learning, current-core
-usefulness and Shared Basis compression are separate questions.
+The [post-C358 decision](research-direction-after-c358.md) separates language
+learning, current-core usefulness and Shared Basis compression. C359 implements
+the first learning baseline with a finite dataset, article splits, causal byte
+I/O, saved continuation, fixed NLL gates and complete local logit evidence.
+The old attention/capsule LM and current v0.5 source are retained unchanged.
 The [hypothesis review](https://github.com/akakishi04/fold/blob/eefc6311bb63e6df38ca284b0535c16db33b0a0a/docs/proposals/hypothesis-review-2026-12-11.md)
 supplies design conditions; specific formulas and new architectures remain
-undecided. No new dataset acquisition, training or C359 implementation is
-claimed. Registration requires concrete data, budget, deciding gates,
-protected source and independent review of committed implementation.
+undecided. The bounded archive was acquired and its deterministic data manifest
+verified during authoring, without model construction, fitting or inference
+on the registered text. C359 software uses invented fixtures for its checks.
 
-Current deliverables are the accepted C358 record, independent acceptance
-reviews and the post-C358 design decision with component inventory and
-registration conditions. Keep the qualified Windows checkout and native
-artifacts. No acceptance-only local pull is required; combine synchronization
-with the next necessary step. Do not invoke C358 at the documentation HEAD.
+Current deliverables are the C359 data adapter, causal GRU, fixed producer,
+checkpoint ABI, independent saved-logit verifier, current contract tests,
+registration and native launcher. Committed-source review and all current
+author software checks have passed. Keep the qualified Windows checkout and
+native artifacts. The next operation is one C359 invocation through the
+versioned active dispatcher, followed by independent result acceptance.
+No acceptance-only local pull is required; synchronization is bundled with
+this reviewed invocation. Do not invoke C358 at the new HEAD or start C360
+before C359's evidence is judged. Preserve any failed attempt; no automatic retry.
 
 ## Inherited regression compatibility seals
 
