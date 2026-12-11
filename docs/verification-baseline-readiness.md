@@ -1249,3 +1249,105 @@ by these reviews. Native Windows runtime, physical read leases and the
 retained local certificate are checked again at invocation. RSS remains
 process-lifetime high water; this review establishes no per-arm peak RAM,
 speed superiority, Gate F result or general language capability.
+
+
+## C358 accepted consumer
+
+2026-12-11 Japan time. **C358-R0 ACCEPTED VALID NEGATIVE.** This supersedes
+the ACTIVE state in the historical preparation/review entries above.
+The native execution is valid and all six scientific conditions fail.
+The registered comparison is closed. No scientific experiment is ACTIVE
+and C359 is not registered.
+
+[Accepted result and exact metrics](experiment-ledger-addendum-c358-acceptance.md),
+[post-C358 research decision](research-direction-after-c358.md).
+
+| Identity | Verified value |
+| --- | --- |
+| Reviewed source | `a0f60832357f18a1eb2e4f12808110e07470a894` |
+| Scientific execution HEAD | `65a72fea7afe257ddf3b48bb88da86f5f2ae6743` |
+| Scientific execution tree | `59bc5f8d811e656a38295e2f3ef0248694fe44d0` |
+| Log publication | `08b046ccbacb5fcb57b3e0c1bbe5f7c619de3c3a` |
+| Native CRLF console SHA256 | `4d827668ed5039f24cd6563ee1fc5d6f4fb7876a6c88c2e738eb413d75c5a3f0` |
+| Git LF console SHA256 | `49e36287d6e4e7ec93acb0f0e5bd87b11a94ec1c92894b98ad75806780f49067` |
+| Execution summary SHA256 | `b973203606c377256b7d62d514608f6afdb4db848e4d9490c4b90608ffaaa6c7` |
+| Execution envelope SHA256 | `90126e03a646cbc2539596c64763f3a1f1bc320aa296c1702eb361bde221937a` |
+| Candidate SHA256 | `4576922ecc6955b67e261963fd5bf4e3a995757f0b503b012c17bc479558423a` |
+| Context SHA256 | `cddc039c1ac5d22a1126b8283e9c7ff66d66f6591d914e4c4992cf7846b4de3d` |
+
+The publication is the direct child of the execution HEAD and adds only
+the two C358 public log files. Reconstructing uniform CRLF from the Git LF
+console recovers the exact native 2329136 bytes and SHA256; the LF blob has
+2328790 bytes. This is an accounted-for newline representation, not a
+source/evidence repair.
+
+All **221/221 current native tests** pass in seven module processes:
+30, 37, 24, 18, 37, 24 and 51. Ordered planned, started and successful
+test IDs agree; failures, errors, skips, expected failures and unexpected
+successes are zero. Ordered-ID SHA256 remains
+`8c1c2da679770cb6a79d185c5ee9d09b95c73693940d5796fb2fbdc5ceb6c076`.
+Historical 7010 and shared 80 checks are reused Q1 evidence, not rerun tests.
+
+All nine supervised children exit zero. The seven module receipts, nine
+child CRLF logs, science receipt, independent-verifier receipt, candidate,
+summary and envelope reconstruct to the published digests.
+Both native lock probes pass. Final uncached reference reads are
+21498/21498 for the independent verifier and 21500/21500 for the parent,
+before the final source guard and valid summary/envelope publication.
+Runtime identity has 18920 entries and SHA256
+`15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122`.
+
+The 2552 source pins match the execution Git tree: 2205 frozen, 344 controls,
+three original unqualified consumers and 94 consumer pins. The 2205 frozen
+paths consist of Q1's unchanged 2114 plus 91 explicit additions. All 2194
+accepted C357 noncontrol blobs are unchanged. Reviewed source to activation
+changes only README, authoritative handoff and this readiness control.
+The two new acceptance/decision documents must be covered by explicit
+ADDITIONS in any future qualified consumer; this documentation HEAD is
+not a new C358 execution authorization.
+
+Ten new owners, thirty total constructions, ten optimizers and 4000 updates
+are accounted for. Surviving INITIAL weights are copied exactly before
+either fit, with independent storage. Direct and final-JSON-reload each
+have 180 forwards and 11520 decisions; decoded labels match exactly and
+maximum raw-logit replay difference is zero. Inactive head coordinates
+and unused routes remain unchanged. Saved-only verification has no model
+construction or neural forward. No parent checkpoint, memory session or
+memory write is used.
+
+Three independent acceptance reviews pass:
+
+| Review | Receipt bytes | SHA256 |
+| --- | ---: | --- |
+| Execution/proof: proof-audit.json | 1374 | `53a7f35c5dc080a8ab411120b2bef895d8b2c329fcc0b7ee82317e3d5cb2491d` |
+| Scientific metrics: science-review.json | 6779 | `623059ba69f5c4aaa7d748995c6727d562439316feef4677b806ca1d17fcdc8b` |
+| Source/claim boundary: source-review.json | 3568 | `00a2e7890efcc5879e36cd4285632e408cae84795cc604c40f10495d058ab8e5` |
+
+The science review independently rendered 1152 data rows from source
+constants, matched the registered cases hash, reconstructed all 11520
+decisions from the complete public error inventory, and checked 72 metric
+sets and the six deciding gates. Primary macro is full 2258/4800 versus
+GRU-only 2505/4800, a difference of -247/4800; full has more false proposals,
+fewer correct DO decisions and fewer correct contrast pairs. Only two of
+five seeds are nonregressing. Full seed358004 has TRAIN macro 880/960,
+below the fixed 912/960 threshold. The outcome is a valid negative with
+a fixed-recipe trainability confound, not an invalid execution.
+
+Remote review does not reread native raw learned states, raw logits,
+complete loss traces, runtime/DLL bytes, read leases or the original attempt
+marker. It reconstructs the published records and verifies the producer
+and verifier source; those local bytes rely on the registered native proof.
+The loss-decrease flags are digest-bound public claims; the failed TRAIN
+macro alone establishes that gate's failure. Auxiliary mentioned-operation
+accuracy was checked for pooling consistency, not raw-logit reconstruction.
+No tests, neural inference, fitting, Q1 qualification or native scientific
+replay were rerun for acceptance.
+
+Full uses uncompressed HighPrecisionFixedRoutingCore, not
+SharedBasisFixedRoutingCore. Parameter counts and compute differ.
+The designed finite bilingual templates and repeated seeds do not establish
+general language ability. Instrumented fixed-order CPU times are not an
+isolated speed benchmark; cumulative process RSS is not per-arm RAM.
+Gate F remains NOT PASSED. The typed, independently confirmed memory
+reference remains; no production adoption or automatic write is authorized.
+Retain the native C358 folder, attempt marker, Q1 and prior accepted evidence.
