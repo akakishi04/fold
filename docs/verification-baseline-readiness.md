@@ -1389,3 +1389,110 @@ Final uncached rereads precede valid summary/envelope publication.
 
 Independent review of the re-fetched committed source is pending. Authoring
 checks are not a substitute for that review or for native execution.
+
+
+## C359 reviewed consumer — 2026-12-11
+
+**C359 ACTIVE / NOT YET JUDGED.** This entry supersedes the historical
+PREPARED state above. All post-authoring gates pass for the exact remote
+source below; no C359 scientific result or native execution is asserted.
+
+| Identity | Reviewed value |
+| --- | --- |
+| Re-fetched reviewed source HEAD | `9460e74c85dd53bc699f593cd509b3fda883650f` |
+| Reviewed source tree | `65b2a143f147c3f8ebd3807156f86353b9c7a1b2` |
+| Execution registration SHA256 | `cfcaede49d803d1f0d024368f9e00e62a5700032f40a2c77a2e313e66573b39b` |
+| Scientific specification SHA256 | `4fe04d5a70c893d40f5a916c2391b00773b4f889af4d56540ba6dc416aa2afb7` |
+| Prepared data manifest SHA256 | `18bd139d355dffcdb056805b3b7933e34d678df00f073d270562719e5ff230b3` |
+| Ordered current test-ID SHA256 | `c37edea9b31952747a913f3ce41f87e56cc358a2afd68ae92e81a90ca3a11467` |
+
+Three authoring-nonparticipant reviews read the actual re-fetched committed
+files. Their final receipts bind the same HEAD/tree and contain no unresolved
+blocking findings:
+
+| Review | Receipt bytes | SHA256 |
+| --- | ---: | --- |
+| Execution/proof: proof-review.json | 24658 | `e0fa5eba2767093d845ea51de4aeacac7b5ca5f1537ef2ad1222d9bec437743f` |
+| Scientific semantics: science-review.json | 8070 | `600aec19fd08df5f2df0de701d11be0e5776d5eba84b92aaf0067b12b4d36df4` |
+| Data/source closure: source-review.json | 7047 | `f4bbe8b37d0ee8b997cb5f0ad8c34e472654ce54244214c45a7453c0480ff7f1` |
+
+The science review found one prospective reporting mismatch: the initial
+preregistration promised separately reported reload times, while the actual
+producer times training updates, direct evaluation/writing/hashing and replay
+forwards/comparison. Before activation, a documentation-only correction makes
+checkpoint I/O and JSON read/restore explicitly included only in total native
+science-phase time. Final HEAD above was independently re-reviewed; code,
+tests, workload, gates and both specification/registration seals are unchanged.
+
+The author integration check also caught duplicate optimizer post-hook
+notifications when an outer native step guard wrapped PyTorch's existing
+profile wrapper. The actual Adam update was single, but the redundant event
+counter could corrupt continuation verification. The committed implementation
+checks the real per-parameter Adam step scalars and records one completed
+update. Synthetic outer-guard and fresh-object continuation tests cover it.
+
+All **115/115 current software tests** pass in **five fresh processes** on
+that exact reviewed remote HEAD, with planned/started/successful IDs identical
+in order and zero failures, errors, skips, expected failures or unexpected
+successes. The actual consumer loader and registration seal were checked
+against the observed receipts:
+
+| Actual module | Tests | Ordered-ID SHA256 |
+| --- | ---: | --- |
+| `tests_lm.test_v05_c359_wikitext_data` | 34 | `746b6c76118d067fcfa5b0f3d433b7616035e69af7f79239abdc4f13ffccab2b` |
+| `tests_lm.test_v05_c359_causal_byte_baseline` | 19 | `87c70620ad8127006f427ade83aa3ae2d58e1bedf98adf2c3925deb6052678aa` |
+| `tests_lm.test_v05_c359_causal_byte_science` | 16 | `ffe21bfe2b0e8eedf69e88c85120819a7ad37318a2dc2a03ee25ff4ecd2975e9` |
+| `tests_lm.test_v05_c359_byte_evidence` | 19 | `557aa86dcc8de6dfc0cdca393a70c3511e4ed52e39d593f9254b5c4d667077de` |
+| `tests_lm.test_v05_c359_execution` | 27 | `53ef70098b35e9c7a429792231784793591ad5e956ed0fa6a1bc2966d4968f43` |
+
+The combined software receipt is 15084 bytes, SHA256
+`64363a99e79fe665bbad47e1e76f1fe8c5fd246bee2ede78a4741eb9e8954e1c`.
+These author checks use Linux/Python 3.12.16/Torch 2.10.0+cpu/NumPy 2.3.5,
+not the native Windows qualification environment. Native execution runs the
+same five current contract modules again under its own qualified runtime.
+Historical 7010/shared 80 remain reused Q1 evidence, not executed tests here.
+
+All 11 new Python files compile from UTF-8 bytes and Pyflakes reports no
+findings. Static receipt SHA256:
+`4f30948f201bf63e5759fdb2143492060a18d9c1b8167942e47e813aa3fc7ab9`.
+Actual PowerShell 7.5.4 AST parsing of the new launcher, existing versioned
+dispatcher and existing publisher has zero errors; parse receipt SHA256:
+`543b42ec4a2d1a0371802de76f25711237717908b05cf15fe2ccd8e59c74baac`.
+The proof reviewer additionally checked 23 invented proof cases (3 valid,
+20 malformed cases rejected); these are not counted as native/current tests.
+
+The source reviewer independently rebuilt 720 original articles, all 75600
+cross-split source pairs, all 4352 selected-prefix pairs and every target/window
+hash. The three prepared cache files are byte-identical to the author cache.
+No registered corpus was used for model construction, fitting or neural
+inference. Duplicate checks establish the registered mechanical criterion,
+not general semantic independence; this corpus is bounded English only.
+
+A separate disposable checkout projected the accepted Q1 raw-byte anchors
+(2102 CRLF and 12 LF frozen entries), retained the same Git tree and clean
+tracked status, and passed the actual source/accepted-parent guards. Loaded
+repository module origins and lazy dependencies are all protected. The feature
+closure is **2571 paths = 2222 frozen + 346 controls + 3 original consumers**,
+with **108 additions and 111 explicit consumer pins**. All **2210 accepted
+C358 noncontrol blobs** remain unchanged. PREPARED was correctly refused by
+the actual active guard. No user's checkout or certificate was rewritten by
+that projection; native runtime/DLL bytes and read leases remain invocation
+checks.
+
+The fixed scientific workload is three new 58499-parameter owners, three Adam
+optimizers and 1536 actual updates. Nine total model constructions and 1806
+neural forwards include INITIAL, FINAL and JSON reload replay. The fixed
+sampler implies 1483008 byte targets, 702 EOS targets and 89154 padded positions
+across 12288 training windows. Every FINAL state freezes before evaluation.
+All 18 raw-logit files total 306125568 bytes and remain local. The independent
+saved verifier reconstructs every NLL/gate without constructing a model or
+running a neural forward.
+
+Activation is limited to README, the authoritative handoff and this readiness
+control. All fifteen reviewed new source/test/launcher/registration paths must
+remain identical across the reviewed-source bridge. The qualified native
+launcher prepares data before reserving one attempt, runs five test children,
+one science child and one saved-verifier child, then completes protected final
+uncached rereads before valid publication. Scientific PASS/valid FAIL/invalid
+execution are still undecided. Gate F remains NOT PASSED; no core, Shared
+Basis, broad language or automatic memory-write claim follows from readiness.

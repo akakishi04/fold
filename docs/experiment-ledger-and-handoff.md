@@ -2,7 +2,7 @@
 
 Updated: 2026-12-11 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C359 causal-byte baseline prepared; committed-source review pending.
+Current mode — C359 causal-byte baseline independently reviewed and ready for one native invocation.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -12,11 +12,11 @@ Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 c358_post_authoring_review = PASS
 c358_reviewed_source_head = a0f60832357f18a1eb2e4f12808110e07470a894
 c358_result_acceptance = ACCEPTED
-active_experiment = NONE
+active_experiment = C359
 C358 comparison closed.
-**C359 PREPARED / NOT ACTIVE (CAUSAL BYTE LEARNING BASELINE).** No scientific execution or result.
-c359_post_authoring_review = PENDING
-c359_reviewed_source_head = PENDING
+**C359 ACTIVE / NOT YET JUDGED (CAUSAL BYTE LEARNING BASELINE).** No scientific execution or result.
+c359_post_authoring_review = PASS
+c359_reviewed_source_head = 9460e74c85dd53bc699f593cd509b3fda883650f
 c359_result_acceptance = NOT_JUDGED
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
@@ -51,7 +51,7 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current preparation — C359
+## Current comparison — C359
 
 Stage **V5-F-CAUSAL-BYTE-BASELINE**, experiment **C359-v5f-causal-byte-baseline**,
 revision **C359-R0**. [Preregistration](c359-causal-byte-baseline-preregistration.md),
@@ -89,7 +89,14 @@ current contract modules, runs the producer and a separate verifier, and
 finishes protected uncached rereads before publishing valid artifacts.
 All 2210 accepted C358 noncontrol blobs remain unchanged. No registered
 WikiText fit or neural evaluation has been performed during authoring.
-Independent review of re-fetched committed source must pass before activation.
+Three independent reviews of re-fetched committed source pass. All 115 current
+software checks pass in five fresh module processes (34/19/16/19/27), with no
+skips or failures. Ordered test-ID SHA256:
+`c37edea9b31952747a913f3ce41f87e56cc358a2afd68ae92e81a90ca3a11467`.
+These Linux author checks are not native Windows qualification or a scientific
+result. The existing qualified runtime is checked again by the invocation.
+Only README, this handoff and the readiness control change after reviewed
+source HEAD `9460e74c85dd53bc699f593cd509b3fda883650f`.
 
 ## Latest accepted evidence — C358
 
@@ -132,7 +139,7 @@ Gate F remains NOT PASSED and neither selector receives mutation authority.
 Retain `runs/c358-command-core-ablation-a9e2a9183d1b4afa9ec3db0f1ddc32a9/`,
 `runs/c358-attempts/65a72fea7afe257ddf3b48bb88da86f5f2ae6743.json`, all native
 artifacts, Q1 and earlier accepted evidence. The prospective valid-FAIL rule
-closes this comparison. C359 is a separate prepared learning-baseline question.
+closes this comparison. C359 is a separate active learning-baseline question.
 
 ## Prior accepted evidence — C357
 
@@ -465,8 +472,8 @@ preserve both attempts and Q1. Its narrow allocation comparison is closed.
 C358 is also accepted valid negative and its registered core-contribution
 comparison is closed. Its six conditions all fail, with a full-arm TRAIN
 limitation. Do not tune, exclude seeds or rerun C358 to seek a passing result.
-C359 separately tests a real-language learning control; its preparation is
-not a revised C358 comparison and it has no scientific result yet.
+C359 separately tests a real-language learning control; it is not a revised
+C358 comparison and it has no scientific result yet.
 
 The [next evaluation design](command-understanding-evaluation-after-c357.md)
 prepares independent language groups, unseen frame/phrase strata,
@@ -496,10 +503,13 @@ on the registered text. C359 software uses invented fixtures for its checks.
 
 Current deliverables are the C359 data adapter, causal GRU, fixed producer,
 checkpoint ABI, independent saved-logit verifier, current contract tests,
-registration and native launcher. Committed-source review is the remaining
-release gate. Keep the qualified Windows checkout and native artifacts.
+registration and native launcher. Committed-source review and all current
+author software checks have passed. Keep the qualified Windows checkout and
+native artifacts. The next operation is one C359 invocation through the
+versioned active dispatcher, followed by independent result acceptance.
 No acceptance-only local pull is required; synchronization is bundled with
-the next reviewed invocation. Do not invoke C358 at the new HEAD.
+this reviewed invocation. Do not invoke C358 at the new HEAD or start C360
+before C359's evidence is judged. Preserve any failed attempt; no automatic retry.
 
 ## Inherited regression compatibility seals
 
