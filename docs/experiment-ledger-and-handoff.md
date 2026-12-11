@@ -2,7 +2,7 @@
 
 Updated: 2026-12-11 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C359 accepted PASS; C360 fixed-core comparison PREPARED, independent committed-source review pending.
+Current mode — C359 accepted PASS; C360 fixed-core comparison independently reviewed and ready for one native invocation.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -12,16 +12,16 @@ Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 c358_post_authoring_review = PASS
 c358_reviewed_source_head = a0f60832357f18a1eb2e4f12808110e07470a894
 c358_result_acceptance = ACCEPTED
-active_experiment = NONE
+active_experiment = C360
 C358 comparison closed.
 **C359 ACCEPTED PASS (CAUSAL BYTE LEARNING BASELINE).** Native execution valid; all three fixed conditions PASS.
 c359_post_authoring_review = PASS
 c359_reviewed_source_head = 9460e74c85dd53bc699f593cd509b3fda883650f
 c359_result_acceptance = ACCEPTED
 C359 comparison closed.
-**C360 PREPARED / NOT ACTIVE (CAUSAL BYTE FIXED-CORE COMPARISON).** No scientific execution or result.
-c360_post_authoring_review = PENDING
-c360_reviewed_source_head = NOT_REVIEWED
+**C360 ACTIVE / NOT YET JUDGED (CAUSAL BYTE FIXED-CORE COMPARISON).** No scientific execution or result.
+c360_post_authoring_review = PASS
+c360_reviewed_source_head = 60687c73124954fc52642736ddef195ff8db39f5
 c360_result_acceptance = NOT_JUDGED
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
@@ -56,7 +56,7 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current prepared comparison — C360
+## Current comparison — C360
 
 Stage **V5-F-CAUSAL-BYTE-CORE-COMPARISON**, experiment
 **C360-v5f-causal-byte-core-comparison**, revision **C360-R0**.
@@ -94,12 +94,31 @@ calls. Complete local raw logits total918376704 bytes within a1536MiB science
 bound. The saved verifier constructs no model or runs no forward. Full
 science receipt including monotonic duration is publicly digest-bound once.
 
-All2227 accepted C359 noncontrol blobs remain unchanged. Planned source
-closure is2590 paths,2239 frozen,348 controls,3 original consumers,125
-additions and128 explicit pins. Q1's7010 historical/80 shared checks are
-reused. Independent review of re-fetched committed source is pending;
-PREPARED is not executable. Activation changes only the three mutable
-controls after those gates pass. No acceptance-only pull is required.
+All 2227 accepted C359 noncontrol blobs remain unchanged. Verified source
+closure is 2590 paths, 2239 frozen, 348 controls, three original consumers,
+125 additions and 128 explicit pins. Q1's 7010 historical/80 shared checks
+are reused evidence. Three independent reviews of the exact re-fetched
+committed source pass with no unresolved blockers. All 156 current tests pass
+in five fresh processes (44/29/20/28/35), with planned/started/success IDs
+identical and zero bad counters. Ordered test-ID SHA256:
+`a1ce965d7ff095780903af01cc0d1e44eda423bd1f90b5494f5c41da1de97975`.
+Reviewed source HEAD: `60687c73124954fc52642736ddef195ff8db39f5`.
+
+All 11 new Python files pass strict UTF-8, compile and Pyflakes checks. Actual
+PowerShell parsing of the launcher, dispatcher and publisher has zero errors.
+The qualified-source projection passes the real source and accepted-parent
+guards; this is not native Windows runtime qualification. The native invocation
+checks qualified runtime, prepared inputs and source again. Activation changes
+only README, this handoff and the readiness control after the reviewed HEAD.
+No acceptance-only pull is required; synchronize once with this invocation.
+
+The proof review reproduced a public-log framing problem: the inherited live
+relay can insert a heartbeat inside a long child record. The C360 child now
+emits only a compact closed-receipt hash/size marker; after the child relay
+ends and proof validation succeeds, the parent emits the full receipt once.
+All receipt fields including elapsed seconds remain bound. The complete
+69-output byte limit and precise RSS/lease scopes were also checked before
+activation. See the final [readiness record](verification-baseline-readiness.md#c360-reviewed-consumer--2026-12-11).
 
 ## Latest accepted evidence — C359
 
@@ -540,9 +559,11 @@ C359 implementation and evidence are accepted and immutable. The
 [post-C359 decision](research-direction-after-c359.md) selects preparation of
 C360, a fixed two-step core comparison against width64 and slightly
 larger-capacity width88 GRUs, with a new primary TEST article block. Its
-separate preregistration and source are prepared. No C360 scientific fit
-or evaluation has occurred. Finish current software checks and independent
-re-fetched-source reviews before activation. Keep the qualified Windows checkout and all native artifacts.
+separate preregistration and source have passed independent re-fetched-source
+review and all 156 current software checks. No C360 scientific fit or
+evaluation has occurred. The next operation is one native C360 invocation
+through the unchanged versioned active dispatcher, followed by independent
+result acceptance. Keep the qualified Windows checkout and all native artifacts.
 No acceptance-only pull is required; synchronization will be bundled with
 the next reviewed invocation. Do not rerun C359 or earlier accepted science.
 Preserve any failed attempt; no automatic scientific retry.

@@ -1583,3 +1583,115 @@ of the re-fetched committed source are pending. PREPARED is correctly nonactive;
 only the three mutable controls may activate after review. Gate F remains
 NOT PASSED. A valid quality result will be reported with measured cost and
 will not establish Shared Basis, broad language or memory mutation authority.
+
+
+## C360 reviewed consumer — 2026-12-11
+
+**C360 ACTIVE / NOT YET JUDGED.** This supersedes the historical PREPARED state
+above. All post-authoring gates pass for the final remote source below.
+No registered-corpus scientific fit, neural evaluation or native C360 result
+is asserted. Native execution still checks the qualified Windows runtime.
+
+| Identity | Reviewed value |
+| --- | --- |
+| Re-fetched reviewed source HEAD | `60687c73124954fc52642736ddef195ff8db39f5` |
+| Reviewed source tree | `90fc2ace3782bfdbf202aaa268aba47c1db1c310` |
+| Registration SHA256 | `235be4b76b1c86fcf8de2333b46490ba5722ca644a26a4b5271a6ff9a623bfc7` |
+| Science specification SHA256 | `97583f0af3334caacb2047c5a8e87655c79f1d7c0a6a189252b349442cd9982d` |
+| Prepared data manifest SHA256 | `715268f2866d3e05183b160efb351e0edfcc375accdca2f02e249ed1d4770f21` |
+| Ordered current test-ID SHA256 | `a1ce965d7ff095780903af01cc0d1e44eda423bd1f90b5494f5c41da1de97975` |
+
+Three authoring-nonparticipant reviewers inspected the actual re-fetched
+committed bytes. Their final receipts bind the same HEAD/tree and have no
+unresolved blocking finding:
+
+| Review | Receipt bytes | SHA256 |
+| --- | ---: | --- |
+| Execution and public proof | 27179 | `6cb6a372e1dab48b2d9af7a95f78e9e9ee0edfc912cf1e01a050b84465a4a551` |
+| Scientific semantics | 13759 | `49d3d5fd9fe519db8189c3a83ac5b2acbca3034a6d40bbaaf1104442c8b94e39` |
+| Data and source closure | 11285 | `26eb0603b1b51d0204d4a3d0b9b03c8db4d44e5721915f8b7dd44a17705e9d3e` |
+
+The proof reviewer independently checks 59 invented execution/proof cases,
+including malformed receipt/marker/runtime/PID/work claims and injected final
+uncached-reread failures. Failed parent reread leaves no final summary/envelope;
+failed verifier reread leaves no PASS receipt. The science reviewer checks
+22 scientific/source semantics, 128 independent nine-owner gate scenarios,
+four independent logaddexp/byte-EOS examples and 18 semantic corruptions.
+These separate review checks are not counted as native/current software tests.
+
+Three review findings were resolved before activation. First, the complete
+1536 MiB output bound now includes manifest and summary along with all 67
+payloads, with exact-boundary/one-byte-over tests. Second, documents state
+actual sequential verifier/parent leases and RSS sampling before saved-only
+reconstruction; they do not promise a complete science/verifier RSS peak.
+Third, a deterministic invented relay probe demonstrated that a parent
+heartbeat could split a long child JSON record. The C360 child now emits only
+a compact canonical receipt byte-count/hash marker. After the child relay
+closes and closed-proof validation succeeds, the parent emits the sole full
+`c360_science_receipt_record`. The complete receipt, including its duration,
+remains publicly reconstructible. Child/proof failures emit no full record.
+Immutable shared helpers were not changed. Scientific recipes, data selection,
+gates and specification/registration seals remain unchanged across these fixes.
+
+All **156/156 current software tests** pass in **five fresh processes** on
+this exact final HEAD, with planned/started/success IDs equal in order and
+zero failures, errors, skips, expected failures or unexpected successes:
+
+| Actual module | Tests | Ordered-ID SHA256 |
+| --- | ---: | --- |
+| `tests_lm.test_v05_c360_wikitext_data` | 44 | `d3f5c7aa09247116c345283a9f5d1bc9badbd6970f43b8271db34bd717f83482` |
+| `tests_lm.test_v05_c360_causal_byte_core` | 29 | `cf2bbe94c5fddcdd6c3a4005f43b91e190959bce81b5552a5a24f116bc224aac` |
+| `tests_lm.test_v05_c360_causal_byte_science` | 20 | `4775926d09af67256b12b78f93e90c323bf58cb6b3efbb453e82c53147c6eb69` |
+| `tests_lm.test_v05_c360_core_evidence` | 28 | `7c0e6abff61e0589c0a127df00eeede20c749e5ca3d593f24831578a4ab05955` |
+| `tests_lm.test_v05_c360_execution` | 35 | `3343ce9e6605f800d5be5d2ffacbb7fc0aeef8baebbe81335528628cc5ca6df7` |
+
+Combined software receipt: 20185 bytes, SHA256
+`bc51a5bb70e88935dc8ed37499da7837c0aee20f5e8d349edd9164a2f59cd21d`.
+Actual consumer loader and registration seal match those observed receipts.
+The author environment is Linux/Python 3.12.16/Torch 2.10.0+cpu/NumPy 2.3.5,
+not native Windows qualification. Native runs the same current modules again.
+Historical 7010/shared 80 remain reused Q1 evidence.
+
+All 11 new Python files pass strict UTF-8, compilation and Pyflakes with zero
+findings. Static receipt SHA256:
+`5879cd39b2e0f61233171dae72086c3b1d0220dbde9e653dcdbf3102567443a4`.
+Actual PowerShell 7.5.4 AST parsing of new launcher, existing dispatcher and
+publisher has zero errors. Parse receipt SHA256:
+`1d870fe3e8b27c62e5c88886763feda538086217e1d0fef2ab592a769d76e0ac`.
+
+The source reviewer independently reconstructs all 720 original articles,
+75600 source pairs, 4352 selected-prefix pairs and all target/window hashes.
+All three prepared files match the author cache byte-for-byte. C359's exact
+16 observed TEST IDs equal ranks0:16; C360 uses ranks16:32 with zero overlap.
+TRAIN, DEV and TRAIN_PROBE bytes are unchanged apart from collection IDs.
+No registered-corpus model was constructed, fitted or run forward in review.
+Exact/near-duplicate criteria do not establish general semantic independence.
+
+A disposable source projection matches 2102 Q1 frozen entries under CRLF,
+with the remaining 12 matching certificate-exact LF bytes. The index tree
+and tracked status remain unchanged. The actual source reuse, accepted-parent,
+registration, direct-input and tree guards pass, and PREPARED is correctly
+refused by the active guard. No native user checkout or certificate is changed.
+All loaded repository origins and direct/lazy dependencies are protected,
+including immutable core and inherited C359 parsing helpers. Closure is
+**2590 paths = 2239 frozen + 348 controls + 3 original consumers**, with
+**125 additions and 128 explicit pins**. All **2227 accepted C359 noncontrol
+blobs** remain unchanged. Native runtime/DLL bytes and Win32 leases remain
+invocation checks.
+
+The fixed workload is nine new owners, nine optimizers and 4608 updates;
+27 constructions and 5418 total neural forwards include INITIAL, FINAL and
+replay. Actual immutable-core calls total 3612. The paired sampler implies
+4441344 byte targets, 2166 EOS targets and 275082 padded positions across
+36864 training windows. All nine FINAL states freeze before evaluation.
+The 54 raw-logit files total 918376704 bytes and stay local. The independent
+saved verifier performs no model construction or forward.
+
+Activation changes only README, the authoritative handoff and this readiness
+control. All 15 reviewed implementation/test/launcher/registration paths remain
+identical through the reviewed-source bridge. Bounded data preparation precedes
+exclusive attempt reservation; seven native child processes and final protected
+uncached rereads precede valid publication. Retain all native evidence and
+attempt markers. Scientific PASS, valid FAIL and invalid execution are still
+undecided. Gate F remains NOT PASSED; no Shared Basis, broad language,
+production adoption or automatic memory-write authority follows from readiness.
