@@ -17,6 +17,8 @@ C352の凍結モデルによる文字列→訂正可能な記憶の接続は、�
 [C359：実言語の次byte予測を学ぶ基準モデル](docs/experiment-ledger-addendum-c359-acceptance.md)を **ACCEPTED PASS** として受理しました。3試行すべてが学習条件を満たし、TESTの平均byte損失は1.974752、学習用文章だけの出現頻度基準3.239801から39.05%改善しました。115件の現在テスト、7つの実行プロセス、独立した公開証拠の監査3件が通りました。短い英語記事抜粋での基準モデル成立を示す結果で、FOLDコアやShared Basisの優位性を示すものではありません。C359を終了し、[次の固定コア比較と容量対照の設計](docs/research-direction-after-c359.md)を進めます。C360の比較結果は以下に記録しています。
 [C360：次byte予測で固定FOLDコアを比較](docs/experiment-ledger-addendum-c360-acceptance.md)を **ACCEPTED VALID NEGATIVE** として受理しました。実行は正常で、156件の現在テストと7つの子プロセスが通りました。平均byte損失は通常GRU64が2.088841、コア付きが2.021052、容量対照GRU88が2.025639です。コア付きは通常GRUより3.2453%良いものの、容量対照への改善は0.2265%で、事前の1%条件には届きません。4条件のうち3条件を満たし、この固定比較を終了します。平均の学習更新時間はコア付き46.55秒、容量対照36.20秒で、今回のCPU計測では28.61%長くなりました。GRUの基準モデルと完全な実験証拠を保持し、このコア構成を標準経路に採用しません。[受理監査](docs/verification-baseline-readiness.md#c360-accepted-consumer--2026-12-12)を記録し、現在ACTIVEな科学実験はありません。Gate Fは未通過です。
 
+[C360後の研究判断](docs/research-direction-after-c360.md)として、固定コア比較を終了し、GRU基準モデル・数値検証・資源計数の契約を統合しました。次の未測定事項に向け、保存済み重みを使う[CPU float64→CPU float32→GPU float32の比較設計](docs/runtime-precision-bridge-design-after-c360.md)を準備しています。今回は設計と統合までで、新C登録・GPU資格認定・新しい実行コマンドの発行はしていません。[自己形成型可変多次元構想](https://github.com/akakishi04/fold/blob/8d18d1877a54baef6797b5bdb27f8819b6381ec3/docs/proposals/self-forming-variable-dimensional-architecture-2026-12-12.md)は将来の研究方向として保持し、具体的な機構や性能を確定しません。
+
 判断の根拠は [C350後の研究方針](docs/research-direction-after-c350.md) にまとめています。
 
 目標は、実用的な言語理解・推論を少ない保存容量と実用的な速度で成立させ、自宅環境で構築・学習・更新できるモデルです。既存モデルは教材・材料・比較対象に使えますが、その内部構造を完成形の制約にはしません。

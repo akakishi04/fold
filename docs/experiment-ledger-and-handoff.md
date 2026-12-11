@@ -2,7 +2,7 @@
 
 Updated: 2026-12-12 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C360 accepted valid negative; fixed-core comparison closed; no active scientific experiment.
+Current mode — C360 accepted valid negative; fixed-core comparison closed; reference integration and runtime/precision design prepared; no active scientific experiment.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -551,8 +551,28 @@ default language path. All observed C360 TEST data are exposed development
 material. A later scientific comparison needs its own question, data policy,
 budget, preregistration and independent review.
 
+The [post-C360 decision](research-direction-after-c360.md) selects closure and
+reference integration. The [frozen-state precision/runtime design](runtime-precision-bridge-design-after-c360.md)
+separates a new CPU float64 adapter from precision conversion and GPU execution.
+It preserves all nine FINAL owners, exposed input identity, per-window hidden
+reset, causal/padding semantics and zero training. This is **DESIGN PREPARED /
+NOT REGISTERED / NOT EXECUTABLE**, not a C361 preregistration or GPU qualification.
+Numerical thresholds, workload limits, parent loader, adapter, runtime contract
+and independent implementation review remain prerequisites for a later run.
+
+The [2026-12-12 self-forming architecture outline](https://github.com/akakishi04/fold/blob/8d18d1877a54baef6797b5bdb27f8819b6381ec3/docs/proposals/self-forming-variable-dimensional-architecture-2026-12-12.md)
+remains a research direction, with mechanisms and performance undecided. It does
+not change current v0.5/Gates or authorize a new experiment. Main-only documents
+and code must remain byte-identical during integration.
+
+The acceptance handoff is archived byte-exact at
+`handoff-history/c360-before-runtime-design-transition.md`, 34769 bytes,
+SHA256 `92f40ccd1fb9f6844089332a724ac4926ecabd460066825039f0417336bec0e6`.
+Acceptance commit: `0aaa39e65e267ba0f3a46e04cd8b5423f6077cf3`.
+The result and this subsequent integration/design are separate commits.
+
 No scientific experiment is active. No next C number is registered by this
-acceptance. The existing dispatcher must skip when it finds no ACTIVE token.
+integration or design. The existing dispatcher must skip when it finds no ACTIVE token.
 Do not reuse the C360 command. No acceptance-only user pull is required;
 repository synchronization can be combined with the next reviewed operation.
 Preserve failed attempts and all accepted native artifacts; no automatic retry.
