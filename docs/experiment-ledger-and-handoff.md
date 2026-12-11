@@ -571,6 +571,22 @@ SHA256 `92f40ccd1fb9f6844089332a724ac4926ecabd460066825039f0417336bec0e6`.
 Acceptance commit: `0aaa39e65e267ba0f3a46e04cd8b5423f6077cf3`.
 The result and this subsequent integration/design are separate commits.
 
+Parent loader implementation has begun without scientific registration.
+[Read-only FINAL loader](../fold_lm/v05_benchmarks/c360_final_parent.py)
+and [invented software fixtures](../tests_lm/test_v05_c360_final_parent.py)
+were added at `d8c3eb513bf4c80171fbc4807f587c2e27dd26ba` and
+`b69e9b140cf83033b4ff4150bc71d6c27336001b`. Remote source was reread and
+compared with the C360 writer and saved-only validator. Only these two
+new paths were added; no accepted source was modified. Software checks
+have not yet been executed. The loader binds the accepted models.json
+byte count and SHA256 before parsing, validates both state phases and
+returns only nine ordered FINAL records. It does not establish native
+artifact availability, runtime leases, source qualification, numerical
+equivalence or GPU readiness. Next: run invented fixture tests only,
+then implement the separate CPU reference adapter and its fixture checks.
+No actual C360 weights, corpus, fit, evaluation or science launcher is
+needed for the fixture checks. Do not activate a new C from this work.
+
 No scientific experiment is active. No next C number is registered by this
 integration or design. The existing dispatcher must skip when it finds no ACTIVE token.
 Do not reuse the C360 command. No acceptance-only user pull is required;
