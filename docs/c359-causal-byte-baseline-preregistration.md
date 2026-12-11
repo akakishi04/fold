@@ -195,9 +195,13 @@ All outputs are bound by exact byte lengths and SHA256. The science output
 directory is bounded at 512 MiB; the public scientific summary at 1 MiB.
 
 Report 467992 logical parameter bytes and 936020 Adam tensor-state bytes per
-owner, serialized checkpoint/JSON/logit bytes, training/evaluation/reload times,
-actual target counts and measured work. Process RSS is lifetime cumulative,
-not an isolated model peak. No GPU/VRAM or general speed claim is made.
+owner, serialized checkpoint/JSON/logit bytes, actual target counts and measured
+work. Timed components are training updates with finite checks, direct evaluation
+with raw-logit writing/hashing, and replay forwards with saved-logit comparison.
+Checkpoint I/O and JSON reading/restoration have no separate timer; their cost
+is included in the native science-phase elapsed time. Training time excludes
+model construction, checkpoint I/O and evaluation. Process RSS is lifetime
+cumulative, not an isolated model peak. No GPU/VRAM or general speed claim is made.
 
 ## Execution, review and retention
 
