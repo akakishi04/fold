@@ -1497,3 +1497,52 @@ one science child and one saved-verifier child, then completes protected final
 uncached rereads before valid publication. Scientific PASS/valid FAIL/invalid
 execution are still undecided. Gate F remains NOT PASSED; no core, Shared
 Basis, broad language or automatic memory-write claim follows from readiness.
+
+
+## C359 accepted consumer — 2026-12-11
+
+**C359 ACCEPTED PASS.** This supersedes the historical ACTIVE state above.
+The [acceptance addendum](experiment-ledger-addendum-c359-acceptance.md) fixes
+the full metrics, identities, workload, EOS diagnostic and evidence limits.
+Execution HEAD `cd75b6d27847f46c8f6abf08916a13caedcd9bc1` published at
+`7507e869fa50b6942ebc41077b882b8d6337ff69`; only its two log files changed.
+All three scientific conditions pass: each seed learns, pooled TEST improves
+39.0471% over TRAIN-only unigram, and every seed beats the unigram.
+
+Three independent acceptance audits have no blocking findings:
+
+| Audit | Bytes | SHA256 |
+| --- | ---: | --- |
+| Public proof | 21754 | `58978c2cd25d5a351c3cf4d7fd80a825e4e2a9e56606aeb583f1b0855ac2bc9c` |
+| Scientific arithmetic | 286982 | `5b3328d839ba828686a5845026acbdb300d2bffc21e3b8d2bb96807e1bba0c24` |
+| Source and claim boundary | 30285 | `a37a670cc3adbd708da3517df8deedf404de32e32c22166f717a93755d4a8fcd` |
+
+The proof audit reconstructs exact summary, envelope, candidate, full context,
+five current-test receipts, all seven child logs, independent receipt,
+science plan, artifact manifest and validation summary. Actual loader IDs
+match all 115 registered/started/successful IDs; no bad counters occur. All
+seven children exit zero. Public CRLF log hash and byte count match metadata.
+The science receipt's exact payload is not publicly reconstructible because
+its `seconds` field is unpublished; its hash is bound by the candidate and
+native closed proof. Its 81852-byte inferred size is not a raw remote read.
+
+The arithmetic audit reconstructs 336 public document rows in 21 metric
+groups and all gates, and independently computes the unigram from an exact
+hash-matching author cache. Native raw learned states, checkpoints, losses,
+logits, runtime binaries, Win32 leases and attempt reservation were not
+remotely reopened. No real neural rerun, test rerun or Q1 qualification is
+claimed by acceptance. Historical 7010/shared 80 remain reused evidence.
+
+Both native lock probes pass. Independent final rereads cover 21537/21537
+paths; parent covers 21539/21539. The difference is exactly the independent
+receipt and its log, 4272 bytes. Source closure remains 2571 paths, 2222 frozen,
+346 controls, three original consumers, 108 additions and 111 pins. All
+2210 accepted C358 noncontrol blobs remain identical. Q1 CRLF projection
+matches 2102 entries and the remaining 12 match LF certificate bytes.
+
+All nine final split replays match labels and raw hashes with zero drift.
+C359 is a bounded English byte-learning baseline, not a core/Shared Basis
+comparison. EOS loss worsens from INITIAL and is explicitly nondeciding.
+Gate F is not passed. Retain native C359 folder, marker and complete local
+artifacts. The next fixed-core comparison is a separate design decision;
+this acceptance commit activates no experiment.
