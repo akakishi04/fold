@@ -1,8 +1,16 @@
 # C360 frozen CPU reference adapter: software preparation
 
 2026-12-12 (Japan time). Stage: **V5-F support / operational transition**.
-Status: **PREPARED / SOFTWARE REVIEW PASS / NATIVE ADAPTER CHECK PENDING**.
+Status: **PREPARED / SOFTWARE REVIEW PASS / STANDALONE NATIVE CHECK WITHDRAWN**.
 No scientific experiment is ACTIVE; C361 is not registered.
+
+Workflow update, 2026-12-12 (Japan time): the user rejected standalone
+software-test-only rounds. The previously issued 14-case native command is
+withdrawn; its result remains unreported. Continue preparing the full
+precision/runtime experiment without waiting for that isolated check. Required
+native current tests belong inside the reviewed end-to-end invocation, followed
+by registered measurement and evidence publication when prerequisites pass.
+The earlier software review below remains historical preparation evidence.
 
 ## Implemented boundary
 
@@ -99,13 +107,16 @@ checked input/state ownership, generator cleanup, provenance boundaries and the
 repository import closure; and found no blocker within this software scope.
 Remote comparison showed exactly the two new code/test paths, this document and
 the handoff. Accepted source/tests were unchanged, and the independent checkout
-was clean after checks. This PASS permits the proposed native 14-case software
-check, not native learned-model evaluation or scientific activation.
+was clean after checks. At that point, this PASS permitted the proposed native 14-case software
+check, not native learned-model evaluation or scientific activation. The later
+user workflow decision above withdraws that standalone handoff without changing
+the review's historical observations.
 The subsequent review/handoff publication changes documentation only.
 
 ## Remaining work before a scientific precision/runtime run
 
-1. Confirm the new software fixtures in the retained native environment.
+1. Include the necessary native software fixtures in the full experiment's
+   reviewed prerequisite phase; do not issue them as a separate user round.
 2. Implement separate CPU float32 and GPU float32 execution/validation paths.
 3. Fix numerical tolerances, measured workload, replay/warmup/timing budgets,
    output descriptors and runtime/GPU protection before observing native outputs.

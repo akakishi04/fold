@@ -594,10 +594,20 @@ The new native 14-case adapter check has not yet been reported.
 adapter_post_authoring_review = PASS
 adapter_reviewed_source_head = 06040e916ba71e1fbdab6e0efa713a596cce9c79
 
-Next: run only `tests_lm.test_v05_c360_cpu_reference` under the retained native
-Python after a guarded fast-forward to the review-publication HEAD. This is a
-software fixture command, not the C360 launcher or a C361 execution. Following
-that check, continue the separate float32/device paths and fixed execution contract.
+On 2026-12-12 (Japan time), the user rejected software-test-only handoff rounds.
+The previously issued standalone 14-case command is WITHDRAWN. Its native
+completion has not been reported and must not be relabelled PASS. Do not require
+that standalone command before continuing implementation.
+
+Next: prepare the complete frozen-state precision/runtime experiment, including
+the separate float32/device paths, fixed numerical/resource contracts, original
+reference comparison, parent/source/runtime protection, saved-result verifier
+and log publication. Complete author-side checks and independent remote review
+before issuing a command. Put necessary native prerequisites/current tests and
+the registered measurement in one reviewed invocation: continue automatically
+when prerequisites pass, stop on failure, and request the user's completion
+report after the complete run. See protocol section 0.2c and AGENTS.md.
+No additional user-only software-test round is the next task.
 No actual C360 weights, corpus, fit, evaluation or scientific launcher was used.
 Accepted sources/tests are unchanged. Parent protection, numerical contracts,
 float32/GPU paths and complete execution accounting remain future work.
