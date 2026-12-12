@@ -1849,3 +1849,52 @@ both earlier invalid attempts, C360 parent artifacts, Q1 and accepted sources.
 The result supports a bounded inference reference and the measured distinction
 between first-complete-pass and preloaded repeated execution. Gate F remains
 NOT PASSED, C351 remains deferred and the fixed core is not adopted as default.
+
+## C362 prepared consumer — 2026-12-13
+
+**PREPARED / NOT ACTIVE; scientific result NOT JUDGED.** C361's R2 frozen
+numerical result is already accepted. Its published bytes and the three inherited
+prepared corpus descriptors were authenticated again during this preparation.
+No accepted C360/C361 source, test, metric, threshold, log or raw artifact changed.
+
+C362 asks about a two-route Shared Basis parameterization in a fixed causal-byte
+training pilot on TRAIN and known DEV. The new model, producer, saved-only
+verifier, execution coordinator and PowerShell entry point are complete.
+The [preregistration](c362-shared-basis-byte-preregistration.md),
+[execution contract](c362-execution-registration.md), and exact JSON registration
+keep scientific criteria, input identities, work budget and result scope fixed.
+
+Author Python3.12.16 / Torch2.10.0+cpu / NumPy2.3.5 ran **56 tests in four modules,
+all PASS, 22.345 seconds**: owner24, science8, saved evidence12, execution12.
+The full fixture pipeline uses invented text and shortened explicit fixture
+budgets. It checks paired initial functions, both active routes, full gradients,
+same-owner midpoint reload, fresh replay, actual saved raw logits and stable
+saved-only reconstruction. Independently manufactured payloads test valid
+negative results and corrupt evidence without invoking the producer or Torch.
+The execution tests also exercise a real native-shaped Shared owner and Adam
+on two synthetic updates with a test-only shortened midpoint, verifying that
+the ownership guards survive JSON checkpoint reload. None fits or evaluates
+the registered corpus. Nine new Python files have no pyflakes findings.
+
+Author PowerShell7.5.4 parsed the new C362 launcher, unchanged dispatcher v2 and
+unchanged publisher: three AST checks PASS. Full native leases, qualified
+Windows runtime, registered corpus learning, resource measurements and the
+fresh saved-verifier process remain for the single native invocation.
+
+The canonical execution registration SHA256 is
+`227a75c01bd73e7812eb977a4ca3a90c8cee65a38893df31f3ece1cc4d232052`;
+scientific specification SHA256 is
+`877dec7dbc731a337de9fbddea85f8e418d52f4c7934f473299f01ba85eeebd9`.
+The registration enumerates56 exact current test IDs,15 new paths and174
+cumulative additions beyond the2114 frozen Q1 paths. The three original Q1
+unqualified consumers are pinned explicitly as well. The new invocation holds
+all tracked deciding dependencies, including lazy C359/C360 data helpers, plus
+qualified runtime, native inputs, proof and output bytes. Historical7010/shared80
+remain reused Q1 evidence and add no newly executed tests.
+
+Independent post-authoring review must use the exact committed remote source.
+Activation occurs only in a later control-document commit after review PASS;
+the immutable scientific source remains byte-identical across that transition.
+No native C362 command has been issued or executed during preparation. The
+authoritative current review/activation identity is in Formal state of the
+handoff; this section retains the prepared-state verification boundary.
