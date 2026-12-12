@@ -2,7 +2,7 @@
 
 Updated: 2026-12-12 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C361 R2 ACCEPTED PASS for frozen numerical compatibility; the registered precision/runtime comparison is closed. No scientific experiment is ACTIVE.
+Current mode — C361 R2 ACCEPTED PASS; the frozen numerical/runtime reference is integrated. The registered comparison is closed and no scientific experiment is ACTIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -42,7 +42,8 @@ c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
 active_experiment = NONE
-No new C is registered by this acceptance. Preserve the native attempts and
+reference_integration = C361_FROZEN_INFERENCE
+No new C is registered by acceptance or integration. Preserve the native attempts and
 accepted source. Gate F and GPU-training qualification do not follow from C361.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
@@ -645,20 +646,36 @@ and completed as C361 under the fixed preregistration linked above. R2 is
 ACCEPTED PASS for that frozen-model precision/runtime question. CPU64 reference
 fidelity, bounded CPU32/GPU32 numerical compatibility and actual inference costs
 are now measured. This is no new architecture or language-capability result.
-The next decision is to close this comparison and integrate its bounded runtime
-reference, retaining CPU64 as oracle and the CPU/GPU first-use versus repeated-use
-tradeoff. This acceptance registers no new C or GPU-training qualification.
+The [post-C361 decision](research-direction-after-c361.md) closes this comparison
+and integrates the [frozen runtime reference](c361-frozen-runtime-reference.md).
+It fixes reusable entrypoints, owner/state semantics, precision/device policy,
+cost scopes and future consumer protection obligations. Retain CPU64 as oracle;
+for the measured workload, CPU32 has lower first-complete-pass medians than GPU32,
+while resident-model/input repeated inference favors GPU32. Explicit device
+selection preserves the measured distinction. This is a reference contract;
+it adds no automatic runtime selection or serving implementation. No new C or
+GPU-training qualification is registered.
 
 The [2026-12-12 self-forming architecture outline](https://github.com/akakishi04/fold/blob/8d18d1877a54baef6797b5bdb27f8819b6381ec3/docs/proposals/self-forming-variable-dimensional-architecture-2026-12-12.md)
 remains a research direction, with mechanisms and performance undecided. It does
 not change current v0.5/Gates or authorize a new experiment. Main-only documents
 and code must remain byte-identical during integration.
 
-The acceptance handoff is archived byte-exact at
+The earlier C360 acceptance handoff is archived byte-exact at
 `handoff-history/c360-before-runtime-design-transition.md`, 34769 bytes,
 SHA256 `92f40ccd1fb9f6844089332a724ac4926ecabd460066825039f0417336bec0e6`.
 Acceptance commit: `0aaa39e65e267ba0f3a46e04cd8b5423f6077cf3`.
 The result and this subsequent integration/design are separate commits.
+
+The C361 acceptance handoff is archived byte-exact at
+`handoff-history/c361-before-runtime-reference-integration.md`, 43343 bytes,
+SHA256 `5bdc74076cb732da3d282442c339d4dce5d556134beef5ccb9fae093de43f15f`.
+C361 acceptance commit: `142524a07e1b39009f0b3600069a079bcf51a407`.
+This reference integration is a separate subsequent commit. On the clean
+acceptance checkout, the unchanged dispatcher returned
+ACTIVE_EXPERIMENT_UNRESOLVED / matches=0 / experiment_executed=False /
+execution_log_publish_attempted=False with exit 0 in author PowerShell 7.5.4.
+This was a control-state check, not a new native or scientific execution.
 
 The [read-only FINAL loader](../fold_lm/v05_benchmarks/c360_final_parent.py)
 and [CPU64 reference adapter](../fold_lm/v05/c360_cpu_reference.py) were reviewed

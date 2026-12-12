@@ -1806,7 +1806,7 @@ Two independent public-evidence audits pass with no remaining blocker:
 All **113 current native tests** pass in 11 fresh modules, counts
 5/4/8/14/22/9/11/6/13/10/11. Registered, started and successful ID sequences
 are identical, with zero failures, errors, skips, expected failures and
-unexpected successes. The **49 worker proofs and zero exits** reconcile:
+unexpected successes. All **49 worker proofs and exit-code-0 records** reconcile:
 11 test modules, one protected GPU prerequisite, 36 jobs and one saved verifier.
 Native venv redirected-child PID relationships are authenticated. Reconstruction
 of all child logs, removing 63 inserted parent heartbeats, reproduces worker-log

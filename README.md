@@ -19,7 +19,7 @@ C352の凍結モデルによる文字列→訂正可能な記憶の接続は、�
 
 [C361：保存済みモデルのCPU64／CPU32／GPU32比較](docs/experiment-ledger-addendum-c361-acceptance.md)は、R2の実測と独立した公開証拠の監査を終え、限定した数値互換性について **ACCEPTED PASS** として受理しました。113件の現在テスト、36測定job、81数値比較が完了しました。元のCPU64実装と新CPU64実装の差、同一経路内の再評価差は0で、float32経路間を含む最大logit絶対差は8.4758e-5、最大値を取る出力IDが変わった位置は0です。GPU32の反復評価はCPU32に対してarm別のpaired中央値で約3.79〜4.49倍速い一方、準備を含む最初の全評価完了までの中央値はCPU32の方が短い結果でした。R0/R1の無効試行を履歴に残し、この精度・実行費用の比較を終了します。[受理監査](docs/verification-baseline-readiness.md#c361-accepted-consumer--2026-12-12)を記録し、現在ACTIVEな科学実験はありません。GPU学習、FOLDコアの品質優位性、Gate Fは認定していません。
 
-[C360後の研究判断](docs/research-direction-after-c360.md)で準備した[CPU float64→CPU float32→GPU float32の比較設計](docs/runtime-precision-bridge-design-after-c360.md)は、C361として実測を完了しました。CPU64参照を保持し、測った小規模処理の初回評価にはCPU32、同じ形状でモデルと入力を保持する反復評価にはGPU32を使い分ける参照方針へ進みます。[自己形成型可変多次元構想](https://github.com/akakishi04/fold/blob/8d18d1877a54baef6797b5bdb27f8819b6381ec3/docs/proposals/self-forming-variable-dimensional-architecture-2026-12-12.md)は将来の研究方向として保持し、具体的な機構や性能を確定しません。
+[C360後の研究判断](docs/research-direction-after-c360.md)で準備した[CPU float64→CPU float32→GPU float32の比較設計](docs/runtime-precision-bridge-design-after-c360.md)は、C361として実測を完了しました。[C361後の研究判断](docs/research-direction-after-c361.md)として、この比較を終了し、[凍結推論の参照契約](docs/c361-frozen-runtime-reference.md)を統合しました。CPU64参照を保持し、測った小規模処理の初回全評価にはCPU32、同じ形状でモデルと入力を保持する反復評価にはGPU32を明示的に選ぶ方針です。API・入力/stateの意味・費用計測の範囲を固定し、次のconsumerが参照できます。[自己形成型可変多次元構想](https://github.com/akakishi04/fold/blob/8d18d1877a54baef6797b5bdb27f8819b6381ec3/docs/proposals/self-forming-variable-dimensional-architecture-2026-12-12.md)は将来の研究方向として保持し、具体的な機構や性能を確定しません。
 
 判断の根拠は [C350後の研究方針](docs/research-direction-after-c350.md) にまとめています。
 
@@ -52,6 +52,8 @@ Visionでは、画像全体を巨大なpatch列のまま重いCoreへ渡さず�
 | [reasoning-guide.md](docs/reasoning-guide.md) | 既存の部品/全体デモの手順 |
 | [reasoning-plan.md](docs/reasoning-plan.md) / [research-plan.md](docs/research-plan.md) | 推論系R系列と記憶系P系列。最終構想の一括完了を示さない |
 | [reasoning-validation.md](results/reasoning-validation.md) | 過去の検証範囲。今回の再実行結果ではない |
+| [c361-frozen-runtime-reference.md](docs/c361-frozen-runtime-reference.md) | 実測済みCPU64/CPU32/GPU32のAPI、凍結state、入力、精度・資源計測の範囲 |
+| [research-direction-after-c361.md](docs/research-direction-after-c361.md) | 精度比較の終了、初回と反復推論の使い分け、次の研究を選ぶ条件 |
 
 最終方針はv0.5を優先します。v0.5を実装する場合は、`theory-v0.5.md`で数理境界、`long-context-runtime-v0.5.md`で長文sessionの実行境界、Vision作業では`vision-runtime-v0.5.md`で視覚証拠と再観測の境界を確認し、`development-roadmap-v0.5.md`で対象段階とGateを決めてから作業します。v0.4の比較条件を、全方式をゼロから共同学習する義務や、最終構造を固定する規則として再適用しません。FOLD-Rの数値保証・scope・訂正の意味論は維持します。
 
