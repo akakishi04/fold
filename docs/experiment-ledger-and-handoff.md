@@ -2,7 +2,7 @@
 
 Updated: 2026-12-12 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C360 accepted valid negative; fixed-core comparison closed; reference integration and runtime/precision design prepared; no active scientific experiment.
+Current mode — C361 frozen precision/runtime experiment ready for one integrated native invocation; scientific result not yet judged. C360 remains accepted valid negative and closed.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -12,7 +12,6 @@ Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 c358_post_authoring_review = PASS
 c358_reviewed_source_head = a0f60832357f18a1eb2e4f12808110e07470a894
 c358_result_acceptance = ACCEPTED
-active_experiment = NONE
 C358 comparison closed.
 **C359 ACCEPTED PASS (CAUSAL BYTE LEARNING BASELINE).** Native execution valid; all three fixed conditions PASS.
 c359_post_authoring_review = PASS
@@ -23,7 +22,13 @@ C359 comparison closed.
 c360_post_authoring_review = PASS
 c360_reviewed_source_head = 60687c73124954fc52642736ddef195ff8db39f5
 c360_result_acceptance = ACCEPTED
-C360 fixed comparison closed. No scientific experiment is active.
+C360 fixed comparison closed.
+**C361 ACTIVE / NOT YET JUDGED**
+c361_post_authoring_review = PASS
+c361_reviewed_source_head = eb4c961bc790d8baf28ee53441f4b33c9412c8bc
+c361_result_acceptance = NOT_YET_JUDGED
+One integrated invocation includes current checks, protected GPU prerequisite,
+36 frozen-model measurement jobs, saved-only verification and log publication.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -56,6 +61,66 @@ c357_result_acceptance = ACCEPTED
 No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
+
+## Active experiment — C361
+
+Stage **V5-F-FROZEN-PRECISION-RUNTIME**, revision **C361-R0**.
+[Preregistration](c361-frozen-precision-runtime-preregistration.md),
+[exact registration and test IDs](c361-execution-registration.json),
+[launcher](../tools/invoke_c361.ps1),
+[execution coordinator](../tools/c361_execution.py).
+Registration SHA256:
+`d2e0eef4c401be898c5d117a15f6f67ee3416c0e525efa4396f7f34757dcf7cc`.
+
+Question: on the same nine accepted C360 FINAL models and the same exposed
+TEST bytes, what numerical drift and runtime/memory cost arise from the
+float64 adapter, CPU float32 and GPU float32? The original CPU float64 path
+remains a reference. No training, fit, backward, optimizer or parameter update
+is permitted; existing C360 scientific results are not rerun or revised.
+
+The reviewed fixed workload is nine owners times four paths in 36 fresh
+processes. Each job has cold inference, repeated inference, two warmups and
+five timings on the same 80 windows / 8208 targets. This totals 3240 scientific
+forwards and 2160 core calls. A distinct saved-only verifier reconstructs 81
+numerical comparisons. Raw saved logits total 918376704 bytes; 36 receipts bring
+the science inventory to exactly 108 files within the 2 GiB output cap.
+
+Author-side combined software checks pass **83/83** in seven actual modules
+(8/14/22/9/11/6/13) on Linux/Python 3.12.16/Torch 2.10.0+cpu/NumPy 2.3.5.
+Actual IDs are registered, Pyflakes reports no findings, and the new launcher,
+unchanged active dispatcher and publisher pass PowerShell AST parsing.
+Independent review of the committed remote source is recorded above. It
+separately reran all 83 tests (33.156 seconds), confirmed ten new Python files
+with zero Pyflakes findings, exact registered IDs and parent descriptors,
+no import-time model work, and Torch-free saved numerical reconstruction.
+The launcher/publication boundary also received a separate read-only review.
+These are author-environment results; they do not assert native GPU success.
+The source closure contains 2614 paths: 2261 frozen, 350 controls and three
+original consumers; 147 explicit additions / 150 consumer pins. All earlier
+noncontrol blobs through the d8ca source anchor remain unchanged.
+
+Native Windows/GPU execution and scientific comparisons are **not yet run**.
+The native 14-case CPU-reference check previously issued separately is included
+in these 83 current checks, without a separate handoff or assumed native PASS.
+The Q1 certificate and its 7010 historical / 80 shared tests are reused, not
+reexecuted. The parent keeps the Q1 CPU identity; children explicitly add
+`CUBLAS_WORKSPACE_CONFIG=:4096:8`. This is not inherited GPU qualification.
+
+The current native GPU prerequisite first discovers CPU64/CPU32/GPU32 loaded
+libraries with nine invented models / nine forwards / six core calls, discarding
+numerical outputs. It then leases all images before constructing the separate
+nine deciding fixture models / 21 forwards / 14 core calls. Post-forward image
+checks and final rereads must close before PASS. The parent reauthenticates and
+leases the images before any learned-model job. These software counts are
+separate from science. All source, direct inputs and saved outputs are protected.
+
+Use the unchanged versioned active dispatcher with the exact invocation HEAD.
+The one invocation advances through prerequisites, measurement, independent
+verification and publication. A finite numerical miss is valid scientific FAIL;
+integrity, environment, nonfinite, work-count or prerequisite failures stop the
+attempt as invalid. No automatic retry or next-C execution is allowed. Preflight
+skip creates no scientific publication. A transport-only failure is repaired
+using the retained log, without rerunning science.
 
 ## Latest accepted evidence — C360
 
@@ -555,10 +620,10 @@ The [post-C360 decision](research-direction-after-c360.md) selects closure and
 reference integration. The [frozen-state precision/runtime design](runtime-precision-bridge-design-after-c360.md)
 separates a new CPU float64 adapter from precision conversion and GPU execution.
 It preserves all nine FINAL owners, exposed input identity, per-window hidden
-reset, causal/padding semantics and zero training. This is **DESIGN PREPARED /
-NOT REGISTERED / NOT EXECUTABLE**, not a C361 preregistration or GPU qualification.
-Numerical thresholds, workload limits, parent loader, adapter, runtime contract
-and independent implementation review remain prerequisites for a later run.
+reset, causal/padding semantics and zero training. That design is now implemented
+and registered as C361 under the fixed preregistration linked above. It is a
+frozen-model precision/runtime question, with no new architecture or language
+capability claim. Native numerical results remain unjudged.
 
 The [2026-12-12 self-forming architecture outline](https://github.com/akakishi04/fold/blob/8d18d1877a54baef6797b5bdb27f8819b6381ec3/docs/proposals/self-forming-variable-dimensional-architecture-2026-12-12.md)
 remains a research direction, with mechanisms and performance undecided. It does
@@ -571,7 +636,7 @@ SHA256 `92f40ccd1fb9f6844089332a724ac4926ecabd460066825039f0417336bec0e6`.
 Acceptance commit: `0aaa39e65e267ba0f3a46e04cd8b5423f6077cf3`.
 The result and this subsequent integration/design are separate commits.
 
-Parent loader and CPU reference adapter are prepared without scientific registration.
+The parent loader and CPU reference adapter were prepared before C361 registration.
 The [read-only FINAL loader](../fold_lm/v05_benchmarks/c360_final_parent.py) and
 its eight fixtures remain at `d8c3eb513bf4c80171fbc4807f587c2e27dd26ba` /
 `b69e9b140cf83033b4ff4150bc71d6c27336001b`. On 2026-12-12 (Japan time), the user
@@ -599,25 +664,18 @@ The previously issued standalone 14-case command is WITHDRAWN. Its native
 completion has not been reported and must not be relabelled PASS. Do not require
 that standalone command before continuing implementation.
 
-Next: prepare the complete frozen-state precision/runtime experiment, including
-the separate float32/device paths, fixed numerical/resource contracts, original
-reference comparison, parent/source/runtime protection, saved-result verifier
-and log publication. Complete author-side checks and independent remote review
-before issuing a command. Put necessary native prerequisites/current tests and
-the registered measurement in one reviewed invocation: continue automatically
-when prerequisites pass, stop on failure, and request the user's completion
-report after the complete run. See protocol section 0.2c and AGENTS.md.
-No additional user-only software-test round is the next task.
-No actual C360 weights, corpus, fit, evaluation or scientific launcher was used.
-Accepted sources/tests are unchanged. Parent protection, numerical contracts,
-float32/GPU paths and complete execution accounting remain future work.
-Do not activate a new C from these software checks.
+The complete frozen-state precision/runtime experiment is now implemented,
+registered and independently reviewed as C361. The next user action is its one
+integrated native invocation, which includes the necessary current checks and
+proceeds directly to real frozen-model measurement, saved-result verification
+and log publication. Completion is followed by remote C361 log review and a
+formal numerical/resource decision, not another software-only handoff.
 
-No scientific experiment is active. No next C number is registered by this
-integration or design. The existing dispatcher must skip when it finds no ACTIVE token.
-Do not reuse the C360 command. No acceptance-only user pull is required;
-repository synchronization can be combined with the next reviewed operation.
-Preserve failed attempts and all accepted native artifacts; no automatic retry.
+No actual C360 learned weights or registered corpus were executed by the author.
+Author checks used invented fixtures; native numerical/GPU success is not
+assumed. C360 and all accepted sources/tests remain unchanged. C351 remains
+deferred. Preserve failed attempts and accepted native artifacts; no automatic
+retry, threshold changes or reuse of the old C360 command.
 
 ## Inherited regression compatibility seals
 
