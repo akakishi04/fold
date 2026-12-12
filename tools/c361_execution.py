@@ -26,12 +26,12 @@ from tools import c361_runtime as runtime
 
 EXPERIMENT_ID = "C361-v5f-frozen-precision-runtime"
 STAGE = "V5-F-FROZEN-PRECISION-RUNTIME"
-REVISION = "C361-R1"  # Execution repair; the scientific specification remains C361-R0.
+REVISION = "C361-R2"  # Execution repair; the scientific specification remains C361-R0.
 SOURCE_ANCHOR = "d8ca896d19c26f0d2f99e654ae1820ab8ab8a93a"
-REGISTRATION_PATH = "docs/c361-r1-execution-registration.json"
-REGISTRATION_SHA = "ed048731633f09741ecf011ff51ffb523e7f7ac9cbb10b063d2575520482b1d9"
-RUN_PREFIX = "c361-frozen-precision-runtime-r1-"
-ATTEMPT_DIRECTORY = "runs/c361-r1-attempts"
+REGISTRATION_PATH = "docs/c361-r2-execution-registration.json"
+REGISTRATION_SHA = "1bd5a9452660a7be2eef4c25bfd8dda0b7532d0a9176c064ab8671993092d921"
+RUN_PREFIX = "c361-frozen-precision-runtime-r2-"
+ATTEMPT_DIRECTORY = "runs/c361-r2-attempts"
 R0_HEAD = "2da8e70326fab601067cd9a29102fe0db383b13b"
 R0_PUBLICATION = "c5b8f9ea0fa8ec009f01af8591be73f56c5a71db"
 R0_LOG_PATH = "docs/experiment-run-logs/c361/latest.log"
@@ -44,7 +44,21 @@ R0_CONTEXT_SHA = "88074497788da798275547a183ba77a3eb5affdb7080cf1ffbb4f43182849e
 R0_ATTEMPT_DIRECTORY = "runs/c361-attempts"
 R0_RUN_PREFIX = "c361-frozen-precision-runtime-"
 R0_CHANGED_SOURCE = frozenset({"fold_lm/v05/c361_precision_adapter.py", "tools/c361_execution.py",
-                               "tools/invoke_c361.ps1", "tests_lm/test_v05_c361_execution.py"})
+                               "tools/invoke_c361.ps1", "tests_lm/test_v05_c361_execution.py",
+                               "tests_lm/test_v05_c361_precision_adapter.py"})
+R1_HEAD = "bcd9dfb94758a8e244bdb08db24f6ac28166733e"
+R1_PUBLICATION = "3d6e0758b52e2c90dcaa16ffd04367ce0615dca4"
+R1_LOG_PATH = "docs/experiment-run-logs/c361/latest.log"
+R1_METADATA_PATH = "docs/experiment-run-logs/c361/latest.json"
+R1_LOG_BLOB = "89aea5b488fa5285c5975b489f9554c7f95c931e"
+R1_METADATA_BLOB = "7c89c80a814aa651b60508756eb24c28933deeae"
+R1_LOG_SHA = "2fab7f07399b194fa5ffa1c6bea781d57304a4dea6098ad2858579216471d1c0"
+R1_LOG_BYTES = 15634
+R1_CONTEXT_SHA = "a288b646adebea751d468e3d385ce1ce6ed41aa6c6684d31d30b1822db47a8c5"
+R1_ATTEMPT_DIRECTORY = "runs/c361-r1-attempts"
+R1_RUN_PREFIX = "c361-frozen-precision-runtime-r1-"
+R1_CHANGED_SOURCE = R0_CHANGED_SOURCE | {"tests_lm/test_v05_c361_execution_recovery.py"}
+INVALID_PREDECESSOR = R1_PUBLICATION
 CERTIFICATE_PATH = "runs/verification-c350-baseline-9da01b66d24f48a785fa7abbb693f88b/qualification-certificate.json"
 CERTIFICATE_SHA = "c9f87e7913736da810ea651604ebe87510a8d39e8b40a8942a9aac7ca84d63f5"
 PARENT_FOLDER = "runs/c360-causal-byte-core-comparison-82cbf729ed194a38b4ae467d5e647aec/science"
@@ -77,6 +91,10 @@ def preserve_source(root, head):
     r0 = {p: oid for p, oid in b.tree_blobs(root, R0_HEAD).items()
           if not b.mutable_control(p) and p not in R0_CHANGED_SOURCE}
     b.require(all(current.get(p) == oid for p, oid in r0.items()), "R0 science/registration/reference source changed")
+    r1 = {p: oid for p, oid in b.tree_blobs(root, R1_HEAD).items()
+          if not b.mutable_control(p) and p not in R1_CHANGED_SOURCE}
+    b.git(root, "merge-base", "--is-ancestor", R1_HEAD, head)
+    b.require(all(current.get(p) == oid for p, oid in r1.items()), "R1 science/registration/regression source changed")
 
 
 def active_guard(root, head):
@@ -90,7 +108,7 @@ def active_guard(root, head):
     b.require([(n, s.strip()) for n, s in active] == [("361", "INVALID ATTEMPT RECOVERY")],
               "C361 uniquely ACTIVE / INVALID ATTEMPT RECOVERY required")
     revisions = re.findall(r"(?m)^c361_execution_revision = (\S+)\s*$", sections[0])
-    b.require(revisions == [REVISION], "reviewed C361 R1 recovery required")
+    b.require(revisions == [REVISION], "reviewed C361 R2 recovery required")
     reviews = re.findall(r"(?m)^c361_post_authoring_review = (\S+)\s*$", sections[0])
     heads = re.findall(r"(?m)^c361_reviewed_source_head = ([0-9a-f]{40})\s*$", sections[0])
     b.require(reviews == ["PASS"] and len(heads) == 1, "C361 independent source review required")
@@ -154,6 +172,10 @@ def invalid_publication(root, head, hash_file=b.sha256_file):
         raw = b.verify_source_bytes(path, oid)
         b.require(hashlib.sha256(raw).hexdigest() == observed, "R0 publication changed while reading")
         records[name] = raw
+    return _r0_publication_identity(records)
+
+
+def _r0_publication_identity(records):
     native = records[R0_LOG_PATH].replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
     meta = b.strict_loads(records[R0_METADATA_PATH].decode("utf-8"))
     b.require(meta == dict(schema="fold-experiment-run-log-v1", experiment_id="C361",
@@ -167,10 +189,31 @@ def invalid_publication(root, head, hash_file=b.sha256_file):
                 context_sha256=R0_CONTEXT_SHA, status="INVALID ATTEMPT", scientific_status="NOT JUDGED")
 
 
-def retained_invalid_attempt(root, head, hash_file=b.sha256_file):
-    """Preserve and bind the reviewed failed attempt before reserving R1."""
+def historical_invalid_publication(root, head):
+    """Authenticate immutable R0 Git objects after latest has advanced to R1.
+
+    Every returned byte is authenticated by its registered Git blob plus the
+    native log SHA256. The native counterparts are separately held by leases.
+    """
+    b.git(root, "merge-base", "--is-ancestor", R0_PUBLICATION, head)
+    tree, records = b.tree_blobs(root, R0_PUBLICATION), {}
+    for name, oid in ((R0_LOG_PATH, R0_LOG_BLOB), (R0_METADATA_PATH, R0_METADATA_BLOB)):
+        b.require(tree.get(name) == oid, "immutable R0 publication blob changed")
+        raw = subprocess.check_output(["git", "-C", str(root), "show", R0_PUBLICATION + ":" + name])
+        b.require(b.git_blob(raw) == oid, "immutable R0 Git bytes changed")
+        records[name] = raw
+    return _r0_publication_identity(records)
+
+
+def retained_invalid_attempt(root, head, hash_file=b.sha256_file, *, publication=None):
+    """Bind retained R0 files to its independently authenticated publication."""
     root = Path(root).resolve()
-    publication = invalid_publication(root, head, hash_file)
+    if publication is None:
+        publication = invalid_publication(root, head, hash_file)
+    b.require(publication == dict(execution_head=R0_HEAD, publication_head=R0_PUBLICATION,
+        execution_log_sha256=R0_LOG_SHA, execution_log_bytes=R0_LOG_BYTES,
+        context_sha256=R0_CONTEXT_SHA, status="INVALID ATTEMPT", scientific_status="NOT JUDGED"),
+        "authenticated R0 publication identity required")
     name = R0_HEAD + ".json"
     marker = b.regular_path(root, R0_ATTEMPT_DIRECTORY + "/" + name)
     b.require([p.name for p in marker.parent.iterdir()] == [name], "unexpected R0 attempt inventory")
@@ -196,6 +239,88 @@ def retained_invalid_attempt(root, head, hash_file=b.sha256_file):
                 marker=b.descriptor(root, marker, "retained-invalid-r0-marker", hash_file),
                 log=b.descriptor(root, log, "retained-invalid-r0-log", hash_file),
                 context=b.descriptor(root, context, "retained-invalid-r0-context", hash_file))
+
+
+def invalid_r1_publication(root, head, hash_file=b.sha256_file):
+    """Authenticate all four CPU-isolation failures; no success is inferred."""
+    b.git(root, "merge-base", "--is-ancestor", R1_PUBLICATION, head)
+    tree, records = b.tree_blobs(root, head), {}
+    for name, oid in ((R1_LOG_PATH, R1_LOG_BLOB), (R1_METADATA_PATH, R1_METADATA_BLOB)):
+        b.require(tree.get(name) == oid, "R1 publication blob changed")
+        path = b.regular_path(root, name)
+        observed = hash_file(path)
+        raw = b.verify_source_bytes(path, oid)
+        b.require(hashlib.sha256(raw).hexdigest() == observed, "R1 publication changed while reading")
+        records[name] = raw
+    native = records[R1_LOG_PATH].replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    meta = b.strict_loads(records[R1_METADATA_PATH].decode("utf-8"))
+    lines = native.decode("utf-8").splitlines()
+    def one(key):
+        values = [b.strict_loads(line[len(key) + 3:]) for line in lines if line.startswith(key + " = ")]
+        b.require(len(values) == 1, "unique R1 failure record: " + key)
+        return values[0]
+    b.require(meta == dict(schema="fold-experiment-run-log-v1", experiment_id="C361",
+                           execution_head=R1_HEAD, log_sha256=R1_LOG_SHA, log_bytes=R1_LOG_BYTES)
+              and len(native) == R1_LOG_BYTES and hashlib.sha256(native).hexdigest() == R1_LOG_SHA
+              and lines.count("run_execution_valid = false") == 1
+              and lines.count("    assert not torch.cuda.is_initialized()") == 4
+              and "FAILED (failures=4)" in lines, "exact R1 invalid publication identity")
+    group = b.read_json(Path(root) / "docs/c361-r1-execution-registration.json")["tests"][0]
+    failed_ids = re.findall(r"(?m)^FAIL: \w+ \(([^\r\n()]+)\)$", "\n".join(lines))
+    b.require(failed_ids == group["test_ids"] and len(failed_ids) == 4,
+              "exact R1 failed test IDs")
+    b.require(one("c361_phase") == dict(phase="current-tests", module=group["module"], count=4)
+              and one("c361_context")["sha256"] == R1_CONTEXT_SHA
+              and one("c361_process_exit")["phase"] == "module-00.log"
+              and one("c361_process_exit")["exit_code"] == 1
+              and not any(line.startswith(("c361_execution_summary_record = ", "scientific_status = "))
+                          for line in lines), "R1 stopped at its first current-test module")
+    return dict(publication=dict(execution_head=R1_HEAD, publication_head=R1_PUBLICATION,
+                execution_log_sha256=R1_LOG_SHA, execution_log_bytes=R1_LOG_BYTES,
+                context_sha256=R1_CONTEXT_SHA, status="INVALID ATTEMPT", scientific_status="NOT JUDGED"),
+                retained_r0=one("c361_r1_recovery"))
+
+
+def retained_recovery_attempts(root, head, hash_file=b.sha256_file):
+    """Preserve both failed attempts before reserving the separate R2 attempt."""
+    root = Path(root).resolve()
+    r0_publication = historical_invalid_publication(root, head)
+    r0 = retained_invalid_attempt(root, head, hash_file, publication=r0_publication)
+    published = invalid_r1_publication(root, head, hash_file)
+    b.require(r0 == published["retained_r0"], "R1's retained R0 descriptors changed")
+    name = R1_HEAD + ".json"
+    marker = b.regular_path(root, R1_ATTEMPT_DIRECTORY + "/" + name)
+    b.require([p.name for p in marker.parent.iterdir()] == [name], "unexpected R1 attempt inventory")
+    marker_hash = hash_file(marker)
+    record = b.read_json(marker)
+    relative = b.safe_relative(record["folder"])
+    folder = root / relative
+    b.require(folder.parent == root / "runs" and re.fullmatch(R1_RUN_PREFIX + r"[0-9a-f]{32}", folder.name),
+              "retained R1 folder identity")
+    expected = dict(schema="fold-c361-attempt-v2", invocation_head=R1_HEAD, experiment_id=EXPERIMENT_ID,
+                    execution_revision="C361-R1", invalid_predecessor=R0_PUBLICATION,
+                    folder=relative, automatic_retry=False)
+    b.require(record == expected and marker_hash == b.digest(expected), "retained R1 marker binding")
+    log = b.regular_path(root, relative + "/execution.log")
+    context = b.regular_path(root, relative + "/context.json")
+    b.require(log.stat().st_size == R1_LOG_BYTES and hash_file(log) == R1_LOG_SHA,
+              "retained R1 execution log changed")
+    b.require(hash_file(context) == R1_CONTEXT_SHA, "retained R1 context changed")
+    value = b.read_json(context)
+    b.require(value["invocation_head"] == R1_HEAD and value["recovery"] == r0,
+              "retained R1 context/recovery binding")
+    forbidden = (folder / "science", folder / "summary.json", folder / "gpu-probe.log",
+                 folder / "gpu-probe.json", folder / "module-00.json", folder / "execution-candidate.json")
+    b.require(not any(path.exists() or path.is_symlink()
+                      or (hasattr(path, "is_junction") and path.is_junction()) for path in forbidden)
+              and not list(folder.glob("job-*"))
+              and not any(path.name != "module-00.log" for path in folder.glob("module-*")),
+              "R1 must have stopped at its first current-test module")
+    r1 = dict(publication=published["publication"],
+              marker=b.descriptor(root, marker, "retained-invalid-r1-marker", hash_file),
+              log=b.descriptor(root, log, "retained-invalid-r1-log", hash_file),
+              context=b.descriptor(root, context, "retained-invalid-r1-context", hash_file))
+    return dict(r0=r0, r1=r1)
 
 
 def folder_contract(root, folder):
@@ -227,7 +352,7 @@ def preflight(root, head, folder):
     accepted_parent(root, head)
     # Required files are never downloaded, refitted or reconstructed by this consumer.
     direct_inputs(root)
-    retained_invalid_attempt(root, head)
+    retained_recovery_attempts(root, head)
     return reviewed
 
 
@@ -235,7 +360,7 @@ def claim_attempt(root, head, folder):
     b.require(not (root / ATTEMPT_DIRECTORY).exists() and not folder.exists(), "exclusive C361 attempt already used")
     (root / ATTEMPT_DIRECTORY).mkdir(parents=True, exist_ok=False)
     value = dict(schema="fold-c361-attempt-v2", invocation_head=head, experiment_id=EXPERIMENT_ID,
-                 execution_revision=REVISION, invalid_predecessor=R0_PUBLICATION,
+                 execution_revision=REVISION, invalid_predecessor=INVALID_PREDECESSOR,
                  folder=folder.relative_to(root).as_posix(), automatic_retry=False)
     b.write_new_json(attempt_path(root, head), value)
     folder.mkdir(exist_ok=False)
@@ -246,7 +371,7 @@ def check_attempt(root, head, folder):
     folder_contract(root, folder)
     value = b.read_json(b.regular_path(root, attempt_path(root, head).relative_to(root).as_posix()))
     b.require(value == dict(schema="fold-c361-attempt-v2", invocation_head=head, experiment_id=EXPERIMENT_ID,
-                            execution_revision=REVISION, invalid_predecessor=R0_PUBLICATION,
+                            execution_revision=REVISION, invalid_predecessor=INVALID_PREDECESSOR,
                             folder=folder.relative_to(root).as_posix(), automatic_retry=False), "reserved attempt binding")
 
 
@@ -420,8 +545,8 @@ def verify_worker(root, folder, head, context_sha, execution_sha):
         b.require(b.source_snapshot(root, head, cache.sha) == context["source"], "verifier source changed")
         b.require(b.runtime_file_inventory(cache.sha) == context["runtime"]["inventory"], "verifier runtime bytes changed")
         direct_inputs(root, cache.sha)
-        b.require(retained_invalid_attempt(root, head, cache.sha) == context["recovery"],
-                  "independent retained R0 identity changed")
+        b.require(retained_recovery_attempts(root, head, cache.sha) == context["recovery"],
+                  "independent retained R0/R1 identities changed")
         b.require(cache.sha(root / CERTIFICATE_PATH) == CERTIFICATE_SHA, "verifier Q1 certificate")
         probe = b.read_json(folder / "gpu-probe.json")
         runtime.hold_images(probe["payload"]["images"], cache)
@@ -476,7 +601,7 @@ def run(root, folder, head):
         source = b.source_snapshot(root, head, cache.sha)
         inputs = direct_inputs(root, cache.sha)
         parent = accepted_parent(root, head)
-        recovery = retained_invalid_attempt(root, head, cache.sha)
+        recovery = retained_recovery_attempts(root, head, cache.sha)
         context = dict(schema="fold-c361-context-v1", invocation_head=head, reviewed_source_head=reviewed,
                        registration_sha256=REGISTRATION_SHA, source=source, source_pins=b.tree_blobs(root, head),
                        runtime=certificate["runtime"], direct_inputs=inputs, accepted_parent=parent, recovery=recovery)
@@ -484,7 +609,7 @@ def run(root, folder, head):
         context_sha = cache.sha(folder / "context.json")
         emit("c361_context", dict(sha256=context_sha, parent=parent, direct_inputs=inputs,
              historical_tests_reused=7010, shared_tests_reused=80, historical_tests_reexecuted=False))
-        emit("c361_r1_recovery", recovery)
+        emit("c361_r2_recovery", recovery)
         candidate = dict(invocation_head=head, context_sha256=context_sha, tests=[], jobs=[])
         for index, group in enumerate(loaded_groups()):
             name = f"module-{index:02d}.log"

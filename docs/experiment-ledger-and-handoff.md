@@ -2,7 +2,7 @@
 
 Updated: 2026-12-12 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C361 R0 invalid at GPU prerequisite; independently reviewed C361 R1 execution recovery ACTIVE. Native R1 and its scientific result are not yet judged.
+Current mode — C361 R1 invalid at its first current-test module; R2 execution recovery prepared, awaiting independent source review. Scientific result not judged.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -27,15 +27,17 @@ C360 fixed comparison closed.
 c361_r0_reviewed_source_head = eb4c961bc790d8baf28ee53441f4b33c9412c8bc
 c361_r0_execution_head = 2da8e70326fab601067cd9a29102fe0db383b13b
 c361_r0_invalid_publication = c5b8f9ea0fa8ec009f01af8591be73f56c5a71db
-**C361 ACTIVE / INVALID ATTEMPT RECOVERY**
-c361_execution_revision = C361-R1
-c361_post_authoring_review = PASS
-c361_reviewed_source_head = 11e923f6da2e38322abac7b74004d1c5867ae666
-c361_reviewed_source_tree = 7b029731af42a0ee7e4e1ede0f86d0522e8b3d03
+**C361 R1 INVALID EXECUTION (CPU METADATA INITIALIZED CUDA).** Scientific result NOT JUDGED.
+c361_r1_reviewed_source_head = 11e923f6da2e38322abac7b74004d1c5867ae666
+c361_r1_execution_head = bcd9dfb94758a8e244bdb08db24f6ac28166733e
+c361_r1_invalid_publication = 3d6e0758b52e2c90dcaa16ffd04367ce0615dca4
+**C361 R2 PREPARED / NOT ACTIVE**
+c361_execution_revision = C361-R2
+c361_post_authoring_review = PENDING
 c361_result_acceptance = NOT_YET_JUDGED
-R1 preserves the prior attempt and the exact scientific specification. Independent
-review of the committed source passed; this activation changes only this mutable
-handoff. Use the complete native invocation through the active dispatcher.
+active_experiment = NONE
+R2 preserves both prior attempts and the exact scientific specification. It must
+receive independent review of committed source before activation.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -71,71 +73,67 @@ repeat C356, earlier accepted science, qualification or deferred C351.
 
 ## Current execution recovery — C361
 
-R0 is **INVALID EXECUTION / RETRY SAME C361**, not a numerical negative.
-[Failure evidence and repair](experiment-ledger-addendum-c361-execution-recovery.md)
-records the exact public log, traceback, source diagnosis and recovery boundary.
-[Original scientific preregistration](c361-frozen-precision-runtime-preregistration.md)
-and its original JSON remain unchanged. The new
-[R1 execution registration](c361-r1-execution-registration.json) has canonical
-SHA256 `ed048731633f09741ecf011ff51ffb523e7f7ac9cbb10b063d2575520482b1d9`.
-Scientific specification SHA256 remains
+R1 is **INVALID EXECUTION / RETRY SAME C361**. Its scientific result remains
+**NOT JUDGED**. [R1 failure and R2 repair](experiment-ledger-addendum-c361-r2-execution-recovery.md)
+records the authenticated evidence, CPU/GPU dependency side effect and recovery
+boundary. [R0 failure and R1 repair](experiment-ledger-addendum-c361-execution-recovery.md)
+remain historical evidence. The original scientific preregistration and both
+prior execution registrations remain byte-identical.
+
+R1 publication `3d6e0758b52e2c90dcaa16ffd04367ce0615dca4` authenticates execution
+`bcd9dfb94758a8e244bdb08db24f6ac28166733e`. Its native console is 15634 bytes,
+SHA256 `2fab7f07399b194fa5ffa1c6bea781d57304a4dea6098ad2858579216471d1c0`.
+An independent audit verified Git blobs, native hash/metadata, review bridge,
+exact four failed IDs, all 14 input descriptors and retained R0 descriptors.
+All four first-module tests failed at their final CUDA-uninitialized assertion;
+zero passed and the remaining 93 tests did not run. GPU prerequisite and all
+36 learned-model measurements were unstarted. There is no scientific summary.
+The native context was not remotely reopened; its published SHA256 is
+`a288b646adebea751d468e3d385ce1ce6ed41aa6c6684d31d30b1822db47a8c5`.
+
+CPU configuration had called `cudnn.version()` to fill metadata. The pinned
+Torch CUDA build can initialize CUDA during that query's compatibility check.
+The CPU-only author package and a warmed cuDNN cache hid this side effect.
+R2 omits that query on CPU and reports the version as null/unqueried. The GPU
+path retains real version retrieval after explicit GPU initialization. Existing
+IEEE checks and the four real-import regressions are unchanged. CPU references
+remain usable after explicit GPU setup in the prerequisite process.
+
+Five new fresh-process tests install dependency guards before configuration and
+cover CPU isolation, CPU use after GPU setup, GPU query ordering, unavailable
+GPU and propagated version errors. The CPU isolation regression failed against
+old production and passed after repair. A cold-version dependency also exposed
+a second device-properties call in an existing mocked-GPU fixture; one explicit
+version mock completes that fixture without changing its 22 IDs/assertions.
+New R2 lineage tests cover both retained attempts and the new reservation.
+The registered current suite has **113 tests in 11 modules**, counts
+5/4/8/14/22/9/11/6/13/10/11. The combined author suite passed 113/113 in
+85.823 seconds on Linux/Python 3.12.16/Torch 2.10.0+cpu/NumPy 2.3.5. Pyflakes
+reported zero findings across seven changed/new Python files and two inline
+child scripts. Launcher, dispatcher and publisher passed PowerShell AST parsing.
+Final committed-source independent review is pending. Native R2/GPU science
+remains unexecuted.
+
+The R2 execution registration is `docs/c361-r2-execution-registration.json`,
+canonical SHA256 `1bd5a9452660a7be2eef4c25bfd8dda0b7532d0a9176c064ab8671993092d921`.
+Its scientific payload remains revision C361-R0, SHA256
 `450412ee1dd7b8cc43ca55581c027cde6b238c121fbe3a0cbab3b871306cd070`.
+All 14 inputs, nine owners/four paths, 36-job order, numeric gates, replay rules,
+prerequisite workloads, 1800-second worker timeout and 2 GiB output budget
+remain exact. Measurement still has 3240 forwards, 2160 core calls, zero
+training updates and an independent 81-comparison saved verifier.
 
-The immutable R0 publication `c5b8f9ea0fa8ec009f01af8591be73f56c5a71db`
-contains the native console (53982 bytes,
-`1ef2de5fea63655bdfd099e6a55e0cbe065d76b5c0a7d93b3e40e844fda18cf3`).
-Its seven current modules completed 83 tests successfully, with exact observed
-IDs and zero bad counters. The following GPU-prerequisite process failed during
-the first invented GPU model construction because a real PyTorch RNN submodule
-import hid the precision-settings proxy. It stopped before discovery forwards,
-protected qualification and all 36 learned-model measurements. No scientific
-summary was produced, and complete lease closure was not reached.
+R0 is authenticated from its immutable Git publication; latest C361 publication
+belongs to R1. Both native markers/logs/contexts are required. R0 descriptors
+must match the R1 public record and R1 native context. The parent and verifier
+hold and recheck both lineages. R2 reserves a separate `runs/c361-r2-attempts`
+and a `c361-frozen-precision-runtime-r2-` output folder. Neither prior attempt
+is removed, overwritten or reused. No automatic retry is authorized.
 
-R1 fixes both reads and writes to the actual precision backend through Torch's
-existing class-owned operator proxy. It retains strict IEEE checks and leaves
-installed Torch/Q1 files unchanged. Four fresh-process CPU regressions reproduce
-the actual lazy import and real backend state. Ten recovery tests check the
-retained invalid evidence, separate R1 reservation, tampering rejection and
-unchanged scientific inputs/specification. Existing orchestration tests receive
-one new prerequisite mock; their test IDs/assertions remain unchanged.
-
-The registered current suite contains **97 tests in nine modules**:
-4/8/14/22/9/11/6/13/10. All run again within the same R1 invocation; R0's observed
-83 successes are not substituted for current tests. Author-side combined tests
-pass 97/97 in 52.697 seconds on Linux/Python 3.12.16/Torch 2.10.0+cpu/NumPy 2.3.5.
-Changed/new Python files have zero Pyflakes findings, and launcher/dispatcher/
-publisher pass PowerShell AST parsing.
-
-Independent post-authoring review of exact remote commit
-`11e923f6da2e38322abac7b74004d1c5867ae666`, tree
-`7b029731af42a0ee7e4e1ede0f86d0522e8b3d03`, is **PASS**. Its separate
-97-test execution passed in 52.669 seconds on the same author-runtime versions.
-The real loader's nine module/count/ID sets agree with registration. Pyflakes
-reported zero findings across 12 C361 Python files and the inline child script;
-all three PowerShell files parsed. Import side-effect guards passed, CPU RNG
-was unchanged, CUDA was not initialized, and all 17 observed local module origins
-were source-pinned. The 151 allowed additions / 154 consumer pins reconcile;
-2114 Q1 frozen files and 2260 R0 noncontrol files outside the four explicit
-repair paths remain unchanged. The original science specification, all 14
-scientific inputs, accepted parent, prerequisite budgets, timeouts and output
-budget remain exact. Review also passed retained R0 evidence authentication,
-separate R1 reservation and the complete single-invocation execution closure.
-
-These are author/reviewer CPU fixtures and source/proof audits. Native R1/GPU
-measurements remain unexecuted. Q1's accepted 7010 historical / 80 shared tests
-remain reused evidence, not current executions or inherited GPU qualification.
-
-The retained R0 marker/log/context are mandatory and protected. They are not
-deleted, overwritten or reused. R1 uses a new exclusive `runs/c361-r1-attempts`
-directory and `c361-frozen-precision-runtime-r1-` output prefix. The coordinator's
-execution revision is C361-R1; the unchanged scientific payload remains C361-R0.
-
-The complete native invocation still advances through current checks, protected
-GPU prerequisite, 36 frozen-model jobs, independent 81-comparison saved verifier
-and log publication. Nine owners/four paths, 3240 measurement forwards, 2160 core
-calls, 918376704 raw-logit bytes and all numerical/resource gates remain fixed.
-A failed prerequisite stops the attempt; finite numerical misses are valid
-scientific negatives. No automatic retry or next-C advancement is authorized.
+The reviewed native invocation will run all current checks, protected GPU
+prerequisite, all measurements, saved verification and log publication together.
+Q1's 7010 historical / 80 shared tests remain reused evidence; R0's 83 observed
+native successes are not reused as R2 current executions or GPU qualification.
 Use only the versioned active dispatcher at the reviewed activation HEAD.
 
 ## Latest accepted evidence — C360

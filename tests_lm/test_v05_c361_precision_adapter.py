@@ -136,6 +136,7 @@ class C361PrecisionAdapterTests(unittest.TestCase):
              patch.object(torch.cuda, "is_initialized", side_effect=lambda: initialized), \
              patch.object(torch.cuda, "is_available", return_value=True), \
              patch.object(torch.cuda, "init", side_effect=initialize), \
+             patch.object(torch.backends.cudnn, "version", return_value=91100), \
              patch.object(torch.cuda, "get_device_properties", return_value=props) as get_props:
             info = adapter.configure_runtime("cuda:0")
         self.assertEqual(seen, ["initialized-after-policy"])

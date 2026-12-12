@@ -85,7 +85,9 @@ def configure_runtime(device):
     The supervisor sets CUBLAS_WORKSPACE_CONFIG before launching this process.
     A GPU request never falls back to CPU. This function uses only PyTorch
     2.10's new fp32_precision APIs; it does not touch legacy allow_tf32 flags.
-    CPU calls do not probe CUDA availability or initialize CUDA.
+    CPU calls do not probe CUDA availability or initialize CUDA. Their cuDNN
+    version metadata is None (unqueried): Torch's version query can initialize
+    CUDA while checking device compatibility, even without a GPU tensor.
     """
     global _CONFIGURED, _CUDA_CONFIGURED
     execution_device = _device(device)
@@ -121,7 +123,8 @@ def configure_runtime(device):
     _check_runtime(execution_device)
     return dict(schema="fold-c361-runtime-policy-v1", execution_device=str(execution_device),
                 python=sys.version, platform=platform.platform(), torch_version=str(torch.__version__),
-                cuda_runtime_version=torch.version.cuda, cudnn_version=torch.backends.cudnn.version(),
+                cuda_runtime_version=torch.version.cuda,
+                cudnn_version=(torch.backends.cudnn.version() if execution_device.type == "cuda" else None),
                 intraop_threads=torch.get_num_threads(), interop_threads=torch.get_num_interop_threads(),
                 default_dtype=str(torch.get_default_dtype()),
                 deterministic_algorithms=torch.are_deterministic_algorithms_enabled(),

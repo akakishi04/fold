@@ -207,7 +207,9 @@ class C361ExecutionRecoveryTests(unittest.TestCase):
                     execution.retained_invalid_attempt(root, PUBLICATION)
 
     def test_r1_reservation_is_separate_exclusive_and_preserves_r0(self):
-        with self.retained_fixture() as (root, _tree, old_folder, old_marker, log, context):
+        with patch.multiple(execution, REVISION="C361-R1", RUN_PREFIX=execution.R1_RUN_PREFIX,
+                            ATTEMPT_DIRECTORY=execution.R1_ATTEMPT_DIRECTORY, INVALID_PREDECESSOR=PUBLICATION), \
+             self.retained_fixture() as (root, _tree, old_folder, old_marker, log, context):
             execution.retained_invalid_attempt(root, PUBLICATION)
             old_bytes = {path: path.read_bytes() for path in (old_marker, log, context)}
             folder = root / "runs" / (execution.RUN_PREFIX + "b" * 32)
@@ -247,6 +249,7 @@ class C361ExecutionRecoveryTests(unittest.TestCase):
                  patch.object(execution, "CERTIFICATE_SHA", execution.b.sha256_file(certificate)), \
                  patch.object(execution.b, "validate_certificate"), \
                  patch.object(execution, "accepted_parent"), patch.object(execution, "direct_inputs"), \
+                 patch.object(execution, "retained_recovery_attempts", side_effect=execution.retained_invalid_attempt), \
                  self.assertRaisesRegex(ValueError, "missing protected file"):
                 execution.preflight(root, PUBLICATION, folder)
             self.assertFalse(folder.exists())

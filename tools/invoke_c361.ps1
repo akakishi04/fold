@@ -30,7 +30,7 @@ foreach ($path in @($PSCommandPath, $Publisher)) {
 }
 
 $id = [guid]::NewGuid().ToString('N')
-$folder = Join-Path $Root ('runs\c361-frozen-precision-runtime-r1-' + $id)
+$folder = Join-Path $Root ('runs\c361-frozen-precision-runtime-r2-' + $id)
 $oldEncoding = $env:PYTHONIOENCODING
 $oldPwsh = $env:FOLD_TEST_PWSH
 $failure = $null
@@ -51,7 +51,7 @@ try {
     try {
         & {
             Write-Output 'execution_role = C361-FROZEN-PRECISION-RUNTIME'
-            Write-Output 'execution_revision = C361-R1'
+            Write-Output 'execution_revision = C361-R2'
             Write-Output 'scientific_execution_requested = True'
             Write-Output 'scientific_training_requested = False'
             Write-Output 'existing_model_training_requested = False'
