@@ -137,6 +137,7 @@ def orchestration_fixture(fail_phase=None):
             patch.object(execution, "consumer_pins", return_value={}),
             patch.object(execution, "direct_inputs", return_value=[]),
             patch.object(execution, "accepted_parent", return_value=dict(software_fixture=True)),
+            patch.object(execution, "retained_invalid_attempt", return_value=dict(software_fixture=True)),
             patch.object(execution, "loaded_groups", return_value=groups),
             patch.object(execution, "evidence_api", return_value=SimpleNamespace(jobs=lambda: jobs)),
             patch.object(execution.runtime, "hold_images", side_effect=lambda _rows, _cache: events.append("images-held")),

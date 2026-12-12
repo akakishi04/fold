@@ -2,7 +2,7 @@
 
 Updated: 2026-12-12 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C361 frozen precision/runtime experiment ready for one integrated native invocation; scientific result not yet judged. C360 remains accepted valid negative and closed.
+Current mode — C361 R0 invalid at GPU prerequisite; R1 execution recovery prepared, awaiting independent source review. Scientific result not judged.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -23,12 +23,17 @@ c360_post_authoring_review = PASS
 c360_reviewed_source_head = 60687c73124954fc52642736ddef195ff8db39f5
 c360_result_acceptance = ACCEPTED
 C360 fixed comparison closed.
-**C361 ACTIVE / NOT YET JUDGED**
-c361_post_authoring_review = PASS
-c361_reviewed_source_head = eb4c961bc790d8baf28ee53441f4b33c9412c8bc
+**C361 R0 INVALID EXECUTION (GPU PRECISION ACCESSOR).** Scientific result NOT JUDGED.
+c361_r0_reviewed_source_head = eb4c961bc790d8baf28ee53441f4b33c9412c8bc
+c361_r0_execution_head = 2da8e70326fab601067cd9a29102fe0db383b13b
+c361_r0_invalid_publication = c5b8f9ea0fa8ec009f01af8591be73f56c5a71db
+**C361 R1 PREPARED / NOT ACTIVE**
+c361_execution_revision = C361-R1
+c361_post_authoring_review = PENDING
 c361_result_acceptance = NOT_YET_JUDGED
-One integrated invocation includes current checks, protected GPU prerequisite,
-36 frozen-model measurement jobs, saved-only verification and log publication.
+active_experiment = NONE
+R1 preserves the prior attempt and the exact scientific specification. It must
+receive independent review of committed source before activation.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -62,65 +67,57 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Active experiment — C361
+## Current execution recovery — C361
 
-Stage **V5-F-FROZEN-PRECISION-RUNTIME**, revision **C361-R0**.
-[Preregistration](c361-frozen-precision-runtime-preregistration.md),
-[exact registration and test IDs](c361-execution-registration.json),
-[launcher](../tools/invoke_c361.ps1),
-[execution coordinator](../tools/c361_execution.py).
-Registration SHA256:
-`d2e0eef4c401be898c5d117a15f6f67ee3416c0e525efa4396f7f34757dcf7cc`.
+R0 is **INVALID EXECUTION / RETRY SAME C361**, not a numerical negative.
+[Failure evidence and repair](experiment-ledger-addendum-c361-execution-recovery.md)
+records the exact public log, traceback, source diagnosis and recovery boundary.
+[Original scientific preregistration](c361-frozen-precision-runtime-preregistration.md)
+and its original JSON remain unchanged. The new
+[R1 execution registration](c361-r1-execution-registration.json) has canonical
+SHA256 `ed048731633f09741ecf011ff51ffb523e7f7ac9cbb10b063d2575520482b1d9`.
+Scientific specification SHA256 remains
+`450412ee1dd7b8cc43ca55581c027cde6b238c121fbe3a0cbab3b871306cd070`.
 
-Question: on the same nine accepted C360 FINAL models and the same exposed
-TEST bytes, what numerical drift and runtime/memory cost arise from the
-float64 adapter, CPU float32 and GPU float32? The original CPU float64 path
-remains a reference. No training, fit, backward, optimizer or parameter update
-is permitted; existing C360 scientific results are not rerun or revised.
+The immutable R0 publication `c5b8f9ea0fa8ec009f01af8591be73f56c5a71db`
+contains the native console (53982 bytes,
+`1ef2de5fea63655bdfd099e6a55e0cbe065d76b5c0a7d93b3e40e844fda18cf3`).
+Its seven current modules completed 83 tests successfully, with exact observed
+IDs and zero bad counters. The following GPU-prerequisite process failed during
+the first invented GPU model construction because a real PyTorch RNN submodule
+import hid the precision-settings proxy. It stopped before discovery forwards,
+protected qualification and all 36 learned-model measurements. No scientific
+summary was produced, and complete lease closure was not reached.
 
-The reviewed fixed workload is nine owners times four paths in 36 fresh
-processes. Each job has cold inference, repeated inference, two warmups and
-five timings on the same 80 windows / 8208 targets. This totals 3240 scientific
-forwards and 2160 core calls. A distinct saved-only verifier reconstructs 81
-numerical comparisons. Raw saved logits total 918376704 bytes; 36 receipts bring
-the science inventory to exactly 108 files within the 2 GiB output cap.
+R1 fixes both reads and writes to the actual precision backend through Torch's
+existing class-owned operator proxy. It retains strict IEEE checks and leaves
+installed Torch/Q1 files unchanged. Four fresh-process CPU regressions reproduce
+the actual lazy import and real backend state. Ten recovery tests check the
+retained invalid evidence, separate R1 reservation, tampering rejection and
+unchanged scientific inputs/specification. Existing orchestration tests receive
+one new prerequisite mock; their test IDs/assertions remain unchanged.
 
-Author-side combined software checks pass **83/83** in seven actual modules
-(8/14/22/9/11/6/13) on Linux/Python 3.12.16/Torch 2.10.0+cpu/NumPy 2.3.5.
-Actual IDs are registered, Pyflakes reports no findings, and the new launcher,
-unchanged active dispatcher and publisher pass PowerShell AST parsing.
-Independent review of the committed remote source is recorded above. It
-separately reran all 83 tests (33.156 seconds), confirmed ten new Python files
-with zero Pyflakes findings, exact registered IDs and parent descriptors,
-no import-time model work, and Torch-free saved numerical reconstruction.
-The launcher/publication boundary also received a separate read-only review.
-These are author-environment results; they do not assert native GPU success.
-The source closure contains 2614 paths: 2261 frozen, 350 controls and three
-original consumers; 147 explicit additions / 150 consumer pins. All earlier
-noncontrol blobs through the d8ca source anchor remain unchanged.
+The registered current suite contains **97 tests in nine modules**:
+4/8/14/22/9/11/6/13/10. All run again within the same R1 invocation; R0's observed
+83 successes are not substituted for current tests. Author-side combined tests
+pass 97/97 in 52.697 seconds on Linux/Python 3.12.16/Torch 2.10.0+cpu/NumPy 2.3.5.
+Changed/new Python files have zero Pyflakes findings, and launcher/dispatcher/
+publisher pass PowerShell AST parsing. Final committed-source review is pending.
+Native R1/GPU measurements remain unexecuted. Q1's accepted 7010 historical / 80 shared tests remain reused evidence,
+not current executions or inherited GPU qualification.
 
-Native Windows/GPU execution and scientific comparisons are **not yet run**.
-The native 14-case CPU-reference check previously issued separately is included
-in these 83 current checks, without a separate handoff or assumed native PASS.
-The Q1 certificate and its 7010 historical / 80 shared tests are reused, not
-reexecuted. The parent keeps the Q1 CPU identity; children explicitly add
-`CUBLAS_WORKSPACE_CONFIG=:4096:8`. This is not inherited GPU qualification.
+The retained R0 marker/log/context are mandatory and protected. They are not
+deleted, overwritten or reused. R1 uses a new exclusive `runs/c361-r1-attempts`
+directory and `c361-frozen-precision-runtime-r1-` output prefix. The coordinator's
+execution revision is C361-R1; the unchanged scientific payload remains C361-R0.
 
-The current native GPU prerequisite first discovers CPU64/CPU32/GPU32 loaded
-libraries with nine invented models / nine forwards / six core calls, discarding
-numerical outputs. It then leases all images before constructing the separate
-nine deciding fixture models / 21 forwards / 14 core calls. Post-forward image
-checks and final rereads must close before PASS. The parent reauthenticates and
-leases the images before any learned-model job. These software counts are
-separate from science. All source, direct inputs and saved outputs are protected.
-
-Use the unchanged versioned active dispatcher with the exact invocation HEAD.
-The one invocation advances through prerequisites, measurement, independent
-verification and publication. A finite numerical miss is valid scientific FAIL;
-integrity, environment, nonfinite, work-count or prerequisite failures stop the
-attempt as invalid. No automatic retry or next-C execution is allowed. Preflight
-skip creates no scientific publication. A transport-only failure is repaired
-using the retained log, without rerunning science.
+The complete native invocation still advances through current checks, protected
+GPU prerequisite, 36 frozen-model jobs, independent 81-comparison saved verifier
+and log publication. Nine owners/four paths, 3240 measurement forwards, 2160 core
+calls, 918376704 raw-logit bytes and all numerical/resource gates remain fixed.
+A failed prerequisite stops the attempt; finite numerical misses are valid
+scientific negatives. No automatic retry or next-C advancement is authorized.
+Use only the versioned active dispatcher at the reviewed activation HEAD.
 
 ## Latest accepted evidence — C360
 
@@ -654,22 +651,22 @@ records the scope and remaining work. Independent review of exact remote source
 `06040e916ba71e1fbdab6e0efa713a596cce9c79` is PASS: actual enumeration and
 execution pass 22/22 (8 loader + 14 adapter), Pyflakes has zero findings, import
 performs no model construction, and accepted source/tests remain unchanged.
-The new native 14-case adapter check has not yet been reported.
+The 14-case adapter suite subsequently passed within the invalid C361 R0 attempt; this is an observed module success, not a completed scientific execution.
 
 adapter_post_authoring_review = PASS
 adapter_reviewed_source_head = 06040e916ba71e1fbdab6e0efa713a596cce9c79
 
 On 2026-12-12 (Japan time), the user rejected software-test-only handoff rounds.
-The previously issued standalone 14-case command is WITHDRAWN. Its native
-completion has not been reported and must not be relabelled PASS. Do not require
-that standalone command before continuing implementation.
+The previously issued standalone 14-case command remains WITHDRAWN. Its suite
+subsequently ran within integrated C361 R0, without a separate software-only
+handoff. That observed success does not validate the failed complete attempt.
 
-The complete frozen-state precision/runtime experiment is now implemented,
-registered and independently reviewed as C361. The next user action is its one
-integrated native invocation, which includes the necessary current checks and
-proceeds directly to real frozen-model measurement, saved-result verification
-and log publication. Completion is followed by remote C361 log review and a
-formal numerical/resource decision, not another software-only handoff.
+C361 R0 reached the native GPU prerequisite and failed on the precision accessor
+before learned-model measurement. The next operation is the reviewed C361 R1
+execution recovery described above. Its single invocation includes the necessary
+current checks and continues into frozen-model measurement, saved verification
+and publication. Completion is followed by remote log review and the numerical/
+resource decision. Do not issue another user-only software-test round.
 
 No actual C360 learned weights or registered corpus were executed by the author.
 Author checks used invented fixtures; native numerical/GPU success is not

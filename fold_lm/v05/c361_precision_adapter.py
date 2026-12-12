@@ -31,13 +31,30 @@ def _device(device):
     return result
 
 
+def _cudnn_operator_precision(operator):
+    """Reach Torch 2.10's real precision proxy despite lazy submodule imports.
+
+    CudnnModule owns conv/rnn proxies as class attributes. Importing
+    torch.backends.cudnn.rnn installs a same-named module on the instance,
+    shadowing its rnn proxy; assigning that module's fp32_precision would
+    only create a Python attribute. Resolve the original class-owned proxy
+    for both reads and writes. Its accessors operate on Torch's backend
+    state. A missing or changed proxy fails closed, never skips this policy.
+    """
+    evidence.require(operator in ("conv", "rnn"), "registered cuDNN operator")
+    proxy = getattr(type(torch.backends.cudnn), operator)
+    evidence.require(proxy.backend == "cuda" and proxy.op == operator,
+                     "Torch cuDNN operator precision proxy required")
+    return proxy
+
+
 def _precision_flags():
     return dict(zip(_IEEE_KEYS, (
         torch.backends.fp32_precision,
         torch.backends.cuda.matmul.fp32_precision,
         torch.backends.cudnn.fp32_precision,
-        torch.backends.cudnn.conv.fp32_precision,
-        torch.backends.cudnn.rnn.fp32_precision,
+        _cudnn_operator_precision("conv").fp32_precision,
+        _cudnn_operator_precision("rnn").fp32_precision,
     ), strict=True))
 
 
@@ -88,8 +105,8 @@ def configure_runtime(device):
     torch.backends.fp32_precision = "ieee"
     torch.backends.cuda.matmul.fp32_precision = "ieee"
     torch.backends.cudnn.fp32_precision = "ieee"
-    torch.backends.cudnn.conv.fp32_precision = "ieee"
-    torch.backends.cudnn.rnn.fp32_precision = "ieee"
+    _cudnn_operator_precision("conv").fp32_precision = "ieee"
+    _cudnn_operator_precision("rnn").fp32_precision = "ieee"
     _CONFIGURED = True
     device_identity = None
     if execution_device.type == "cuda":
