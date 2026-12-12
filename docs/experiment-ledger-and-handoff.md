@@ -2,7 +2,7 @@
 
 Updated: 2026-12-12 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C361 R1 invalid at its first current-test module; R2 execution recovery prepared, awaiting independent source review. Scientific result not judged.
+Current mode — C361 R1 invalid at its first current-test module; independently reviewed C361 R2 execution recovery ACTIVE. Native R2 and its scientific result are not yet judged.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -31,13 +31,15 @@ c361_r0_invalid_publication = c5b8f9ea0fa8ec009f01af8591be73f56c5a71db
 c361_r1_reviewed_source_head = 11e923f6da2e38322abac7b74004d1c5867ae666
 c361_r1_execution_head = bcd9dfb94758a8e244bdb08db24f6ac28166733e
 c361_r1_invalid_publication = 3d6e0758b52e2c90dcaa16ffd04367ce0615dca4
-**C361 R2 PREPARED / NOT ACTIVE**
+**C361 ACTIVE / INVALID ATTEMPT RECOVERY**
 c361_execution_revision = C361-R2
-c361_post_authoring_review = PENDING
+c361_post_authoring_review = PASS
+c361_reviewed_source_head = f2cdc5caf836b65aba784d7fcd9ad93da1af82ba
+c361_reviewed_source_tree = da49ed9d092f05a47b25228207446d235779c522
 c361_result_acceptance = NOT_YET_JUDGED
-active_experiment = NONE
-R2 preserves both prior attempts and the exact scientific specification. It must
-receive independent review of committed source before activation.
+R2 preserves both prior attempts and the exact scientific specification. Independent
+review of the committed source passed; this activation changes only this mutable
+handoff. Use the complete native invocation through the active dispatcher.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -111,8 +113,26 @@ The registered current suite has **113 tests in 11 modules**, counts
 85.823 seconds on Linux/Python 3.12.16/Torch 2.10.0+cpu/NumPy 2.3.5. Pyflakes
 reported zero findings across seven changed/new Python files and two inline
 child scripts. Launcher, dispatcher and publisher passed PowerShell AST parsing.
-Final committed-source independent review is pending. Native R2/GPU science
-remains unexecuted.
+Independent post-authoring review of exact remote commit
+`f2cdc5caf836b65aba784d7fcd9ad93da1af82ba`, tree
+`da49ed9d092f05a47b25228207446d235779c522`, is **PASS**. The separate reviewer
+execution passed 113/113 in 86.428 seconds on the same author-runtime versions;
+all IDs match registration, and all earlier 97 IDs remain present. Assertions
+in all three modified fixture files are AST-identical to their R1 versions.
+Pyflakes found zero diagnostics in 14 C361 Python files and two inline child
+programs. The three PowerShell files parsed in an independent exact-remote
+review. Import side-effect guards passed with unchanged CPU RNG/runtime policy,
+CUDA uninitialized and all 17 actual local file origins source-pinned.
+
+Source review preserved all 2114 Q1 frozen blobs and three original consumers.
+The 155 allowed additions / 158 consumer pins reconcile; source closure contains
+2624 paths (2269 frozen, 352 controls, three original consumers). All changes to existing R0/R1
+noncontrol files are exactly the five/six registered repair paths. Public
+R0/R1 evidence authentication, retained native lineage checks, complete GPU
+prerequisite/measurement/saved-verifier call ordering and final lease closure
+were reviewed. All scientific inputs, conditions and resource bounds remain
+fixed. Native R2/GPU science remains unexecuted; no real retained native files,
+learned weights or registered corpus inference were reopened by this review.
 
 The R2 execution registration is `docs/c361-r2-execution-registration.json`,
 canonical SHA256 `1bd5a9452660a7be2eef4c25bfd8dda0b7532d0a9176c064ab8671993092d921`.
