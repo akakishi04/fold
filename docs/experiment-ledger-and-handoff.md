@@ -2,7 +2,7 @@
 
 Updated: 2026-12-13 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C361 R2 ACCEPTED PASS; C362 shared-basis byte pilot PREPARED / NOT ACTIVE. Independent review of the complete committed source is required before activation.
+Current mode — C361 R2 ACCEPTED PASS; C362 shared-basis byte pilot ACTIVE / NOT YET JUDGED. Complete source review has passed; the next native invocation includes current checks, actual training/evaluation, saved verification and log publication.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -50,17 +50,20 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = NONE
+active_experiment = C362
 reference_integration = C361_FROZEN_INFERENCE
 C361 acceptance and integration did not register C362. The separate next-work
 preparation below registers a bounded TRAIN/known-DEV pilot. Preserve every
 accepted/invalid native attempt and source. Gate F and GPU training do not follow.
 
-**C362 PREPARED / NOT ACTIVE (SHARED BASIS BYTE LEARNING PILOT).**
+**C362 ACTIVE / NOT YET JUDGED (SHARED BASIS BYTE LEARNING PILOT).**
 c362_execution_revision = C362-R0
-c362_post_authoring_review = PENDING
+c362_post_authoring_review = PASS
+c362_reviewed_source_head = 46afb3d9958dbf41299978845b19293867b081ca
+c362_reviewed_source_tree = a2f4626563ca1b81a08a1b4a3df3d380d4dd74c1
 c362_scientific_result = NOT_JUDGED
-C362 is not yet authorized for native invocation; remote source review remains.
+The complete C362 native invocation is ready. Independent reviews retrieved the
+exact source above; this control-only activation changes no scientific bytes.
 C351 stays deferred. No old C360/C361 command is to be repeated.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
@@ -95,7 +98,7 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current prepared work — C362
+## Current active work — C362
 
 Stage **V5-F-SHARED-BASIS-BYTE-PILOT**. The [research decision](research-direction-after-c361-to-c362.md)
 and [preregistration](c362-shared-basis-byte-preregistration.md) ask how Shared
@@ -119,7 +122,7 @@ GPU-training, memory-mutation, production-adoption or Gate F claim follows.
 
 [Execution registration](c362-execution-registration.md) binds exact current test
 IDs, source additions and three prepared inputs. The existing reviewed dispatcher
-will select C362 only after the Formal state is activated. One native invocation
+selects the unique ACTIVE C362 from Formal state. One native invocation
 will run current checks, the actual six-owner training/evaluation, an independent
 saved-only reconstruction and final parent rereads, then publish the console
 log and metadata. Checkpoint/data/raw-logit files remain local. Historical Q1
@@ -750,8 +753,8 @@ useful only with a concrete training question and a separate fixed contract for
 gradients, optimizer state, learning trajectories and total cost. The present
 zero-update evidence does not establish any of these.
 
-C351 remains deferred and Gate F remains NOT PASSED. C362 is now prepared as
-the concrete next work; source review and activation precede native invocation.
+C351 remains deferred and Gate F remains NOT PASSED. C362 is independently
+reviewed and ACTIVE as the concrete next native training/evaluation work.
 Preserve accepted/invalid artifacts and accepted source. No automatic retry,
 threshold adjustment or reuse of the old C360/C361 command.
 

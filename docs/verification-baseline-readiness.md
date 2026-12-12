@@ -1898,3 +1898,63 @@ the immutable scientific source remains byte-identical across that transition.
 No native C362 command has been issued or executed during preparation. The
 authoritative current review/activation identity is in Formal state of the
 handoff; this section retains the prepared-state verification boundary.
+
+## C362 independent source review and activation — 2026-12-13
+
+**Post-authoring review PASS; C362 ACTIVE / NOT YET JUDGED.**
+Final reviewed source HEAD `46afb3d9958dbf41299978845b19293867b081ca`,
+tree `a2f4626563ca1b81a08a1b4a3df3d380d4dd74c1`.
+The implementation was published first at
+`824bf738f60783faaf2eb4c80cd998aba995ba20`, tree
+`e9b4258928cc4ce991786afb75e8103066750750`. The subsequent review clarification
+changes only one preregistration paragraph: the numerical reconstruction module
+is Torch-independent; its worker uses Torch for runtime authentication and API
+denial guards, with zero model construction/training/forward. All2642 other
+blobs, code, tests, registration and scientific criteria are unchanged. Each
+reviewer retrieved the final remote change before extending their PASS.
+
+Three complementary independent audits cover the complete scientific and native
+execution preparation. Each excludes the reviewer's own authored files:
+
+| Independent scope | Executed invented-fixture checks | Outcome |
+| --- | --- | --- |
+| Model, pure contract, producer, saved evidence, scientific registration | Model24 + science8 + evidence12 =44,22.274 seconds;7 Python files pyflakes0 | PASS |
+| Model, producer, coordinator, launcher, source/input/proof/lease closure | Model24 + science8 + execution12 =44,4.104 seconds;7 Python files pyflakes0;3 PowerShell AST checks | PASS |
+| Producer, evidence, coordinator/launcher, fixed contract and source/runtime/proof transport | Science8 + evidence12 + execution12 =32 in separate processes;7 Python files pyflakes0;3 PowerShell AST checks | PASS |
+
+The overlapping reviewer checks are not added to the registered current56
+native tests. No reviewer ran the registered corpus fit. Source audit verified
+all2276 noncontrol anchor blobs, Q1 frozen2114 and original consumer3 unchanged,
+174 exact cumulative additions,177 explicit consumer pins,15 new paths, and the
+actual24/8/12/12 loader ID sequences. Direct and lazy repository dependencies
+remain covered by the full current source inventory. No undefined Python names
+or mistaken source-string/count assertions were found in reviewed files.
+
+The Q1 certificate was independently reconstructed from its public record:
+4509070 canonical bytes with the accepted SHA256. Actual `accepted_parent()`
+authenticates C361's public log/metadata, exact native615476-byte log, summary,
+execution identity and the three prepared-input descriptor identities. Actual
+native data/cache/runtime files were not available to these remote audits; the
+one native invocation authenticates them currently under leases.
+
+The audits confirm paired initial functions, independent ownership, both
+routes, complete Adam updates, same-owner midpoint reload, six fresh FINAL
+replays and same-trained-owner GEMM checks. Saved numerical conditions are
+execution requirements; a miss of one of the three scientific gates is a
+valid FAIL with normal publication. Module/output/verifier failures cannot emit
+a valid completion. Parent and fresh verifier close their held-file final
+rereads before valid summary. Preflight skips occur before logging/publication,
+and a preserved attempt blocks automatic retry.
+
+The third audit additionally transported a split-written200041-byte UTF-8 JSON
+with Japanese text, emoji and explicit CRLF through the actual author PowerShell
+pipeline/Tee while simulating the parent Windows newline translation. Heartbeats
+did not split or change the one JSON record; one extra blank line was harmless.
+This checks the recorded text-transport mechanism, not Windows native execution.
+
+The prepared source's unchanged dispatcher was also run in author PowerShell
+7.5.4: `ACTIVE_EXPERIMENT_UNRESOLVED / matches=0`, `experiment_executed=False`,
+`execution_log_publish_attempted=False`, exit0. This establishes its prepared
+state stop boundary only. The present activation edits mutable control documents
+only; noncontrol equality to the independently reviewed source is mandatory.
+Windows native execution and C362 scientific results remain NOT JUDGED.

@@ -21,7 +21,7 @@ C352の凍結モデルによる文字列→訂正可能な記憶の接続は、�
 
 [C360後の研究判断](docs/research-direction-after-c360.md)で準備した[CPU float64→CPU float32→GPU float32の比較設計](docs/runtime-precision-bridge-design-after-c360.md)は、C361として実測を完了しました。[C361後の研究判断](docs/research-direction-after-c361.md)として、この比較を終了し、[凍結推論の参照契約](docs/c361-frozen-runtime-reference.md)を統合しました。CPU64参照を保持し、測った小規模処理の初回全評価にはCPU32、同じ形状でモデルと入力を保持する反復評価にはGPU32を明示的に選ぶ方針です。API・入力/stateの意味・費用計測の範囲を固定し、次のconsumerが参照できます。[自己形成型可変多次元構想](https://github.com/akakishi04/fold/blob/8d18d1877a54baef6797b5bdb27f8819b6381ec3/docs/proposals/self-forming-variable-dimensional-architecture-2026-12-12.md)は将来の研究方向として保持し、具体的な機構や性能を確定しません。
 
-[C362：共有基底を因果byte学習へ接続するpilot](docs/c362-shared-basis-byte-preregistration.md)を次の具体作業として準備しました。二つの部品を同じ順序で使うdense／共有基底モデルを、同じ初期関数・学習データ・更新数で比較します。3seed×2方式をCPU float64で各512更新し、既知DEVの品質、全parameter容量、保存・実行費用を測ります。TESTは入力bundle認証だけで、neural評価には使いません。現時点は **PREPARED / NOT ACTIVE、科学結果は未判定** です。独立レビュー後の一括実行に、必要な現在検査・実際の学習・保存照合・ログ公開を含めます。[次の研究判断](docs/research-direction-after-c361-to-c362.md)を参照してください。
+[C362：共有基底を因果byte学習へ接続するpilot](docs/c362-shared-basis-byte-preregistration.md)を次の具体作業として準備しました。二つの部品を同じ順序で使うdense／共有基底モデルを、同じ初期関数・学習データ・更新数で比較します。3seed×2方式をCPU float64で各512更新し、既知DEVの品質、全parameter容量、保存・実行費用を測ります。TESTは入力bundle認証だけで、neural評価には使いません。現在は公開済みsourceの独立レビューを終えた **ACTIVE / NOT YET JUDGED** です。一括実行に、必要な現在検査・実際の学習・保存照合・ログ公開を含めます。[次の研究判断](docs/research-direction-after-c361-to-c362.md)を参照してください。
 
 判断の根拠は [C350後の研究方針](docs/research-direction-after-c350.md) にまとめています。
 
