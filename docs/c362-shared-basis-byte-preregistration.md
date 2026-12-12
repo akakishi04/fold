@@ -141,9 +141,10 @@ artifact manifestは6 JSON＋6 checkpoints＋42 rawの**54 payloads**を認証�
 manifest・summary・receiptを含むscience全出力は**1536 MiB**以内、公開summaryは**1 MiB**以内。
 コーパス、checkpoint、重み、raw logitsはGitへ入れず、公開は既存のconsole log／metadata経路を使う。
 
-独立saved verifierは保存state、sampling履歴、計数、descriptor、raw logitsから
-初期一致・NLL・replay・GEMM差・3 gateを再構成する。Torchをimportせず、model構築・
-学習・forwardは0回。保存summaryを計算の入力にせず、再構成値とのcanonical一致を確かめる。
+独立saved verifierの数値再構成moduleは保存state、sampling履歴、計数、descriptor、raw logitsから
+初期一致・NLL・replay・GEMM差・3 gateを再構成し、このmoduleはTorchをimportしない。
+別プロセスのworker全体はruntime認証とneural API拒否guardのためにTorchを使用するが、
+model構築・学習・forwardは0回。保存summaryを計算の入力にせず、再構成値とのcanonical一致を確かめる。
 
 parameter／Adamの論理bytes、実保存bytes、construction／update／checkpoint／評価／出力時間、
 science総時間とprocess-lifetime peak RSSを区別して報告する。
