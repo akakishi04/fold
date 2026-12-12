@@ -1,0 +1,759 @@
+{
+  "allowed_additions": [
+    "docs/c352-execution-registration.md",
+    "docs/c353-execution-registration.md",
+    "docs/c353-session-resume-preregistration.md",
+    "docs/c354-execution-registration.md",
+    "docs/c354-text-memory-commands-preregistration.md",
+    "docs/c355-execution-registration.md",
+    "docs/c355-factored-command-selection-preregistration.md",
+    "docs/c356-command-frame-transfer-preregistration.md",
+    "docs/c356-execution-registration.md",
+    "docs/c357-command-coverage-preregistration.md",
+    "docs/c357-execution-registration.md",
+    "docs/c358-command-core-ablation-preregistration.md",
+    "docs/c358-execution-registration.md",
+    "docs/c359-causal-byte-baseline-preregistration.md",
+    "docs/c359-data-contract.md",
+    "docs/c359-execution-registration.md",
+    "docs/c360-causal-byte-core-preregistration.md",
+    "docs/c360-cpu-reference-adapter-review.md",
+    "docs/c360-data-contract.md",
+    "docs/c360-execution-registration.md",
+    "docs/c361-execution-registration.json",
+    "docs/c361-frozen-precision-runtime-preregistration.md",
+    "docs/command-understanding-evaluation-after-c357.md",
+    "docs/confirmed-memory-commands.md",
+    "docs/experiment-ledger-addendum-c352-acceptance.md",
+    "docs/experiment-ledger-addendum-c353-acceptance.md",
+    "docs/experiment-ledger-addendum-c354-acceptance.md",
+    "docs/experiment-ledger-addendum-c355-acceptance.md",
+    "docs/experiment-ledger-addendum-c356-acceptance.md",
+    "docs/experiment-ledger-addendum-c357-acceptance.md",
+    "docs/experiment-ledger-addendum-c357-execution-recovery.md",
+    "docs/experiment-ledger-addendum-c358-acceptance.md",
+    "docs/experiment-ledger-addendum-c359-acceptance.md",
+    "docs/experiment-ledger-addendum-c360-acceptance.md",
+    "docs/handoff-history/c360-before-runtime-design-transition.md",
+    "docs/research-direction-after-c358.md",
+    "docs/research-direction-after-c359.md",
+    "docs/research-direction-after-c360.md",
+    "docs/runtime-precision-bridge-design-after-c360.md",
+    "fold_lm/v05/c360_cpu_reference.py",
+    "fold_lm/v05/c361_precision_adapter.py",
+    "fold_lm/v05/causal_byte_baseline.py",
+    "fold_lm/v05/causal_byte_core_ablation.py",
+    "fold_lm/v05/confirmed_memory_commands.py",
+    "fold_lm/v05/core_ablation_selector.py",
+    "fold_lm/v05/coverage_selector.py",
+    "fold_lm/v05/factored_command_selector.py",
+    "fold_lm/v05/frame_transfer_selector.py",
+    "fold_lm/v05/memory_command_selector.py",
+    "fold_lm/v05/text_memory_commands.py",
+    "fold_lm/v05/text_memory_session.py",
+    "fold_lm/v05_benchmarks/c354_command_data.py",
+    "fold_lm/v05_benchmarks/c354_command_evidence.py",
+    "fold_lm/v05_benchmarks/c355_command_data.py",
+    "fold_lm/v05_benchmarks/c355_command_evidence.py",
+    "fold_lm/v05_benchmarks/c356_command_data.py",
+    "fold_lm/v05_benchmarks/c356_command_evidence.py",
+    "fold_lm/v05_benchmarks/c357_command_data.py",
+    "fold_lm/v05_benchmarks/c357_command_evidence.py",
+    "fold_lm/v05_benchmarks/c358_command_data.py",
+    "fold_lm/v05_benchmarks/c358_command_evidence.py",
+    "fold_lm/v05_benchmarks/c358_command_frames.py",
+    "fold_lm/v05_benchmarks/c359_byte_evidence.py",
+    "fold_lm/v05_benchmarks/c359_wikitext_data.py",
+    "fold_lm/v05_benchmarks/c360_core_evidence.py",
+    "fold_lm/v05_benchmarks/c360_final_parent.py",
+    "fold_lm/v05_benchmarks/c360_wikitext_data.py",
+    "fold_lm/v05_benchmarks/c361_precision_evidence.py",
+    "fold_lm/v05_benchmarks/model_c353_session_resume.py",
+    "fold_lm/v05_benchmarks/model_c354_text_memory_commands.py",
+    "fold_lm/v05_benchmarks/model_c355_factored_commands.py",
+    "fold_lm/v05_benchmarks/model_c356_command_frame_transfer.py",
+    "fold_lm/v05_benchmarks/model_c357_command_coverage.py",
+    "fold_lm/v05_benchmarks/model_c358_command_core_ablation.py",
+    "fold_lm/v05_benchmarks/model_c359_causal_byte_baseline.py",
+    "fold_lm/v05_benchmarks/model_c360_causal_byte_core_ablation.py",
+    "fold_lm/v05_benchmarks/model_c361_precision_bridge.py",
+    "tests_lm/test_v05_c352_execution.py",
+    "tests_lm/test_v05_c353_execution.py",
+    "tests_lm/test_v05_c353_session_resume.py",
+    "tests_lm/test_v05_c353_text_memory_session.py",
+    "tests_lm/test_v05_c354_command_evidence.py",
+    "tests_lm/test_v05_c354_execution.py",
+    "tests_lm/test_v05_c354_memory_command_selector.py",
+    "tests_lm/test_v05_c354_text_memory_commands.py",
+    "tests_lm/test_v05_c354_text_memory_commands_science.py",
+    "tests_lm/test_v05_c355_command_data.py",
+    "tests_lm/test_v05_c355_command_evidence.py",
+    "tests_lm/test_v05_c355_execution.py",
+    "tests_lm/test_v05_c355_factored_command_selector.py",
+    "tests_lm/test_v05_c355_factored_commands_science.py",
+    "tests_lm/test_v05_c356_command_data.py",
+    "tests_lm/test_v05_c356_command_evidence.py",
+    "tests_lm/test_v05_c356_command_frame_transfer_science.py",
+    "tests_lm/test_v05_c356_execution.py",
+    "tests_lm/test_v05_c356_frame_transfer_selector.py",
+    "tests_lm/test_v05_c357_command_coverage_science.py",
+    "tests_lm/test_v05_c357_command_data.py",
+    "tests_lm/test_v05_c357_command_evidence.py",
+    "tests_lm/test_v05_c357_coverage_selector.py",
+    "tests_lm/test_v05_c357_execution.py",
+    "tests_lm/test_v05_c358_command_core_ablation_science.py",
+    "tests_lm/test_v05_c358_command_data.py",
+    "tests_lm/test_v05_c358_command_evidence.py",
+    "tests_lm/test_v05_c358_core_ablation_selector.py",
+    "tests_lm/test_v05_c358_execution.py",
+    "tests_lm/test_v05_c359_byte_evidence.py",
+    "tests_lm/test_v05_c359_causal_byte_baseline.py",
+    "tests_lm/test_v05_c359_causal_byte_science.py",
+    "tests_lm/test_v05_c359_execution.py",
+    "tests_lm/test_v05_c359_wikitext_data.py",
+    "tests_lm/test_v05_c360_causal_byte_core.py",
+    "tests_lm/test_v05_c360_causal_byte_science.py",
+    "tests_lm/test_v05_c360_core_evidence.py",
+    "tests_lm/test_v05_c360_cpu_reference.py",
+    "tests_lm/test_v05_c360_execution.py",
+    "tests_lm/test_v05_c360_final_parent.py",
+    "tests_lm/test_v05_c360_wikitext_data.py",
+    "tests_lm/test_v05_c361_execution.py",
+    "tests_lm/test_v05_c361_precision_adapter.py",
+    "tests_lm/test_v05_c361_precision_evidence.py",
+    "tests_lm/test_v05_c361_precision_science.py",
+    "tests_lm/test_v05_c361_runtime.py",
+    "tests_lm/test_v05_confirmed_memory_commands.py",
+    "tools/c352_execution.py",
+    "tools/c353_execution.py",
+    "tools/c354_execution.py",
+    "tools/c355_execution.py",
+    "tools/c356_execution.py",
+    "tools/c357_execution.py",
+    "tools/c358_execution.py",
+    "tools/c359_execution.py",
+    "tools/c360_execution.py",
+    "tools/c361_execution.py",
+    "tools/c361_runtime.py",
+    "tools/invoke_c352.ps1",
+    "tools/invoke_c353.ps1",
+    "tools/invoke_c354.ps1",
+    "tools/invoke_c355.ps1",
+    "tools/invoke_c356.ps1",
+    "tools/invoke_c357.ps1",
+    "tools/invoke_c358.ps1",
+    "tools/invoke_c359.ps1",
+    "tools/invoke_c360.ps1",
+    "tools/invoke_c361.ps1",
+    "tools/prepare_c359_data.py",
+    "tools/prepare_c360_data.py"
+  ],
+  "baseline": {
+    "certificate_path": "runs/verification-c350-baseline-9da01b66d24f48a785fa7abbb693f88b/qualification-certificate.json",
+    "certificate_sha256": "c9f87e7913736da810ea651604ebe87510a8d39e8b40a8942a9aac7ca84d63f5",
+    "historical_tests_reused": 7010,
+    "inherited_gpu_qualification": false,
+    "invocation_head": "ddf81e1d1df34ab71fda7be17e700a4275839ad0",
+    "rerun": false,
+    "shared_tests_reused": 80
+  },
+  "direct_inputs": [
+    {
+      "bytes": 4721645,
+      "path": "data/c360-wikitext-byte-v1/archive.zip",
+      "role": "c361-fixed-prepared-input",
+      "sha256": "ef7edb566e3e2b2d31b29c1fdb0c89a4cc683597484c3dc2517919c615435a11"
+    },
+    {
+      "bytes": 345022,
+      "path": "data/c360-wikitext-byte-v1/documents.json",
+      "role": "c361-fixed-prepared-input",
+      "sha256": "082c6565c865da36d9cec68f1893b9cd7449eb17c9afd0d57091d1bd6be7046a"
+    },
+    {
+      "bytes": 302128,
+      "path": "data/c360-wikitext-byte-v1/manifest.json",
+      "role": "c361-fixed-prepared-input",
+      "sha256": "715268f2866d3e05183b160efb351e0edfcc375accdca2f02e249ed1d4770f21"
+    },
+    {
+      "bytes": 29765470,
+      "path": "runs/c360-causal-byte-core-comparison-82cbf729ed194a38b4ae467d5e647aec/science/models.json",
+      "role": "c361-authenticated-parent-final",
+      "sha256": "f8ffc3d581dff816ea237a7ba49603b827d1ffeb0ab9d96d1153092254870a94"
+    },
+    {
+      "bytes": 178294,
+      "path": "runs/c360-causal-byte-core-comparison-82cbf729ed194a38b4ae467d5e647aec/science/evaluations.json",
+      "role": "c361-authenticated-parent-final",
+      "sha256": "8c32b6ccee542ab745ca59cefa73407d0c8acfc9db185ab8dad6e2ff832ef61d"
+    },
+    {
+      "bytes": 17006976,
+      "path": "runs/c360-causal-byte-core-comparison-82cbf729ed194a38b4ae467d5e647aec/science/seed-360001-gru64-final-test.f64",
+      "role": "c361-authenticated-parent-final",
+      "sha256": "ad5a691e396f81dfea4ac5ed995d873478427eb972a902fb3cb529d92690aa25"
+    },
+    {
+      "bytes": 17006976,
+      "path": "runs/c360-causal-byte-core-comparison-82cbf729ed194a38b4ae467d5e647aec/science/seed-360001-core64-final-test.f64",
+      "role": "c361-authenticated-parent-final",
+      "sha256": "3f8fd631af84493fe48b57dc795f2c80776d94900357e261cf1442d00b9a23fe"
+    },
+    {
+      "bytes": 17006976,
+      "path": "runs/c360-causal-byte-core-comparison-82cbf729ed194a38b4ae467d5e647aec/science/seed-360001-gru88-final-test.f64",
+      "role": "c361-authenticated-parent-final",
+      "sha256": "db4b4a848875b1bf39070a3608174a9a5bc0feaed961cb13c1d807f9490c1f01"
+    },
+    {
+      "bytes": 17006976,
+      "path": "runs/c360-causal-byte-core-comparison-82cbf729ed194a38b4ae467d5e647aec/science/seed-360002-gru64-final-test.f64",
+      "role": "c361-authenticated-parent-final",
+      "sha256": "734d58dfb2175934185fd457d847e41ee432743e41aae375dc25a974e463383a"
+    },
+    {
+      "bytes": 17006976,
+      "path": "runs/c360-causal-byte-core-comparison-82cbf729ed194a38b4ae467d5e647aec/science/seed-360002-core64-final-test.f64",
+      "role": "c361-authenticated-parent-final",
+      "sha256": "cc64204664d5212d5a63c3fe42b5f64b5ce7fc69ae078471ad7174d610003749"
+    },
+    {
+      "bytes": 17006976,
+      "path": "runs/c360-causal-byte-core-comparison-82cbf729ed194a38b4ae467d5e647aec/science/seed-360002-gru88-final-test.f64",
+      "role": "c361-authenticated-parent-final",
+      "sha256": "7def73f0d7bd96b53549b10e3090c548cbaad28645aef31f866cf8b06c28e3f6"
+    },
+    {
+      "bytes": 17006976,
+      "path": "runs/c360-causal-byte-core-comparison-82cbf729ed194a38b4ae467d5e647aec/science/seed-360003-gru64-final-test.f64",
+      "role": "c361-authenticated-parent-final",
+      "sha256": "007b39e929ad0d90b36bd407e9d1853c69050890b4ee9308cb867629e51aefba"
+    },
+    {
+      "bytes": 17006976,
+      "path": "runs/c360-causal-byte-core-comparison-82cbf729ed194a38b4ae467d5e647aec/science/seed-360003-core64-final-test.f64",
+      "role": "c361-authenticated-parent-final",
+      "sha256": "b71e2930ee5e363ce7a79358bd8a3c0cc4cf7404547bed1f055406fe704878ac"
+    },
+    {
+      "bytes": 17006976,
+      "path": "runs/c360-causal-byte-core-comparison-82cbf729ed194a38b4ae467d5e647aec/science/seed-360003-gru88-final-test.f64",
+      "role": "c361-authenticated-parent-final",
+      "sha256": "a87cd957a1492498abcabb1c5ccf5500e669498b37b5ff4eef6faac1ef985be2"
+    }
+  ],
+  "experiment_id": "C361-v5f-frozen-precision-runtime",
+  "max_science_output_bytes": 2147483648,
+  "original_unqualified_consumer": [
+    "docs/c352-text-memory-connection-design.md",
+    "fold_lm/v05_benchmarks/model_c352_text_memory_connection.py",
+    "tests_lm/test_v05_c352_text_memory_connection.py"
+  ],
+  "parent": {
+    "acceptance_head": "0aaa39e65e267ba0f3a46e04cd8b5423f6077cf3",
+    "execution_head": "5b8c7dc9f8aa53e3dabfd86b0c2e53d53e892e1a",
+    "publication_blobs": {
+      "docs/experiment-run-logs/c360/latest.json": "312e58aae3be89d0bbe51f9c2e4d326cf6e442d4",
+      "docs/experiment-run-logs/c360/latest.log": "af14c7fde44e46b94baa8e0bba53de3087a8e68c"
+    },
+    "publication_head": "93d333981392096de44eab7ae79cdcc75dcf5535",
+    "receipt_sha256": "71f82d5cedab4f915c83b100d4ea1fdc3d7164f65e2103aaa253e14f096a9d63",
+    "summary_sha256": "79e11e11ad8b80f5cf80bb448e1134869f77866ab8a93f9ae01c0f04c292b863"
+  },
+  "prerequisite": {
+    "corpus_files_read": 0,
+    "discovery": {
+      "core_calls": 6,
+      "deciding": false,
+      "forwards": 9,
+      "model_constructions": 9
+    },
+    "learned_parent_files_read": 0,
+    "protected": {
+      "core_calls": 14,
+      "forwards": 21,
+      "model_constructions": 9
+    }
+  },
+  "revision": "C361-R0",
+  "schema": "fold-c361-registration-v1",
+  "science": {
+    "all_forwards_inference_mode": true,
+    "arms": [
+      "gru64",
+      "core64",
+      "gru88"
+    ],
+    "automatic_retry": false,
+    "backwards": 0,
+    "batch_size": 8,
+    "batches_per_pass": 10,
+    "byte_targets": 8192,
+    "core_calls": 2160,
+    "cross_precision_argmax_gate": false,
+    "data_manifest_sha256": "715268f2866d3e05183b160efb351e0edfcc375accdca2f02e249ed1d4770f21",
+    "documents": 16,
+    "eos_targets": 16,
+    "experiment_id": "C361-v5f-frozen-precision-runtime",
+    "exposed_c360_test": true,
+    "fits": 0,
+    "float32": {
+      "atol": 0.0001,
+      "byte_nll": 0.0001,
+      "eos_nll": 0.001,
+      "max_abs": 0.001,
+      "rtol": 0.0001
+    },
+    "float64": {
+      "atol": 1e-12,
+      "byte_nll": 1e-12,
+      "eos_nll": 1e-12,
+      "max_abs": 1e-12,
+      "rtol": 0.0
+    },
+    "forwards": 3240,
+    "full_passes": 324,
+    "hidden_reset_every_window": true,
+    "jobs": [
+      {
+        "arm": "gru64",
+        "directory": "job-00",
+        "index": 0,
+        "pathway": "original_cpu64",
+        "seed": 360001
+      },
+      {
+        "arm": "gru64",
+        "directory": "job-01",
+        "index": 1,
+        "pathway": "adapter_cpu64",
+        "seed": 360001
+      },
+      {
+        "arm": "gru64",
+        "directory": "job-02",
+        "index": 2,
+        "pathway": "adapter_cpu32",
+        "seed": 360001
+      },
+      {
+        "arm": "gru64",
+        "directory": "job-03",
+        "index": 3,
+        "pathway": "adapter_cuda32",
+        "seed": 360001
+      },
+      {
+        "arm": "core64",
+        "directory": "job-04",
+        "index": 4,
+        "pathway": "adapter_cpu64",
+        "seed": 360001
+      },
+      {
+        "arm": "core64",
+        "directory": "job-05",
+        "index": 5,
+        "pathway": "adapter_cpu32",
+        "seed": 360001
+      },
+      {
+        "arm": "core64",
+        "directory": "job-06",
+        "index": 6,
+        "pathway": "adapter_cuda32",
+        "seed": 360001
+      },
+      {
+        "arm": "core64",
+        "directory": "job-07",
+        "index": 7,
+        "pathway": "original_cpu64",
+        "seed": 360001
+      },
+      {
+        "arm": "gru88",
+        "directory": "job-08",
+        "index": 8,
+        "pathway": "adapter_cpu32",
+        "seed": 360001
+      },
+      {
+        "arm": "gru88",
+        "directory": "job-09",
+        "index": 9,
+        "pathway": "adapter_cuda32",
+        "seed": 360001
+      },
+      {
+        "arm": "gru88",
+        "directory": "job-10",
+        "index": 10,
+        "pathway": "original_cpu64",
+        "seed": 360001
+      },
+      {
+        "arm": "gru88",
+        "directory": "job-11",
+        "index": 11,
+        "pathway": "adapter_cpu64",
+        "seed": 360001
+      },
+      {
+        "arm": "gru64",
+        "directory": "job-12",
+        "index": 12,
+        "pathway": "adapter_cuda32",
+        "seed": 360002
+      },
+      {
+        "arm": "gru64",
+        "directory": "job-13",
+        "index": 13,
+        "pathway": "original_cpu64",
+        "seed": 360002
+      },
+      {
+        "arm": "gru64",
+        "directory": "job-14",
+        "index": 14,
+        "pathway": "adapter_cpu64",
+        "seed": 360002
+      },
+      {
+        "arm": "gru64",
+        "directory": "job-15",
+        "index": 15,
+        "pathway": "adapter_cpu32",
+        "seed": 360002
+      },
+      {
+        "arm": "core64",
+        "directory": "job-16",
+        "index": 16,
+        "pathway": "original_cpu64",
+        "seed": 360002
+      },
+      {
+        "arm": "core64",
+        "directory": "job-17",
+        "index": 17,
+        "pathway": "adapter_cpu64",
+        "seed": 360002
+      },
+      {
+        "arm": "core64",
+        "directory": "job-18",
+        "index": 18,
+        "pathway": "adapter_cpu32",
+        "seed": 360002
+      },
+      {
+        "arm": "core64",
+        "directory": "job-19",
+        "index": 19,
+        "pathway": "adapter_cuda32",
+        "seed": 360002
+      },
+      {
+        "arm": "gru88",
+        "directory": "job-20",
+        "index": 20,
+        "pathway": "adapter_cpu64",
+        "seed": 360002
+      },
+      {
+        "arm": "gru88",
+        "directory": "job-21",
+        "index": 21,
+        "pathway": "adapter_cpu32",
+        "seed": 360002
+      },
+      {
+        "arm": "gru88",
+        "directory": "job-22",
+        "index": 22,
+        "pathway": "adapter_cuda32",
+        "seed": 360002
+      },
+      {
+        "arm": "gru88",
+        "directory": "job-23",
+        "index": 23,
+        "pathway": "original_cpu64",
+        "seed": 360002
+      },
+      {
+        "arm": "gru64",
+        "directory": "job-24",
+        "index": 24,
+        "pathway": "adapter_cpu32",
+        "seed": 360003
+      },
+      {
+        "arm": "gru64",
+        "directory": "job-25",
+        "index": 25,
+        "pathway": "adapter_cuda32",
+        "seed": 360003
+      },
+      {
+        "arm": "gru64",
+        "directory": "job-26",
+        "index": 26,
+        "pathway": "original_cpu64",
+        "seed": 360003
+      },
+      {
+        "arm": "gru64",
+        "directory": "job-27",
+        "index": 27,
+        "pathway": "adapter_cpu64",
+        "seed": 360003
+      },
+      {
+        "arm": "core64",
+        "directory": "job-28",
+        "index": 28,
+        "pathway": "adapter_cuda32",
+        "seed": 360003
+      },
+      {
+        "arm": "core64",
+        "directory": "job-29",
+        "index": 29,
+        "pathway": "original_cpu64",
+        "seed": 360003
+      },
+      {
+        "arm": "core64",
+        "directory": "job-30",
+        "index": 30,
+        "pathway": "adapter_cpu64",
+        "seed": 360003
+      },
+      {
+        "arm": "core64",
+        "directory": "job-31",
+        "index": 31,
+        "pathway": "adapter_cpu32",
+        "seed": 360003
+      },
+      {
+        "arm": "gru88",
+        "directory": "job-32",
+        "index": 32,
+        "pathway": "original_cpu64",
+        "seed": 360003
+      },
+      {
+        "arm": "gru88",
+        "directory": "job-33",
+        "index": 33,
+        "pathway": "adapter_cpu64",
+        "seed": 360003
+      },
+      {
+        "arm": "gru88",
+        "directory": "job-34",
+        "index": 34,
+        "pathway": "adapter_cpu32",
+        "seed": 360003
+      },
+      {
+        "arm": "gru88",
+        "directory": "job-35",
+        "index": 35,
+        "pathway": "adapter_cuda32",
+        "seed": 360003
+      }
+    ],
+    "memory_is_not_a_gate": true,
+    "model_constructions": 36,
+    "nonfinite_or_integrity_failure": "INVALID",
+    "numerical_threshold_failure": "VALID_NEGATIVE",
+    "optimizers": 0,
+    "original_requires_grad_flags_preserved": true,
+    "parent_evaluations_sha256": "8c32b6ccee542ab745ca59cefa73407d0c8acfc9db185ab8dad6e2ff832ef61d",
+    "parent_final_records_validated": 324,
+    "parent_model_file_reads": 36,
+    "pathways": [
+      "original_cpu64",
+      "adapter_cpu64",
+      "adapter_cpu32",
+      "adapter_cuda32"
+    ],
+    "phases": [
+      "cold",
+      "replay",
+      "warmup-0",
+      "warmup-1",
+      "timing-0",
+      "timing-1",
+      "timing-2",
+      "timing-3",
+      "timing-4"
+    ],
+    "precision_policy": "IEEE fp32; no AMP/TF32/compile/graphs",
+    "prepared_file_read_bytes": 193276620,
+    "prepared_file_reads": 108,
+    "replay_argmax_exact": true,
+    "replay_float32": {
+      "atol": 1e-06,
+      "byte_nll": 1e-06,
+      "eos_nll": 1e-06,
+      "max_abs": 1e-06,
+      "rtol": 0.0
+    },
+    "replay_float64": {
+      "atol": 1e-12,
+      "byte_nll": 1e-12,
+      "eos_nll": 1e-12,
+      "max_abs": 1e-12,
+      "rtol": 0.0
+    },
+    "replay_kind": "same-restored-owner repeated inference",
+    "revision": "C361-R0",
+    "saved_logits_bytes": 918376704,
+    "saved_logits_files": 72,
+    "saved_verifier_forwards": 0,
+    "schema": "fold-c361-specification-v1",
+    "seeds": [
+      360001,
+      360002,
+      360003
+    ],
+    "selected_parent_owners": 36,
+    "speed_is_not_a_gate": true,
+    "stage": "V5-F-FROZEN-PRECISION-RUNTIME",
+    "targets": 8208,
+    "updates": 0,
+    "vocabulary": 259,
+    "window": 128,
+    "windows": 80
+  },
+  "source_anchor": "d8ca896d19c26f0d2f99e654ae1820ab8ab8a93a",
+  "stage": "V5-F-FROZEN-PRECISION-RUNTIME",
+  "tests": [
+    {
+      "module": "tests_lm.test_v05_c360_final_parent",
+      "test_ids": [
+        "tests_lm.test_v05_c360_final_parent.C360FinalParentTests.test_authenticated_bytes_are_the_bytes_given_to_parser",
+        "tests_lm.test_v05_c360_final_parent.C360FinalParentTests.test_bad_state_shape_dtype_values_and_initial_selection",
+        "tests_lm.test_v05_c360_final_parent.C360FinalParentTests.test_complete_ordered_final_only_and_no_mutable_alias",
+        "tests_lm.test_v05_c360_final_parent.C360FinalParentTests.test_duplicate_json_keys_and_nonfinite_constants_rejected",
+        "tests_lm.test_v05_c360_final_parent.C360FinalParentTests.test_fixed_parent_identity",
+        "tests_lm.test_v05_c360_final_parent.C360FinalParentTests.test_missing_wrong_size_and_wrong_hash_stop_before_parse",
+        "tests_lm.test_v05_c360_final_parent.C360FinalParentTests.test_padding_and_eos_mutation_rejected",
+        "tests_lm.test_v05_c360_final_parent.C360FinalParentTests.test_wrong_identity_and_missing_owner_rejected"
+      ]
+    },
+    {
+      "module": "tests_lm.test_v05_c360_cpu_reference",
+      "test_ids": [
+        "tests_lm.test_v05_c360_cpu_reference.C360CPUReferenceTests.test_construction_preserves_rng_and_has_independent_storage",
+        "tests_lm.test_v05_c360_cpu_reference.C360CPUReferenceTests.test_core_has_two_route_zero_updates_and_resets_local_work",
+        "tests_lm.test_v05_c360_cpu_reference.C360CPUReferenceTests.test_evaluation_masks_targets_preserves_order_and_resets_hidden",
+        "tests_lm.test_v05_c360_cpu_reference.C360CPUReferenceTests.test_evaluation_rejects_invalid_windows_and_batch_sizes",
+        "tests_lm.test_v05_c360_cpu_reference.C360CPUReferenceTests.test_forged_owner_identity_digest_and_noncanonical_json_are_rejected",
+        "tests_lm.test_v05_c360_cpu_reference.C360CPUReferenceTests.test_frozen_inference_has_no_gradients_or_training_mode",
+        "tests_lm.test_v05_c360_cpu_reference.C360CPUReferenceTests.test_future_suffix_cannot_change_prefix_logits",
+        "tests_lm.test_v05_c360_cpu_reference.C360CPUReferenceTests.test_invalid_hidden_is_rejected_without_forward_work",
+        "tests_lm.test_v05_c360_cpu_reference.C360CPUReferenceTests.test_invalid_tokens_are_rejected_without_forward_work",
+        "tests_lm.test_v05_c360_cpu_reference.C360CPUReferenceTests.test_malformed_tensor_records_and_nonzero_padding_are_rejected",
+        "tests_lm.test_v05_c360_cpu_reference.C360CPUReferenceTests.test_nine_owners_preserve_state_logits_and_hidden",
+        "tests_lm.test_v05_c360_cpu_reference.C360CPUReferenceTests.test_right_padding_stops_hidden_at_last_observed_token",
+        "tests_lm.test_v05_c360_cpu_reference.C360CPUReferenceTests.test_serialized_restore_replays_and_returned_records_do_not_alias",
+        "tests_lm.test_v05_c360_cpu_reference.C360CPUReferenceTests.test_validator_rejects_precision_gradient_buffer_and_nonfinite_changes"
+      ]
+    },
+    {
+      "module": "tests_lm.test_v05_c361_precision_adapter",
+      "test_ids": [
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_bad_parent_digest_identity_and_layout_are_rejected",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_construction_preserves_cpu_rng_and_independent_storage",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_core_working_state_resets_for_exactly_two_route_zero_calls",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_cpu_policy_readback_never_probes_or_initializes_cuda",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_cuda_policy_requires_workspace_and_uninitialized_device",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_finite_double_parameters_that_overflow_float32_are_rejected",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_float32_cast_matches_independent_numpy_conversion_and_hash",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_frozen_forward_disallows_gradients_training_and_autocast",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_future_suffix_does_not_change_prefix_in_either_precision",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_gpu_adapter_cannot_allocate_before_explicit_runtime_configuration",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_invalid_inputs_and_hidden_stop_before_forward_work",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_mocked_cuda_policy_precedes_initialization_and_records_device",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_nine_cpu_double_owners_match_original_outputs_and_hidden",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_padding_hidden_and_chunk_continuation_hold_in_both_precisions",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_prepare_batches_rejects_malformed_or_duplicate_windows",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_prepared_batches_use_native_dimensions_order_and_mask",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_repeated_and_fresh_restoration_preserve_output_and_cast_hash",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_runtime_precision_drift_is_rejected_before_computation",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_runtime_rejects_tf32_environment_override",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_unavailable_cuda_is_an_error_without_fallback",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_unregistered_dtype_and_device_paths_are_rejected",
+        "tests_lm.test_v05_c361_precision_adapter.C361PrecisionAdapterTests.test_validator_rejects_precision_gradient_buffers_and_topology_changes"
+      ]
+    },
+    {
+      "module": "tests_lm.test_v05_c361_runtime",
+      "test_ids": [
+        "tests_lm.test_v05_c361_runtime.C361RuntimeTests.test_check_images_allows_protected_subset_and_rejects_new_images",
+        "tests_lm.test_v05_c361_runtime.C361RuntimeTests.test_check_images_rejects_same_size_tamper_and_duplicate_protection",
+        "tests_lm.test_v05_c361_runtime.C361RuntimeTests.test_child_identity_changes_only_workspace_and_does_not_alias_parent",
+        "tests_lm.test_v05_c361_runtime.C361RuntimeTests.test_gpu_probe_discovers_then_leases_before_separate_deciding_work",
+        "tests_lm.test_v05_c361_runtime.C361RuntimeTests.test_hold_images_requires_existing_absolute_matching_bytes_and_cache_hash",
+        "tests_lm.test_v05_c361_runtime.C361RuntimeTests.test_image_records_bind_full_inventory_size_and_actual_hash",
+        "tests_lm.test_v05_c361_runtime.C361RuntimeTests.test_loaded_images_reject_bad_counts_and_an_unstable_inventory",
+        "tests_lm.test_v05_c361_runtime.C361RuntimeTests.test_loaded_images_reject_truncated_paths_and_nonwindows_environment",
+        "tests_lm.test_v05_c361_runtime.C361RuntimeTests.test_loaded_images_stabilize_after_growth_and_keep_borrowed_handles_open"
+      ]
+    },
+    {
+      "module": "tests_lm.test_v05_c361_precision_evidence",
+      "test_ids": [
+        "tests_lm.test_v05_c361_precision_evidence.C361PrecisionEvidenceTests.test_absolute_and_mixed_violations_are_valid_negatives",
+        "tests_lm.test_v05_c361_precision_evidence.C361PrecisionEvidenceTests.test_byte_and_eos_nll_are_separate_gates",
+        "tests_lm.test_v05_c361_precision_evidence.C361PrecisionEvidenceTests.test_identical_logits_and_constant_shift_have_expected_nll",
+        "tests_lm.test_v05_c361_precision_evidence.C361PrecisionEvidenceTests.test_jobs_and_actual_workload_reconcile",
+        "tests_lm.test_v05_c361_precision_evidence.C361PrecisionEvidenceTests.test_near_tie_flip_is_reported_and_replay_requires_exact_labels",
+        "tests_lm.test_v05_c361_precision_evidence.C361PrecisionEvidenceTests.test_nonfinite_and_wrong_shapes_are_invalid",
+        "tests_lm.test_v05_c361_precision_evidence.C361PrecisionEvidenceTests.test_parent_evaluation_authentication_precedes_json_parse",
+        "tests_lm.test_v05_c361_precision_evidence.C361PrecisionEvidenceTests.test_receipts_require_fixed_work_and_runtime_integrity",
+        "tests_lm.test_v05_c361_precision_evidence.C361PrecisionEvidenceTests.test_resource_metadata_is_complete_finite_typed_and_consistent",
+        "tests_lm.test_v05_c361_precision_evidence.C361PrecisionEvidenceTests.test_saved_verifier_reconstructs_all_jobs_and_rejects_unbound_outputs",
+        "tests_lm.test_v05_c361_precision_evidence.C361PrecisionEvidenceTests.test_window_contract_binds_exact_labels_and_window_order"
+      ]
+    },
+    {
+      "module": "tests_lm.test_v05_c361_precision_science",
+      "test_ids": [
+        "tests_lm.test_v05_c361_precision_science.C361PrecisionScienceTests.test_all_cpu_paths_save_replay_without_hidden_carry_or_state_mutation",
+        "tests_lm.test_v05_c361_precision_science.C361PrecisionScienceTests.test_finite_parameter_mutation_is_detected_after_real_passes",
+        "tests_lm.test_v05_c361_precision_science.C361PrecisionScienceTests.test_invalid_native_entry_never_reads_inputs_or_initializes_runtime",
+        "tests_lm.test_v05_c361_precision_science.C361PrecisionScienceTests.test_nonfinite_output_cannot_create_completed_evidence",
+        "tests_lm.test_v05_c361_precision_science.C361PrecisionScienceTests.test_output_creation_is_exclusive_and_preserves_existing_bytes",
+        "tests_lm.test_v05_c361_precision_science.C361PrecisionScienceTests.test_public_native_sized_worker_accounts_for_real_ninety_forward_fixture"
+      ]
+    },
+    {
+      "module": "tests_lm.test_v05_c361_execution",
+      "test_ids": [
+        "tests_lm.test_v05_c361_execution.C361ExecutionTests.test_accepted_parent_rejects_wrong_receipt_summary_blob_and_direct_input",
+        "tests_lm.test_v05_c361_execution.C361ExecutionTests.test_accepted_parent_uses_actual_public_c360_records_without_native_files",
+        "tests_lm.test_v05_c361_execution.C361ExecutionTests.test_existing_attempt_stops_preflight_before_native_runtime_or_inputs",
+        "tests_lm.test_v05_c361_execution.C361ExecutionTests.test_failed_current_test_or_gpu_prerequisite_stops_without_jobs_or_retry",
+        "tests_lm.test_v05_c361_execution.C361ExecutionTests.test_folder_and_exclusive_attempt_binding_prevent_automatic_retry",
+        "tests_lm.test_v05_c361_execution.C361ExecutionTests.test_fresh_command_rejects_bad_modes_indices_and_hash_combinations",
+        "tests_lm.test_v05_c361_execution.C361ExecutionTests.test_fresh_command_round_trips_through_actual_cli_dispatch",
+        "tests_lm.test_v05_c361_execution.C361ExecutionTests.test_frozen_work_blocks_training_checkpoint_io_and_saved_verifier_models",
+        "tests_lm.test_v05_c361_execution.C361ExecutionTests.test_integrated_run_orders_prerequisites_tests_probe_36_jobs_and_verifier",
+        "tests_lm.test_v05_c361_execution.C361ExecutionTests.test_loaded_groups_use_real_loader_and_exact_ids",
+        "tests_lm.test_v05_c361_execution.C361ExecutionTests.test_module_worker_checks_index_before_executing_and_binds_selected_group",
+        "tests_lm.test_v05_c361_execution.C361ExecutionTests.test_run_worker_uses_child_environment_and_never_retries_nonzero_exit",
+        "tests_lm.test_v05_c361_execution.C361ExecutionTests.test_worker_context_binds_source_hash_and_only_declared_environment_delta"
+      ]
+    }
+  ],
+  "worker_timeout_seconds": 1800
+}
