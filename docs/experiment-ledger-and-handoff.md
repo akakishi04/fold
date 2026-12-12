@@ -6,6 +6,15 @@ Current mode — C361 R2 ACCEPTED PASS; the frozen numerical/runtime reference i
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
+2026-12-12 user reaffirmation: after a completion report, retrieve and review
+the published data, determine the outcome, then perform the next concrete work
+in the same response within the authorized scope. Finish author-side preparation;
+do not stop at review, reporting or documentation and wait for another "proceed".
+Closing a series, integrating a reference or having no ACTIVE experiment does
+not leave the project's next deliverable empty. INVALID directs the next work
+to same-C repair. See conversation protocol section 0.2d; this clarification
+does not register a new C or authorize automatic native execution.
+
 ## Formal state
 
 **C358 ACCEPTED VALID NEGATIVE (GROUPED COMMAND CORE ABLATION).** Native execution valid; all six fixed conditions FAIL.
