@@ -1768,3 +1768,84 @@ closed proof is explicitly the acceptance boundary.
 Retain the complete C360 native folder and attempt marker specified in the
 addendum, Q1 and all earlier accepted/invalid evidence. No scientific
 experiment is active and no new C is registered by this acceptance.
+
+
+## C361 accepted consumer — 2026-12-12
+
+**C361-R2 ACCEPTED PASS (FROZEN NUMERICAL COMPATIBILITY).** Stage
+**V5-F-FROZEN-PRECISION-RUNTIME**. This supersedes R2's activation/recovery
+state; R0 and R1 remain invalid historical attempts. The unchanged scientific
+specification is C361-R0. The [acceptance addendum](experiment-ledger-addendum-c361-acceptance.md)
+records identities, complete deciding tables and inference/resource limits.
+The frozen comparison is closed; this acceptance registers no new C.
+
+| Evidence | Identity |
+| --- | --- |
+| Independently reviewed R2 source | `f2cdc5caf836b65aba784d7fcd9ad93da1af82ba` |
+| Reviewed source tree | `da49ed9d092f05a47b25228207446d235779c522` |
+| Native scientific execution | `10e520f75809e8247fe29eeaf43a483dfae1fbff` |
+| Immutable publication | `5dc408b1a61682cb31d4c6577502dc4d4b54e6ba` |
+| Native console bytes / SHA256 | 615476 / `7a4526f9c2d022df3356d4ae9783043b8cd17d3cb06c20f92560d97eb6d08f08` |
+| Canonical execution summary SHA256 | `b7d97f8c2c68af14ae995350752c6bef481dc737908d1c70e4144523fb4dd0b3` |
+| R2 registration SHA256 | `1bd5a9452660a7be2eef4c25bfd8dda0b7532d0a9176c064ab8671993092d921` |
+| Unchanged scientific specification SHA256 | `450412ee1dd7b8cc43ca55581c027cde6b238c121fbe3a0cbab3b871306cd070` |
+
+The source-to-execution bridge changes only mutable handoff. Execution-to-
+publication changes only C361 latest.log/latest.json. Independent review retains
+the 2624-path source closure: 2269 frozen files, 352 controls and three original
+consumers, with 155 additions / 158 explicit pins. All 2114 Q1 frozen blobs
+remain unchanged. Both failed-attempt lineages are preserved and authenticated.
+
+Two independent public-evidence audits pass with no remaining blocker:
+
+| Audit | Bytes | SHA256 |
+| --- | ---: | --- |
+| Execution/protection closure | 21330 | `9b79a3b61adc4e3a09aa83e8c50a5d39ec8aa3c71795e791f744581d5ca8ac57` |
+| Numerical/resource reconstruction | 103257 | `2231b9ae53996c50e42353433bbd01e47dfcad0334961e63419a76c685ae71c5` |
+
+All **113 current native tests** pass in 11 fresh modules, counts
+5/4/8/14/22/9/11/6/13/10/11. Registered, started and successful ID sequences
+are identical, with zero failures, errors, skips, expected failures and
+unexpected successes. The **49 worker proofs and zero exits** reconcile:
+11 test modules, one protected GPU prerequisite, 36 jobs and one saved verifier.
+Native venv redirected-child PID relationships are authenticated. Reconstruction
+of all child logs, removing 63 inserted parent heartbeats, reproduces worker-log
+descriptors, complete candidate SHA256 and verifier console/proof identities.
+
+All three native lease probes pass. GPU prerequisite discovery has 9 forwards /
+6 core calls / 9 constructions; its separate protected phase has 21 / 14 / 9.
+The 140-image loaded-runtime inventory is sealed and all 36 jobs report the
+same observed inventory. GPU final uncached rereads cover 140 files, saved
+verifier closure 21833 and parent closure 21838. CPU jobs leave the cuDNN
+version field null/unqueried; GPU jobs query it after explicit initialization.
+The parent holds the comparison-details output before its final closure.
+
+The numerical auditor reconstructs all 36 resource rows from job receipts,
+matches all 36 cold/replay hash pairs and all 36 CPU64 raw outputs against the
+nine C360 accepted parent descriptors. All 81 comparison identities and their
+order match the fixed specification; reported metric gates pass on independent
+arithmetic. All mixed/absolute violation counts, argmax flips and replay drift
+are zero. The all-empty flip-detail artifact can be reconstructed exactly:
+12953 bytes, SHA256
+`98dee19568d5c3ae1a9d5bd58632f7ce3a42c766b6c14c803081adf357ff1904`.
+
+The learned measurement has 36 jobs, 324 passes, 3240 forwards, 2160 core calls
+and zero training updates. Its 108 output payloads total 918601299 bytes.
+The saved verifier constructs no model and performs no forward. The native
+summary is valid PASS, not just successful log transport or software checks.
+The 7010 historical / 80 shared Q1 tests remain reused evidence; C361 does not
+qualify every Q1 path on GPU. R2 reran its own registered 113 tests without
+reusing R0's successful modules as current evidence.
+
+This acceptance independently authenticates public bytes, hashes, complete
+record bindings, reported numerical arithmetic and the native closure source.
+It does not reopen native raw logits, checkpoints, contexts, runtime files or
+leases and does not claim an independent remote neural replay. Raw numerical
+recomputation belongs to the recorded native saved verifier. The fixed TEST
+data are already exposed; no new unseen-quality or GPU-training result follows.
+
+Retain the complete R2 native folder and marker in the acceptance addendum,
+both earlier invalid attempts, C360 parent artifacts, Q1 and accepted sources.
+The result supports a bounded inference reference and the measured distinction
+between first-complete-pass and preloaded repeated execution. Gate F remains
+NOT PASSED, C351 remains deferred and the fixed core is not adopted as default.
