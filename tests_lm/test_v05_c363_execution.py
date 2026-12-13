@@ -451,7 +451,9 @@ class C363ExecutionTests(unittest.TestCase):
                 return real_clock() + next(ticks)
             with patch.object(execution, "registration", return_value=dict(worker_timeout_seconds=1000)), \
                  patch.object(execution.time, "monotonic", side_effect=clock), redirect_stdout(console):
-                execution.run_worker(Path(temporary), [sys.executable, "-I", "-B", "-u", "-c", code], logfile, "invented")
+                execution.run_worker(Path(temporary), [sys.executable, "-I", "-B", "-X",
+                    "pycache_prefix=" + str(Path(temporary) / "unused-bytecode"),
+                    "-u", "-c", code], logfile, "invented")
             records = [line for line in console.getvalue().splitlines() if line.startswith("record = ")]
             self.assertEqual(records, ['record = {"value":123}'])
             self.assertIn("c363_heartbeat = ", console.getvalue())

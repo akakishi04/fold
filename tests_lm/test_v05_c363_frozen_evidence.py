@@ -276,11 +276,20 @@ class FrozenEvidenceTests(unittest.TestCase):
                     f.verify()
 
     def test_saved_verification_completes_without_importing_torch(self):
-        script = ("import sys; from tests_lm.test_v05_c363_frozen_evidence import fixture; "
+        script = ("import sys; sys.path.insert(0,sys.argv[1]); "
+                  "assert sys.flags.isolated and sys.dont_write_bytecode; "
+                  "assert sys.pycache_prefix == sys.argv[2]; "
+                  "from tests_lm.test_v05_c363_frozen_evidence import fixture; "
                   "assert 'torch' not in sys.modules; "
                   "fctx=fixture(); f=fctx.__enter__(); f.close(); f.verify(); "
                   "assert 'torch' not in sys.modules; fctx.__exit__(None,None,None)")
-        result = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, timeout=60)
+        repository = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory(prefix="c363-isolated-evidence-") as temporary:
+            prefix = Path(temporary) / "unused-bytecode"
+            result = subprocess.run([sys.executable, "-I", "-B", "-X", "pycache_prefix=" + str(prefix),
+                "-c", script, str(repository), str(prefix)], cwd=repository,
+                capture_output=True, text=True, timeout=60)
+            self.assertFalse(prefix.exists())
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 

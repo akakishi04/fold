@@ -78,15 +78,22 @@ class C363FrozenInputTests(unittest.TestCase):
         self.assertEqual(contract.specification_sha256(), contract.digest(spec))
 
     def test_imports_do_not_load_torch_or_activate_native_inputs(self):
-        code = ("import sys; from unittest.mock import patch; "
+        code = ("import sys; sys.path.insert(0,sys.argv[1]); "
+                "assert sys.flags.isolated and sys.dont_write_bytecode; "
+                "assert sys.pycache_prefix == sys.argv[2]; from unittest.mock import patch; "
                 "import pathlib; "
                 "guard=patch.object(pathlib.Path,'open',side_effect=AssertionError('unexpected file IO')); "
                 "guard.start(); "
                 "from fold_lm.v05_benchmarks import c363_frozen_contract,c363_frozen_inputs; "
                 "assert 'torch' not in sys.modules; "
                 "assert c363_frozen_contract.specification()['additional_fit'] is False")
-        result = subprocess.run([sys.executable, "-c", code], text=True, capture_output=True,
-                                cwd=Path(__file__).resolve().parents[1], timeout=30)
+        repository = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory(prefix="c363-isolated-import-") as temporary:
+            prefix = Path(temporary) / "unused-bytecode"
+            result = subprocess.run([sys.executable, "-I", "-B", "-X", "pycache_prefix=" + str(prefix),
+                "-c", code, str(repository), str(prefix)], text=True, capture_output=True,
+                cwd=repository, timeout=30)
+            self.assertFalse(prefix.exists())
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_fixture_data_counts_utf8_eos_and_order_without_file_reads(self):
