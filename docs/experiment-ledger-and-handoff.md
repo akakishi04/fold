@@ -2,7 +2,7 @@
 
 Updated: 2026-12-13 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C362 ACCEPTED PASS for the registered shared-basis TRAIN/known-DEV pilot. This fixed comparison is closed. C363 ACTIVE / NOT YET JUDGED evaluates the same six FINAL owners on all28 remaining unscored TEST articles. Independent remote source review PASS; one complete native invocation is ready.
+Current mode — C363 ACCEPTED PASS within the registered pooled frozen-parent byte-loss margin. The C362–C363 fixed compression comparison is closed. No ACTIVE experiment. Next concrete deliverable: opt-in typed FINAL loading and reusable bounded document scoring around the unchanged accepted model; source integration is prepared separately.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -50,11 +50,11 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = C363
+active_experiment = NONE
 reference_integration = C361_FROZEN_INFERENCE
-C361 acceptance and integration did not register C362. The separate next-work
-preparation below registers a bounded TRAIN/known-DEV pilot. Preserve every
-accepted/invalid native attempt and source. Gate F and GPU training do not follow.
+C361, C362 and C363 are closed within their accepted scopes. Preserve every
+accepted/invalid native attempt and source. The next software integration is
+separate from acceptance; no new C is registered. Gate F remains NOT PASSED.
 
 **C362 ACCEPTED PASS (SHARED BASIS BYTE LEARNING PILOT).**
 c362_execution_revision = C362-R0
@@ -68,15 +68,17 @@ C362 native execution is valid and all three registered conditions pass.
 The bounded TRAIN/known-DEV comparison is closed; no retry or changed recipe.
 C351 stays deferred. No old C360/C361 command is to be repeated.
 
-**C363 ACTIVE / NOT YET JUDGED (FROZEN SHARED BASIS TEST).**
+**C363 ACCEPTED PASS (FROZEN SHARED BASIS TEST, POOLED MARGIN).**
 c363_execution_revision = C363-R0
 c363_post_authoring_review = PASS
 c363_reviewed_source_head = 08073228a4016c37cae93967a2bba1a632718945
 c363_reviewed_source_tree = f73c8408e379ead10c9c1989dd157ca96ae8eede
-c363_result_acceptance = NOT_JUDGED
-Independent remote source review is complete on the exact head above. This
-control-only activation leaves all reviewed noncontrol bytes unchanged. Native
-scientific execution remains unperformed and its result is NOT JUDGED.
+c363_execution_head = 4ed42fe142c8d253b6d89722235f7039643afa76
+c363_result_publication = 34ceefc296f53eb0eda1eeb58f4ebd024303564f
+c363_result_acceptance = ACCEPTED
+Native execution is valid; independent public-evidence audits pass. The sole
+pooled1% byte-loss gate passes. Seed362003 individually exceeds1%; all three
+seeds have higher Shared loss. C362–C363 fixed comparison closed.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -110,51 +112,61 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current active comparison — C363
+## Latest accepted evidence — C363
 
 Stage **V5-F-FROZEN-SHARED-BASIS-TEST**, revision **C363-R0**.
-[Scientific preregistration](c363-frozen-shared-basis-test-preregistration.md),
-[execution contract](c363-execution-registration.md),
-[machine registration](c363-execution-registration.json),
-[research decision](research-direction-after-c362.md).
+[Accepted result and audit limits](experiment-ledger-addendum-c363-acceptance.md),
+[unchanged preregistration](c363-frozen-shared-basis-test-preregistration.md),
+[execution contract](c363-execution-registration.md).
 
-One question: keep the six C362 FINAL states fixed and measure whether pooled
-Shared TEST byte NLL stays within1% of dense on all28 remaining source articles.
-TEST ranks[32:60) exclude all32 previously evaluated articles. Mechanical parsing
-was prior exposure; neural evaluation of these28 articles has not occurred in
-registered C359-C362 workflows. After this comparison no original TEST frontier
-remains. Do not reuse it as unseen data when selecting later models.
+Execution4ed42fe142c8d253b6d89722235f7039643afa76; publication
+34ceefc296f53eb0eda1eeb58f4ebd024303564f adds only the two C363 log files.
+Native console406299 bytes, SHA256
+`bc667dbe5b1436e0a7a81d6782358cd130ced5a27f8baa58d5ebe9eaa0fd36eb`.
+Execution summary SHA256
+`e873798836268371d1b31f19e18842a09a3ea05d730244553acb391a92e3b3b4`.
 
-Same seeds362001/362002/362003, dense/shared, width64/window128/batch8/rank8,
-CPU64/materialized. PRIMARY6 then fresh REPLAY6:12 constructions and12 exact
-FINAL restores,216 forwards/432 core calls. Zero optimizer, update, backward,
-GEMM, GPU or memory session. Parent configuration steps512/mid256 identify the
-saved source and do not request new training. Midpoint checkpoints are excluded.
+All54 current tests (14/10/14/16), all six supervised children and both lease
+probes pass. Independent public audits reconstruct the console, six child logs,
+proof/candidate/receipt/summaries and all eight science JSONs. All336 article-stage
+records reproduce the fixed metrics and resource arithmetic. Verifier21616 and
+parent21620 final uncached rereads complete. Native raw logits/weights/runtime
+and complete context bytes were not remotely reopened; native numerical proof
+and public arithmetic are authenticated within the acceptance record's scope.
 
-All14336 byte targets plus28 EOS are saved per owner with259-class float64
-logits. Raw12 files total357146496 bytes. Five JSON payloads plus12raw make17;
-manifest/summary/receipt give20 science files, capped at768 MiB. Replay tolerance
-1e-12 and zero argmax flips are validity conditions, not new scientific gates.
-The only scientific gate is pooled PRIMARY Shared byte NLL <=1.01*dense.
-A valid miss is retained as VALID NEGATIVE and published normally.
+Pooled TEST byte NLL is dense1.9401096155863666 versus Shared1.9555376188669515:
+ratio1.0079521296923843, or0.795213% higher, within the fixed1% margin. Seed
+increases are0.608804%,0.729981%,1.049871%; the third exceeds1% individually.
+The prospective gate is pooled, not all-seed. Seed-averaged loss is higher for
+Shared on26/28 articles. EOS NLL increases2.13801% as an ungated excerpt-ending
+diagnostic. Capacity reduction10.83598% is inherited from C362, not retrained.
+All six fresh replays have zero difference/flips and unchanged parent state.
 
-The complete native launcher combines current invented-fixture tests, frozen
-measurement, fresh saved-only verification, final rereads and log publication
-in one invocation. All54 current tests (14/10/14/16) pass in author fixtures.
-Independent remote review PASS on08073228a4016c37cae93967a2bba1a632718945,
-treef73c8408e379ead10c9c1989dd157ca96ae8eede. The final review covers exact
-loader IDs, all source dependencies, parent writer semantics, measurement and
-saved evidence closure, isolated subprocesses, PowerShell AST and native call
-ordering. The registered Windows runtime checks and real measurement remain
-inside the single native invocation; author checks are not a scientific PASS.
+The run restores12 fresh owners from six accepted FINAL states and records
+216 forwards/432 core calls, with zero optimizer/backward/update/train/GEMM/GPU/
+memory work. Twenty science files total357355888 bytes. Producer through receipt
+is36.4098315s; coordinator492.271171s excludes reservation/publication. RSS
+snapshot1.021294GiB is process-wide through the work snapshot, not per-arm peak.
+No inference-speed advantage or new native API qualification follows.
 
-C362 acceptance is source anchor6c308c1a339c86028aec97a2543109b250b02f9d. The
-byte-exact prior handoff is `handoff-history/c362-before-frozen-test.md`,49117bytes,
-SHA256b3fe89835385614b63e5fbb922e42362c95eaa8e75671aa26c858c45e7c80ef4.
+The28 articles exhaust original TEST ranks[32:60), after C359[0:16) and
+C360[16:32). No original TEST article remains unseen for future model selection.
+Preserve `runs/c363-frozen-shared-basis-test-51b02a5b1ddb457890704dc7cae25002/`
+and its attempt record, all C362 FINAL models/receipt, prior evidence and Q1.
+
+Close C362–C363. The next concrete deliverable is an opt-in typed FINAL loader
+and reusable bounded document-scoring API using the unchanged C362 model.
+Explicit seed/arm choice keeps dense and Shared available. Complete actual
+implementation, invented-fixture checks and independent published-source review;
+do not hand off a software-test-only native round. No C364 is registered here.
+Gate F NOT PASSED; C351 deferred; no standard Shared adoption.
+
+C362 acceptance remains source anchor6c308c1a339c86028aec97a2543109b250b02f9d.
+The prior handoff archive `handoff-history/c362-before-frozen-test.md` remains
+49117bytes, SHA256b3fe89835385614b63e5fbb922e42362c95eaa8e75671aa26c858c45e7c80ef4.
 Accepted source/Q1/runtime/parents and the permanent C272 seal are retained.
-No automatic native execution or retry. Gate F NOT PASSED; C351 stays deferred.
 
-## Latest accepted evidence — C362
+## Prior accepted evidence — C362
 
 Stage **V5-F-SHARED-BASIS-BYTE-PILOT**, revision **C362-R0**.
 [Accepted result and scope](experiment-ledger-addendum-c362-acceptance.md),
@@ -194,12 +206,9 @@ Retain `runs/c362-shared-basis-byte-pilot-28b27c44fccd4fc28ee92c11bc856714/`
 and its attempt record, C360/C361 and Q1. Final states are the FINAL rows of
 C362 `science/models.json`, not the step256 checkpoint files.
 
-The next concrete work is to prepare a bounded comparison of these same six
-frozen FINAL owners on all28 remaining project-unscored TEST articles. Preserve
-weights, arithmetic, data-selection policy and the prospective quality margin.
-This acceptance alone registers no new C and supplies no native command. The
-subsequent preparation/review/activation is a separate work product and commit.
-Gate F remains NOT PASSED; C351 stays deferred; this is no production adoption.
+The separately registered C363 comparison has now completed on all28 previously
+unscored TEST articles, as recorded above. C362's acceptance and source remain
+unchanged. Gate F NOT PASSED; C351 deferred; no production adoption.
 
 ## Prior accepted evidence — C361
 
@@ -822,12 +831,13 @@ useful only with a concrete training question and a separate fixed contract for
 gradients, optimizer state, learning trajectories and total cost. The present
 zero-update evidence does not establish any of these.
 
-C351 remains deferred and Gate F remains NOT PASSED. C362 is accepted and its
-fixed pilot is closed. C363 implements the frozen unscored-article comparison;
-it is ACTIVE / NOT YET JUDGED after independent source review PASS. Run only
-the exact activation HEAD through the unchanged versioned dispatcher.
-Preserve accepted/invalid artifacts and accepted source. No automatic retry,
-threshold adjustment or reuse of the old C360/C361 command.
+C351 remains deferred and Gate F remains NOT PASSED. C362 and C363 are accepted
+within their fixed scopes and this compression comparison is closed. No ACTIVE
+experiment or current native invocation. The next concrete work is the opt-in
+learned byte reference implementation described in the latest accepted section.
+Preserve accepted/invalid artifacts and source. No automatic retry, threshold
+adjustment or reuse of any old C360–C363 command. Software integration receives
+its own source review; it does not add a scientific PASS or activate C364.
 
 The pre-C362 handoff is archived byte-exact at
 `handoff-history/c361-before-c362-shared-basis-pilot.md`, 45102 bytes,

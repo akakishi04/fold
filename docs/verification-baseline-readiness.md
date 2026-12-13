@@ -1995,7 +1995,8 @@ The C362 comparison is closed; the next concrete work is prepared separately.
 ## C363 reviewed frozen-parent consumer — 2026-12-13
 
 C362 acceptance6c308c1a339c86028aec97a2543109b250b02f9d is the unchanged source
-anchor. C363 is ACTIVE / NOT YET JUDGED after independent remote source review PASS. Exact scientific
+anchor. This section records the historical source review and activation; native
+acceptance is recorded in the following section. Exact scientific
 contract is in c363-frozen-shared-basis-test-preregistration.md and machine
 registration in c363-execution-registration.json.
 
@@ -2069,6 +2070,48 @@ audits, writer-specific FINAL selection, CPU64/inference/no-fit semantics,
 raw/authentication/numerical verification, valid FAIL closure and proof/PID/
 read-lease/last-reread ordering all pass review. No unresolved blocking findings.
 
-The scientific C363 status remains NOT JUDGED. Native Windows/Q1 execution,
-real C362 FINAL weights and registered TEST neural evaluation have not been
-run by the author/reviewers. They are the work of the reviewed native launcher.
+At source-review time the scientific C363 status was NOT JUDGED. Native
+Windows/Q1 execution, real C362 FINAL weights and registered TEST neural
+evaluation were not run by the author/reviewers. The subsequent native
+completion and independent public acceptance are recorded below.
+
+
+## C363 accepted consumer — 2026-12-13
+
+**ACCEPTED PASS within the fixed pooled frozen-parent byte-loss margin.** Native
+execution4ed42fe142c8d253b6d89722235f7039643afa76 is valid; publication
+34ceefc296f53eb0eda1eeb58f4ebd024303564f has that sole parent and changes only
+C363 latest.log/latest.json. The [acceptance record](experiment-ledger-addendum-c363-acceptance.md)
+contains complete numerical/resource tables, evidence identities and limits.
+
+All54 current native IDs (14/10/14/16) exactly match planned/started/successful
+ordered IDs with no bad counters. All six children exit0 with valid PID/parent,
+HEAD/context/runtime bindings and canonical proofs. Both lock probes pass.
+Verifier21616/parent21620 final uncached rereads complete before valid summary.
+Q1 frozen2114 and original consumer3 remain unchanged, with190 exact cumulative
+additions and193 consumer pins. Historical7010/shared80 remain reused evidence.
+
+Two independent public-evidence audits reconstruct the406299-byte native
+console, SHA256bc667dbe5b1436e0a7a81d6782358cd130ced5a27f8baa58d5ebe9eaa0fd36eb,
+all six child logs, candidate and saved-verifier proof/log, and all eight science
+JSONs with matching sizes/digests. Receipt SHA256
+90c0a90cc6add1c3c6ed10441675bd53288392684bb6e6d88c1ebb0f1f45a2e9;
+execution summarye873798836268371d1b31f19e18842a09a3ea05d730244553acb391a92e3b3b4.
+All336 article-stage metrics reproduce pooled/seed/resource arithmetic. Native
+raw logits, learned states, runtime file bytes covered by18920 descriptors and
+full context were not remotely reopened. Their native saved-verifier/source/runtime/input proof is
+authenticated; remote arithmetic is independently checked.
+
+The sole pooled gate passes at1.0079521296923843 <=1.01. All three Shared seed
+losses are higher; seed362003 has1.049871% higher loss, so this is not an
+all-seed1% result. Seed-averaged loss rises on26/28 articles. Six fresh replay
+comparisons have zero drift/flips and all restored parent states remain exact.
+Twelve constructions/restores,216 forwards/432 core calls, zero training,
+357355888 bytes across20 science files agree. Twenty-eight TEST articles now
+exhaust the original60-article TEST population together with C359/C360.
+
+C362–C363's fixed comparison is closed. No standard Shared adoption, inference
+speed gain, GPU training, statistical noninferiority or Gate F claim follows.
+The next actual deliverable is a reusable opt-in typed FINAL loader and bounded
+text-scoring facade, prepared and reviewed separately from this acceptance.
+No C364 or software-only native handoff is registered by acceptance.
