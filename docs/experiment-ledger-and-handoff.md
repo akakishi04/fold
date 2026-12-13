@@ -24,6 +24,16 @@ candidate at V5-G, while the core-facing I/O interface merits early design.
 See [tokenizer research scope](tokenizer-research-scope-2026-12-13.md).
 No experiment is activated by this clarification.
 
+2026-12-13 conceptual design proposal: [computation formation and consolidation](proposals/computation-formation-and-consolidation-2026-12-13.md)
+sets provisional state/operator/formation/consolidation contracts and one bounded
+prerequisite: a learned local transition must transfer to unseen surrounding
+structures and justify its full cost against optimized exact computation and a
+matched fixed learner. The first proxy uses positive factor-graph elimination;
+its planner is supplied, so it does not establish learned self-formation or a
+novel reasoning principle. This is a proposal, not an adopted architecture or
+an experiment preregistration. ACTIVE remains NONE. Further conceptual expansion
+is unnecessary before a bounded implementation and TRAIN/DEV feasibility study.
+
 2026-12-12 user reaffirmation: after a completion report, retrieve and review
 the published data, determine the outcome, then perform the next concrete work
 in the same response within the authorized scope. Finish author-side preparation;

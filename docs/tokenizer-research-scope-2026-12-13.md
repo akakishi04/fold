@@ -4,7 +4,7 @@
 
 FOLDの第一目的は**独自の計算原理を備えた汎用推論アーキテクチャ**の開発。初期構想にはトークナイザーの独自設計も含まれていた。単なるBPE語彙の置換だけではなく、**入力分割・語彙・Embedding・表現生成・出力層**を計算コアと併せて研究する。
 
-既存の `architecture-v0.5.md` §4 はUTF-8 byteから軽量encoder/causal groupingを経て重いcoreへ渡す候補を、`theory-v0.5.md` §10 はfuture byteのリーク禁止を、`development-roadmap-v0.5.md` V5-Gは可変長I/Oの試作を記録している。したがって**予定を廃止したのではなく、初期科学比較で入出力変更を混ぜないため後段に分離していた**と整理する。
+既存の `architecture-v0.5.md` §4 はUTF-8 byteから軽量encoder/causal groupingを経て重いcoreへ渡す候補を、`theory-v0.5.md` §11 はfuture byteのリーク禁止を、`development-roadmap-v0.5.md` V5-Gは可変長I/Oの試作を記録している。したがって**予定を廃止したのではなく、初期科学比較で入出力変更を混ぜないため後段に分離していた**と整理する。
 
 ## 候補（最終採用未決定）
 
