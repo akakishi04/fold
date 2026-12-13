@@ -16,6 +16,14 @@ AdamW training from scratch is not a native requirement. Exploration grows by
 stages. See [objective and 12B reference](research-objective-and-12b-scale-2026-12-13.md).
 This does not amend accepted scientific evidence, Gate F or ACTIVE state.
 
+2026-12-13 tokenizer alignment: Original-tokenizer redesign remains in scope:
+segmentation, vocabulary, embedding and output mapping, not only post-hoc
+compression. Byte-259 is the controlled current input baseline, not final
+architecture. Preserve byte data as canonical; causal variable grouping is a
+candidate at V5-G, while the core-facing I/O interface merits early design.
+See [tokenizer research scope](tokenizer-research-scope-2026-12-13.md).
+No experiment is activated by this clarification.
+
 2026-12-12 user reaffirmation: after a completion report, retrieve and review
 the published data, determine the outcome, then perform the next concrete work
 in the same response within the authorized scope. Finish author-side preparation;

@@ -58,6 +58,7 @@ Visionでは、画像全体を巨大なpatch列のまま重いCoreへ渡さず�
 | [reasoning-validation.md](results/reasoning-validation.md) | 過去の検証範囲。今回の再実行結果ではない |
 | [c361-frozen-runtime-reference.md](docs/c361-frozen-runtime-reference.md) | 実測済みCPU64/CPU32/GPU32のAPI、凍結state、入力、精度・資源計測の範囲 |
 | [research-direction-after-c361.md](docs/research-direction-after-c361.md) | 精度比較の終了、初回と反復推論の使い分け、次の研究を選ぶ条件 |
+| [tokenizer-research-scope-2026-12-13.md](docs/tokenizer-research-scope-2026-12-13.md) | 初期構想からの独自トークナイザー研究：分割・語彙・Embedding・出力層・可変長I/Oと設計未確定事項 |
 | [c362-c363-learned-byte-reference.md](docs/c362-c363-learned-byte-reference.md) | 受理済みFINALモデルの型付き読込、同じownerを再利用する文章評価API、入力と計測の契約 |
 | [research-direction-after-c363.md](docs/research-direction-after-c363.md) | 固定圧縮比較の終了、今回の実装、共有と独立低rankを区別する次の研究課題 |
 
