@@ -2,7 +2,7 @@
 
 Updated: 2026-12-14 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C364 PREPARED / NOT ACTIVE / NOT YET JUDGED. The bounded learned local-operator consolidation comparison is implemented and preregistered; independent published-source review is pending. C363 remains ACCEPTED PASS in its registered pooled margin, and the C362–C363 comparison is closed. Learned-byte reference integration is complete.
+Current mode — C364 ACTIVE / NOT YET JUDGED. Two independent exact-remote source reviews PASS on repaired source b1776420fcd7eee6919054b9ee93af2e108d6071. One native invocation is ready for current checks, actual fitting, held-out composition, saved verification and log publication. C363 remains accepted within its registered pooled margin; C362–C363 and learned-byte reference integration are closed/completed.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -32,7 +32,7 @@ matched fixed learner. The first proxy uses positive factor-graph elimination;
 its planner is supplied, so it does not establish learned self-formation or a
 novel reasoning principle. The proposal does not adopt an architecture. Its first
 bounded prerequisite is now implemented as C364, with separate preregistration
-and disclosed TRAIN/DEV feasibility. ACTIVE remains NONE pending source review.
+and disclosed TRAIN/DEV feasibility. Its independently reviewed current activation is recorded below.
 
 2026-12-12 user reaffirmation: after a completion report, retrieve and review
 the published data, determine the outcome, then perform the next concrete work
@@ -78,7 +78,7 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = NONE
+active_experiment = C364
 reference_integration = C361_FROZEN_INFERENCE
 c362_learned_byte_reference = INTEGRATED_OPT_IN
 c362_reference_post_authoring_review = PASS
@@ -112,14 +112,16 @@ Native execution is valid; independent public-evidence audits pass. The sole
 pooled1% byte-loss gate passes. Seed362003 individually exceeds1%; all three
 seeds have higher Shared loss. C362–C363 fixed comparison closed.
 
-**C364 PREPARED / NOT ACTIVE / NOT YET JUDGED.**
+**C364 ACTIVE / NOT YET JUDGED.**
 c364_execution_revision = C364-R0
-c364_post_authoring_review = PENDING
+c364_post_authoring_review = PASS
+c364_reviewed_source_head = b1776420fcd7eee6919054b9ee93af2e108d6071
+c364_reviewed_source_tree = d42a5254d1beca0ea176335818707470a4a9f00d
 c364_result_acceptance = NOT_JUDGED
 No C364 native run has occurred. Author feasibility and fixture successes are
 not native scientific evidence. One complete invocation will combine current
-checks, fitting, held-out composition, saved verification and publication after
-independent exact-remote review. No automatic native execution.
+checks, fitting, held-out composition, saved verification and publication.
+Independent exact-remote review is complete. No automatic native execution.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -183,8 +185,34 @@ blockwise timing-order bias. Comparison now interleaves the same task across
 A/B/C after all fitting, rotating order. Complete exact output and absolute
 scale are kept; approximate outputs self-feed, and scoring oracles run outside
 candidate timers. Model-free evidence reconstructs every gate and replay.
-Published-source review is the remaining activation condition; no command
-is handed off before PASS.
+Two independent reviews of the repaired published source now PASS. The final
+activation changes only README and this mutable handoff; every noncontrol
+byte must equal the reviewed source at invocation.
+
+Independent review record, 2026-12-14 Japan time:
+
+- Prepared remote source1ec8344a65780fb2182fdbc5c6c556680ef7b4c7 was independently
+  cloned and reviewed. A real cost omission was found: Adam construction was
+  outside the fitting interval. Repaired sourceb1776420fcd7eee6919054b9ee93af2e108d6071
+  includes that time and clarifies the numeric verifier module versus the
+  full runtime/proof-checking process. Both reviewers re-fetched the exact fix.
+- Scientific review PASS: all74 actual registered tests pass on final source
+  (6.503s); generator embargo observed908 invented calls and zero native calls.
+  Separate exhaustive checks of15 one-block cases and full19-variable two-block
+  joints on all3motifs agree within the registered numeric tolerances. The new
+  timing assertion fails when old timer placement is reintroduced in memory.
+- Execution review PASS: full74 tests passed before the four-file repair and
+  affected science/execution27 tests pass on the final source. Constructor,
+  Adam, positional gradient guards, API restoration, fresh verifier, complete
+  valid-FAIL publication, proof/context/PID/log binding and final held rereads
+  were inspected. All3 PowerShell entry/publisher AST parses pass.
+- Both reviews check all13 new Python files with compilation and pyflakes;
+  independent free-name audit finds0 unbound globals. Real loader IDs remain
+  12/11/12/9/12/18, no exclusions. Registration canonical/raw SHA256 is
+  60ac3293500643a08247ea008c8e45fe55138a3163d1220a554a35224c0aef69.
+  Q1 additions220, consumer pins223, unchanged Q1 frozen blobs2114, tracked2693.
+  Current native Windows/Q1 execution remains unperformed; these are source
+  and software reviews, not scientific or new runtime qualification.
 
 Source anchor5be8e3e451fef1af3b19e3334860cf43e460de3e; byte-exact prior handoff
 `handoff-history/c363-before-local-operator-consolidation.md`,57880bytes,
