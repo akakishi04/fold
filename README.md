@@ -23,7 +23,7 @@ C352の凍結モデルによる文字列→訂正可能な記憶の接続は、�
 
 [C362：共有基底を因果byte学習へ接続するpilot](docs/experiment-ledger-addendum-c362-acceptance.md)を **ACCEPTED PASS** として受理しました。新規6モデルの各512更新、56件の現在検査、保存結果の独立検証と公開証拠の監査が完了しました。全parameterは108675から96899へ10.84%減り、既知DEVの平均byte損失はdense1.887491に対しShared1.894397、悪化0.366%で事前の1%以内条件を満たしました。全seedで損失は小さく増えており、学習速度改善も示していません。これは既知データ上の容量と品質の交換条件で、未見品質やGate Fの認定ではありません。この固定pilotを閉じ、同じ保存済みFINALモデルを未評価の記事へ適用する次の比較を準備します。
 
-次は **C363 PREPARED / NOT ACTIVE / NOT JUDGED** として、[同じFINAL6モデルを未評価TEST28記事すべてで比較する実験](docs/c363-frozen-shared-basis-test-preregistration.md)を実装しました。学習を追加せず、入力認証・現在検査・本測定・保存検証・ログ公開まで一度に進めます。独立したremote sourceレビューは未完了です。[最新の実行状態](docs/experiment-ledger-and-handoff.md)を参照してください。
+次は **C363 ACTIVE / NOT YET JUDGED** として、[同じFINAL6モデルを未評価TEST28記事すべてで比較する実験](docs/c363-frozen-shared-basis-test-preregistration.md)を実装しました。学習を追加せず、入力認証・現在検査・本測定・保存検証・ログ公開まで一度に進めます。作者側54件の検査と、修正後の公開sourceを再取得した独立レビューはPASSです。C363の実機測定・科学結果はこれからです。[最新の実行状態](docs/experiment-ledger-and-handoff.md)を参照してください。
 
 判断の根拠は [C350後の研究方針](docs/research-direction-after-c350.md) にまとめています。
 

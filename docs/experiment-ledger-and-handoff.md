@@ -2,7 +2,7 @@
 
 Updated: 2026-12-13 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C362 ACCEPTED PASS for the registered shared-basis TRAIN/known-DEV pilot. This fixed comparison is closed. C363 is PREPARED / NOT ACTIVE for the same six FINAL owners on all28 remaining unscored TEST articles. Independent remote source review is pending.
+Current mode — C362 ACCEPTED PASS for the registered shared-basis TRAIN/known-DEV pilot. This fixed comparison is closed. C363 ACTIVE / NOT YET JUDGED evaluates the same six FINAL owners on all28 remaining unscored TEST articles. Independent remote source review PASS; one complete native invocation is ready.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -50,7 +50,7 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = NONE
+active_experiment = C363
 reference_integration = C361_FROZEN_INFERENCE
 C361 acceptance and integration did not register C362. The separate next-work
 preparation below registers a bounded TRAIN/known-DEV pilot. Preserve every
@@ -68,12 +68,15 @@ C362 native execution is valid and all three registered conditions pass.
 The bounded TRAIN/known-DEV comparison is closed; no retry or changed recipe.
 C351 stays deferred. No old C360/C361 command is to be repeated.
 
-**C363 PREPARED / NOT ACTIVE / NOT JUDGED (FROZEN SHARED BASIS TEST).**
+**C363 ACTIVE / NOT YET JUDGED (FROZEN SHARED BASIS TEST).**
 c363_execution_revision = C363-R0
-c363_post_authoring_review = PENDING
+c363_post_authoring_review = PASS
+c363_reviewed_source_head = 08073228a4016c37cae93967a2bba1a632718945
+c363_reviewed_source_tree = f73c8408e379ead10c9c1989dd157ca96ae8eede
 c363_result_acceptance = NOT_JUDGED
-C363 source is prepared for independent remote review. No native command is
-released until that review passes and a control-only activation is recorded.
+Independent remote source review is complete on the exact head above. This
+control-only activation leaves all reviewed noncontrol bytes unchanged. Native
+scientific execution remains unperformed and its result is NOT JUDGED.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -107,7 +110,7 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current prepared comparison — C363
+## Current active comparison — C363
 
 Stage **V5-F-FROZEN-SHARED-BASIS-TEST**, revision **C363-R0**.
 [Scientific preregistration](c363-frozen-shared-basis-test-preregistration.md),
@@ -137,8 +140,13 @@ A valid miss is retained as VALID NEGATIVE and published normally.
 
 The complete native launcher combines current invented-fixture tests, frozen
 measurement, fresh saved-only verification, final rereads and log publication
-in one invocation. Review state is PENDING; source/registration must pass an
-independent fetch of committed remote bytes before an execution HEAD is released.
+in one invocation. All54 current tests (14/10/14/16) pass in author fixtures.
+Independent remote review PASS on08073228a4016c37cae93967a2bba1a632718945,
+treef73c8408e379ead10c9c1989dd157ca96ae8eede. The final review covers exact
+loader IDs, all source dependencies, parent writer semantics, measurement and
+saved evidence closure, isolated subprocesses, PowerShell AST and native call
+ordering. The registered Windows runtime checks and real measurement remain
+inside the single native invocation; author checks are not a scientific PASS.
 
 C362 acceptance is source anchor6c308c1a339c86028aec97a2543109b250b02f9d. The
 byte-exact prior handoff is `handoff-history/c362-before-frozen-test.md`,49117bytes,
@@ -816,7 +824,8 @@ zero-update evidence does not establish any of these.
 
 C351 remains deferred and Gate F remains NOT PASSED. C362 is accepted and its
 fixed pilot is closed. C363 implements the frozen unscored-article comparison;
-it is PREPARED / NOT ACTIVE until independent source review and activation.
+it is ACTIVE / NOT YET JUDGED after independent source review PASS. Run only
+the exact activation HEAD through the unchanged versioned dispatcher.
 Preserve accepted/invalid artifacts and accepted source. No automatic retry,
 threshold adjustment or reuse of the old C360/C361 command.
 

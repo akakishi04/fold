@@ -1992,10 +1992,10 @@ flips. Scientific work is12 owners/6 optimizers/3072 updates/3492 forwards/
 No speed, unseen-quality, GPU-training, production-adoption or Gate F claim follows.
 The C362 comparison is closed; the next concrete work is prepared separately.
 
-## C363 prepared frozen-parent consumer — 2026-12-13
+## C363 reviewed frozen-parent consumer — 2026-12-13
 
 C362 acceptance6c308c1a339c86028aec97a2543109b250b02f9d is the unchanged source
-anchor. C363 is PREPARED / NOT ACTIVE / scientific NOT JUDGED. Exact scientific
+anchor. C363 is ACTIVE / NOT YET JUDGED after independent remote source review PASS. Exact scientific
 contract is in c363-frozen-shared-basis-test-preregistration.md and machine
 registration in c363-execution-registration.json.
 
@@ -2033,8 +2033,42 @@ files. PowerShell7.5.4 parses the new launcher and its non-Windows guard skips
 without scientific execution or publication. Registration and real-loader ID
 matching pass; accepted parent public bytes/summary/receipt are authenticated.
 
-Independent post-authoring review is PENDING. No native scientific command is
-released before exact remote source is re-fetched, reviewed and activated by
-control-only update. The native launcher will perform its own current checks,
+Independent post-authoring review is PASS on exact remote-fetched source
+08073228a4016c37cae93967a2bba1a632718945,
+treef73c8408e379ead10c9c1989dd157ca96ae8eede. This activation changes controls
+only; source, tests, registration and scientific conditions remain identical. The native launcher will perform its own current checks,
 full frozen measurement, independent saved-only verification and publication
 in a single invocation. Gate F and production adoption remain unapproved.
+
+
+### Independent review record and resolved finding
+
+Initial complete source publicationcad74ff5e8cba95e02041621ef75e823b663d722 was
+retrieved into three separate review checkouts. Reviewers inspected code they
+did not author: producer/saved evidence/science contract, input/execution/PS,
+and data/parent/source closure/documentation. Their overlapping suites cover
+all54 current IDs; overlapping test runs are not added as extra test cases.
+
+The closure review found that two test subprocesses used plain Python -c and
+could inherit outside paths or cached bytecode. The fix publication0807322
+changes only three current test files: both import/saved-only subprocesses now
+use-I/-B/fresh unused-X pycache_prefix, explicit repository argv/cwd and child
+flag assertions; the transport fixture also uses a fresh prefix. No measured
+condition, parent/data pin, production source, registration or test ID changed.
+All reviewers re-fetched the fixed remote bytes. The final input14+execution16+
+changed evidence1 run passes31/31 in5.235s; the independent closure reviewer also
+reruns the two flagged tests successfully. Unchanged science10/evidence14
+previously passed24/24 on byte-identical production/helper code. All9 Python
+files have zero pyflakes findings; launcher/dispatcher/publisher ASTs pass.
+
+Final remote review confirms2661 tracked blobs, unchanged Q1 frozen2114,
+190 exact cumulative additions and193 consumer pins. Direct/lazy dependencies,
+including the locked hash implementation, are covered. Public C362 identities,
+original archive bytes, exact28-article reconstruction, full/prefix duplicate
+audits, writer-specific FINAL selection, CPU64/inference/no-fit semantics,
+raw/authentication/numerical verification, valid FAIL closure and proof/PID/
+read-lease/last-reread ordering all pass review. No unresolved blocking findings.
+
+The scientific C363 status remains NOT JUDGED. Native Windows/Q1 execution,
+real C362 FINAL weights and registered TEST neural evaluation have not been
+run by the author/reviewers. They are the work of the reviewed native launcher.
