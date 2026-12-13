@@ -2115,3 +2115,42 @@ speed gain, GPU training, statistical noninferiority or Gate F claim follows.
 The next actual deliverable is a reusable opt-in typed FINAL loader and bounded
 text-scoring facade, prepared and reviewed separately from this acceptance.
 No C364 or software-only native handoff is registered by acceptance.
+
+
+## Learned byte reference author preparation after C363 — 2026-12-13
+
+C363 acceptance0fa01052768e3dc5dc14be48a361c799b184120b is the unchanged parent
+for this additive software integration. No C364 or native invocation is
+registered. Current independent post-publication source review: **PENDING**.
+
+The two new production modules are `c362_final_reference.py` in benchmarks and
+`frozen_byte_reference.py` in v05. The first authenticates typed C362 FINAL
+owners against the existing input loader and published native pins. The second
+retains one unchanged CPU64 model for repeated bounded caller-text scoring.
+They add no corpus selection, fit, checkpoint IO, memory mutation or formal gate.
+
+Author checks use Linux/Python3.12.16/Torch2.10.0+cpu/NumPy2.3.5. The combined
+fresh isolated/no-bytecode process passes all26 new tests (13 typed+13 runtime)
+in5.578s, with zero failures/errors/skips. All four new Python files have zero
+pyflakes findings. Native learned weights and registered-corpus neural inputs
+are not used, and historical suites/Q1 are not rerun.
+
+Invented nonconstant states exercise dense and Shared: all259 output columns
+and byte/EOS metrics match the unchanged accepted implementation with the same
+global windows/batches/padding. Tests cover explicit FINAL/native/fixture
+identity, malformed/resealed state/provenance, immutable copies, single-owner
+reuse, full-state mutation including tensor.data, child-module train mode,
+gradients/dtype/identity/runtime changes, interrupted forwarding and reuse
+refusal, oversized/non-UTF8/duplicate input rejected before forwarding, and
+inference-only work without optimizer/checkpoint/file IO. Import probes use
+fresh-I/-B/unused-X pycache paths and do not import Torch or read model/corpus.
+
+The new API guarantees CPU Torch RNG preservation only. Its unchanged model
+constructor uses torch.manual_seed and may affect accelerator seeds. This
+boundary and the512-byte native quality scope versus larger software input
+bounds are explicit in the [reference contract](c362-c363-learned-byte-reference.md).
+
+Public-source independent review must inspect code not authored by that reviewer,
+verify exact published bytes, source/dependency closure and unchanged accepted
+files, and rerun the focused invented tests before software readiness is recorded.
+New API software readiness is not native qualification or scientific acceptance.

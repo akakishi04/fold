@@ -23,7 +23,7 @@ C352の凍結モデルによる文字列→訂正可能な記憶の接続は、�
 
 [C362：共有基底を因果byte学習へ接続するpilot](docs/experiment-ledger-addendum-c362-acceptance.md)を **ACCEPTED PASS** として受理しました。新規6モデルの各512更新、56件の現在検査、保存結果の独立検証と公開証拠の監査が完了しました。全parameterは108675から96899へ10.84%減り、既知DEVの平均byte損失はdense1.887491に対しShared1.894397、悪化0.366%で事前の1%以内条件を満たしました。全seedで損失は小さく増えており、学習速度改善も示していません。これは既知データ上の容量と品質の交換条件で、未見品質やGate Fの認定ではありません。この固定pilotを閉じ、同じ保存済みFINALモデルの未評価記事での結果をC363で確認しました。
 
-[C363：同じFINAL6モデルの未評価TEST28記事での比較](docs/experiment-ledger-addendum-c363-acceptance.md)を **ACCEPTED PASS** として受理しました。54件の現在検査、保存結果の検証、独立した公開証拠の監査が通りました。平均byte損失はdense1.940110、Shared1.955538で、増加0.795%は事前の1%以内条件を満たします。ただし全seedで損失は増え、3つ目は単独で1.050%増、seed平均では28記事中26記事でSharedの損失が高くなりました。約10.84%のparameter削減との交換条件を確認した限定的な結果です。C362–C363の固定比較を終了し、保存済みモデルを再利用する型付き読込・文章評価APIの実装へ進みます。Sharedの標準採用やGate Fの認定は行いません。新しい実験はACTIVEにしていません。[最新の状態](docs/experiment-ledger-and-handoff.md)を参照してください。
+[C363：同じFINAL6モデルの未評価TEST28記事での比較](docs/experiment-ledger-addendum-c363-acceptance.md)を **ACCEPTED PASS** として受理しました。54件の現在検査、保存結果の検証、独立した公開証拠の監査が通りました。平均byte損失はdense1.940110、Shared1.955538で、増加0.795%は事前の1%以内条件を満たします。ただし全seedで損失は増え、3つ目は単独で1.050%増、seed平均では28記事中26記事でSharedの損失が高くなりました。約10.84%のparameter削減との交換条件を確認した限定的な結果です。C362–C363の固定比較を終了し、[保存済みモデルを再利用する型付き読込・文章評価API](docs/c362-c363-learned-byte-reference.md)を実装しました。作者側の人工データ検査を行い、公開sourceの独立レビューを準備しています。Sharedの標準採用やGate Fの認定は行いません。新しい実験はACTIVEにしていません。[最新の状態](docs/experiment-ledger-and-handoff.md)を参照してください。
 
 判断の根拠は [C350後の研究方針](docs/research-direction-after-c350.md) にまとめています。
 
@@ -58,6 +58,8 @@ Visionでは、画像全体を巨大なpatch列のまま重いCoreへ渡さず�
 | [reasoning-validation.md](results/reasoning-validation.md) | 過去の検証範囲。今回の再実行結果ではない |
 | [c361-frozen-runtime-reference.md](docs/c361-frozen-runtime-reference.md) | 実測済みCPU64/CPU32/GPU32のAPI、凍結state、入力、精度・資源計測の範囲 |
 | [research-direction-after-c361.md](docs/research-direction-after-c361.md) | 精度比較の終了、初回と反復推論の使い分け、次の研究を選ぶ条件 |
+| [c362-c363-learned-byte-reference.md](docs/c362-c363-learned-byte-reference.md) | 受理済みFINALモデルの型付き読込、同じownerを再利用する文章評価API、入力と計測の契約 |
+| [research-direction-after-c363.md](docs/research-direction-after-c363.md) | 固定圧縮比較の終了、今回の実装、共有と独立低rankを区別する次の研究課題 |
 
 最終方針はv0.5を優先します。v0.5を実装する場合は、`theory-v0.5.md`で数理境界、`long-context-runtime-v0.5.md`で長文sessionの実行境界、Vision作業では`vision-runtime-v0.5.md`で視覚証拠と再観測の境界を確認し、`development-roadmap-v0.5.md`で対象段階とGateを決めてから作業します。v0.4の比較条件を、全方式をゼロから共同学習する義務や、最終構造を固定する規則として再適用しません。FOLD-Rの数値保証・scope・訂正の意味論は維持します。
 
