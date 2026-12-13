@@ -25,7 +25,7 @@ C352の凍結モデルによる文字列→訂正可能な記憶の接続は、�
 
 [C363：同じFINAL6モデルの未評価TEST28記事での比較](docs/experiment-ledger-addendum-c363-acceptance.md)を **ACCEPTED PASS** として受理しました。54件の現在検査、保存結果の検証、独立した公開証拠の監査が通りました。平均byte損失はdense1.940110、Shared1.955538で、増加0.795%は事前の1%以内条件を満たします。ただし全seedで損失は増え、3つ目は単独で1.050%増、seed平均では28記事中26記事でSharedの損失が高くなりました。約10.84%のparameter削減との交換条件を確認した限定的な結果です。C362–C363の固定比較を終了し、[保存済みモデルを再利用する型付き読込・文章評価API](docs/c362-c363-learned-byte-reference.md)を実装しました。作者側の人工データ検査26件と、修正版の公開sourceを再取得した独立レビュー2件が通り、参照APIとして統合済みです。新APIでのnative品質・性能は未測定です。Sharedの標準採用やGate Fの認定は行いません。この参照統合による追加native実行はありません。[最新の状態](docs/experiment-ledger-and-handoff.md)を参照してください。
 
-[C364：局所計算を学習済み演算へ定着させる比較](docs/c364-local-operator-preregistration.md)を **ACTIVE / NOT YET JUDGED** にしました。厳密計算、同じ変換を反復する学習器、専用の変換列を学ぶ学習器を比較します。ニューラル2方式は各10,423パラメータ、3seed・各4,096更新です。未見の周辺因子と1/2/4段の自己入力連鎖で、精度・誤差累積・学習費用を含む速度を測ります。作者側74検査が通りましたが、[予備学習](docs/c364-author-feasibility.md)では厳しい精度条件に未達で、専用型の優位性も未確認です。公開した修正版の独立レビュー2件が通りました。一つの呼び出しで検査から本実験・保存検証・ログ公開まで行います。自己形成や汎用推論の実証とは区別します。
+[C364：局所計算を学習済み演算へ定着させる比較](docs/c364-local-operator-preregistration.md)のR0は **INVALID EXECUTION / 科学的結果は未判定** です。実行環境が資格確認時と一致するかの照合で停止し、今回の74検査・学習・未見評価は未着手でした。公開ログの完全性を確認し、[実行環境の差分だけを採取する復旧診断](docs/experiment-ledger-addendum-c364-execution-recovery.md)を準備しています。以前の資格証拠と実験条件を維持し、同じC364の復旧を行います。実行状態とレビュー済みの入口は[台帳](docs/experiment-ledger-and-handoff.md)を参照してください。
 
 判断の根拠は [C350後の研究方針](docs/research-direction-after-c350.md) にまとめています。
 

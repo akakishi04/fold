@@ -2,7 +2,7 @@
 
 Updated: 2026-12-14 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C364 ACTIVE / NOT YET JUDGED. Two independent exact-remote source reviews PASS on repaired source b1776420fcd7eee6919054b9ee93af2e108d6071. One native invocation is ready for current checks, actual fitting, held-out composition, saved verification and log publication. C363 remains accepted within its registered pooled margin; C362–C363 and learned-byte reference integration are closed/completed.
+Current mode — C364 R0 INVALID EXECUTION / scientific result NOT JUDGED. Native qualification stopped at the full runtime-fingerprint comparison before all current tests and science. A minimal additive runtime-difference diagnostic is PREPARED pending exact-remote review. Scientific ACTIVE is NONE. C363 and earlier acceptances remain unchanged.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -78,7 +78,7 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = C364
+active_experiment = NONE
 reference_integration = C361_FROZEN_INFERENCE
 c362_learned_byte_reference = INTEGRATED_OPT_IN
 c362_reference_post_authoring_review = PASS
@@ -112,16 +112,21 @@ Native execution is valid; independent public-evidence audits pass. The sole
 pooled1% byte-loss gate passes. Seed362003 individually exceeds1%; all three
 seeds have higher Shared loss. C362–C363 fixed comparison closed.
 
-**C364 ACTIVE / NOT YET JUDGED.**
+**C364 R0 INVALID EXECUTION (RUNTIME FINGERPRINT MISMATCH).** Scientific result NOT JUDGED.
 c364_execution_revision = C364-R0
 c364_post_authoring_review = PASS
 c364_reviewed_source_head = b1776420fcd7eee6919054b9ee93af2e108d6071
 c364_reviewed_source_tree = d42a5254d1beca0ea176335818707470a4a9f00d
 c364_result_acceptance = NOT_JUDGED
-No C364 native run has occurred. Author feasibility and fixture successes are
-not native scientific evidence. One complete invocation will combine current
-checks, fitting, held-out composition, saved verification and publication.
-Independent exact-remote review is complete. No automatic native execution.
+c364_execution_head = 71ef4589757814b3bd99d5a7e6568faf05751459
+c364_invalid_publication = 9d30523bd4a961d75aef0cf00d81e81a0f70af57
+c364_recovery_mode = RUNTIME_DIFF_DIAGNOSTIC
+c364_runtime_diagnostic_review = PENDING
+C364 R0 stopped at the full qualified-runtime comparison, before current test
+workers and scientific fitting/evaluation. No native scientific verdict.
+The original attempt, Q1 and scientific recipe remain preserved. The separate
+operational diagnostic must pass exact-remote review before handoff. Even a
+runtime match will not reopen the failed R0 attempt or automatically run science.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -155,7 +160,44 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current concrete deliverable — C364 local-operator consolidation
+## Current concrete deliverable — C364 runtime-difference diagnosis
+
+[Failure audit and diagnostic contract](experiment-ledger-addendum-c364-execution-recovery.md).
+The log is intact: native9352bytes/SHA256
+9a04b9c69d45649001d1125f98493d48f93ad78407a5e5599320ffab192ab013,
+with matching CRLF reconstruction from the published Git bytes. Native lock
+probe passed; the full Q1 runtime comparison raised `qualified runtime changed`.
+There are no context/phase/worker/scientific-summary records, and source order
+places the failure before all74 current tests and all model work.
+
+Reservation checks identity, while the failing later check includes installed
+files, roots, executable versions and full metadata. The console omits the
+observed fingerprint, so the changed component remains unknown. No evidence
+supports blaming a specific package, tool update, dtype or thread change yet.
+
+The additive diagnostic uses unchanged identity/inventory collectors separately,
+records complete difference counts and bounded useful details, retains full
+observed data locally and publishes labeled diagnostic console via the existing
+C364 publisher. It does not filter Q1, replace the certificate, modify installed
+runtime files, run historical/current tests or execute the scientific writer.
+Collector errors cannot become a match. A match does not qualify or start science.
+
+Dedicated operational entry: `tools/invoke_c364_runtime_diagnostic.ps1`, exact
+reviewed invocation HEAD required. It uses the same native interpreter and a
+new exclusive `runs/c364-runtime-diagnostic-<UUID>` folder. Source anchor is the
+failed publication9d30523bd4a961d75aef0cf00d81e81a0f70af57; every old noncontrol
+blob remains unchanged. Diagnostic review is pending; no command yet.
+
+The previous handoff is archived at
+`handoff-history/c364-before-runtime-diagnostic.md`,63096bytes,
+SHA256239a4a550218c8fcd8ce8d9e58fd795c3deb04c00080fdea4e96ab533e4d0c96.
+The first failed scientific publication remains at9d30523 even when diagnostic
+console later becomes C364 latest.log/latest.json. Publication is not scientific
+acceptance. After the user's diagnostic completion, retrieve and audit its
+published differences and prepare the smallest same-C runtime recovery.
+Do not repeat R0, advance to a new C, or change the fixed scientific conditions.
+
+## Preserved C364 scientific preparation — local-operator consolidation
 
 Stage **V5-B-NEXT-PRINCIPLE-CONSOLIDATION-PILOT**, revision **C364-R0**.
 [Scientific preregistration](c364-local-operator-preregistration.md),
