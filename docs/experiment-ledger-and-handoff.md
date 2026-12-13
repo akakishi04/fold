@@ -2,7 +2,7 @@
 
 Updated: 2026-12-14 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C364 R0 INVALID EXECUTION / scientific result NOT JUDGED. Native qualification stopped at the full runtime-fingerprint comparison before all current tests and science. The additive runtime-difference diagnostic passed exact-remote review and is READY for one native diagnostic invocation. Scientific ACTIVE is NONE. C363 and earlier acceptances remain unchanged.
+Current mode — C364 R0 INVALID EXECUTION remains preserved. Its completed diagnostic is accepted as a valid observation: PowerShell 7.6.10 changed to7.6.11, with no other runtime differences. C364-R1 and its attempt-scoped C364-RUNTIME-Q2 successor are PREPARED pending exact-remote review. Scientific ACTIVE is NONE and the scientific result remains NOT JUDGED. C363 and earlier acceptances remain unchanged.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -113,23 +113,31 @@ pooled1% byte-loss gate passes. Seed362003 individually exceeds1%; all three
 seeds have higher Shared loss. C362–C363 fixed comparison closed.
 
 **C364 R0 INVALID EXECUTION (RUNTIME FINGERPRINT MISMATCH).** Scientific result NOT JUDGED.
-c364_execution_revision = C364-R0
+c364_execution_revision = C364-R1
 c364_post_authoring_review = PASS
 c364_reviewed_source_head = b1776420fcd7eee6919054b9ee93af2e108d6071
 c364_reviewed_source_tree = d42a5254d1beca0ea176335818707470a4a9f00d
 c364_result_acceptance = NOT_JUDGED
 c364_execution_head = 71ef4589757814b3bd99d5a7e6568faf05751459
 c364_invalid_publication = 9d30523bd4a961d75aef0cf00d81e81a0f70af57
-c364_recovery_mode = RUNTIME_DIFF_DIAGNOSTIC
+c364_recovery_mode = C364_R1_RUNTIME_Q2_PREPARATION
 c364_runtime_diagnostic_review = PASS
 c364_runtime_diagnostic_reviewed_source_head = 28287edd94c42812be78c52453bb15b359a21d35
 c364_runtime_diagnostic_reviewed_source_tree = 54b77884503affeb40d3443d1b505783d60cf8c6
 C364 R0 stopped at the full qualified-runtime comparison, before current test
 workers and scientific fitting/evaluation. No native scientific verdict.
-The original attempt, Q1 and scientific recipe remain preserved. The separate
-operational diagnostic passed exact-remote review and is ready; its native
-collection is still pending. Even a runtime match will not reopen the failed R0
-attempt or automatically run science.
+c364_diagnostic_execution_head = d90e1d9f3a79ad4843599657379c8016a3fcd68d
+c364_diagnostic_publication = c15ca88daf3d662be025a751aaa4864759f02cd9
+c364_diagnostic_result_acceptance = ACCEPTED
+c364_r1_post_authoring_review = PENDING
+c364_r1_result_acceptance = NOT_JUDGED
+c364_runtime_q2_scope = THIS_ATTEMPT
+c364_runtime_q2_acceptance = PENDING_NATIVE_EXECUTION
+The original attempt, Q1 and scientific recipe remain preserved. The completed
+diagnostic identifies only the installed PowerShell update. R1 prepares a new
+named, attempt-local qualification and unchanged science in one native call.
+The new source is not executable until independent exact-remote review passes.
+No native Q2 verification or R1 scientific execution has yet occurred.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -163,7 +171,59 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current concrete deliverable — C364 runtime-difference diagnosis
+## Current concrete deliverable — C364 R1 runtime recovery and unchanged science
+
+[Diagnostic acceptance and recovery decision](experiment-ledger-addendum-c364-r1-recovery.md),
+[attempt-scoped successor boundary](c364-runtime-q2-boundary.md), and
+[R1 execution registration](c364-r1-execution-registration.md).
+
+Diagnostic publicationc15ca88daf3d662be025a751aaa4864759f02cd9 is valid:281704native
+CRLFbytes/SHA2563cce042f5c1ee781fea8c6ce62f1d6e2f463f6d910bca9a1054590b12517913a.
+Both root and an independent reviewer reconstructed the complete observed
+runtime from exact Q1 plus all846 difference rows. Only PowerShell changed from
+7.6.10to7.6.11:842changed files,1added,1removed;17,816non-PowerShell file
+descriptors and the entire runtime identity remain equal. No truncation or
+collection errors. The diagnostic itself grants no new qualification.
+
+The next native sequence is: full pinned runtime/source under leases; freshly
+execute all80shared checks, all74original C364 checks and registered new Q2/R1
+contracts; actual live PowerShell interface/probe; fresh readiness verifier;
+unchanged C364 learning/evaluation; fresh saved verifier; final rereads and log
+publication. All prerequisites and science are in one invocation. Q1's7010
+historical checks remain historical evidence, not current7.6.11qualification.
+Q2 scope is THIS_ATTEMPT and its external acceptance follows the published
+result review. It is not a reusable global baseline certificate.
+
+PowerShell7.6.11 remains installed. The new exact full runtime hash is
+ce908901714ed8626a178eaf65f8b58b519ea29b2d54070671d126551cf01416; all runtime
+fields and actual installed bytes must match under native leases. No waiver or
+old-certificate rewrite is made. Scientific revision remains C364-R0; execution
+revision is C364-R1. All original model/data/gates/workload remain unchanged.
+
+New entrypoints: `tools/invoke_active_v3.ps1` resolves reviewed C364-R1 from the
+Formal state and selects `tools/invoke_c364_r1.ps1`. Old dispatchers and R0
+source remain unchanged. R1 has its own exclusive attempt marker and folder;
+the failed R0 folder is retained. Current status is PREPARED/review PENDING;
+no native command is authorized by this preparation text.
+
+Author preparation completed:186/186 registered fixtures passed (80shared,
+74unchanged C364,18successor and14R1); all4new Python files pass pyflakes;
+dispatcher/launcher/probe/publisher PowerShell AST parses. On portable author
+PowerShell7.5.4, actual native-argument/UTF8/failure/Tee interface and unchanged
+scientific-publisher local-Git fixtures also pass. These do not claim native
+Windows7.6.11 qualification. The actual Windows redirector and positive R1
+dispatch are included in the pending native invocation. Registration SHA256:
+583dffeb36e0625e1bd1c4738f636821316aa11f63efadba8d9d72987b513b09.
+The real loaders enumerate12modules/186tests;237explicit post-Q1 additions plus
+3current consumer pins protect the complete closure. Existing noncontrol source,
+original science specification and the previous handoff archive are unchanged.
+
+The previous handoff is preserved byte-for-byte at
+`handoff-history/c364-before-runtime-q2.md`. After the user completes R1,
+retrieve the exact published proof, review the qualification and science,
+determine validity and the fixed scientific gate, then continue concrete work.
+
+## Preserved C364 runtime-difference diagnostic preparation
 
 [Failure audit and diagnostic contract](experiment-ledger-addendum-c364-execution-recovery.md).
 The log is intact: native9352bytes/SHA256
