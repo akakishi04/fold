@@ -2,7 +2,7 @@
 
 Updated: 2026-12-14 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C364 R0 INVALID EXECUTION / scientific result NOT JUDGED. Native qualification stopped at the full runtime-fingerprint comparison before all current tests and science. A minimal additive runtime-difference diagnostic is PREPARED pending exact-remote review. Scientific ACTIVE is NONE. C363 and earlier acceptances remain unchanged.
+Current mode — C364 R0 INVALID EXECUTION / scientific result NOT JUDGED. Native qualification stopped at the full runtime-fingerprint comparison before all current tests and science. The additive runtime-difference diagnostic passed exact-remote review and is READY for one native diagnostic invocation. Scientific ACTIVE is NONE. C363 and earlier acceptances remain unchanged.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -32,7 +32,7 @@ matched fixed learner. The first proxy uses positive factor-graph elimination;
 its planner is supplied, so it does not establish learned self-formation or a
 novel reasoning principle. The proposal does not adopt an architecture. Its first
 bounded prerequisite is now implemented as C364, with separate preregistration
-and disclosed TRAIN/DEV feasibility. Its independently reviewed current activation is recorded below.
+and disclosed TRAIN/DEV feasibility. Its scientific preparation, failed native attempt and current diagnostic recovery are recorded below.
 
 2026-12-12 user reaffirmation: after a completion report, retrieve and review
 the published data, determine the outcome, then perform the next concrete work
@@ -121,12 +121,15 @@ c364_result_acceptance = NOT_JUDGED
 c364_execution_head = 71ef4589757814b3bd99d5a7e6568faf05751459
 c364_invalid_publication = 9d30523bd4a961d75aef0cf00d81e81a0f70af57
 c364_recovery_mode = RUNTIME_DIFF_DIAGNOSTIC
-c364_runtime_diagnostic_review = PENDING
+c364_runtime_diagnostic_review = PASS
+c364_runtime_diagnostic_reviewed_source_head = 28287edd94c42812be78c52453bb15b359a21d35
+c364_runtime_diagnostic_reviewed_source_tree = 54b77884503affeb40d3443d1b505783d60cf8c6
 C364 R0 stopped at the full qualified-runtime comparison, before current test
 workers and scientific fitting/evaluation. No native scientific verdict.
 The original attempt, Q1 and scientific recipe remain preserved. The separate
-operational diagnostic must pass exact-remote review before handoff. Even a
-runtime match will not reopen the failed R0 attempt or automatically run science.
+operational diagnostic passed exact-remote review and is ready; its native
+collection is still pending. Even a runtime match will not reopen the failed R0
+attempt or automatically run science.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -186,7 +189,14 @@ Dedicated operational entry: `tools/invoke_c364_runtime_diagnostic.ps1`, exact
 reviewed invocation HEAD required. It uses the same native interpreter and a
 new exclusive `runs/c364-runtime-diagnostic-<UUID>` folder. Source anchor is the
 failed publication9d30523bd4a961d75aef0cf00d81e81a0f70af57; every old noncontrol
-blob remains unchanged. Diagnostic review is pending; no command yet.
+blob remains unchanged. Independent exact-remote review PASS covers source
+28287edd94c42812be78c52453bb15b359a21d35/tree54b77884503affeb40d3443d1b505783d60cf8c6:
+all2337 prior noncontrol paths preserved, exactly5 additive paths, byte-exact
+handoff archive,16/16 focused author fixtures, both new Python modules compile
+and pyflakes0, launcher/publisher PowerShell AST PASS, clean diff. This
+enablement changes only README and this handoff; the reviewed diagnostic source
+is unchanged. No native runtime collection, qualification or science was run by
+the author/reviewer. The next native invocation is diagnostic-only.
 
 The previous handoff is archived at
 `handoff-history/c364-before-runtime-diagnostic.md`,63096bytes,
