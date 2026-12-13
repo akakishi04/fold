@@ -2,7 +2,7 @@
 
 Updated: 2026-12-14 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C364 R0 INVALID EXECUTION remains preserved. Its completed diagnostic is accepted as a valid observation: PowerShell 7.6.10 changed to7.6.11, with no other runtime differences. C364-R1 and its attempt-scoped C364-RUNTIME-Q2 successor are PREPARED pending exact-remote review. Scientific ACTIVE is NONE and the scientific result remains NOT JUDGED. C363 and earlier acceptances remain unchanged.
+Current mode — C364-R1 ACTIVE / NOT YET JUDGED. Its attempt-scoped C364-RUNTIME-Q2 successor and complete scientific invocation passed independent exact-remote review and are READY. R0 remains INVALID EXECUTION; the accepted diagnostic identifies only PowerShell7.6.10to7.6.11 changes. Native Q2/R1 execution is pending. C363 and earlier acceptances remain unchanged.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -78,7 +78,7 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = NONE
+active_experiment = C364
 reference_integration = C361_FROZEN_INFERENCE
 c362_learned_byte_reference = INTEGRATED_OPT_IN
 c362_reference_post_authoring_review = PASS
@@ -113,31 +113,34 @@ pooled1% byte-loss gate passes. Seed362003 individually exceeds1%; all three
 seeds have higher Shared loss. C362–C363 fixed comparison closed.
 
 **C364 R0 INVALID EXECUTION (RUNTIME FINGERPRINT MISMATCH).** Scientific result NOT JUDGED.
-c364_execution_revision = C364-R1
-c364_post_authoring_review = PASS
-c364_reviewed_source_head = b1776420fcd7eee6919054b9ee93af2e108d6071
-c364_reviewed_source_tree = d42a5254d1beca0ea176335818707470a4a9f00d
-c364_result_acceptance = NOT_JUDGED
-c364_execution_head = 71ef4589757814b3bd99d5a7e6568faf05751459
-c364_invalid_publication = 9d30523bd4a961d75aef0cf00d81e81a0f70af57
-c364_recovery_mode = C364_R1_RUNTIME_Q2_PREPARATION
+c364_r0_post_authoring_review = PASS
+c364_r0_reviewed_source_head = b1776420fcd7eee6919054b9ee93af2e108d6071
+c364_r0_reviewed_source_tree = d42a5254d1beca0ea176335818707470a4a9f00d
+c364_r0_result_acceptance = NOT_JUDGED
+c364_r0_execution_head = 71ef4589757814b3bd99d5a7e6568faf05751459
+c364_r0_invalid_publication = 9d30523bd4a961d75aef0cf00d81e81a0f70af57
+**C364 DIAGNOSTIC ACCEPTED (COMPLETE POWERSHELL RUNTIME DIFFERENCE).**
 c364_runtime_diagnostic_review = PASS
 c364_runtime_diagnostic_reviewed_source_head = 28287edd94c42812be78c52453bb15b359a21d35
 c364_runtime_diagnostic_reviewed_source_tree = 54b77884503affeb40d3443d1b505783d60cf8c6
-C364 R0 stopped at the full qualified-runtime comparison, before current test
-workers and scientific fitting/evaluation. No native scientific verdict.
 c364_diagnostic_execution_head = d90e1d9f3a79ad4843599657379c8016a3fcd68d
 c364_diagnostic_publication = c15ca88daf3d662be025a751aaa4864759f02cd9
 c364_diagnostic_result_acceptance = ACCEPTED
-c364_r1_post_authoring_review = PENDING
+**C364 ACTIVE / NOT YET JUDGED.** Execution revision R1; scientific specification unchanged R0.
+c364_execution_revision = C364-R1
+c364_recovery_mode = C364_R1_RUNTIME_Q2
+c364_result_acceptance = NOT_JUDGED
+c364_r1_post_authoring_review = PASS
+c364_r1_reviewed_source_head = a9d6a168f3ac0ac0354b6def1228d2d923104161
+c364_r1_reviewed_source_tree = f877aa96afaddfbee4e8e6b6f5495bc279c044d4
 c364_r1_result_acceptance = NOT_JUDGED
 c364_runtime_q2_scope = THIS_ATTEMPT
 c364_runtime_q2_acceptance = PENDING_NATIVE_EXECUTION
 The original attempt, Q1 and scientific recipe remain preserved. The completed
-diagnostic identifies only the installed PowerShell update. R1 prepares a new
-named, attempt-local qualification and unchanged science in one native call.
-The new source is not executable until independent exact-remote review passes.
-No native Q2 verification or R1 scientific execution has yet occurred.
+diagnostic identifies only the installed PowerShell update. The reviewed R1
+invocation runs a new named, attempt-local qualification and unchanged science
+in one native call. No native Q2 verification or R1 science has yet occurred.
+Qualification acceptance remains external to the native invocation's readiness.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -203,8 +206,9 @@ revision is C364-R1. All original model/data/gates/workload remain unchanged.
 New entrypoints: `tools/invoke_active_v3.ps1` resolves reviewed C364-R1 from the
 Formal state and selects `tools/invoke_c364_r1.ps1`. Old dispatchers and R0
 source remain unchanged. R1 has its own exclusive attempt marker and folder;
-the failed R0 folder is retained. Current status is PREPARED/review PENDING;
-no native command is authorized by this preparation text.
+the failed R0 folder is retained. Current status is READY after independent
+exact-remote review; the invocation must bind its final control-only activation
+HEAD. No author-side check is represented as native qualification or science.
 
 Author preparation completed:186/186 registered fixtures passed (80shared,
 74unchanged C364,18successor and14R1); all4new Python files pass pyflakes;
@@ -217,6 +221,15 @@ dispatch are included in the pending native invocation. Registration SHA256:
 The real loaders enumerate12modules/186tests;237explicit post-Q1 additions plus
 3current consumer pins protect the complete closure. Existing noncontrol source,
 original science specification and the previous handoff archive are unchanged.
+
+Independent exact-remote review PASS: sourcea9d6a168f3ac0ac0354b6def1228d2d923104161,
+treef877aa96afaddfbee4e8e6b6f5495bc279c044d4. It independently ran186/186 tests in
+12fresh author processes, checked4Python files/pyflakes0 and4PS ASTs, exact
+registered IDs, full source preservation, direct/lazy dependency closure,
+qualification-before-science ordering, continuous leases, fresh proof identities
+and scoped historical claims. A separate peer review of the successor helper
+and PowerShell probe also found no blocker. This activation modifies only README
+and this handoff; reviewed implementation bytes remain identical.
 
 The previous handoff is preserved byte-for-byte at
 `handoff-history/c364-before-runtime-q2.md`. After the user completes R1,
