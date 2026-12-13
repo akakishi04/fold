@@ -1958,3 +1958,36 @@ The prepared source's unchanged dispatcher was also run in author PowerShell
 state stop boundary only. The present activation edits mutable control documents
 only; noncontrol equality to the independently reviewed source is mandatory.
 Windows native execution and C362 scientific results remain NOT JUDGED.
+
+## C362 accepted consumer — 2026-12-13
+
+**ACCEPTED PASS within the fixed TRAIN/known-DEV pilot; native execution valid.**
+Execution084e25ccf46c39ec4bec99316f7d835a34e78e52, publication
+1a3427aa60d3db633cc3fbeff96db53a76200374 (sole parent=execution, two log files).
+The [acceptance record](experiment-ledger-addendum-c362-acceptance.md) retains
+exact identities, numerical/resource tables and public-audit limits.
+
+All56 current native tests in four fresh modules pass with exact registered,
+started and successful IDs and zero bad counters. All six children exit0 with
+valid launcher/worker-parent relationships. Native lock probes2/2 pass;
+verifier21635/parent21639 complete final uncached rereads before valid summary.
+The preserved Q1 frozen2114/consumer3 source blobs and174 registered additions
+remain intact. Historical7010/shared80 are reused, not repeated qualification.
+
+Two independent public audits reconstruct the681901-byte native console and its
+SHA f05537d121a7a3ae1a48c79915fcc17f10e9f08ecd7331b943c6f0085f20daeb.
+All six child logs, worker-proof canonical hashes, candidate d61724f85bef8a804bcf4cb73556f94e71a4468c3f8a44a71a184e9712255fcd,
+receipt709c9b988f6e9917b9eba931325eef020a75ca1bef3c143b317a1cb69900a1bd,
+and execution summaryf2ceef9d0f0cbca31c501ddcaeb49d24f19973824b441dd9932b8aebca88380e
+are independently reconstructed. Scientific summary and672 article metric rows
+reproduce all seed/pooled/gate/resource arithmetic. Native raw logits/weights,
+complete context bytes and runtime files were not remotely re-read; their
+recorded native verifier/source/runtime/input bindings are authenticated.
+
+Three prospective gates pass: all six learn (minimum improvement3.897086),
+parameter ratio0.8916402, DEV loss ratio1.0036592. All24 numerical comparisons
+pass, with initial/replay differences0, GEMM maximum8.8818e-15, and zero argmax
+flips. Scientific work is12 owners/6 optimizers/3072 updates/3492 forwards/
+6984 core calls. No learned parent/TEST neural evaluation/memory session is used.
+No speed, unseen-quality, GPU-training, production-adoption or Gate F claim follows.
+The C362 comparison is closed; the next concrete work is prepared separately.

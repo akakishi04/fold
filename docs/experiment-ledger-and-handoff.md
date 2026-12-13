@@ -2,7 +2,7 @@
 
 Updated: 2026-12-13 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C361 R2 ACCEPTED PASS; C362 shared-basis byte pilot ACTIVE / NOT YET JUDGED. Complete source review has passed; the next native invocation includes current checks, actual training/evaluation, saved verification and log publication.
+Current mode — C362 ACCEPTED PASS for the registered shared-basis TRAIN/known-DEV pilot. This fixed comparison is closed. No scientific experiment is ACTIVE while the next concrete frozen-unscored-article comparison is prepared.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -50,20 +50,22 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = C362
+active_experiment = NONE
 reference_integration = C361_FROZEN_INFERENCE
 C361 acceptance and integration did not register C362. The separate next-work
 preparation below registers a bounded TRAIN/known-DEV pilot. Preserve every
 accepted/invalid native attempt and source. Gate F and GPU training do not follow.
 
-**C362 ACTIVE / NOT YET JUDGED (SHARED BASIS BYTE LEARNING PILOT).**
+**C362 ACCEPTED PASS (SHARED BASIS BYTE LEARNING PILOT).**
 c362_execution_revision = C362-R0
 c362_post_authoring_review = PASS
 c362_reviewed_source_head = 46afb3d9958dbf41299978845b19293867b081ca
 c362_reviewed_source_tree = a2f4626563ca1b81a08a1b4a3df3d380d4dd74c1
-c362_scientific_result = NOT_JUDGED
-The complete C362 native invocation is ready. Independent reviews retrieved the
-exact source above; this control-only activation changes no scientific bytes.
+c362_execution_head = 084e25ccf46c39ec4bec99316f7d835a34e78e52
+c362_result_publication = 1a3427aa60d3db633cc3fbeff96db53a76200374
+c362_result_acceptance = ACCEPTED
+C362 native execution is valid and all three registered conditions pass.
+The bounded TRAIN/known-DEV comparison is closed; no retry or changed recipe.
 C351 stays deferred. No old C360/C361 command is to be repeated.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
@@ -98,41 +100,54 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current active work — C362
+## Latest accepted evidence — C362
 
-Stage **V5-F-SHARED-BASIS-BYTE-PILOT**. The [research decision](research-direction-after-c361-to-c362.md)
-and [preregistration](c362-shared-basis-byte-preregistration.md) ask how Shared
-Basis changes known-DEV quality, complete parameter storage and measured cost
-in a common two-route causal byte scaffold. This is an exposed-data pilot;
-C360's fixed-core negative and C361's bounded frozen-inference PASS remain fixed.
+Stage **V5-F-SHARED-BASIS-BYTE-PILOT**, revision **C362-R0**.
+[Accepted result and scope](experiment-ledger-addendum-c362-acceptance.md),
+[unchanged preregistration](c362-shared-basis-byte-preregistration.md),
+[execution contract](c362-execution-registration.md).
 
-Three seeds (362001/362002/362003), dense/shared arms, rank8, width64, routes0→1,
-CPU64/materialized, 512 updates per owner and same-owner midpoint256 JSON reload.
-Both arms start with the same effective function and use the same TRAIN windows
-in the same order. TRAIN_PROBE and known DEV are the only neural evaluation
-splits. TEST bytes are authenticated with the input bundle but have no neural
-or selection use. Six new fits plus six FINAL replay owners total3492 forwards
-and6984 core calls; the same trained shared FINAL owners receive a GEMM crosscheck.
+Execution084e25ccf46c39ec4bec99316f7d835a34e78e52; publication
+1a3427aa60d3db633cc3fbeff96db53a76200374 adds only the two C362 log files.
+Native console681901 bytes, SHA256
+`f05537d121a7a3ae1a48c79915fcc17f10e9f08ecd7331b943c6f0085f20daeb`.
+Execution summary SHA256
+`f2ceef9d0f0cbca31c501ddcaeb49d24f19973824b441dd9932b8aebca88380e`.
 
-The fixed pilot gates are: all six TRAIN_PROBE byte-NLL improvements at least0.05;
-complete shared parameter bytes at most90% of dense; pooled shared DEV byte NLL
-at most101% of dense. Correctly executed misses are valid negative results.
-No additional seeds, ranks, steps or retries seek a PASS. No new unseen-quality,
-GPU-training, memory-mutation, production-adoption or Gate F claim follows.
+All56 current tests (24/8/12/12) and all six supervised children pass.
+Independent public audits authenticate the original console, six child logs,
+candidate/receipt/proofs/summaries,672 article-metric records, fixed gates and
+resource arithmetic. Verifier21635/parent21639 final uncached rereads complete.
+Historical7010/shared80 are reused evidence, not current test executions.
+Raw native files and the complete context object were not remotely reopened;
+these bounds are explicit in the acceptance record.
 
-[Execution registration](c362-execution-registration.md) binds exact current test
-IDs, source additions and three prepared inputs. The existing reviewed dispatcher
-selects the unique ACTIVE C362 from Formal state. One native invocation
-will run current checks, the actual six-owner training/evaluation, an independent
-saved-only reconstruction and final parent rereads, then publish the console
-log and metadata. Checkpoint/data/raw-logit files remain local. Historical Q1
-7010/80 checks remain reused evidence, not new test executions.
+All six owners learn; minimum TRAIN_PROBE improvement3.8970860570 exceeds0.05.
+Complete parameters fall108675→96899 (10.83598%). Pooled DEV byte NLL is
+dense1.8874906692 versus shared1.8943974642: Shared increases0.3659247%, within
+1%. All three seeds show small increases. EOS NLL increases3.2766% as an ungated
+excerpt-ending diagnostic. Mean512-update time is52.44685 versus52.63001 seconds,
+so no speed gain is established. All24 numeric checks pass; initial/replay drift
+is0, GEMM maximum difference8.8818e-15, all argmax flips0.
 
-Author fixtures verify the complete saved pipeline on invented bytes. These are
-software preparation, not the native C362 result. Preserve any failed attempt;
-if only publication fails, repair transport without rerunning the science.
+The run trains six independent owners for3072 updates, restores six fresh FINAL
+replay owners and records3492 forwards/6984 core calls. Science takes372.26268s;
+coordinator897.53410s excludes reservation/publication. Science57 files total
+806836743 bytes; RSSsnapshot1.0112GiB is process-wide through the work snapshot.
+No TEST neural evaluation, parent learned owner or memory session is used.
 
-## Latest accepted evidence — C361
+Retain `runs/c362-shared-basis-byte-pilot-28b27c44fccd4fc28ee92c11bc856714/`
+and its attempt record, C360/C361 and Q1. Final states are the FINAL rows of
+C362 `science/models.json`, not the step256 checkpoint files.
+
+The next concrete work is to prepare a bounded comparison of these same six
+frozen FINAL owners on all28 remaining project-unscored TEST articles. Preserve
+weights, arithmetic, data-selection policy and the prospective quality margin.
+This acceptance alone registers no new C and supplies no native command. The
+subsequent preparation/review/activation is a separate work product and commit.
+Gate F remains NOT PASSED; C351 stays deferred; this is no production adoption.
+
+## Prior accepted evidence — C361
 
 Stage **V5-F-FROZEN-PRECISION-RUNTIME**, execution revision **C361-R2**,
 unchanged scientific specification **C361-R0**.
@@ -753,8 +768,9 @@ useful only with a concrete training question and a separate fixed contract for
 gradients, optimizer state, learning trajectories and total cost. The present
 zero-update evidence does not establish any of these.
 
-C351 remains deferred and Gate F remains NOT PASSED. C362 is independently
-reviewed and ACTIVE as the concrete next native training/evaluation work.
+C351 remains deferred and Gate F remains NOT PASSED. C362 is accepted and its
+fixed pilot is closed. Prepare the frozen unscored-article comparison next;
+no new scientific experiment is ACTIVE at this acceptance.
 Preserve accepted/invalid artifacts and accepted source. No automatic retry,
 threshold adjustment or reuse of the old C360/C361 command.
 
