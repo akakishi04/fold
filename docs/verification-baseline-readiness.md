@@ -1991,3 +1991,50 @@ flips. Scientific work is12 owners/6 optimizers/3072 updates/3492 forwards/
 6984 core calls. No learned parent/TEST neural evaluation/memory session is used.
 No speed, unseen-quality, GPU-training, production-adoption or Gate F claim follows.
 The C362 comparison is closed; the next concrete work is prepared separately.
+
+## C363 prepared frozen-parent consumer — 2026-12-13
+
+C362 acceptance6c308c1a339c86028aec97a2543109b250b02f9d is the unchanged source
+anchor. C363 is PREPARED / NOT ACTIVE / scientific NOT JUDGED. Exact scientific
+contract is in c363-frozen-shared-basis-test-preregistration.md and machine
+registration in c363-execution-registration.json.
+
+Registration SHA256dbfee247ab60c41d487f4d3bfbef9882a831f3538a9a5aa193d882cd2ec7a9a8;
+scientific specification SHA2563c38781978c9345b0597ec2b72982bdfd792f957048997332585c166bbcaa29d.
+There are54 current tests across4 modules (14/10/14/16),190 cumulative additive
+source paths and193 consumer pins including Q1's3 preserved nonbaseline paths.
+Q1's2114 frozen source paths and7010 historical/80 shared test evidence remain
+unchanged. Accepted C362's56 tests are parent evidence, not current work.
+
+The registered inputs are the original archive and exact C362 models/receipt.
+Input loader selects FINAL6 after512 updates, authenticating both raw parent
+files before parsing either. Midpoint checkpoints and replacement fits are
+not inputs. It enforces original writer order, complete float64 state schema,
+finite values and exact state digests. C362's public receipt was mechanically
+parsed successfully in authoring; actual native parent weight bytes remain on
+the user's machine and have not been opened in authoring.
+
+The implemented dataset builder mechanically reconstructs all28 unscored TEST
+articles,14336 byte targets/28 EOS/140 windows/18 batches, with all fixed hashes
+matching. Full-source75600 and selected-prefix6080 cross-split duplicate pairs
+pass. Native dataset binding0a0b3fdaaff43c203df5f1f81e9af7272366096d464c0522e413e56624b81311.
+That author work imports no Torch and performs no neural evaluation.
+
+Invented fixtures cover full producer and independently built saved bytes,
+PRIMARY6/fresh REPLAY6, twelve restores, exact state invariance, zero fit,
+all raw classes/target order, valid gate FAIL closure, malformed input/raw/
+owner/work/receipt rejection, fresh saved verifier ordering, no retry, proof
+transport and PowerShell parsing. Author runtime is Linux/Python3.12.16/
+Torch2.10.0+cpu/NumPy2.3.5; it does not qualify Windows execution.
+
+The aggregate author run completes all54 registered tests in6.338s with zero
+failures/errors/skips. UTF-8/NUL/AST/compile checks pass for all9 new Python
+files. PowerShell7.5.4 parses the new launcher and its non-Windows guard skips
+without scientific execution or publication. Registration and real-loader ID
+matching pass; accepted parent public bytes/summary/receipt are authenticated.
+
+Independent post-authoring review is PENDING. No native scientific command is
+released before exact remote source is re-fetched, reviewed and activated by
+control-only update. The native launcher will perform its own current checks,
+full frozen measurement, independent saved-only verification and publication
+in a single invocation. Gate F and production adoption remain unapproved.

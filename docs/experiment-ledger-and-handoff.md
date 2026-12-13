@@ -2,7 +2,7 @@
 
 Updated: 2026-12-13 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C362 ACCEPTED PASS for the registered shared-basis TRAIN/known-DEV pilot. This fixed comparison is closed. No scientific experiment is ACTIVE while the next concrete frozen-unscored-article comparison is prepared.
+Current mode — C362 ACCEPTED PASS for the registered shared-basis TRAIN/known-DEV pilot. This fixed comparison is closed. C363 is PREPARED / NOT ACTIVE for the same six FINAL owners on all28 remaining unscored TEST articles. Independent remote source review is pending.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -68,6 +68,13 @@ C362 native execution is valid and all three registered conditions pass.
 The bounded TRAIN/known-DEV comparison is closed; no retry or changed recipe.
 C351 stays deferred. No old C360/C361 command is to be repeated.
 
+**C363 PREPARED / NOT ACTIVE / NOT JUDGED (FROZEN SHARED BASIS TEST).**
+c363_execution_revision = C363-R0
+c363_post_authoring_review = PENDING
+c363_result_acceptance = NOT_JUDGED
+C363 source is prepared for independent remote review. No native command is
+released until that review passes and a control-only activation is recorded.
+
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
 **C352 ACCEPTED PASS (BOUNDED FROZEN TEXT-TO-MEMORY PILOT).** Native execution valid.
@@ -99,6 +106,45 @@ c357_result_acceptance = ACCEPTED
 No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
+
+## Current prepared comparison — C363
+
+Stage **V5-F-FROZEN-SHARED-BASIS-TEST**, revision **C363-R0**.
+[Scientific preregistration](c363-frozen-shared-basis-test-preregistration.md),
+[execution contract](c363-execution-registration.md),
+[machine registration](c363-execution-registration.json),
+[research decision](research-direction-after-c362.md).
+
+One question: keep the six C362 FINAL states fixed and measure whether pooled
+Shared TEST byte NLL stays within1% of dense on all28 remaining source articles.
+TEST ranks[32:60) exclude all32 previously evaluated articles. Mechanical parsing
+was prior exposure; neural evaluation of these28 articles has not occurred in
+registered C359-C362 workflows. After this comparison no original TEST frontier
+remains. Do not reuse it as unseen data when selecting later models.
+
+Same seeds362001/362002/362003, dense/shared, width64/window128/batch8/rank8,
+CPU64/materialized. PRIMARY6 then fresh REPLAY6:12 constructions and12 exact
+FINAL restores,216 forwards/432 core calls. Zero optimizer, update, backward,
+GEMM, GPU or memory session. Parent configuration steps512/mid256 identify the
+saved source and do not request new training. Midpoint checkpoints are excluded.
+
+All14336 byte targets plus28 EOS are saved per owner with259-class float64
+logits. Raw12 files total357146496 bytes. Five JSON payloads plus12raw make17;
+manifest/summary/receipt give20 science files, capped at768 MiB. Replay tolerance
+1e-12 and zero argmax flips are validity conditions, not new scientific gates.
+The only scientific gate is pooled PRIMARY Shared byte NLL <=1.01*dense.
+A valid miss is retained as VALID NEGATIVE and published normally.
+
+The complete native launcher combines current invented-fixture tests, frozen
+measurement, fresh saved-only verification, final rereads and log publication
+in one invocation. Review state is PENDING; source/registration must pass an
+independent fetch of committed remote bytes before an execution HEAD is released.
+
+C362 acceptance is source anchor6c308c1a339c86028aec97a2543109b250b02f9d. The
+byte-exact prior handoff is `handoff-history/c362-before-frozen-test.md`,49117bytes,
+SHA256b3fe89835385614b63e5fbb922e42362c95eaa8e75671aa26c858c45e7c80ef4.
+Accepted source/Q1/runtime/parents and the permanent C272 seal are retained.
+No automatic native execution or retry. Gate F NOT PASSED; C351 stays deferred.
 
 ## Latest accepted evidence — C362
 
@@ -769,8 +815,8 @@ gradients, optimizer state, learning trajectories and total cost. The present
 zero-update evidence does not establish any of these.
 
 C351 remains deferred and Gate F remains NOT PASSED. C362 is accepted and its
-fixed pilot is closed. Prepare the frozen unscored-article comparison next;
-no new scientific experiment is ACTIVE at this acceptance.
+fixed pilot is closed. C363 implements the frozen unscored-article comparison;
+it is PREPARED / NOT ACTIVE until independent source review and activation.
 Preserve accepted/invalid artifacts and accepted source. No automatic retry,
 threshold adjustment or reuse of the old C360/C361 command.
 
