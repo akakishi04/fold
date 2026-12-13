@@ -98,8 +98,11 @@ inventory and total256MiB cap are checked. Summary cap1MiB; each child log
 cap16MiB; timeout3600s per worker. Artifact manifest role is the exact filename
 stem `artifact-manifest` in writer and verifier.
 
-The independent verifier imports neither Torch nor the learned model. It
-regenerates data, reconstructs trajectories/retained queries, recomputes DEV and
+The numeric evidence module imports neither Torch nor the learned model. The
+fresh verifier process separately imports Torch and current test/model
+definitions for runtime identity and test-ID proof checks. It installs guards
+that forbid model construction, forward, training and checkpoint work. Its
+numeric evidence path regenerates data, reconstructs trajectories/retained queries, recomputes DEV and
 TRAIN-mean losses, local/whole errors, every seed/stratum gate, coverage, replay
 and cost arithmetic. Saved producer claims cannot replace reconstruction.
 

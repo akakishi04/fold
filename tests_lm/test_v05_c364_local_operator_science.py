@@ -35,6 +35,22 @@ class C364LocalOperatorScienceTests(unittest.TestCase):
         original_init, original_forward = models.BoundaryOperator.__init__, models.BoundaryOperator.forward
         original_step, original_backward = torch.optim.Adam.step, torch.autograd.backward
         original_case = science.execute_case
+        original_optimizer_init = torch.optim.Adam.__init__
+        original_counter = science.time.perf_counter
+        clock_offset = [0.0]
+
+        def counter():
+            return original_counter() + clock_offset[0]
+
+        def optimizer_init(optimizer, *args, **kwargs):
+            started = counter()
+            original_optimizer_init(optimizer, *args, **kwargs)
+            # Invented time, not a sleep or a performance measurement. It makes
+            # missing optimizer acquisition time observable on every platform.
+            clock_offset[0] += 1.0
+            owner = next(row for row in reversed(cls.events) if row["kind"] == "construct")
+            cls.events.append(dict(kind="optimizer", seed=owner["seed"], arm=owner["arm"],
+                                   seconds=counter() - started))
 
         def construct(owner, *args, **kwargs):
             original_init(owner, *args, **kwargs)
@@ -64,8 +80,10 @@ class C364LocalOperatorScienceTests(unittest.TestCase):
         try:
             with patch.object(models.BoundaryOperator, "__init__", construct), \
                  patch.object(models.BoundaryOperator, "forward", forward), \
+                 patch.object(torch.optim.Adam, "__init__", optimizer_init), \
                  patch.object(torch.optim.Adam, "step", step), \
                  patch.object(torch.autograd, "backward", backward), \
+                 patch.object(science.time, "perf_counter", counter), \
                  patch.object(science, "execute_case", case):
                 cls.receipt = science.run_fixture(cls.root, cls.folder, HEAD,
                     emit=lambda key, value: cls.progress.append((key, value)))
@@ -103,6 +121,12 @@ class C364LocalOperatorScienceTests(unittest.TestCase):
         self.assertTrue(all(r["training"] == r["grad"] and r["device"] == "cpu"
                             and r["dtype"] == torch.float64 for r in forwards))
         self.assertFalse(any(r["training"] and r["role"] == "REPLAY" for r in forwards))
+        optimizers = [row for row in self.events if row["kind"] == "optimizer"]
+        self.assertEqual(len(optimizers), work["optimizer_constructions"])
+        for row in self.payloads["training"]["records"]:
+            setup = next(item for item in optimizers if (item["seed"], item["arm"]) == (row["seed"], row["arm"]))
+            self.assertGreater(row["training_seconds"], setup["seconds"])
+            self.assertGreaterEqual(row["training_seconds"], 1.0)
 
     def test_every_training_minibatch_comes_from_registered_train_partition(self):
         cfg = contract.fixture_configuration()

@@ -232,11 +232,11 @@ def _run(root, folder, head, cfg, emit=None):
             initial_hash = contract.digest(models.state_record(owner))
             state_capture_seconds += time.perf_counter() - tick
             initial_outputs, initial_loss, initial_seconds = _dev(owner, dataset, config, counters)
+            tick = time.perf_counter()
             optimizer = torch.optim.Adam(owner.parameters(), lr=contract.LR, foreach=False)
             counters["optimizer_constructions"] += 1
             owner.train()
             losses, schedule = [], []
-            tick = time.perf_counter()
             for step in range(1, config["steps"] + 1):
                 indices = contract.sample_indices(seed, step, config["train_count"], config["batch_size"])
                 schedule.append(indices)

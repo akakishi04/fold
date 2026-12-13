@@ -156,6 +156,8 @@ ratios are also reported.
 Each learned arm pays shared data/teacher/discovery preparation and first
 independent analysis, own construction, replay loading, state snapshots,
 fitting, initial/final DEV, and FINAL/REPLAY measurements including retention.
+The fitting interval begins before Adam construction and includes optimizer
+setup, minibatch sampling and every update through the final update.
 Shared analysis is conservatively charged in full per seed/arm and includes
 other arms' audits. A pays discovery/schedule preparation represented there,
 plus future measured tasks. Extra teacher/case generation is charged to learned
