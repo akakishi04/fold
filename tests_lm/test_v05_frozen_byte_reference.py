@@ -271,6 +271,22 @@ class FrozenByteReferenceTests(unittest.TestCase):
              self.assertRaisesRegex(ValueError, "incomplete previous"):
             ref.score_documents(invented_documents())
 
+        # GRU work happens before either accepted owner counter advances. A
+        # failure here must still permanently stop this reference's reuse.
+        ref = reference.FrozenByteReference.from_fixture(self.owner())
+        original_gru = ref._model.gru.forward
+        def incomplete_gru(*args, **kwargs):
+            original_gru(*args, **kwargs)
+            raise RuntimeError("invented interrupted GRU")
+        with mock.patch.object(ref._model.gru, "forward", incomplete_gru), \
+             self.assertRaisesRegex(RuntimeError, "interrupted GRU"):
+            ref.score_documents(invented_documents())
+        self.assertEqual((ref._model.forward_calls, ref._model.core_calls), (0, 0))
+        with mock.patch.object(model_api.CausalByteSharedBasis, "forward",
+                               side_effect=AssertionError("partially evaluated reference reused")), \
+             self.assertRaisesRegex(ValueError, "incomplete previous"):
+            ref.score_documents(invented_documents())
+
     def test_cpu_rng_and_explicit_global_settings_are_preserved(self):
         before = torch.get_rng_state().clone()
         python_rng = random.getstate()

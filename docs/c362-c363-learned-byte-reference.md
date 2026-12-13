@@ -76,9 +76,12 @@ one selected FINAL state. Repeated calls reuse that same object; they do not
 reconstruct, retrain or reload it. Every call checks parent state before and
 after evaluation, including changes made through tensor `.data`, along with
 owner identity, configuration, CPU/float64 placement, evaluation mode, absence
-of accumulated gradients and work counters. Unaccounted/partial neural work
-prevents further reuse of that facade. Invalid input before forwarding leaves
-its counters unchanged. Calls on the same facade must not overlap.
+of accumulated gradients and work counters. A flag marks evaluation incomplete
+before the first neural call and clears only after the complete result is built
+and the final state/RNG checks pass. Unaccounted or failed partial neural work
+prevents further reuse even if an exception occurs before a counter increments.
+Invalid input before evaluation leaves reuse available. Calls on the same facade
+must not overlap.
 
 The wrapper is not an `nn.Module` and exposes no `fit`, `train`, optimizer or
 backward API. The underlying accepted model retains its original `requires_grad`

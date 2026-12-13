@@ -79,8 +79,9 @@ class FrozenByteReference:
     Constructing this class directly accepts only native pinned owners. Use
     ``from_fixture`` explicitly for invented software tests. Global numerical
     settings are checked, never changed. Calls on one reference cannot overlap.
-    A partial failed forward leaves its counters unmatched and prevents reuse;
-    an invalid document request performs no forward and leaves reuse available.
+    A started neural evaluation that fails before completing its result prevents
+    reuse, even if no completed-forward counter advanced. An invalid document
+    request performs no forward and leaves reuse available.
     """
 
     def __init__(self, owner):
@@ -140,6 +141,7 @@ class FrozenByteReference:
         require(torch.equal(torch.get_rng_state(), rng_before), "constructor preserves CPU Torch RNG")
         self._model_identity = id(self._model)
         self._forward_total = self._core_total = 0
+        self._evaluation_incomplete = False
         self._validate_retained()
         resources = dict(model_constructions=1, parent_model_restores=1,
             authentication_seconds=authentication_seconds, construction_seconds=construction_seconds,
@@ -191,6 +193,8 @@ class FrozenByteReference:
             self._score_lock.release()
 
     def _score_documents(self, documents):
+        require(self._evaluation_incomplete is False,
+                "incomplete previous neural evaluation; construct a new reference")
         import numpy as np
         from . import causal_byte_shared_basis as model_api
         from ..v05_benchmarks import c360_wikitext_data as data
@@ -217,6 +221,7 @@ class FrozenByteReference:
             batches = math.ceil(len(windows) / configuration["batch_size"])
             raw = np.empty((targets, contract.VOCAB), dtype="<f8")
             rows, window_cursor = 0, 0
+            self._evaluation_incomplete = True
             evaluation_started = time.perf_counter()
             with torch.inference_mode():
                 for logits, batch_labels, identities in model_api.evaluate_windows(model, windows):
@@ -274,4 +279,5 @@ class FrozenByteReference:
                 runtime_qualification="not assessed by this API",
                 status="opt-in software scoring; no scientific gate or standard adoption"))
         result["resources"]["score_wall_seconds"] = time.perf_counter() - started
+        self._evaluation_incomplete = False
         return result

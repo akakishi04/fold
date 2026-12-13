@@ -2154,3 +2154,22 @@ Public-source independent review must inspect code not authored by that reviewer
 verify exact published bytes, source/dependency closure and unchanged accepted
 files, and rerun the focused invented tests before software readiness is recorded.
 New API software readiness is not native qualification or scientific acceptance.
+
+
+### Independent review finding during reference preparation
+
+The first complete software publication is
+f1a89f7a3c75a03eac36fdbca36aa57f47821577, tree
+54652da465460dcd5598750f2914ae807455706d. Two independent reviewers retrieve
+that exact remote source into separate checkouts. A concrete interrupted-call
+finding keeps its software readiness PENDING: GRU/core work can execute and
+raise before the inherited forward/core counters increment. Counter equality
+alone then permits reuse, contradicting the partial-failure contract.
+
+The repair adds an incomplete-evaluation flag before the first neural call,
+cleared only after evaluation, metrics, final state/RNG checks and result
+construction all succeed. A raised first GRU call with both counters still0
+must prevent the next score. Invalid input before evaluation must remain
+reusable. This changes only the new facade and its existing interrupted-call
+test plus documentation; all accepted source, C363 metrics and conditions stay
+unchanged. Final review must re-fetch the repair before recording PASS.
