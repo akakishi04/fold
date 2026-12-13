@@ -1,8 +1,8 @@
 # FOLD experiment ledger and handoff
 
-Updated: 2026-12-13 Japan time.
+Updated: 2026-12-14 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C363 ACCEPTED PASS within the registered pooled frozen-parent byte-loss margin. The C362–C363 fixed compression comparison is closed. Opt-in typed FINAL loading and reusable bounded document scoring are integrated; independent exact-remote source review PASS on the repaired source. No ACTIVE experiment and no additional native action for this software integration.
+Current mode — C364 PREPARED / NOT ACTIVE / NOT YET JUDGED. The bounded learned local-operator consolidation comparison is implemented and preregistered; independent published-source review is pending. C363 remains ACCEPTED PASS in its registered pooled margin, and the C362–C363 comparison is closed. Learned-byte reference integration is complete.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -30,9 +30,9 @@ prerequisite: a learned local transition must transfer to unseen surrounding
 structures and justify its full cost against optimized exact computation and a
 matched fixed learner. The first proxy uses positive factor-graph elimination;
 its planner is supplied, so it does not establish learned self-formation or a
-novel reasoning principle. This is a proposal, not an adopted architecture or
-an experiment preregistration. ACTIVE remains NONE. Further conceptual expansion
-is unnecessary before a bounded implementation and TRAIN/DEV feasibility study.
+novel reasoning principle. The proposal does not adopt an architecture. Its first
+bounded prerequisite is now implemented as C364, with separate preregistration
+and disclosed TRAIN/DEV feasibility. ACTIVE remains NONE pending source review.
 
 2026-12-12 user reaffirmation: after a completion report, retrieve and review
 the published data, determine the outcome, then perform the next concrete work
@@ -85,8 +85,8 @@ c362_reference_post_authoring_review = PASS
 c362_reference_reviewed_source_head = 6a15fc9f3014c4957fc941b0a9f2ba97bc8c39cf
 c362_reference_reviewed_source_tree = e6a73c387ba04a88ca8913a112c9591052979b2a
 C361, C362 and C363 are closed within their accepted scopes. Preserve every
-accepted/invalid native attempt and source. The next software integration is
-separate from acceptance; no new C is registered. Gate F remains NOT PASSED.
+accepted/invalid native attempt and source. C364 preparation is a new bounded
+numerical-consolidation question, separate from prior acceptance. Gate F remains NOT PASSED.
 
 **C362 ACCEPTED PASS (SHARED BASIS BYTE LEARNING PILOT).**
 c362_execution_revision = C362-R0
@@ -111,6 +111,15 @@ c363_result_acceptance = ACCEPTED
 Native execution is valid; independent public-evidence audits pass. The sole
 pooled1% byte-loss gate passes. Seed362003 individually exceeds1%; all three
 seeds have higher Shared loss. C362–C363 fixed comparison closed.
+
+**C364 PREPARED / NOT ACTIVE / NOT YET JUDGED.**
+c364_execution_revision = C364-R0
+c364_post_authoring_review = PENDING
+c364_result_acceptance = NOT_JUDGED
+No C364 native run has occurred. Author feasibility and fixture successes are
+not native scientific evidence. One complete invocation will combine current
+checks, fitting, held-out composition, saved verification and publication after
+independent exact-remote review. No automatic native execution.
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -144,7 +153,49 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current concrete deliverable — learned byte reference
+## Current concrete deliverable — C364 local-operator consolidation
+
+Stage **V5-B-NEXT-PRINCIPLE-CONSOLIDATION-PILOT**, revision **C364-R0**.
+[Scientific preregistration](c364-local-operator-preregistration.md),
+[execution registration](c364-execution-registration.md),
+[author feasibility and full exposure record](c364-author-feasibility.md).
+
+One question: can a dedicated learned local elimination transfer into unseen
+surrounding factors/self-fed chains and repay its registered acquisition cost
+against optimized exact elimination and an equal-capacity recurrent learner?
+Both learned arms have10423 active parameters, six hidden stages, SiLU residual
+updates, three seeds and4096 Adam updates per seed/arm. All12 fresh fitted/replay
+owners use CPUfloat64/two threads. Native work:24576updates,16920evaluation
+forwards,41496total neural forwards;28800 complete task records. The candidate
+is tested at depths1/2/4 and three unseen exterior factor types. No learned
+structure formation, tokenizer update, online TEST learning or Gate F claim.
+
+All74 author fixture checks pass (12/11/12/9/12/18). Full writer fixtures
+actually fit, compare interleaved complete tasks, restore, serialize and verify
+saved outputs. Their two-update FAIL is a valid invented negative, not native
+science. Author feasibility tried three finite recipes only on separately
+generated TRAIN/DEV. SiLU learns below the mean baseline; dedicated remains
+less accurate than tied on that one seed, and both miss strict local-error
+gates. Keep those limits fixed and expose failures in the formal comparison.
+
+Initial review found and repaired an artifact-manifest descriptor mismatch and
+blockwise timing-order bias. Comparison now interleaves the same task across
+A/B/C after all fitting, rotating order. Complete exact output and absolute
+scale are kept; approximate outputs self-feed, and scoring oracles run outside
+candidate timers. Model-free evidence reconstructs every gate and replay.
+Published-source review is the remaining activation condition; no command
+is handed off before PASS.
+
+Source anchor5be8e3e451fef1af3b19e3334860cf43e460de3e; byte-exact prior handoff
+`handoff-history/c363-before-local-operator-consolidation.md`,57880bytes,
+SHA25628291626b077ef878124f60bcf05f9eccc29884c56b5909f663bba1221aa6895.
+Retain Q1 and every previous attempt. No old corpus or parent weights required.
+After completion, retrieve published `docs/experiment-run-logs/c364/latest.*`,
+review validity and deciding metrics, then perform the next concrete work.
+Integrity failure means same-C repair; a valid negative is not automatically
+retried or bypassed by a new C. C351 stays deferred and Gate F NOT PASSED.
+
+## Completed integration — learned byte reference
 
 Stage **V5-F reference infrastructure**. [Reference API contract](c362-c363-learned-byte-reference.md)
 and [post-C363 research decision](research-direction-after-c363.md).
@@ -170,7 +221,7 @@ three focused interruption/input/reuse tests. No unresolved findings remain.
 
 The concrete software deliverable is complete; no additional native action
 or software-only handoff is needed. This is software readiness, not a new
-scientific PASS or native runtime qualification. No C364 is registered. Future
+scientific PASS or native runtime qualification. At that integration no C364 was registered. Future
 formal consumers must pin new dependencies and their own prospective inputs/
 conditions; C362/C363/Q1 registries remain unchanged. The next research question
 is shared versus independent lowrank residuals at comparable capacity, requiring
@@ -227,7 +278,7 @@ Close C362–C363. The subsequent opt-in typed FINAL loader and reusable documen
 scorer are now integrated as the completed concrete deliverable described above.
 Explicit seed/arm choice keeps dense and Shared available. Author checks and
 independent published-source review are complete without a software-only native
-round. No C364 is registered. Gate F NOT PASSED; C351 deferred; no standard
+round. C364 is separately preregistered above. Gate F NOT PASSED; C351 deferred; no standard
 Shared adoption.
 
 C362 acceptance remains source anchor6c308c1a339c86028aec97a2543109b250b02f9d.
