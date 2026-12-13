@@ -2,7 +2,7 @@
 
 Updated: 2026-12-14 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C364-R2 PREPARED / NOT ACTIVE. C364-R1 is INVALID EXECUTION after its dirty-tree publisher refusal hit an unspecified stderr encoding. The complete runtime and all 186 R1 tests passed, but qualification and science were not reached. R2 retains the scientific specification and prepares one invocation through the actual PowerShell probe, current checks, qualification, science, saved verification and publication. Independent exact-remote review is pending. Earlier acceptances remain unchanged.
+Current mode — C364-R2 ACTIVE / NOT YET JUDGED. Its complete transport recovery and unchanged scientific invocation passed independent exact-remote review and are READY. C364-R0/R1 remain INVALID EXECUTION with science NOT JUDGED. The complete current runtime, actual PowerShell probe, all current tests, fresh qualification, unchanged science and saved verification will run in one native invocation. Native R2 readiness/results are pending; earlier acceptances remain unchanged.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -134,11 +134,13 @@ c364_r1_result_acceptance = NOT_JUDGED
 c364_r1_execution_head = 728a13346ae946817229aaf61c663ecd82cb2491
 c364_r1_invalid_publication = 259e69420da68dea0be24c04aa2ea10f2e0165fa
 c364_r1_failure_review = PASS
-**C364 R2 PREPARED / NOT ACTIVE.** Scientific specification unchanged R0.
+**C364 ACTIVE / NOT YET JUDGED.** Execution revision R2; scientific specification unchanged R0.
 c364_execution_revision = C364-R2
 c364_recovery_mode = C364_R2_UTF8_TRANSPORT
 c364_result_acceptance = NOT_JUDGED
-c364_r2_post_authoring_review = PENDING
+c364_r2_post_authoring_review = PASS
+c364_r2_reviewed_source_head = bb481a29effff852188765e8d7145fd59029e39c
+c364_r2_reviewed_source_tree = d1e5b1dcf75c79afc9722325684cb57f9e773ea5
 c364_r2_result_acceptance = NOT_JUDGED
 c364_runtime_q2_scope = THIS_ATTEMPT
 c364_runtime_q2_acceptance = PENDING_NATIVE_EXECUTION
@@ -232,9 +234,19 @@ reproduction, strict UTF8, raw failure retention, exit semantics and outer Tee
 restoration were exercised. These are author fixtures, not native qualification.
 Registration SHA256:0d336cc6c4b2057e8a203b33a06c5ec753420faa4958771fed704c6055dff31f.
 The closure has250 explicit post-Q1 additions plus3 exact current consumer
-pins, preserving2114 Q1 frozen paths. Independent exact-remote review is
-PENDING; no native execution command is authorized by this prepared state.
-The control-only activation will record the exact reviewed source HEAD/tree.
+pins, preserving2114 Q1 frozen paths.
+
+Independent exact-remote review PASS: sourcebb481a29effff852188765e8d7145fd59029e39c,
+treed1e5b1dcf75c79afc9722325684cb57f9e773ea5. The reviewer fetched those committed
+bytes into a separate checkout, independently ran225/225 tests in15 fresh
+module processes with no skips, checked6Python files and4PowerShell ASTs,
+recomputed the registration/source closure, and confirmed unchanged scientific
+ASTs, gates and workload. Raw-byte closure, all ten native PowerShell cases,
+exit semantics, Windows console isolation, UTF8 pipeline restoration and
+probe-before-tests ordering pass review. The audit checkout remained clean.
+This activation changes only README and this handoff; reviewed implementation
+bytes remain identical. The unmocked active guard and review bridge must bind
+this exact source and the final activation HEAD before user invocation.
 
 The preceding handoff is preserved at
 `handoff-history/c364-before-r2-transport-recovery.md`,71263bytes/SHA256

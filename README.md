@@ -25,7 +25,7 @@ C352の凍結モデルによる文字列→訂正可能な記憶の接続は、�
 
 [C363：同じFINAL6モデルの未評価TEST28記事での比較](docs/experiment-ledger-addendum-c363-acceptance.md)を **ACCEPTED PASS** として受理しました。54件の現在検査、保存結果の検証、独立した公開証拠の監査が通りました。平均byte損失はdense1.940110、Shared1.955538で、増加0.795%は事前の1%以内条件を満たします。ただし全seedで損失は増え、3つ目は単独で1.050%増、seed平均では28記事中26記事でSharedの損失が高くなりました。約10.84%のparameter削減との交換条件を確認した限定的な結果です。C362–C363の固定比較を終了し、[保存済みモデルを再利用する型付き読込・文章評価API](docs/c362-c363-learned-byte-reference.md)を実装しました。作者側の人工データ検査26件と、修正版の公開sourceを再取得した独立レビュー2件が通り、参照APIとして統合済みです。新APIでのnative品質・性能は未測定です。Sharedの標準採用やGate Fの認定は行いません。この参照統合による追加native実行はありません。[最新の状態](docs/experiment-ledger-and-handoff.md)を参照してください。
 
-[C364：局所計算を学習済み演算へ定着させる比較](docs/c364-local-operator-preregistration.md)のR1は **INVALID EXECUTION / 科学的結果は未判定** です。完全な実行環境比較と186件の検査は通過しましたが、変更済みファイルを拒否する公開スクリプトのエラー出力をUTF-8として読み取れず、科学実験の前に停止しました。[R2の復旧と原因精査](docs/experiment-ledger-addendum-c364-r2-recovery.md)では、PowerShellの出力を明示的にUTF-8へ揃え、解釈前の生バイトと終了コードを保存します。実際のPowerShell動作確認を先頭に置き、現在検査・資格確認・元の学習評価・保存検証・公開までを同じ呼び出しで進めます。現在は実装済み・独立remoteレビュー待ちです。実行状態とレビュー済みの入口は[台帳](docs/experiment-ledger-and-handoff.md)を参照してください。
+[C364：局所計算を学習済み演算へ定着させる比較](docs/c364-local-operator-preregistration.md)のR1は **INVALID EXECUTION / 科学的結果は未判定** です。完全な実行環境比較と186件の検査は通過しましたが、変更済みファイルを拒否する公開スクリプトのエラー出力をUTF-8として読み取れず、科学実験の前に停止しました。[R2の復旧と原因精査](docs/experiment-ledger-addendum-c364-r2-recovery.md)では、PowerShellの出力を明示的にUTF-8へ揃え、解釈前の生バイトと終了コードを保存します。実際のPowerShell動作確認を先頭に置き、現在検査・資格確認・元の学習評価・保存検証・公開までを同じ呼び出しで進めます。作者側と独立した公開sourceレビューの双方で225件の検査が通過し、レビュー済みR2の実機実行待ちです。実行状態とレビュー済みの入口は[台帳](docs/experiment-ledger-and-handoff.md)を参照してください。
 
 判断の根拠は [C350後の研究方針](docs/research-direction-after-c350.md) にまとめています。
 
