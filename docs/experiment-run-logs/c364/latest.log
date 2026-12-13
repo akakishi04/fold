@@ -1,0 +1,69 @@
+execution_role = C364-LOCAL-OPERATOR-CONSOLIDATION
+execution_revision = C364-R0
+scientific_execution_requested = True
+scientific_training_requested = True
+training_device = CPU
+training_dtype = float64
+generated_held_out_evaluation = True
+parent_weights_consumed = False
+external_dataset_consumed = False
+memory_sessions_requested = False
+automatic_retry = False
+scientific_execution_head = 71ef4589757814b3bd99d5a7e6568faf05751459
+native_lock_probe = {"phase":"c364-parent","result":{"delete_access_denied":true,"native_lock_probe":"PASS","read_compatible":true,"released_after_close":true,"write_access_denied":true}}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":0.058,"final_reference_rechecks":0,"hash_calls":1,"logical_reference_bytes":0,"phase":"parent_validation","reference_bytes":0,"stage":"c364-parent","stream_bytes":1048576,"unique_files":0}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":10.06,"final_reference_rechecks":0,"hash_calls":846,"logical_reference_bytes":64907695,"phase":"parent_validation","reference_bytes":64907695,"stage":"c364-parent","stream_bytes":64907945,"unique_files":845}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":20.068,"final_reference_rechecks":0,"hash_calls":1730,"logical_reference_bytes":130704267,"phase":"parent_validation","reference_bytes":130704267,"stage":"c364-parent","stream_bytes":130727870,"unique_files":1729}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":30.071,"final_reference_rechecks":0,"hash_calls":2556,"logical_reference_bytes":143957008,"phase":"parent_validation","reference_bytes":143957008,"stage":"c364-parent","stream_bytes":143964057,"unique_files":2555}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":54.225,"final_reference_rechecks":0,"hash_calls":2695,"logical_reference_bytes":144641509,"phase":"parent_validation","reference_bytes":144641509,"stage":"c364-parent","stream_bytes":144686557,"unique_files":2694}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":64.227,"final_reference_rechecks":0,"hash_calls":3696,"logical_reference_bytes":552262837,"phase":"parent_validation","reference_bytes":552262837,"stage":"c364-parent","stream_bytes":552584157,"unique_files":3695}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":74.234,"final_reference_rechecks":0,"hash_calls":4949,"logical_reference_bytes":764640469,"phase":"parent_validation","reference_bytes":764640469,"stage":"c364-parent","stream_bytes":764641352,"unique_files":4948}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":84.238,"final_reference_rechecks":0,"hash_calls":5892,"logical_reference_bytes":779159979,"phase":"parent_validation","reference_bytes":779159979,"stage":"c364-parent","stream_bytes":779161657,"unique_files":5891}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":94.241,"final_reference_rechecks":0,"hash_calls":6885,"logical_reference_bytes":824598585,"phase":"parent_validation","reference_bytes":824598585,"stage":"c364-parent","stream_bytes":824598670,"unique_files":6884}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":104.259,"final_reference_rechecks":0,"hash_calls":7708,"logical_reference_bytes":832405199,"phase":"parent_validation","reference_bytes":832405199,"stage":"c364-parent","stream_bytes":832409847,"unique_files":7707}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":114.259,"final_reference_rechecks":0,"hash_calls":8603,"logical_reference_bytes":844826615,"phase":"parent_validation","reference_bytes":844826615,"stage":"c364-parent","stream_bytes":844826615,"unique_files":8603}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":124.26,"final_reference_rechecks":0,"hash_calls":9604,"logical_reference_bytes":862248076,"phase":"parent_validation","reference_bytes":862248076,"stage":"c364-parent","stream_bytes":862256647,"unique_files":9603}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":134.26,"final_reference_rechecks":0,"hash_calls":10780,"logical_reference_bytes":892509171,"phase":"parent_validation","reference_bytes":892509171,"stage":"c364-parent","stream_bytes":892509171,"unique_files":10780}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":144.27,"final_reference_rechecks":0,"hash_calls":11849,"logical_reference_bytes":910228541,"phase":"parent_validation","reference_bytes":910228541,"stage":"c364-parent","stream_bytes":910230307,"unique_files":11848}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":154.281,"final_reference_rechecks":0,"hash_calls":12857,"logical_reference_bytes":912143626,"phase":"parent_validation","reference_bytes":912143626,"stage":"c364-parent","stream_bytes":912150832,"unique_files":12856}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":164.289,"final_reference_rechecks":0,"hash_calls":13848,"logical_reference_bytes":913830333,"phase":"parent_validation","reference_bytes":913830333,"stage":"c364-parent","stream_bytes":913831978,"unique_files":13847}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":174.305,"final_reference_rechecks":0,"hash_calls":14835,"logical_reference_bytes":915587494,"phase":"parent_validation","reference_bytes":915587494,"stage":"c364-parent","stream_bytes":915588696,"unique_files":14834}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":184.307,"final_reference_rechecks":0,"hash_calls":15791,"logical_reference_bytes":917225554,"phase":"parent_validation","reference_bytes":917225554,"stage":"c364-parent","stream_bytes":917226310,"unique_files":15790}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":194.313,"final_reference_rechecks":0,"hash_calls":16773,"logical_reference_bytes":919038308,"phase":"parent_validation","reference_bytes":919038308,"stage":"c364-parent","stream_bytes":919047860,"unique_files":16772}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":204.314,"final_reference_rechecks":0,"hash_calls":17780,"logical_reference_bytes":921099960,"phase":"parent_validation","reference_bytes":921099960,"stage":"c364-parent","stream_bytes":921107821,"unique_files":17779}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":214.322,"final_reference_rechecks":0,"hash_calls":18791,"logical_reference_bytes":922872036,"phase":"parent_validation","reference_bytes":922872036,"stage":"c364-parent","stream_bytes":922873214,"unique_files":18790}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":224.322,"final_reference_rechecks":0,"hash_calls":19716,"logical_reference_bytes":933659280,"phase":"parent_validation","reference_bytes":933659280,"stage":"c364-parent","stream_bytes":933659280,"unique_files":19716}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":234.363,"final_reference_rechecks":0,"hash_calls":20518,"logical_reference_bytes":1825899384,"phase":"parent_validation","reference_bytes":1825899384,"stage":"c364-parent","stream_bytes":1825899384,"unique_files":20518}
+verification_hash_progress = {"cache_hits":0,"elapsed_seconds":244.365,"final_reference_rechecks":0,"hash_calls":21289,"logical_reference_bytes":3630896154,"phase":"parent_validation","reference_bytes":3630896154,"stage":"c364-parent","stream_bytes":3630899428,"unique_files":21288}
+Traceback (most recent call last):
+  File "M:\asobiba\fold\tools\c364_execution.py", line 811, in main
+    run(root, folder, head)
+    ~~~^^^^^^^^^^^^^^^^^^^^
+  File "M:\asobiba\fold\tools\c364_execution.py", line 703, in run
+    certificate = b.load_verified_baseline(root, root / CERTIFICATE_PATH, CERTIFICATE_SHA,
+        expected_head=head, allowed_additions=registration()["allowed_additions"],
+        consumer_source_pins=consumer_pins(root, head), hash_file=cache.sha)
+  File "M:\asobiba\fold\tools\verification_boundary.py", line 594, in load_verified_baseline
+    require(canonical_bytes(observed_runtime) == canonical_bytes(value["runtime"]), "qualified runtime changed")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "M:\asobiba\fold\tools\verification_boundary.py", line 71, in require
+    raise ValueError(message)
+ValueError: qualified runtime changed
+run_execution_valid = false
+Traceback (most recent call last):
+  File "M:\asobiba\fold\tools\c364_execution.py", line 825, in <module>
+    main()
+    ~~~~^^
+  File "M:\asobiba\fold\tools\c364_execution.py", line 811, in main
+    run(root, folder, head)
+    ~~~^^^^^^^^^^^^^^^^^^^^
+  File "M:\asobiba\fold\tools\c364_execution.py", line 703, in run
+    certificate = b.load_verified_baseline(root, root / CERTIFICATE_PATH, CERTIFICATE_SHA,
+        expected_head=head, allowed_additions=registration()["allowed_additions"],
+        consumer_source_pins=consumer_pins(root, head), hash_file=cache.sha)
+  File "M:\asobiba\fold\tools\verification_boundary.py", line 594, in load_verified_baseline
+    require(canonical_bytes(observed_runtime) == canonical_bytes(value["runtime"]), "qualified runtime changed")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "M:\asobiba\fold\tools\verification_boundary.py", line 71, in require
+    raise ValueError(message)
+ValueError: qualified runtime changed
