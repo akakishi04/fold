@@ -6,6 +6,16 @@ Current mode — C363 ACCEPTED PASS within the registered pooled frozen-parent b
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
+2026-12-13 research objective alignment: The PRIMARY objective is an original
+general-purpose reasoning architecture. A conventional 12B-class model is the
+REFERENCE SCALE for eventual practical deployment, not a mandatory 12B FOLD
+parameter count, validated equivalent ability, or fixed global byte ceiling.
+The present local hardware budget is one16GB VRAM GPU plus64GB system RAM.
+Local quantized inference is the practical design target; full12B mixed-precision
+AdamW training from scratch is not a native requirement. Exploration grows by
+stages. See [objective and 12B reference](research-objective-and-12b-scale-2026-12-13.md).
+This does not amend accepted scientific evidence, Gate F or ACTIVE state.
+
 2026-12-12 user reaffirmation: after a completion report, retrieve and review
 the published data, determine the outcome, then perform the next concrete work
 in the same response within the authorized scope. Finish author-side preparation;
