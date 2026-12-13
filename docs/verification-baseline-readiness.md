@@ -2121,7 +2121,8 @@ No C364 or software-only native handoff is registered by acceptance.
 
 C363 acceptance0fa01052768e3dc5dc14be48a361c799b184120b is the unchanged parent
 for this additive software integration. No C364 or native invocation is
-registered. Current independent post-publication source review: **PENDING**.
+registered. At initial source publication independent post-publication review
+was **PENDING**; the repaired source is accepted as software-ready below.
 
 The two new production modules are `c362_final_reference.py` in benchmarks and
 `frozen_byte_reference.py` in v05. The first authenticates typed C362 FINAL
@@ -2173,3 +2174,59 @@ must prevent the next score. Invalid input before evaluation must remain
 reusable. This changes only the new facade and its existing interrupted-call
 test plus documentation; all accepted source, C363 metrics and conditions stay
 unchanged. Final review must re-fetch the repair before recording PASS.
+
+
+## Learned byte reference integration — independent source review PASS
+
+2026-12-13 Japan time. **INTEGRATED / OPT-IN SOFTWARE REFERENCE**.
+Reviewed repaired source6a15fc9f3014c4957fc941b0a9f2ba97bc8c39cf;
+treee6a73c387ba04a88ca8913a112c9591052979b2a;
+parentf1a89f7a3c75a03eac36fdbca36aa57f47821577. Two independent reviewers
+actually re-fetch this remote commit into separate detached checkouts and
+confirm the exact HEAD/tree. This readiness update changes controls only;
+all reviewed code/tests/contracts/archive remain byte-identical.
+
+| Independent scope | Original exact-source checks | Repair checks | Result |
+| --- | --- | --- | --- |
+| Typed/native pins, source/provenance/dependencies, runtime boundaries and docs | 26 focused tests pass in4.031s; four new Python files pyflakes0 | Three interruption/input/reuse tests pass in1.315s; independent GRU-before-counter failure probe passes in1.019617s | PASS |
+| Unauthored runtime facade/tests, input/metrics/state/cost semantics and docs | 13 runtime tests pass in2.599s; two Python files pyflakes0 | Three focused tests pass in3.693s; independent core-before-counter failure probe passes; pyflakes0 | PASS |
+
+The author repair also reruns all13 runtime tests in2.598s with no failures,
+errors or skips. Typed13 are byte-identical to the original combined author26
+pass in5.578s. Repeated/overlapping checks are not counted as additional test
+cases or native evidence. The repair adds a subcase to an existing test and
+keeps26 distinct new test IDs. No historical suite or Q1 rerun is performed.
+
+Both independent probes perform actual invented GRU/core work, raise before
+inherited counters increment, observe counters(0,0), then confirm the next
+score is refused before another forward. Input rejection before neural entry
+remains reusable, and successful scores reuse the same owner. The incomplete
+flag clears only after the complete result and final checks succeed.
+
+Source/provenance audit confirms2308 accepted noncontrol blobs unchanged,
+including accepted model, prior tests, C362/C363 registration and evidence.
+Only README/handoff/readiness are modified preexisting controls; all other
+initial integration paths are additive. The repair changes only the new
+facade/test, its API contract and readiness. Native parent binding, all six
+FINAL-state pins and C363 summary SHA match the public accepted records.
+Direct dependency lists3/5 and13 transitive repository modules are tracked
+noncontrol source. A future formal consumer must still protect its complete
+actual dependency closure; this integration does not amend old registries.
+
+The53155-byte acceptance handoff archive has SHA256
+f4186440cb398b9d3849203b6c8a1fbc9a182c613f16bb6b2881c53c4c3600dc
+and exactly matches acceptance0fa01052768e3dc5dc14be48a361c799b184120b.
+On the clean first source publicationf1a89f7, unchanged invoke_active_v2.ps1
+returns ACTIVE_EXPERIMENT_UNRESOLVED/matches=0, experiment_executed=False,
+execution_log_publish_attempted=False and exit0 in author PowerShell7.5.4.
+The repair and this control-only readiness update retain zero ACTIVE markers;
+no native science or log publication is invoked by that control check.
+
+The completed deliverable is the typed FINAL loader and retained-owner text
+scorer documented in [the API contract](c362-c363-learned-byte-reference.md).
+There are no unresolved blocking findings and no additional user-side software
+execution requirement. Native learned-model execution of the new API remains
+unmeasured. No Shared standard adoption, speed claim, statistical noninferiority,
+new C364, GPU-training qualification or Gate F PASS follows. The next research
+candidate and its unresolved controls are recorded in
+[the post-C363 decision](research-direction-after-c363.md).

@@ -2,7 +2,7 @@
 
 Updated: 2026-12-13 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C363 ACCEPTED PASS within the registered pooled frozen-parent byte-loss margin. The C362–C363 fixed compression comparison is closed. No ACTIVE experiment. Opt-in typed FINAL loading and reusable bounded document scoring are implemented; independent post-publication source review is PENDING. No software-only native handoff.
+Current mode — C363 ACCEPTED PASS within the registered pooled frozen-parent byte-loss margin. The C362–C363 fixed compression comparison is closed. Opt-in typed FINAL loading and reusable bounded document scoring are integrated; independent exact-remote source review PASS on the repaired source. No ACTIVE experiment and no additional native action for this software integration.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -52,8 +52,10 @@ C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
 active_experiment = NONE
 reference_integration = C361_FROZEN_INFERENCE
-c362_learned_byte_reference = IMPLEMENTED_REVIEW_PENDING
-c362_reference_post_authoring_review = PENDING
+c362_learned_byte_reference = INTEGRATED_OPT_IN
+c362_reference_post_authoring_review = PASS
+c362_reference_reviewed_source_head = 6a15fc9f3014c4957fc941b0a9f2ba97bc8c39cf
+c362_reference_reviewed_source_tree = e6a73c387ba04a88ca8913a112c9591052979b2a
 C361, C362 and C363 are closed within their accepted scopes. Preserve every
 accepted/invalid native attempt and source. The next software integration is
 separate from acceptance; no new C is registered. Gate F remains NOT PASSED.
@@ -118,9 +120,11 @@ repeat C356, earlier accepted science, qualification or deferred C351.
 
 Stage **V5-F reference infrastructure**. [Reference API contract](c362-c363-learned-byte-reference.md)
 and [post-C363 research decision](research-direction-after-c363.md).
-The new typed FINAL loader and retained-owner document scorer are implemented
-as additive files. Published-source independent review is PENDING. No native
-learned-model or registered-corpus evaluation was performed during authoring.
+The new typed FINAL loader and retained-owner document scorer are integrated
+as additive files. Two independent exact-remote source reviews PASS on repaired
+source6a15fc9f3014c4957fc941b0a9f2ba97bc8c39cf,
+treee6a73c387ba04a88ca8913a112c9591052979b2a. No native learned-model or
+registered-corpus evaluation was performed during authoring/review.
 
 `fold_lm.v05_benchmarks.c362_final_reference.load_final_bundle(root)` reads only
 accepted C362 models/receipt, authenticates native parent/FINAL pins, and requires
@@ -130,11 +134,19 @@ UTF-8 text, with source/input hashes, byte/EOS metrics and complete work scopes.
 No automatic corpus selection, fitting, default Shared adoption or science gate.
 
 All26 focused invented-fixture checks pass (13 typed+13 runtime), with zero
-pyflakes findings in the four new Python files. Complete independent exact-remote
-review before marking this software ready. User-side software-test-only execution is
-not a completion requirement. No C364 is registered and no native invocation
-is handed off. Future formal consumers must pin the new dependencies and their
-own prospective inputs/conditions; C362/C363/Q1 registries remain unchanged.
+pyflakes findings in the four new Python files. Review found and repaired a
+partial-forward case whose inherited counters stayed0: an incomplete-evaluation
+flag now blocks reuse after any started evaluation fails. Both reviewers
+re-fetch the repair and verify their independent GRU/core failure cases plus
+three focused interruption/input/reuse tests. No unresolved findings remain.
+
+The concrete software deliverable is complete; no additional native action
+or software-only handoff is needed. This is software readiness, not a new
+scientific PASS or native runtime qualification. No C364 is registered. Future
+formal consumers must pin new dependencies and their own prospective inputs/
+conditions; C362/C363/Q1 registries remain unchanged. The next research question
+is shared versus independent lowrank residuals at comparable capacity, requiring
+its own initial-function/data contract; it is not registered by this integration.
 
 C363 acceptance0fa01052768e3dc5dc14be48a361c799b184120b precedes this integration.
 Its handoff is archived at `handoff-history/c363-before-learned-byte-reference.md`,
@@ -183,12 +195,12 @@ C360[16:32). No original TEST article remains unseen for future model selection.
 Preserve `runs/c363-frozen-shared-basis-test-51b02a5b1ddb457890704dc7cae25002/`
 and its attempt record, all C362 FINAL models/receipt, prior evidence and Q1.
 
-Close C362–C363. The next concrete deliverable is an opt-in typed FINAL loader
-and reusable bounded document-scoring API using the unchanged C362 model.
-Explicit seed/arm choice keeps dense and Shared available. Complete actual
-implementation, invented-fixture checks and independent published-source review;
-do not hand off a software-test-only native round. No C364 is registered here.
-Gate F NOT PASSED; C351 deferred; no standard Shared adoption.
+Close C362–C363. The subsequent opt-in typed FINAL loader and reusable document
+scorer are now integrated as the completed concrete deliverable described above.
+Explicit seed/arm choice keeps dense and Shared available. Author checks and
+independent published-source review are complete without a software-only native
+round. No C364 is registered. Gate F NOT PASSED; C351 deferred; no standard
+Shared adoption.
 
 C362 acceptance remains source anchor6c308c1a339c86028aec97a2543109b250b02f9d.
 The prior handoff archive `handoff-history/c362-before-frozen-test.md` remains
@@ -862,11 +874,12 @@ zero-update evidence does not establish any of these.
 
 C351 remains deferred and Gate F remains NOT PASSED. C362 and C363 are accepted
 within their fixed scopes and this compression comparison is closed. No ACTIVE
-experiment or current native invocation. The next concrete work is the opt-in
-learned byte reference implementation described in the latest accepted section.
-Preserve accepted/invalid artifacts and source. No automatic retry, threshold
-adjustment or reuse of any old C360–C363 command. Software integration receives
-its own source review; it does not add a scientific PASS or activate C364.
+experiment or current native invocation. The opt-in learned byte reference is
+implemented, independently reviewed and integrated as the completed next
+concrete deliverable. Preserve accepted/invalid artifacts and source. No
+automatic retry, threshold adjustment or reuse of any old C360–C363 command.
+This integration adds no scientific PASS or C364 activation. The following
+research intervention needs a prospective contract and distinct evaluation data.
 
 The pre-C362 handoff is archived byte-exact at
 `handoff-history/c361-before-c362-shared-basis-pilot.md`, 45102 bytes,
