@@ -2,7 +2,7 @@
 
 Updated: 2026-12-14 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C364 ACCEPTED VALID NEGATIVE; fixed recipe closed. C365 saved-trajectory error diagnosis is PREPARED / NOT ACTIVE pending complete author checks and independent committed-source review. It consumes the accepted C364 outputs without new neural execution. Its own current runtime boundary is required; C364-Q2 remains limited to the completed parent attempt.
+Current mode — C364 ACCEPTED VALID NEGATIVE; fixed recipe closed. C365 saved-trajectory error diagnosis is ACTIVE / NOT YET JUDGED after author checks and independent exact committed-source review. Native C365 execution is pending. It consumes the accepted C364 outputs without new neural execution. Its own current runtime boundary is required; C364-Q2 remains limited to the completed parent attempt.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -78,7 +78,7 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = NONE
+active_experiment = C365
 reference_integration = C361_FROZEN_INFERENCE
 c362_learned_byte_reference = INTEGRATED_OPT_IN
 c362_reference_post_authoring_review = PASS
@@ -163,14 +163,16 @@ C364's fixed comparison is closed; exact computation remains the reference.
 R0/R1/R2 failures and every original native record remain unchanged.
 [Acceptance and deciding metrics](experiment-ledger-addendum-c364-acceptance.md).
 
-**C365 PREPARED / NOT ACTIVE (SAVED OPERATOR ERROR DIAGNOSIS).**
+**C365 ACTIVE / NOT YET JUDGED (SAVED OPERATOR ERROR DIAGNOSIS).**
 c365_execution_revision = C365-R0
-c365_post_authoring_review = PENDING
+c365_post_authoring_review = PASS
+c365_reviewed_source_head = 805fc3503b0970a2fc5309bd07af0d5ff0078b35
+c365_reviewed_source_tree = e6f4e899c9fb45e89e33eb69e661cd839d019daf
 c365_result_acceptance = NOT_JUDGED
 c365_runtime_scope = THIS_ATTEMPT
 c365_runtime_qualification_id = C365-DIAGNOSTIC-RUNTIME-1
-No C365 native result or current qualification is claimed. Prepared source must
-be independently re-fetched and reviewed before control-only activation. The
+No C365 native result or current qualification is claimed. Exact prepared source
+was independently re-fetched and reviewed before this control-only activation. The
 scientific path analyzes3840saved FINAL trajectories and8448local calls, with
 zero new model/optimizer/backward/neural work. All16final local-component repair
 subsets are reported; COMPLETE is a diagnostic outcome, not a model PASS.
@@ -245,10 +247,22 @@ Registration SHA256:36b6a0b57f80379415b1ce599e3bfdf08e2db5e9b538274bd32d3e88d32c
 Current inventory:275post-Q1 additions +3consumer pins;2114Q1 frozen paths;
 2750tracked paths.
 
-Currently PREPARED / NOT ACTIVE. ExpectedHEAD is supplied only after the exact
-committed implementation passes independent review. Preserve C364 and every
-old invalid attempt. Completion must be followed by public evidence review
-before selecting a new operator design.
+Independent post-authoring review re-fetched the exact prepared commit above
+into a separate clean checkout. All 147 selected tests in 10 fresh processes
+started and succeeded again in 104.586 seconds, with zero skips, failures or
+errors. All five new Python files passed pyflakes and all four shell files
+passed AST parsing. Parent writer semantics, the eight-file raw input closure,
+all source pins, preserved paths, runtime/publication wiring and the numerical
+diagnosis were reviewed. Both the unmocked Python guard and actual dispatcher
+rejected PREPARED execution without scientific work or publication. No native
+qualification or native diagnosis was performed by this author review.
+
+Now ACTIVE / NOT YET JUDGED. This activation changes only README and this
+authoritative handoff; all reviewed implementation, registration and scientific
+conditions remain byte-identical. The preregistration's prepared-state statement
+describes its immutable authoring snapshot; this Formal state controls activation.
+Preserve C364 and every old invalid attempt. Completion must be followed by
+public evidence review before selecting a new operator design.
 
 Pre-diagnosis accepted handoff:
 `handoff-history/c365-before-error-diagnosis.md`.
