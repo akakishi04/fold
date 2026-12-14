@@ -2,7 +2,7 @@
 
 Updated: 2026-12-14 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C364-R3 PREPARED / NOT ACTIVE. C364-R2 is INVALID EXECUTION after two Windows-specific unit-fixture failures. Its actual native PowerShell probe and the first186tests completed; final qualification and science were not reached. R3 preregisters exactly two corrected replacements, checks them early, and retains the same complete invocation through unchanged science. Independent exact-remote review is pending. Earlier scientific acceptances remain unchanged.
+Current mode — C364-R3 ACTIVE / NOT YET JUDGED. Its exact two portability replacements and complete unchanged scientific invocation passed independent committed-source review and are READY. R0/R1/R2 failed attempts remain preserved with scientific results NOT JUDGED. The actual PowerShell probe and early corrected fixtures precede all remaining checks, fresh qualification, unchanged science and saved verification in one native invocation. Native R3 readiness/results are pending.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -142,11 +142,13 @@ c364_r2_result_acceptance = NOT_JUDGED
 c364_r2_execution_head = 3f3ffd41b71e7a6d28870e5c41536abba107643f
 c364_r2_invalid_publication = 2b2d335761d9d6f8f24f3abc9819cf88b82937f4
 c364_r2_failure_review = PASS
-**C364 R3 PREPARED / NOT ACTIVE.** Scientific specification unchanged R0.
+**C364 ACTIVE / NOT YET JUDGED.** Execution revision R3; scientific specification unchanged R0.
 c364_execution_revision = C364-R3
 c364_recovery_mode = C364_R3_WINDOWS_FIXTURE_PORTABILITY
 c364_result_acceptance = NOT_JUDGED
-c364_r3_post_authoring_review = PENDING
+c364_r3_post_authoring_review = PASS
+c364_r3_reviewed_source_head = 4ed8f1b826adf33d0ad4dd9fec94a3604b829f3a
+c364_r3_reviewed_source_tree = a6b74bd1170956a7bd111832d93f7cacb5efe3bc
 c364_r3_result_acceptance = NOT_JUDGED
 c364_runtime_q2_scope = THIS_ATTEMPT
 c364_runtime_q2_acceptance = PENDING_NATIVE_R3_EXECUTION
@@ -241,9 +243,19 @@ preserving2114Q1frozenpaths. Author validation completed:233/233selectedtests in
 17freshmoduleprocesses using the actual R3 selection/TrackingResult path, with
 zero omissions or skips. All4newPythonfiles pass pyflakes and4PowerShell ASTs
 parse. Actual replacement publisher and newline/Tee cases pass on author
-Linux/PowerShell7.5.4; these do not claim native R3 qualification. Independent
-exact-remote review is PENDING; this prepared state does not authorize a native
-command. The later control-only activation must bind its exact reviewed HEAD.
+Linux/PowerShell7.5.4; these do not claim native R3 qualification.
+
+Independent exact-remote review PASS: source4ed8f1b826adf33d0ad4dd9fec94a3604b829f3a,
+treea6b74bd1170956a7bd111832d93f7cacb5efe3bc. The reviewer fetched committed bytes
+into a separate clean checkout and independently executed233/233 selectedtests
+through the actual R3 executor in17freshprocesses. Every expected ID started
+and succeeded with zero failures/skips/omissions. All4newPythonfiles and4PS
+ASTs passed. Exact replacements, source closure, archive, all263consumerpins,
+unchanged transport/science/Q1 registration and12unchangedscience/readiness
+functions were verified. No blocking findings. This activation modifies only
+README and this handoff; implementation and registration bytes remain those
+reviewed. The final activation must pass unmocked active_guard/review_bridge.
+Native Windows qualification and scientific acceptance remain pending.
 
 Previous handoff archive: `handoff-history/c364-before-r3-portability-recovery.md`,
 72485bytes/SHA25640f857852d90afbb126d7e8ce24595a9b14e154398f65acea65bf4cffb78f560.
