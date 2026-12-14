@@ -2,7 +2,7 @@
 
 Updated: 2026-12-14 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C364-R3 ACTIVE / NOT YET JUDGED. Its exact two portability replacements and complete unchanged scientific invocation passed independent committed-source review and are READY. R0/R1/R2 failed attempts remain preserved with scientific results NOT JUDGED. The actual PowerShell probe and early corrected fixtures precede all remaining checks, fresh qualification, unchanged science and saved verification in one native invocation. Native R3 readiness/results are pending.
+Current mode — C364 ACCEPTED VALID NEGATIVE. Native R3 completed the unchanged R0 science and independent saved verification. Quality and cost gates fail; the fixed recipe is closed. Q2 is externally accepted for that attempt only. Next work is a saved-trajectory scientific error diagnosis, being authored separately; no new native invocation is active at this acceptance commit.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -32,7 +32,7 @@ matched fixed learner. The first proxy uses positive factor-graph elimination;
 its planner is supplied, so it does not establish learned self-formation or a
 novel reasoning principle. The proposal does not adopt an architecture. Its first
 bounded prerequisite is now implemented as C364, with separate preregistration
-and disclosed TRAIN/DEV feasibility. Its scientific preparation, failed native attempt and current diagnostic recovery are recorded below.
+and disclosed TRAIN/DEV feasibility. Its completed R3 scientific run is now accepted as a valid negative; earlier invalid attempts are preserved below.
 
 2026-12-12 user reaffirmation: after a completion report, retrieve and review
 the published data, determine the outcome, then perform the next concrete work
@@ -78,7 +78,7 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = C364
+active_experiment = NONE
 reference_integration = C361_FROZEN_INFERENCE
 c362_learned_byte_reference = INTEGRATED_OPT_IN
 c362_reference_post_authoring_review = PASS
@@ -142,23 +142,26 @@ c364_r2_result_acceptance = NOT_JUDGED
 c364_r2_execution_head = 3f3ffd41b71e7a6d28870e5c41536abba107643f
 c364_r2_invalid_publication = 2b2d335761d9d6f8f24f3abc9819cf88b82937f4
 c364_r2_failure_review = PASS
-**C364 ACTIVE / NOT YET JUDGED.** Execution revision R3; scientific specification unchanged R0.
+**C364 ACCEPTED VALID NEGATIVE (LEARNED LOCAL-OPERATOR CONSOLIDATION).**
 c364_execution_revision = C364-R3
-c364_recovery_mode = C364_R3_WINDOWS_FIXTURE_PORTABILITY
-c364_result_acceptance = NOT_JUDGED
+c364_scientific_revision = C364-R0
+c364_result_acceptance = ACCEPTED
 c364_r3_post_authoring_review = PASS
 c364_r3_reviewed_source_head = 4ed8f1b826adf33d0ad4dd9fec94a3604b829f3a
 c364_r3_reviewed_source_tree = a6b74bd1170956a7bd111832d93f7cacb5efe3bc
-c364_r3_result_acceptance = NOT_JUDGED
+c364_r3_execution_head = ce5806396a09f24c5058df5ecd0adf84d56d6c11
+c364_r3_result_publication = 4e45e5a4ce496c696f4af3fa9b6af8d5762c20db
+c364_r3_result_acceptance = ACCEPTED
 c364_runtime_q2_scope = THIS_ATTEMPT
-c364_runtime_q2_acceptance = PENDING_NATIVE_R3_EXECUTION
-R2 completed full runtime comparison, all ten actual PowerShell probe cases,
-and186 current tests. Its next13-test module reported11successes and2fixture
-failures: a backslash local remote URL and an LF-only native newline assertion.
-The last26tests, final readiness, science and saved verification were not
-reached. R3 preserves those failures and exactly replaces the two defective
-fixture IDs. The actual R2 transport and scientific specification are unchanged.
-Native R3 is unexecuted; source review does not grant native qualification.
+c364_runtime_q2_acceptance = ACCEPTED_FOR_C364_R3_ONLY
+c364_runtime_q2_reusable_certificate = FALSE
+All233 selected tests/17modules, full24576updates/41496forwards and a fresh
+zero-neural saved verifier completed. Native execution is valid; dedicated
+quality and cost conditions fail. The two R3 replacements are exactly bound.
+All21worker proofs and candidate hashes were independently reconstructed.
+C364's fixed comparison is closed; exact computation remains the reference.
+R0/R1/R2 failures and every original native record remain unchanged.
+[Acceptance and deciding metrics](experiment-ledger-addendum-c364-acceptance.md).
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -192,76 +195,27 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current concrete deliverable — C364 R3 Windows fixture recovery
+## Current concrete deliverable — scientific diagnosis after accepted C364
 
-[Failure review and exact replacements](experiment-ledger-addendum-c364-r3-recovery.md),
-[R3 registration](c364-r3-execution-registration.md), and the retained
-[Q2 runtime boundary](c364-runtime-q2-boundary.md).
+[C364 acceptance](experiment-ledger-addendum-c364-acceptance.md) closes the
+fixed learned-operator recipe. Its native scientific FAIL is a valid negative;
+the observed source/runtime/artifact integrity is accepted. No existing run is
+to be retried or threshold relaxed.
 
-R2 publication2b2d335761d9d6f8f24f3abc9819cf88b82937f4 is intact:106030native
-CRLFbytes/SHA256d62bbe93c213a879fc7f32c75fc73ad13a743e8fc713ae874cd74da5687fc5b1.
-Root and an independent reviewer verified all13closed worker records, exact
-IDs, context/hashes and worker relationships. The actual native PowerShell
-probe passed in33.797037seconds, with56captures/10PowerShellcases. Its actual
-publisher and launcher round trips passed. The old UnicodeDecodeError did not
-recur in that probe. This is not final Q2 readiness or a valid scientific run.
+Next concrete work: implement an error diagnostic on C364's saved complete
+boundary trajectories. It must distinguish newly injected local error from
+inherited input error and scalar/unary/pair/triple components, retaining cross
+terms. Final-step-only oracle component repair under the original exteriors
+will test which missing components matter to task quality. No new training or
+neural inference is required. This is post-hoc exposed-data diagnosis, not a
+candidate upgrade or fresh generalization test. The same handoff must eventually
+include its complete scientific measurement and publication, after source review.
 
-All first12testmodules/186tests completed. Module12reported13tests with2failures:
-its disposable publisher remote used Windows backslashes instead of canonical
-forward slashes, and its Python print output was wrongly required to end inLF.
-These are authoring/review defects in the unit fixtures. The native output was
-retained correctly. The other26registeredtests and science were not reached.
-
-R3 leaves the two failed predecessor methods frozen, explicitly excludes their
-exact full IDs, and maps them one-to-one to corrected tests. Every other old
-ID remains selected. New cases verify PureWindowsPath plus actual Git origin,
-and native/LF/CRLF output with exact decoded text and raw bytes on every host.
-There is no production normalization, decoding relaxation or PASS attribution
-to the excluded predecessors. The mapping is public in registration/output.
-
-Sequence: exclusive R3 reservation; complete pinned runtime/source; actual
-PowerShell probe; two replacement tests immediately; all remaining modules;
-fresh readiness verifier; unchanged science; fresh saved verifier; final
-rereads and log publication. The current failure is checked early, before
-spending time on the bulk older modules. All233 selectedtests in17freshmodule
-processes must start and succeed:223unchangedR2 +2replacement +8R3execution.
-No test-skips or software-only user handoff. Old attempts remain preserved.
-
-The installed runtime remains PowerShell7.6.11 with complete SHA256
-ce908901714ed8626a178eaf65f8b58b519ea29b2d54070671d126551cf01416.
-The user command must start a fresh installed PowerShell process. Q1's7010
-checks remain historical; Q2 is THIS_ATTEMPT and externally pending, not a
-reusable certificate. Model/data/gates/seeds/precision are fixed atC364-R0,
-including24576updates and41496neuralforwards. Transport and the shared R2
-interface probe are unchanged; new helper/launchers only retarget R3 identity.
-
-Entrypoints: `tools/invoke_active_v5.ps1` and `tools/invoke_c364_r3.ps1`.
-All existing noncontrol source at2b2d335 is preserved. Registration SHA256:
-f3ebf43b89d1c99e81227dce908728a31676226252557709f2419a4d43789874.
-The complete source closure has260explicitpost-Q1additions plus3consumerpins,
-preserving2114Q1frozenpaths. Author validation completed:233/233selectedtests in
-17freshmoduleprocesses using the actual R3 selection/TrackingResult path, with
-zero omissions or skips. All4newPythonfiles pass pyflakes and4PowerShell ASTs
-parse. Actual replacement publisher and newline/Tee cases pass on author
-Linux/PowerShell7.5.4; these do not claim native R3 qualification.
-
-Independent exact-remote review PASS: source4ed8f1b826adf33d0ad4dd9fec94a3604b829f3a,
-treea6b74bd1170956a7bd111832d93f7cacb5efe3bc. The reviewer fetched committed bytes
-into a separate clean checkout and independently executed233/233 selectedtests
-through the actual R3 executor in17freshprocesses. Every expected ID started
-and succeeded with zero failures/skips/omissions. All4newPythonfiles and4PS
-ASTs passed. Exact replacements, source closure, archive, all263consumerpins,
-unchanged transport/science/Q1 registration and12unchangedscience/readiness
-functions were verified. No blocking findings. This activation modifies only
-README and this handoff; implementation and registration bytes remain those
-reviewed. The final activation must pass unmocked active_guard/review_bridge.
-Native Windows qualification and scientific acceptance remain pending.
-
-Previous handoff archive: `handoff-history/c364-before-r3-portability-recovery.md`,
-72485bytes/SHA25640f857852d90afbb126d7e8ce24595a9b14e154398f65acea65bf4cffb78f560.
-After native completion, retrieve and review the actual new publication before
-choosing the next concrete research action. Do not infer scientific success
-from log-publication PASS or discard the failed R0/R1/R2 attempts.
+Until that separate registration/review is complete, ACTIVE is NONE. This does
+not stop author-side implementation. Q2's THIS_ATTEMPT acceptance cannot be
+silently reused; the diagnostic requires its own scoped current runtime proof.
+The pre-acceptance handoff is retained at
+`handoff-history/c364-after-r3-before-acceptance.md`.
 
 ## Preserved C364 runtime-difference diagnostic preparation
 
