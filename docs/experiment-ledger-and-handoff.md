@@ -2,7 +2,7 @@
 
 Updated: 2026-12-14 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C364 ACCEPTED VALID NEGATIVE. Native R3 completed the unchanged R0 science and independent saved verification. Quality and cost gates fail; the fixed recipe is closed. Q2 is externally accepted for that attempt only. Next work is a saved-trajectory scientific error diagnosis, being authored separately; no new native invocation is active at this acceptance commit.
+Current mode — C364 ACCEPTED VALID NEGATIVE; fixed recipe closed. C365 saved-trajectory error diagnosis is PREPARED / NOT ACTIVE pending complete author checks and independent committed-source review. It consumes the accepted C364 outputs without new neural execution. Its own current runtime boundary is required; C364-Q2 remains limited to the completed parent attempt.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -163,6 +163,18 @@ C364's fixed comparison is closed; exact computation remains the reference.
 R0/R1/R2 failures and every original native record remain unchanged.
 [Acceptance and deciding metrics](experiment-ledger-addendum-c364-acceptance.md).
 
+**C365 PREPARED / NOT ACTIVE (SAVED OPERATOR ERROR DIAGNOSIS).**
+c365_execution_revision = C365-R0
+c365_post_authoring_review = PENDING
+c365_result_acceptance = NOT_JUDGED
+c365_runtime_scope = THIS_ATTEMPT
+c365_runtime_qualification_id = C365-DIAGNOSTIC-RUNTIME-1
+No C365 native result or current qualification is claimed. Prepared source must
+be independently re-fetched and reviewed before control-only activation. The
+scientific path analyzes3840saved FINAL trajectories and8448local calls, with
+zero new model/optimizer/backward/neural work. All16final local-component repair
+subsets are reported; COMPLETE is a diagnostic outcome, not a model PASS.
+
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
 **C352 ACCEPTED PASS (BOUNDED FROZEN TEXT-TO-MEMORY PILOT).** Native execution valid.
@@ -195,27 +207,51 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current concrete deliverable — scientific diagnosis after accepted C364
+## Current concrete deliverable — C365 saved scientific error diagnosis
 
-[C364 acceptance](experiment-ledger-addendum-c364-acceptance.md) closes the
-fixed learned-operator recipe. Its native scientific FAIL is a valid negative;
-the observed source/runtime/artifact integrity is accepted. No existing run is
-to be retried or threshold relaxed.
+[C364 acceptance](experiment-ledger-addendum-c364-acceptance.md) is separately
+committed at83f1d35e5933ef7df9872859cd8241a216f1c48b. The fixed recipe is closed;
+retain exact computation. [Next research decision](research-direction-after-c364.md)
+and [C365 preregistration](c365-error-diagnostic-preregistration.md) define the
+new one-question diagnostic on exposed saved evidence.
 
-Next concrete work: implement an error diagnostic on C364's saved complete
-boundary trajectories. It must distinguish newly injected local error from
-inherited input error and scalar/unary/pair/triple components, retaining cross
-terms. Final-step-only oracle component repair under the original exteriors
-will test which missing components matter to task quality. No new training or
-neural inference is required. This is post-hoc exposed-data diagnosis, not a
-candidate upgrade or fresh generalization test. The same handoff must eventually
-include its complete scientific measurement and publication, after source review.
+The parent is executionce5806396a09f24c5058df5ecd0adf84d56d6c11/publication
+4e45e5a4ce496c696f4af3fa9b6af8d5762c20db. All8scientific files totaling22945606
+bytes are immutable direct inputs, including their original receipt. Parent
+schemas and actual self-fed trajectory semantics are checked before analysis.
+Both learned arms/all3seeds contribute3840trajectories/8448conditional exact
+calls. No parent model is constructed or restored and no new learning occurs.
 
-Until that separate registration/review is complete, ACTIVE is NONE. This does
-not stop author-side implementation. Q2's THIS_ATTEMPT acceptance cannot be
-silently reused; the diagnostic requires its own scoped current runtime proof.
-The pre-acceptance handoff is retained at
-`handoff-history/c364-after-r3-before-acceptance.md`.
+Decompose local/inherited/total error into scalar/unary/pair/triple coefficients,
+retaining their signed cross terms. At the final step only, compare all16subsets
+of local-component correction using the original exterior/query thresholds.
+All-repair is a conditional-exact reference, not a quality ceiling: cancellation
+can make a partial repair better. Report all inclusion-minimal sufficient sets
+across every stratum per arm. This diagnoses missing interactions without claiming
+a corrected neural rollout, new generalization, adoption or GateF.
+
+The single registered invocation includes the actualnewPowerShell entrypoint
+probe, complete selectedcurrenttests, its own fresh attempt-local readiness,
+saved-data analysis, a new process reconstructing saveddiagnostics, final leases
+and log publication. [C365 runtime boundary](c365-runtime-boundary.md) reuses
+full byte-comparison code but never inherits C364-Q2 as a reusable certificate.
+Entrypoints are `tools/invoke_active_v6.ps1` and `tools/invoke_c365.ps1`.
+
+Author checks on Linux/Python3.12.16/PowerShell7.5.4: all147selected cases in
+10fresh module processes started and succeeded, zero skips. Five new Python
+files pass pyflakes; four shell entry/probe/publisher files pass AST parsing.
+These are author results, not native qualification or C365 scientific results.
+Registration SHA256:36b6a0b57f80379415b1ce599e3bfdf08e2db5e9b538274bd32d3e88d32ca469.
+Current inventory:275post-Q1 additions +3consumer pins;2114Q1 frozen paths;
+2750tracked paths.
+
+Currently PREPARED / NOT ACTIVE. ExpectedHEAD is supplied only after the exact
+committed implementation passes independent review. Preserve C364 and every
+old invalid attempt. Completion must be followed by public evidence review
+before selecting a new operator design.
+
+Pre-diagnosis accepted handoff:
+`handoff-history/c365-before-error-diagnosis.md`.
 
 ## Preserved C364 runtime-difference diagnostic preparation
 

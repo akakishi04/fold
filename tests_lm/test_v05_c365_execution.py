@@ -1,0 +1,347 @@
+"""C365 execution boundaries using invented data and disposable Git only.
+
+Fabricated worker/probe records are unit-test inputs, never native evidence.
+The actual publisher round trip runs only against a temporary local bare repo.
+"""
+from __future__ import annotations
+
+import contextlib
+import copy
+import io
+import os
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+import numpy as np
+import torch
+
+from tools import c365_execution as e
+from tools import c365_runtime_boundary as q
+from fold_lm.v05_benchmarks import c364_local_operator_contract as parent_contract
+from fold_lm.v05_benchmarks import c364_operator_data as parent_data
+from tests_lm.test_v05_c364_local_operator_evidence import fixture_payloads, save_fixture
+from tests_lm import test_c364_runtime_qualification as old_fixtures
+
+ROOT = Path(__file__).resolve().parents[1]
+HEAD, REVIEWED, CONTEXT = "a" * 40, "b" * 40, "c" * 64
+
+
+def groups():
+    return [dict(module=name, test_ids=[t.id() for t in e.shared.flatten(
+        unittest.defaultTestLoader.loadTestsFromName(name))]) for name in e.TEST_MODULES]
+
+
+def registration_fixture():
+    return dict(schema="fold-c365-execution-registration-v1", experiment_id=e.EXPERIMENT_ID,
+        revision=e.REVISION, scientific_revision=e.SCIENCE_REVISION, stage=e.STAGE,
+        qualification_id=q.QUALIFICATION_ID, expected_runtime_sha256=q.EXPECTED_RUNTIME_SHA,
+        scientific_execution_automatic_retry=False, science=e.science.specification(),
+        source_anchor=e.SOURCE_ANCHOR, allowed_additions=list(e.NEW_PATHS),
+        direct_inputs=[dict(path=e.science.PARENT_FOLDER + "/" + n, bytes=b, sha256=s,
+                            role=Path(n).stem) for n, b, s in e.science.PARENT_FILES],
+        tests=groups(), current_test_exclusions=[], worker_timeout_seconds=30,
+        max_science_output_bytes=e.science.MAX_SCIENCE_BYTES)
+
+
+def invented_probe():
+    # This helper controls test-fixture data only; production module state is unchanged.
+    with mock.patch.object(old_fixtures, "q", q):
+        record = old_fixtures.probe_fixture()
+    record["interface"].update(stdout_encoding="utf-8", stderr_encoding="utf-8")
+    publisher, launcher = record["publisher"], record["publisher"]["launcher"]
+    publisher["schema"] = "fold-c365-publisher-probe-v2"
+    launcher["schema"] = "fold-c365-launcher-probe-v2"
+    publisher["changed_paths"] = ["docs/experiment-run-logs/c365/latest.json",
+                                  "docs/experiment-run-logs/c365/latest.log"]
+    record["transport"] = dict(schema="fold-c364-transport-receipt-v1", policy=q.transport_api.POLICY,
+        manifest=dict(path="runs/invented/powershell-probe/transport/manifest.json",
+                      sha256="d" * 64, bytes=1, role="invented"), command_count=10, complete=True)
+    record["transport_cases"] = dict(interface=0)
+    publisher["transport_cases"] = dict(stale_head=1, wrong_branch=2, dirty_tree=3, success=4)
+    launcher["transport_cases"] = dict(stale=5, wrong=6, dirty=7, reserve_failure=8, success=9)
+    record["files"][0]["path"] = "runs/invented/powershell-probe/request.json"
+    return record
+
+
+def invented_case_results(root, record):
+    head = record["invocation_head"]
+    work = root / "runs/invented/powershell-probe"
+    publisher, launcher = record["publisher"], record["publisher"]["launcher"]
+    repo = work / "publisher-repo"
+    plan = [(root / q.PROBE_SCRIPT, root, dict(Root=str(root), Folder=str(work), ExpectedHead=head),
+             0, "c364_powershell_interface_probe = PASS\n", "")]
+    for expected, exit_code, marker in (("0" * 40, 1, "Execution HEAD changed"),
+            (publisher["initial_head"], 1, "Unexpected branch"),
+            (publisher["initial_head"], 1, "Tracked tree must be clean"),
+            (publisher["initial_head"], 0, "execution_log_publish = PASS")):
+        plan.append((repo / "tools/publish_experiment_log.ps1", repo,
+            dict(ExperimentId="C365", LogPath=str(repo / "runs/probe/execution.log"), ExecutionHead=expected),
+            exit_code, marker + "\n" if exit_code == 0 else "", marker + "\n" if exit_code else ""))
+    repo = work / "launcher-repo"
+    for expected, exit_code, marker in (("0" * 40, 0, "STALE_EXPECTED_HEAD"),
+            (launcher["calls"][0]["head"], 0, "WRONG_BRANCH"),
+            (launcher["calls"][0]["head"], 0, "DIRTY_TRACKED_TREE"),
+            (launcher["calls"][0]["head"], 17, "C365_R0_PREFLIGHT_SKIPPED")):
+        plan.append((repo / "tools/invoke_active_v6.ps1", repo, dict(ExpectedHead=expected), exit_code,
+                     "invocation_skipped = " + marker + "\nexecution_log_publish_attempted = False\n", ""))
+    plan.append((repo / "tools/invoke_active_v6.ps1", repo,
+        dict(ExpectedHead=launcher["execution_head"]), 0,
+        "execution_log_publish = PASS\nfixture_scientific_executed = False\n", ""))
+    results = []
+    for index, (script, cwd, parameters, code, stdout, stderr) in enumerate(plan):
+        pid = record["interface"]["pid"] if index == 0 else index + 100
+        capture = dict(index=index, isolation="WINDOWS_PRIVATE_HIDDEN_CONSOLE", cwd=str(cwd), exit_code=code,
+                       protocol=dict(executable=record["powershell_executable"],
+                                     script=str(script), parameters=parameters))
+        results.append(dict(pid=pid, exit_code=code, stdout=stdout, stderr=stderr, capture=capture))
+    return results
+
+
+class C365ExecutionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.configuration = parent_contract.fixture_configuration()
+        cls.dataset = parent_data.build_dataset(cls.configuration)
+        cls.payloads = fixture_payloads(cls.dataset)
+
+    def parent(self, root):
+        folder = root / "runs/invented-parent"
+        save_fixture(root, folder, self.payloads, self.dataset)
+        return folder
+
+    def test_registration_requires_exact_parent_closure_and_no_test_exclusions(self):
+        good = registration_fixture()
+        for change in (None, lambda v: v["direct_inputs"].pop(),
+                       lambda v: v["direct_inputs"][0].update(sha256="0" * 64),
+                       lambda v: v.update(qualification_id="C364-RUNTIME-Q2"),
+                       lambda v: v.update(current_test_exclusions=["invented.omission"]),
+                       lambda v: v["allowed_additions"].pop(),
+                       lambda v: v.update(scientific_execution_automatic_retry=True)):
+            value = copy.deepcopy(good)
+            if change:
+                change(value)
+            with mock.patch.object(e.b, "read_json", return_value=value), \
+                    mock.patch.object(e, "REGISTRATION_SHA", e.b.digest(value)):
+                if change:
+                    with self.assertRaises(ValueError):
+                        e.registration()
+                else:
+                    self.assertEqual(e.registration(), good)
+
+    def test_actual_loader_rejects_omitted_duplicate_or_reordered_ids(self):
+        actual = groups()
+        with mock.patch.object(e, "registration", return_value=dict(tests=actual)):
+            self.assertEqual(e.loaded_groups(), actual)
+        group = actual[0]
+        self.assertEqual(len(e.selected_tests(group["module"], group["test_ids"])), len(group["test_ids"]))
+        for changed in (group["test_ids"][:-1], group["test_ids"][::-1], group["test_ids"] * 2):
+            with self.assertRaises(ValueError):
+                e.selected_tests(group["module"], changed)
+
+    def test_active_guard_parses_real_formal_state_and_rejects_old_or_ambiguous_state(self):
+        valid = ("# Invented control fixture\n\n## Formal state\n\nC365 ACTIVE / NOT YET JUDGED\n"
+                 "c365_execution_revision = C365-R0\nc365_post_authoring_review = PASS\n"
+                 "c365_reviewed_source_head = " + REVIEWED + "\n\n## History\nC364 ACTIVE / NOT YET JUDGED\n")
+        with tempfile.TemporaryDirectory() as temporary, contextlib.ExitStack() as stack:
+            root = Path(temporary)
+            (root / "docs").mkdir()
+            path = root / "docs/experiment-ledger-and-handoff.md"
+            stack.enter_context(mock.patch.object(e, "registration"))
+            stack.enter_context(mock.patch.object(e, "preserve_source"))
+            guard = stack.enter_context(mock.patch.object(e.b, "guard_tree"))
+            bridge = stack.enter_context(mock.patch.object(e.b, "review_bridge"))
+            path.write_text(valid, encoding="utf-8")
+            self.assertEqual(e.active_guard(root, HEAD), REVIEWED)
+            guard.assert_called_with(root, HEAD)
+            bridge.assert_called_once_with(root, HEAD, REVIEWED)
+            for changed in (valid.replace("C365 ACTIVE", "C364 ACTIVE"),
+                    valid.replace("c365_execution_revision = C365-R0", "c365_execution_revision = C364-R3"),
+                    valid.replace("c365_post_authoring_review = PASS", "c365_post_authoring_review = PENDING"),
+                    valid.replace("## History", "C365 ACTIVE / NOT YET JUDGED\n\n## History"),
+                    valid.replace("## History", "## Formal state")):
+                path.write_text(changed, encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    e.active_guard(root, HEAD)
+
+    def test_attempt_is_exclusive_and_failure_marker_is_not_replaced(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            folder = root / "runs" / (e.RUN_PREFIX + "1" * 32)
+            value = e.claim_attempt(root, HEAD, folder)
+            before = e.attempt_path(root, HEAD).read_bytes()
+            self.assertEqual(e.check_attempt(root, HEAD, folder), value)
+            with self.assertRaises(ValueError):
+                e.claim_attempt(root, "f" * 40, root / "runs" / (e.RUN_PREFIX + "2" * 32))
+            self.assertEqual(e.attempt_path(root, HEAD).read_bytes(), before)
+            with self.assertRaises(ValueError):
+                e.folder_contract(root, root / "elsewhere" / folder.name)
+
+    def test_fresh_worker_cli_binds_phase_and_readiness_without_fixture_option(self):
+        root, folder = Path("/invented"), Path("/invented/runs/attempt")
+        for mode in ("module", "powershell", "qualify", "science", "verify"):
+            kwargs = dict(index=0) if mode == "module" else {}
+            if mode in ("qualify", "verify"):
+                kwargs["execution_sha"] = "d" * 64
+            if mode in ("science", "verify"):
+                kwargs["qualification_sha"] = "e" * 64
+            command = e.fresh_command(root, folder, HEAD, mode, CONTEXT, **kwargs)
+            self.assertIn(str(root / "tools/c365_execution.py"), command)
+            self.assertEqual(command[command.index("--mode") + 1], mode)
+            self.assertIn("-I", command)
+            self.assertIn("-B", command)
+            self.assertNotIn("--fixture", command)
+        for mode, kwargs in (("science", {}), ("verify", dict(execution_sha="d" * 64)),
+                             ("module", dict(index=True)), ("powershell", dict(index=0))):
+            with self.assertRaises(ValueError):
+                e.fresh_command(root, folder, HEAD, mode, CONTEXT, **kwargs)
+
+    def test_real_worker_capture_preserves_unicode_and_retains_failed_attempt(self):
+        with tempfile.TemporaryDirectory() as temporary, mock.patch.object(e, "registration", return_value={
+                "worker_timeout_seconds": 30}), contextlib.redirect_stdout(io.StringIO()):
+            root = Path(temporary)
+            good = root / "good.log"
+            pid = e.run_worker(root, [sys.executable, "-u", "-c",
+                "import sys; sys.stdout.reconfigure(encoding='utf-8'); print('日本語')"], good, "invented")
+            self.assertGreater(pid, 0)
+            self.assertEqual(good.read_bytes().decode("utf-8").splitlines(), ["日本語"])
+            failed = root / "failed.log"
+            with self.assertRaisesRegex(ValueError, "no automatic retry"):
+                e.run_worker(root, [sys.executable, "-u", "-c", "print('preserve'); raise SystemExit(7)"],
+                             failed, "invented failure")
+            self.assertIn(b"preserve", failed.read_bytes())
+            with self.assertRaises(FileExistsError):
+                e.run_worker(root, [sys.executable, "-c", "pass"], failed, "forbidden retry")
+
+    def test_saved_worker_requires_unique_console_marker_and_exact_context(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            runtime = dict(identity={"fixture": "invented"})
+            context = dict(invocation_head=HEAD, runtime=runtime)
+            identity = dict(invocation_head=HEAD, pid=os.getpid() + 10000, parent_pid=os.getpid(),
+                            runtime_identity_sha256=e.b.digest(runtime["identity"]))
+            printed = io.StringIO()
+            with contextlib.redirect_stdout(printed):
+                proof = e.close_worker(folder, "module-00.json", identity, CONTEXT, {"fixture": True})
+            (folder / "module-00.log").write_text(printed.getvalue(), encoding="utf-8")
+            self.assertEqual(e.read_worker(folder, "module-00.json", identity["pid"], context, CONTEXT), proof)
+            with self.assertRaises(ValueError):
+                e.read_worker(folder, "module-00.json", identity["pid"], context, "d" * 64)
+            (folder / "module-00.log").write_text(printed.getvalue() * 2, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "unique worker"):
+                e.read_worker(folder, "module-00.json", identity["pid"], context, CONTEXT)
+
+    def test_no_neural_guard_rejects_caught_work_and_restores_framework_api(self):
+        original = torch.nn.Module.__init__
+        with self.assertRaisesRegex(ValueError, "attempted neural work"):
+            with e.no_neural_work():
+                try:
+                    torch.nn.Linear(1, 1)
+                except ValueError:
+                    pass
+        self.assertIs(torch.nn.Module.__init__, original)
+        with e.no_neural_work() as observed:
+            self.assertEqual(float(np.sum([1.0, 2.0])), 3.0)
+        self.assertTrue(all(value == 0 for value in observed.values()))
+
+    def test_real_fixture_producer_and_fresh_saved_analysis_have_observed_zero_neural_work(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            parent = self.parent(root)
+            output = root / "runs/invented-diagnosis"
+            with e.diagnostic_scope(self.configuration) as observed:
+                receipt = e.science.run_fixture(root, output, HEAD, parent)
+            e.bind_observed_work(observed, receipt["work"], self.configuration)
+            self.assertEqual(observed["conditional_oracle_calls"], 44)
+            self.assertEqual(observed["final_queries"], 340)
+            with e.diagnostic_scope(self.configuration) as verified:
+                summary = e.science.verify_fixture_outputs(root, output, HEAD)
+            self.assertEqual(summary, receipt["summary"])
+            self.assertEqual(verified, observed)
+            with self.assertRaises(ValueError):
+                e.validate_science_receipt(root, output.parent, HEAD, receipt)
+
+    def test_observer_rejects_an_extra_analyzer_or_underreported_actual_calls(self):
+        with self.assertRaisesRegex(ValueError, "actual one-analysis"):
+            with e.diagnostic_scope(self.configuration):
+                pass
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            bundle = e.science.load_parent(root, fixture=True, parent_folder=self.parent(root))
+            with self.assertRaisesRegex(ValueError, "exactly one"):
+                with e.diagnostic_scope(self.configuration):
+                    e.science.analyze_parent(bundle, HEAD)
+                    e.science.analyze_parent(bundle, HEAD)
+
+    def test_runtime_comparison_creates_new_attempt_scope_without_inheriting_q2(self):
+        checked = dict(source={"fixture": True}, runtime={"identity": "invented"},
+            historical_q1={"fixture": True}, diagnostic={"fixture": True}, qualification_id="C364-RUNTIME-Q2")
+        with mock.patch.object(q.frozen, "prepare_context", return_value=checked) as compare, \
+                mock.patch.object(q, "EXPECTED_RUNTIME_SHA", q.b.digest(checked["runtime"])):
+            result = q.prepare_context(ROOT, HEAD, ["new.py"], {"new.py": "d" * 40})
+        compare.assert_called_once()
+        self.assertEqual(result["qualification_id"], "C365-DIAGNOSTIC-RUNTIME-1")
+        self.assertEqual(result["scope"], "THIS_ATTEMPT")
+        self.assertEqual(result["acceptance"], "PENDING_EXTERNAL_REVIEW")
+        self.assertFalse(result["reusable_certificate"])
+        self.assertFalse(result["prior_q2_qualification_inherited"])
+
+    def test_probe_inventory_binds_current_scripts_and_all_ten_distinct_cases(self):
+        record = invented_probe()
+        self.assertEqual(q.validate_probe_record(record, old_fixtures.HEAD), record)
+        for change in (lambda r: r.update(qualification_id="C364-RUNTIME-Q2"),
+                       lambda r: r["interface"]["targets"][0].update(path="tools/invoke_active_v5.ps1"),
+                       lambda r: r["publisher"]["launcher"]["transport_cases"].pop("reserve_failure"),
+                       lambda r: r["transport_cases"].update(interface=True)):
+            altered = copy.deepcopy(record)
+            change(altered)
+            with self.assertRaises(ValueError):
+                q.validate_probe_record(altered, old_fixtures.HEAD)
+
+    def test_raw_case_semantics_reject_old_experiment_target_or_false_negative_publish(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            record = invented_probe()
+            results = invented_case_results(root, record)
+            self.assertEqual(q.verify_transport_cases(root, record, results), list(range(10)))
+            for index, change in ((1, lambda r: r["capture"]["protocol"]["parameters"].update(ExperimentId="C364")),
+                    (8, lambda r: r.update(stdout=r["stdout"].replace("C365_R0", "C364_R3"))),
+                    (5, lambda r: r.update(stdout=r["stdout"] + "execution_log_publish = PASS\n")),
+                    (9, lambda r: r["capture"]["protocol"].update(script=str(root / "tools/invoke_active_v5.ps1")))):
+                changed = copy.deepcopy(results)
+                change(changed[index])
+                with self.assertRaises(ValueError):
+                    q.verify_transport_cases(root, record, changed)
+
+    def test_actual_c365_publisher_refusals_and_roundtrip_on_local_bare_remote(self):
+        executable = os.environ.get("FOLD_TEST_PWSH") or shutil.which("pwsh")
+        self.assertIsNotNone(executable, "current transport tests require the explicitly selected PowerShell")
+        with tempfile.TemporaryDirectory(prefix="c365 publisher 日本語 ") as temporary:
+            root = Path(temporary).resolve()
+            (root / "tools").mkdir()
+            source = ROOT / "tools/publish_experiment_log.ps1"
+            target = root / "tools/publish_experiment_log.ps1"
+            shutil.copyfile(source, target)
+            self.assertEqual(source.read_bytes(), target.read_bytes())
+            work = root / "runs/probe"
+            work.mkdir(parents=True)
+            transport = q.transport_api.Transport(root, work / "transport")
+            # The real C365 launcher requires Windows/7.6.11 and is exercised by
+            # native_probe. This test's publisher proof is explicitly incomplete.
+            with mock.patch.object(q, "launcher_probe", return_value={"author_publisher_only": True}):
+                record = q.publisher_probe(root, work, HEAD, executable, transport=transport)
+            self.assertEqual(record["metadata"]["experiment_id"], "C365")
+            self.assertEqual(record["changed_paths"], ["docs/experiment-run-logs/c365/latest.json",
+                                                     "docs/experiment-run-logs/c365/latest.log"])
+            self.assertTrue(record["stale_head_rejected"] and record["wrong_branch_rejected"]
+                            and record["dirty_tree_rejected"] and record["utf8_crlf_preserved"])
+            closed = transport.close()
+            results = q.transport_api.verify(root, closed)
+            self.assertEqual(sum(r["capture"]["protocol"] is not None for r in results), 4)
+
+
+if __name__ == "__main__":
+    unittest.main()
