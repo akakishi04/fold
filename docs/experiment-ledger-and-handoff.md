@@ -1,8 +1,8 @@
 # FOLD experiment ledger and handoff
 
-Updated: 2026-12-14 Japan time.
+Updated: 2026-12-18 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C364 ACCEPTED VALID NEGATIVE; fixed recipe closed. C365 saved-trajectory error diagnosis is ACTIVE / NOT YET JUDGED after author checks and independent exact committed-source review. Native C365 execution is pending. It consumes the accepted C364 outputs without new neural execution. Its own current runtime boundary is required; C364-Q2 remains limited to the completed parent attempt.
+Current mode — C365 ACCEPTED VALID DIAGNOSTIC COMPLETE. Its fixed saved-data diagnosis is closed. Next concrete work is a structured local-operator prototype and prospective comparison addressing unary response, per-step mass and complete-task cost. No scientific experiment is active during authoring. C364 remains ACCEPTED VALID NEGATIVE; exact computation remains the reference.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -78,7 +78,7 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = C365
+active_experiment = NONE
 reference_integration = C361_FROZEN_INFERENCE
 c362_learned_byte_reference = INTEGRATED_OPT_IN
 c362_reference_post_authoring_review = PASS
@@ -163,19 +163,26 @@ C364's fixed comparison is closed; exact computation remains the reference.
 R0/R1/R2 failures and every original native record remain unchanged.
 [Acceptance and deciding metrics](experiment-ledger-addendum-c364-acceptance.md).
 
-**C365 ACTIVE / NOT YET JUDGED (SAVED OPERATOR ERROR DIAGNOSIS).**
+**C365 ACCEPTED VALID DIAGNOSTIC COMPLETE (SAVED OPERATOR ERROR DIAGNOSIS).**
 c365_execution_revision = C365-R0
 c365_post_authoring_review = PASS
 c365_reviewed_source_head = 805fc3503b0970a2fc5309bd07af0d5ff0078b35
 c365_reviewed_source_tree = e6f4e899c9fb45e89e33eb69e661cd839d019daf
-c365_result_acceptance = NOT_JUDGED
+c365_execution_head = 4813191e0c942e10abadc0140666163b5face9a7
+c365_result_publication = 55c1d9d9d170137865231c2ff528dab14e6cb9b1
+c365_result_acceptance = ACCEPTED
 c365_runtime_scope = THIS_ATTEMPT
 c365_runtime_qualification_id = C365-DIAGNOSTIC-RUNTIME-1
-No C365 native result or current qualification is claimed. Exact prepared source
-was independently re-fetched and reviewed before this control-only activation. The
-scientific path analyzes3840saved FINAL trajectories and8448local calls, with
-zero new model/optimizer/backward/neural work. All16final local-component repair
-subsets are reported; COMPLETE is a diagnostic outcome, not a model PASS.
+c365_runtime_acceptance = ACCEPTED_FOR_C365_ONLY
+c365_runtime_reusable_certificate = FALSE
+All 147 selected tests/10 modules and all 3840 saved trajectories completed.
+Producer and fresh saved verifier each observe 8448 conditional calls/65280
+queries and zero neural work. All 14 worker proofs were independently rebuilt.
+No mask passes all strata. Unary-only repair passes marginal gates in all
+30 strata per arm, while residual inherited error leaves logZ conditions unmet;
+its energy is predominantly scalar.
+C365 closes with a diagnostic COMPLETE; it does not change C364's negative.
+[Acceptance and deciding metrics](experiment-ledger-addendum-c365-acceptance.md).
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -209,63 +216,29 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current concrete deliverable — C365 saved scientific error diagnosis
+## Current concrete deliverable — structured local-operator redesign
 
-[C364 acceptance](experiment-ledger-addendum-c364-acceptance.md) is separately
-committed at83f1d35e5933ef7df9872859cd8241a216f1c48b. The fixed recipe is closed;
-retain exact computation. [Next research decision](research-direction-after-c364.md)
-and [C365 preregistration](c365-error-diagnostic-preregistration.md) define the
-new one-question diagnostic on exposed saved evidence.
+[C365 acceptance](experiment-ledger-addendum-c365-acceptance.md) records the
+completed diagnosis. At depth 1, scalar + unary repair meets the query gates
+for all 12 strata of either arm. No final repair mask meets all 30 strata;
+deep inherited error is predominantly scalar, and the remaining gates fail on
+logZ. This is evidence to improve each local transition, not to patch the final
+answer or extend oracle mask diagnostics.
 
-The parent is executionce5806396a09f24c5058df5ecd0adf84d56d6c11/publication
-4e45e5a4ce496c696f4af3fa9b6af8d5762c20db. All8scientific files totaling22945606
-bytes are immutable direct inputs, including their original receipt. Parent
-schemas and actual self-fed trajectory semantics are checked before analysis.
-Both learned arms/all3seeds contribute3840trajectories/8448conditional exact
-calls. No parent model is constructed or restored and no new learning occurs.
+The next deliverable is an implemented structured-operator prototype with a
+prospective quality/cost comparison. Check the actual graph interface and
+complete-task arithmetic before registering a new experiment. C364 already
+preserves incoming logsumexp; the incoming factor is on internal variables, so
+whole-table pass-through is not an identity. A positive transfer formulation
+is a candidate under design/cost review, not an adopted model or native result.
 
-Decompose local/inherited/total error into scalar/unary/pair/triple coefficients,
-retaining their signed cross terms. At the final step only, compare all16subsets
-of local-component correction using the original exterior/query thresholds.
-All-repair is a conditional-exact reference, not a quality ceiling: cancellation
-can make a partial repair better. Report all inclusion-minimal sufficient sets
-across every stratum per arm. This diagnoses missing interactions without claiming
-a corrected neural rollout, new generalization, adoption or GateF.
+Preserve the accepted source, original quality thresholds, old invalid attempts
+and exact reference. A new learned candidate must use a distinct evaluation
+population and its own current runtime boundary. Author checks and independent
+committed-source review must finish before activation. The eventual user call
+must include actual science, saved verification and publication.
 
-The single registered invocation includes the actualnewPowerShell entrypoint
-probe, complete selectedcurrenttests, its own fresh attempt-local readiness,
-saved-data analysis, a new process reconstructing saveddiagnostics, final leases
-and log publication. [C365 runtime boundary](c365-runtime-boundary.md) reuses
-full byte-comparison code but never inherits C364-Q2 as a reusable certificate.
-Entrypoints are `tools/invoke_active_v6.ps1` and `tools/invoke_c365.ps1`.
-
-Author checks on Linux/Python3.12.16/PowerShell7.5.4: all147selected cases in
-10fresh module processes started and succeeded, zero skips. Five new Python
-files pass pyflakes; four shell entry/probe/publisher files pass AST parsing.
-These are author results, not native qualification or C365 scientific results.
-Registration SHA256:36b6a0b57f80379415b1ce599e3bfdf08e2db5e9b538274bd32d3e88d32ca469.
-Current inventory:275post-Q1 additions +3consumer pins;2114Q1 frozen paths;
-2750tracked paths.
-
-Independent post-authoring review re-fetched the exact prepared commit above
-into a separate clean checkout. All 147 selected tests in 10 fresh processes
-started and succeeded again in 104.586 seconds, with zero skips, failures or
-errors. All five new Python files passed pyflakes and all four shell files
-passed AST parsing. Parent writer semantics, the eight-file raw input closure,
-all source pins, preserved paths, runtime/publication wiring and the numerical
-diagnosis were reviewed. Both the unmocked Python guard and actual dispatcher
-rejected PREPARED execution without scientific work or publication. No native
-qualification or native diagnosis was performed by this author review.
-
-Now ACTIVE / NOT YET JUDGED. This activation changes only README and this
-authoritative handoff; all reviewed implementation, registration and scientific
-conditions remain byte-identical. The preregistration's prepared-state statement
-describes its immutable authoring snapshot; this Formal state controls activation.
-Preserve C364 and every old invalid attempt. Completion must be followed by
-public evidence review before selecting a new operator design.
-
-Pre-diagnosis accepted handoff:
-`handoff-history/c365-before-error-diagnosis.md`.
+Pre-acceptance handoff: `handoff-history/c365-after-diagnosis-before-acceptance.md`.
 
 ## Preserved C364 runtime-difference diagnostic preparation
 
