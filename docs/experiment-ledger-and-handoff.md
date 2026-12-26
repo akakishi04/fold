@@ -2,7 +2,7 @@
 
 Updated: 2026-12-26 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C366 PREPARED / NOT ACTIVE. Independent review of committed source is pending. C365 is closed as ACCEPTED VALID DIAGNOSTIC COMPLETE. C364 remains ACCEPTED VALID NEGATIVE. Exact computation remains the reference.
+Current mode — C366 is active for a single reviewed native comparison. Execution and scientific result are pending. C365 is closed as ACCEPTED VALID DIAGNOSTIC COMPLETE. C364 remains ACCEPTED VALID NEGATIVE. Exact computation remains the reference.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -78,7 +78,7 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = NONE
+active_experiment = C366
 reference_integration = C361_FROZEN_INFERENCE
 c362_learned_byte_reference = INTEGRATED_OPT_IN
 c362_reference_post_authoring_review = PASS
@@ -184,9 +184,11 @@ its energy is predominantly scalar.
 C365 closes with a diagnostic COMPLETE; it does not change C364's negative.
 [Acceptance and deciding metrics](experiment-ledger-addendum-c365-acceptance.md).
 
-**C366 PREPARED / NOT ACTIVE (STRUCTURED POSITIVE TRANSFER).**
+**C366 ACTIVE / NOT YET JUDGED (STRUCTURED POSITIVE TRANSFER).**
 c366_execution_revision = C366-R0
-c366_post_authoring_review = PENDING
+c366_post_authoring_review = PASS
+c366_reviewed_source_head = 2725d0e88df9e98674d67a6a176ffcfb7528fa2a
+c366_reviewed_source_tree = b20a60fd846b19c19923c21cb1514b2c5f36cda8
 c366_result_acceptance = NOT_JUDGED
 c366_runtime_scope = THIS_ATTEMPT
 c366_runtime_qualification_id = C366-OPERATOR-RUNTIME-1
@@ -258,7 +260,27 @@ including the new numerical, saved-proof and launcher tests. Pyflakes and
 four PowerShell AST parses succeeded. No native qualification, measurement
 or verdict follows from those checks.
 
-Prepared source awaits independent remote review. Do not dispatch C366.
+Independent review of [the prepared commit](https://github.com/akakishi04/fold/commit/2725d0e88df9e98674d67a6a176ffcfb7528fa2a)
+passed after fresh remote checkouts. The source has 2,772 tracked files,
+2,114 frozen historical blobs and 298 explicit consumer pins. A separate
+numerical review checked the equations on all 64 fixed assignments of
+22 invented local calls and reconstructed their rolled queries. Differences
+from the independently evaluated formulas were below 8e-15. This checks
+implementation agreement only. Approximation quality remains unmeasured
+on the registered population.
+
+The runtime review checked the ordered test inventory, imports, PowerShell
+parsing, argument binding, worker and publisher paths, proof checks and
+the rejection of prepared state. A second Linux run
+passed all 145 tests in ten isolated processes. All 14 worker argument
+routes matched the dispatcher contract. The real publisher used only
+disposable local Git remotes in those checks. No Windows qualification
+has been issued for this experiment.
+The control-only activation changes the README and this handoff.
+Use the activation commit as ExpectedHead with `tools/invoke_active_v7.ps1`.
+The user initiates the Windows run. On completion, inspect the exact log
+publication and recompute the decision before taking further action.
+
 [Previous handoff](handoff-history/c366-before-positive-transfer.md).
 
 ## Preserved C364 runtime-difference diagnostic preparation
