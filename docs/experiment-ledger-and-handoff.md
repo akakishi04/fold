@@ -1,8 +1,8 @@
 # FOLD experiment ledger and handoff
 
-Updated: 2026-12-18 Japan time.
+Updated: 2026-12-26 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C365 ACCEPTED VALID DIAGNOSTIC COMPLETE. Its fixed saved-data diagnosis is closed. Next concrete work is a structured local-operator prototype and prospective comparison addressing unary response, per-step mass and complete-task cost. No scientific experiment is active during authoring. C364 remains ACCEPTED VALID NEGATIVE; exact computation remains the reference.
+Current mode — C366 PREPARED / NOT ACTIVE. Independent review of committed source is pending. C365 is closed as ACCEPTED VALID DIAGNOSTIC COMPLETE. C364 remains ACCEPTED VALID NEGATIVE. Exact computation remains the reference.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -184,6 +184,15 @@ its energy is predominantly scalar.
 C365 closes with a diagnostic COMPLETE; it does not change C364's negative.
 [Acceptance and deciding metrics](experiment-ledger-addendum-c365-acceptance.md).
 
+**C366 PREPARED / NOT ACTIVE (STRUCTURED POSITIVE TRANSFER).**
+c366_execution_revision = C366-R0
+c366_post_authoring_review = PENDING
+c366_result_acceptance = NOT_JUDGED
+c366_runtime_scope = THIS_ATTEMPT
+c366_runtime_qualification_id = C366-OPERATOR-RUNTIME-1
+c366_runtime_acceptance = PENDING_EXTERNAL_REVIEW
+c366_runtime_reusable_certificate = FALSE
+
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
 **C352 ACCEPTED PASS (BOUNDED FROZEN TEXT-TO-MEMORY PILOT).** Native execution valid.
@@ -216,29 +225,41 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current concrete deliverable — structured local-operator redesign
+## Current concrete deliverable — C366 positive transfer
 
-[C365 acceptance](experiment-ledger-addendum-c365-acceptance.md) records the
-completed diagnosis. At depth 1, scalar + unary repair meets the query gates
-for all 12 strata of either arm. No final repair mask meets all 30 strata;
-deep inherited error is predominantly scalar, and the remaining gates fail on
-logZ. This is evidence to improve each local transition, not to patch the final
-answer or extend oracle mask diagnostics.
+[C365 acceptance](experiment-ledger-addendum-c365-acceptance.md) closed the
+saved-data diagnosis. Correcting the final local operation still left both
+arms below the joint query requirements in all nine depth-four strata.
+The [research decision](research-direction-after-c365.md) calls for a
+prospective comparison that handles all eight incoming states at every step.
+The target is V5-B. C364 already restored the incoming logsumexp.
 
-The next deliverable is an implemented structured-operator prototype with a
-prospective quality/cost comparison. Check the actual graph interface and
-complete-task arithmetic before registering a new experiment. C364 already
-preserves incoming logsumexp; the incoming factor is on internal variables, so
-whole-table pass-through is not an identity. A positive transfer formulation
-is a candidate under design/cost review, not an adopted model or native result.
+[Preregistration](c366-positive-transfer-preregistration.md) fixes the
+exact reference, two nonlearned operators and 5,760 new cases across
+three seeds. Restrict approximation to ring_chords. Retain exact execution
+for both control motifs. Each candidate must pass all 30 quality strata
+and cost at most 95% of exact in each seed at a horizon of one million
+tasks, including static setup and every per-call kernel build.
+Prefer cluster1 if both qualify. Retain exact if neither qualifies.
+This is a numerical reference comparison. No learned capability,
+formation, adoption or Gate F is awarded.
 
-Preserve the accepted source, original quality thresholds, old invalid attempts
-and exact reference. A new learned candidate must use a distinct evaluation
-population and its own current runtime boundary. Author checks and independent
-committed-source review must finish before activation. The eventual user call
-must include actual science, saved verification and publication.
+[Execution registration](c366-execution-registration.md) binds the
+[ordered ID lists and contract](c366-execution-registration.json) to the
+[runtime checks](c366-runtime-boundary.md). A single invocation includes
+the actual PowerShell interface, 145 current tests in ten fresh module
+processes, a fresh readiness check, 51,840 timed tasks, 17,280 primary
+replays, final evidence checks and publication. Verify both repeats for
+each primary. Preserve failed attempts. Never repeat the science to
+repair publication.
 
-Pre-acceptance handoff: `handoff-history/c365-after-diagnosis-before-acceptance.md`.
+Author checks use invented inputs. All 145 ordered IDs succeeded on Linux,
+including the new numerical, saved-proof and launcher tests. Pyflakes and
+four PowerShell AST parses succeeded. No native qualification, measurement
+or verdict follows from those checks.
+
+Prepared source awaits independent remote review. Do not dispatch C366.
+[Previous handoff](handoff-history/c366-before-positive-transfer.md).
 
 ## Preserved C364 runtime-difference diagnostic preparation
 

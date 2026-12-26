@@ -27,6 +27,8 @@ C352の凍結モデルによる文字列→訂正可能な記憶の接続は、�
 
 [C364の局所演算子比較](docs/experiment-ledger-addendum-c364-acceptance.md)は **ACCEPTED VALID NEGATIVE**、続く[C365の保存データ診断](docs/experiment-ledger-addendum-c365-acceptance.md)は **ACCEPTED VALID DIAGNOSTIC COMPLETE** として受理しました。C365では3,840軌跡・8,448局所計算を解析し、単独変数の誤差を補正すると両系統の全30区分で周辺確率の条件を満たしました。一方、最後の局所計算を完全に補正しても深い計算にはlogZの誤差が残り、全区分を通る補正はありません。固定した診断を閉じ、単独変数の応答と各段の全体スケールを扱う構造化演算子の実装・費用確認へ進みます。厳密計算を参照として保持し、Gate Fは未通過です。現在の実行状態は[台帳](docs/experiment-ledger-and-handoff.md)を参照してください。
 
+[C365後の研究判断](docs/research-direction-after-c365.md)に基づき、[C366の比較](docs/c366-positive-transfer-preregistration.md)を準備しました。**PREPARED / NOT ACTIVE**。独立レビュー待ちです。各段で前段の8状態をすべて使う固定演算2方式と厳密計算を、新しい5,760件で比較します。対象グラフで全30区分の精度条件を守り、3種類のグラフを含む課題全体の推定費用を全seedで5%以上削減できるかを測ります。学習と自己形成は今回の評価対象外です。[実行登録](docs/c366-execution-registration.md)を参照してください。
+
 判断の根拠は [C350後の研究方針](docs/research-direction-after-c350.md) にまとめています。
 
 **第一目的は、独自の計算原理を備えた汎用推論アーキテクチャの開発です。** 最終的な実用規模の参照として一般的な12B（約120億パラメータ）級モデルを想定します。ただしFOLD自体の厳密なパラメータ数、12B級との能力同等性、総容量の固定上限は未決定です。現行の単一16GB VRAM・64GB RAMのPCで実用的な推論を行えることを重視し、研究・学習は段階的に規模を上げます。圧縮とShared Basisは重要な手段ですが、主目的そのものではありません。既存モデルは教材・材料・比較対象に使えますが、その内部構造を完成形の制約にはしません。詳細は[研究目的・12B級の規模基準](docs/research-objective-and-12b-scale-2026-12-13.md)を参照してください。
