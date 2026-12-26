@@ -1,9 +1,9 @@
 """C366 attempt-local runtime comparison and actual entrypoint transport probe.
 
-The immutable C364 helper is used only to compare complete source/runtime
-bytes. Its Q2 qualification is not inherited. Current tests, actual C366 entry
-scripts and a fresh verifier establish C366-OPERATOR-RUNTIME-1 for this
-attempt only. The probe keeps the reviewed explicit UTF-8 wire protocol and
+The frozen C364 evidence reconstructs the earlier reference. C366-P2
+registers one PATH change and compares the entire observed runtime.
+Current tests, actual C366 entry scripts and a fresh verifier establish
+C366-OPERATOR-RUNTIME-2 for this attempt only. The probe keeps the reviewed explicit UTF-8 wire protocol and
 lossless raw captures; all publisher tests use disposable local repositories.
 """
 from __future__ import annotations
@@ -20,8 +20,16 @@ import c364_subprocess_transport as transport_api
 import c364_runtime_qualification_r3 as frozen
 import c365_runtime_boundary as protocol
 
-QUALIFICATION_ID = "C366-OPERATOR-RUNTIME-1"
-EXPECTED_RUNTIME_SHA = frozen.EXPECTED_RUNTIME_SHA
+PREFLIGHT_REVISION = "C366-P2"
+QUALIFICATION_ID = "C366-OPERATOR-RUNTIME-2"
+P1_HEAD = "cdea317ddffe479aec53a218d5cc0b6d4db18548"
+P1_DELTA_SHA = "93145e8f9b9394bd06958d5d50e2c7359bc5534d25a9a2438f4eb8f2436f62ef"
+OLD_PATH_SHA = "b3d0cffbe6be5f587ee1699148bf76aa04b2c8e663af0cdd8ee2958c0fdb85a4"
+REVIEWED_PATH_SHA = "f459c6a31ef5e427526aea73d84259a57bffe4c93b707292506e22e6094d5f69"
+PRIOR_IDENTITY_SHA = "15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122"
+EXPECTED_IDENTITY_SHA = "292aa503bc3c76511ac178e9644666b5ce1176d8d6cc2bdf60d042d0ece24a21"
+EXPECTED_INVENTORY_SHA = "c333389b0e10139b1e4ce9edf2768060f9b0cb12f035b34e3038058dbee2e237"
+EXPECTED_RUNTIME_SHA = "a5831025746c02fbef3182e3106e129c6fcae73248f8c94b54fb4b622755b792"
 EXPECTED_VERSION = frozen.EXPECTED_VERSION
 CERTIFICATE_PATH, CERTIFICATE_SHA = frozen.CERTIFICATE_PATH, frozen.CERTIFICATE_SHA
 PROBE_SCRIPT = "tools/c364_runtime_probe_r2.ps1"
@@ -33,17 +41,81 @@ PROBE_ARGUMENTS = list(frozen.PROBE_ARGUMENTS)
 PROBE_ENVIRONMENT = frozen.PROBE_ENVIRONMENT
 
 
+def p1_delta():
+    """Transcribed P1 console evidence, not a certificate or a live observation."""
+    return dict(head=P1_HEAD, preflight="C366-P1", status="MISMATCH",
+                identity=dict(path_sha256=[OLD_PATH_SHA, REVIEWED_PATH_SHA]),
+                identity_sha256=EXPECTED_IDENTITY_SHA,
+                inventory=dict(files={}, metadata=[], sha256=EXPECTED_INVENTORY_SHA),
+                runtime_sha256=EXPECTED_RUNTIME_SHA)
+
+
+def reviewed_runtime(root, historical):
+    """Construct only the reference. Live collectors do not take a delta argument."""
+    b.require(b.digest(p1_delta()) == P1_DELTA_SHA, "fixed P1 diagnostic")
+    prior = frozen.apply_runtime_delta(historical, frozen.pinned_diagnostic(root))
+    b.require(b.digest(prior) == frozen.EXPECTED_RUNTIME_SHA
+              and b.digest(prior["identity"]) == PRIOR_IDENTITY_SHA
+              and prior["identity"]["path_sha256"] == OLD_PATH_SHA
+              and b.digest(prior["inventory"]) == EXPECTED_INVENTORY_SHA,
+              "original P1 runtime, identity and file inventory required")
+    identity = dict(prior["identity"], path_sha256=REVIEWED_PATH_SHA)
+    target = dict(prior, identity=identity)
+    b.require(b.digest(identity) == EXPECTED_IDENTITY_SHA and b.digest(target) == EXPECTED_RUNTIME_SHA,
+              "P1 observation must reconstruct exactly from the single reviewed PATH change")
+    return target
+
+
+def checked_source(root, head, allowed_additions, consumer_pins, hash_file):
+    """Keep the original certificate, ancestry, source and consumer guards under lease."""
+    root = Path(root).resolve()
+    b.guard_tree(root, head)
+    path = b.regular_path(root, CERTIFICATE_PATH)
+    b.require(path.stat().st_size <= b.MAX_CERTIFICATE_BYTES and hash_file(path) == CERTIFICATE_SHA,
+              "exact historical Q1 certificate")
+    certificate = b.validate_certificate(b.read_json(path))
+    b.require(certificate["status"] == "QUALIFIED"
+              and b.digest(certificate["runtime"]) == frozen.Q1_RUNTIME_SHA, "accepted historical Q1 identity")
+    for ancestor in (certificate["invocation_head"], frozen.PRESERVATION_ANCHOR, P1_HEAD):
+        b.git(root, "merge-base", "--is-ancestor", ancestor, head)
+    source = b.source_snapshot(root, head, hash_file)
+    baseline = certificate["current_source"]["frozen"]
+    b.require(all(source["frozen"].get(name) == row for name, row in baseline.items()),
+              "baseline Q1 source changed")
+    original = {name: oid for name, oid in b.tree_blobs(root, frozen.PRESERVATION_ANCHOR).items()
+                if not b.mutable_control(name)}
+    current = b.tree_blobs(root, head)
+    b.require(all(current.get(name) == oid for name, oid in original.items()),
+              "prior C364/accepted noncontrol source changed")
+    additions = set(source["frozen"]) - set(baseline)
+    b.require(type(allowed_additions) in (tuple, list)
+              and len(allowed_additions) == len(set(allowed_additions))
+              and additions == set(allowed_additions)
+              and all(b.safe_relative(name) for name in allowed_additions)
+              and not set(allowed_additions) & set(baseline), "exact registered source additions")
+    pins = {name: row["blob"] for name, row in source["unqualified_consumer"].items()}
+    pins.update({name: source["frozen"][name]["blob"] for name in additions})
+    b.require(consumer_pins == pins, "complete explicit current consumer source pins")
+    return certificate, source
+
+
 def prepare_context(root, head, allowed_additions, consumer_pins, hash_file=b.sha256_file):
-    checked = frozen.prepare_context(root, head, allowed_additions, consumer_pins, hash_file)
-    b.require(b.digest(checked["runtime"]) == EXPECTED_RUNTIME_SHA,
-              "complete reviewed numerical and PowerShell runtime bytes")
-    return dict(schema="fold-c366-runtime-comparison-v1", qualification_id=QUALIFICATION_ID,
+    certificate, source = checked_source(root, head, allowed_additions, consumer_pins, hash_file)
+    expected = reviewed_runtime(root, certificate["runtime"])
+    observed = b.runtime_fingerprint(hash_file)
+    b.require(b.canonical_bytes(observed) == b.canonical_bytes(expected)
+              and b.digest(observed) == EXPECTED_RUNTIME_SHA, "current runtime differs from C366-P2")
+    return dict(schema="fold-c366-runtime-comparison-v2", qualification_id=QUALIFICATION_ID,
                 scope="THIS_ATTEMPT", acceptance="PENDING_EXTERNAL_REVIEW",
                 reusable_certificate=False, prior_q2_qualification_inherited=False,
                 prior_c365_qualification_inherited=False,
-                historical_q1=checked["historical_q1"],
-                runtime_reconstruction_evidence=checked["diagnostic"],
-                source=checked["source"], runtime=checked["runtime"])
+                historical_q1=dict(path=CERTIFICATE_PATH, sha256=CERTIFICATE_SHA,
+                                   invocation_head=certificate["invocation_head"]),
+                runtime_reconstruction_evidence=dict(
+                    publication_head=frozen.DIAGNOSTIC_PUBLICATION, execution_head=frozen.DIAGNOSTIC_EXECUTION,
+                    log_sha256=frozen.DIAGNOSTIC_LOG_SHA, log_bytes=frozen.DIAGNOSTIC_LOG_BYTES,
+                    p1_delta=p1_delta(), p1_delta_sha256=P1_DELTA_SHA),
+                source=source, runtime=observed)
 
 
 # Pure transport helpers have no experiment-specific paths or publication IDs.
@@ -389,6 +461,8 @@ def verify_transport_cases(root, record, results):
     indices = _case_indices(record)
     b.require(type(results) is list and len(results) == record["transport"]["command_count"],
               "all transport results must be reconstructed")
+    b.require(all(result["capture"].get("environment", {}).get("path_sha256") == REVIEWED_PATH_SHA
+                  for result in results), "transport environment differs from the reviewed PATH")
     actual = [index for index, result in enumerate(results) if result["capture"]["protocol"] is not None]
     b.require(actual == indices, "exact complete PowerShell transport case closure")
     names = {Path(item["path"]).name: item["path"] for item in record["files"]}

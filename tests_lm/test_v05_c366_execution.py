@@ -36,6 +36,7 @@ def registration_fixture():
     return dict(schema="fold-c366-execution-registration-v1", experiment_id=e.EXPERIMENT_ID,
         revision=e.REVISION, scientific_revision=e.SCIENCE_REVISION, stage=e.STAGE,
         qualification_id=q.QUALIFICATION_ID, expected_runtime_sha256=q.EXPECTED_RUNTIME_SHA,
+        preflight_revision=q.PREFLIGHT_REVISION, p1_runtime_delta=q.p1_delta(),
         scientific_execution_automatic_retry=False, science=e.science.specification(),
         source_anchor=e.SOURCE_ANCHOR, allowed_additions=list(e.NEW_PATHS),
         qualification_scope="THIS_ATTEMPT", direct_inputs=[], direct_input_bytes=0,
@@ -90,7 +91,8 @@ def invented_case_results(root, record):
     results = []
     for index, (script, cwd, parameters, code, stdout, stderr) in enumerate(plan):
         pid = record["interface"]["pid"] if index == 0 else index + 100
-        capture = dict(index=index, isolation="WINDOWS_PRIVATE_HIDDEN_CONSOLE", cwd=str(cwd), exit_code=code,
+        capture = dict(index=index, environment=dict(path_sha256=q.REVIEWED_PATH_SHA),
+                       isolation="WINDOWS_PRIVATE_HIDDEN_CONSOLE", cwd=str(cwd), exit_code=code,
                        protocol=dict(executable=record["powershell_executable"],
                                      script=str(script), parameters=parameters))
         results.append(dict(pid=pid, exit_code=code, stdout=stdout, stderr=stderr, capture=capture))
@@ -106,6 +108,9 @@ class C366ExecutionTests(unittest.TestCase):
                        lambda v: v.update(direct_input_bytes=1),
                        lambda v: v.update(qualification_scope="INHERITED"),
                        lambda v: v.update(qualification_id="C364-RUNTIME-Q2"),
+                       lambda v: v.update(preflight_revision="C366-P1"),
+                       lambda v: v["p1_runtime_delta"].update(status="MATCH"),
+                       lambda v: v.update(expected_runtime_sha256=q.frozen.EXPECTED_RUNTIME_SHA),
                        lambda v: v.update(current_test_exclusions=["invented.omission"]),
                        lambda v: v["allowed_additions"].pop(),
                        lambda v: v.update(scientific_execution_automatic_retry=True)):
@@ -281,13 +286,17 @@ class C366ExecutionTests(unittest.TestCase):
             close.assert_not_called()
 
     def test_runtime_comparison_creates_new_attempt_scope_without_inheriting_q2(self):
-        checked = dict(source={"fixture": True}, runtime={"identity": "invented"},
-            historical_q1={"fixture": True}, diagnostic={"fixture": True}, qualification_id="C364-RUNTIME-Q2")
-        with mock.patch.object(q.frozen, "prepare_context", return_value=checked) as compare, \
-                mock.patch.object(q, "EXPECTED_RUNTIME_SHA", q.b.digest(checked["runtime"])):
+        certificate = dict(runtime={"fixture": True}, invocation_head=REVIEWED)
+        observed = {"identity": "invented"}
+        with mock.patch.object(q, "checked_source", return_value=(certificate, {})) as check, \
+                mock.patch.object(q, "reviewed_runtime", return_value=copy.deepcopy(observed)), \
+                mock.patch.object(q.b, "runtime_fingerprint", return_value=observed) as read, \
+                mock.patch.object(q, "EXPECTED_RUNTIME_SHA", q.b.digest(observed)):
             result = q.prepare_context(ROOT, HEAD, ["new.py"], {"new.py": "d" * 40})
-        compare.assert_called_once()
-        self.assertEqual(result["qualification_id"], "C366-OPERATOR-RUNTIME-1")
+        check.assert_called_once()
+        read.assert_called_once_with(q.b.sha256_file)
+        self.assertIs(result["runtime"], observed)
+        self.assertEqual(result["qualification_id"], "C366-OPERATOR-RUNTIME-2")
         self.assertEqual(result["scope"], "THIS_ATTEMPT")
         self.assertEqual(result["acceptance"], "PENDING_EXTERNAL_REVIEW")
         self.assertFalse(result["reusable_certificate"])
@@ -312,7 +321,8 @@ class C366ExecutionTests(unittest.TestCase):
             record = invented_probe()
             results = invented_case_results(root, record)
             self.assertEqual(q.verify_transport_cases(root, record, results), list(range(10)))
-            for index, change in ((1, lambda r: r["capture"]["protocol"]["parameters"].update(ExperimentId="C365")),
+            for index, change in ((0, lambda r: r["capture"]["environment"].update(path_sha256=q.OLD_PATH_SHA)),
+                    (1, lambda r: r["capture"]["protocol"]["parameters"].update(ExperimentId="C365")),
                     (8, lambda r: r.update(stdout=r["stdout"].replace("C366_R0", "C365_R0"))),
                     (5, lambda r: r.update(stdout=r["stdout"] + "execution_log_publish = PASS\n")),
                     (9, lambda r: r["capture"]["protocol"].update(script=str(root / "tools/invoke_active_v6.ps1")))):
@@ -363,11 +373,9 @@ class C366PreflightTests(unittest.TestCase):
         self.logs = {}
         stack = contextlib.ExitStack()
         self.addCleanup(stack.close)
-        for obj, attr, result in (
-            (e.qualification.frozen, "pinned_diagnostic", {"fake": True}),
-            (e.qualification.frozen, "apply_runtime_delta", self.expected)):
-            stack.enter_context(mock.patch.object(obj, attr, return_value=result))
-        stack.enter_context(mock.patch.object(e.qualification, "EXPECTED_RUNTIME_SHA", e.b.digest(self.expected)))
+        stack.enter_context(mock.patch.object(e.qualification, "reviewed_runtime", return_value=self.expected))
+        stack.enter_context(mock.patch.object(e.qualification, "EXPECTED_IDENTITY_SHA",
+                                              e.b.digest(self.expected["identity"])))
         stack.enter_context(mock.patch.object(e, "emit", side_effect=self.logs.__setitem__))
         self.collect = stack.enter_context(mock.patch.object(e.b, "runtime_fingerprint", return_value=self.current))
 
@@ -437,6 +445,72 @@ class C366PreflightTests(unittest.TestCase):
         self.assertEqual(record["identity"]["path_sha256"][-1], "3" * 64)
         self.assertNotIn("private", str(self.logs))
         self.assertEqual(list(self.folder.parent.iterdir()), [])
+
+
+class C366ReviewedRuntimeTests(unittest.TestCase):
+    def setUp(self):
+        self.base = dict(identity=dict(path_sha256=q.OLD_PATH_SHA, threads=2),
+                         inventory=dict(files={"venv/fixture": [3, "1" * 64]}, versions={"git": "v1"}))
+        self.target = copy.deepcopy(self.base)
+        self.target["identity"]["path_sha256"] = q.REVIEWED_PATH_SHA
+        stack = contextlib.ExitStack()
+        self.addCleanup(stack.close)
+        self.historical = copy.deepcopy(self.base)
+        stack.enter_context(mock.patch.object(q.frozen, "apply_runtime_delta", return_value=self.base))
+        stack.enter_context(mock.patch.object(q.frozen, "pinned_diagnostic", return_value={}))
+        stack.enter_context(mock.patch.object(q.frozen, "EXPECTED_RUNTIME_SHA", q.b.digest(self.base)))
+        for name, value in (("PRIOR_IDENTITY_SHA", self.base["identity"]),
+                            ("EXPECTED_INVENTORY_SHA", self.base["inventory"]),
+                            ("EXPECTED_IDENTITY_SHA", self.target["identity"]),
+                            ("EXPECTED_RUNTIME_SHA", self.target)):
+            stack.enter_context(mock.patch.object(q, name, q.b.digest(value)))
+        stack.enter_context(mock.patch.object(q, "P1_DELTA_SHA", q.b.digest(q.p1_delta())))
+
+    def test_only_path_is_rebased_without_editing_prior_or_observation(self):
+        before = copy.deepcopy(self.base)
+        got = q.reviewed_runtime(ROOT, self.historical)
+        self.assertEqual(got, self.target)
+        self.assertEqual(self.base, before)
+        self.assertEqual(self.historical, before)
+        self.assertIsNot(got["identity"], self.base["identity"])
+        self.assertEqual([k for k in got["identity"] if got["identity"][k] != before["identity"][k]],
+                         ["path_sha256"])
+
+    def test_wrong_prior_or_rebound_report_is_rejected(self):
+        with mock.patch.object(q, "REVIEWED_PATH_SHA", "c" * 64), self.assertRaises(ValueError):
+            q.reviewed_runtime(ROOT, self.historical)
+        self.base["identity"]["threads"] += 1
+        with self.assertRaises(ValueError):
+            q.reviewed_runtime(ROOT, self.historical)
+
+    def test_full_observation_never_accepts_old_third_path_or_other_drift(self):
+        certificate = dict(runtime=self.historical, invocation_head=REVIEWED)
+        marker = mock.Mock()
+        with mock.patch.object(q, "checked_source", return_value=(certificate, {})), \
+                mock.patch.object(q.b, "runtime_fingerprint") as read:
+            for mutate in (lambda x: x["identity"].update(path_sha256=q.OLD_PATH_SHA),
+                           lambda x: x["identity"].update(path_sha256="f" * 64),
+                           lambda x: x["identity"].update(threads=3),
+                           lambda x: x["inventory"]["versions"].update(git="v2"),
+                           lambda x: x["inventory"]["files"]["venv/fixture"].__setitem__(1, "d" * 64)):
+                observed = copy.deepcopy(self.target)
+                mutate(observed)
+                original = copy.deepcopy(observed)
+                read.return_value = observed
+                with self.assertRaisesRegex(ValueError, "current runtime differs"):
+                    q.prepare_context(ROOT, HEAD, [], {}, marker)
+                read.assert_called_with(marker)
+                self.assertEqual(observed, original)
+
+    def test_stale_readiness_for_same_head_stops_before_worker_loading(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            record = dict(schema="fold-c366-runtime-readiness-v1", qualification_id="C366-OPERATOR-RUNTIME-1",
+                          invocation_head=HEAD, context_sha256=CONTEXT, candidate_sha256="c" * 64,
+                          verification_pid=123, verification_sha256="d" * 64, verification_log_sha256="e" * 64)
+            e.b.write_new_json(folder / "runtime-readiness.json", record)
+            with self.assertRaisesRegex(ValueError, "runtime readiness identity"):
+                e.require_runtime_readiness(ROOT, folder, {"invocation_head": HEAD}, CONTEXT, e.b.digest(record))
 
 
 if __name__ == "__main__":

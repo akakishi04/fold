@@ -1,6 +1,6 @@
 # C366 execution registration
 
-2026-12-26 Japan time · C366-R0 · V5-B
+2026-12-27 Japan time · C366-R0 · V5-B
 
 Use the [formal state](experiment-ledger-and-handoff.md) for availability.
 Execution requires exactly one active experiment, the reviewed revision
@@ -14,14 +14,14 @@ the numerical comparison and the failure policy.
 
 - Branch `feat/sft-target-loss`. Source anchor `3d6722f2f8b3682e1e00da9eec5d2835dc768ea3` is the C365 acceptance.
 - [Machine registration](c366-execution-registration.json), canonical SHA256
-  `de8ee9169e10268b8e1ffa3952b5461310454c471a7d9412d465d4aca2f3b33d`.
+  `0f772ba24982f3e2bab12c4e991355d4d3305b11d2fb9da6797fd9d1a78cc39f`.
   The [executor](../tools/c366_execution.py) checks this digest and the
   [science contract](../fold_lm/v05_benchmarks/c366_structured_operator_contract.py).
 - Retain 2,114 frozen baseline blobs. The allowlist covers 277 earlier
   additions and 18 new files. The three further consumer files bring
   the explicit consumer inventory to 298. Two editable control files
   carry the handoff and README. No earlier scientific source is replaced.
-- Require `C366-OPERATOR-RUNTIME-1` for this attempt. The previous runtime
+- Require `C366-OPERATOR-RUNTIME-2` for this attempt. The previous runtime
   records are historical. The scientific workload uses no file inputs.
   The runtime check still needs its retained C350 evidence and current
   Windows environment.
@@ -29,7 +29,20 @@ the numerical comparison and the failure policy.
   The exact expected HEAD is the control-only activation following a
   successful independent review of the prepared commit.
 
-## Preflight revision C366-P1
+## Preflight revision C366-P2
+
+The [P1 invocation](https://github.com/akakishi04/fold/commit/cdea317ddffe479aec53a218d5cc0b6d4db18548)
+stopped before reserving an attempt. The console identified a single
+changed PATH hash. The [runtime boundary](c366-runtime-boundary.md)
+records the evidence and how it exactly reconstructs the new reference.
+The trial must verify the whole current runtime at each required stage.
+Qualification remains pending and scoped to this C366 attempt. Only the
+reviewed P2 profile can run. The prior 150 test IDs retain their order,
+with four new tests of runtime reconstruction, mutations and stale
+readiness. The scientific preregistration, implementation, seeds, limits,
+timing and selection rules are unchanged.
+
+## Historical preflight revision C366-P1
 
 The original [R0 registration](https://github.com/akakishi04/fold/blob/5e81b2d45f36095433f1120fd7cf5302aca0baad/docs/c366-execution-registration.json)
 stopped before reservation. P1 keeps the C366-R0 science, seed population,
@@ -60,8 +73,8 @@ and the execution path. This selection has no exclusions.
 | test_v05_c364_operator_data | 11 |
 | test_v05_c366_positive_transfer | 12 |
 | test_v05_c366_structured_operator_science | 13 |
-| test_v05_c366_execution | 20 |
-| **Total** | **150** |
+| test_v05_c366_execution | 24 |
+| **Total** | **154** |
 
 ## Completion and review
 

@@ -12,40 +12,10 @@ function Skip-C366 {
     Write-Output 'execution_log_publish_attempted = False'
 }
 
-function Get-C366PathDigest {
-    param([string]$Value)
-    $bytes = [Text.Encoding]::UTF8.GetBytes($Value)
-    return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
-}
-
 function Set-C366SessionEnvironment {
     param([hashtable]$Saved)
-    # C366 P1. The accepted Q1 identity records a digest of PATH and seven
-    # absent variables. The Python guard still checks the actual full identity.
-    $pathDigest = 'b3d0cffbe6be5f587ee1699148bf76aa04b2c8e663af0cdd8ee2958c0fdb85a4'
-    $pathSource = 'original'
-    if ((Get-C366PathDigest $env:PATH) -cne $pathDigest) {
-        $pathSource = 'unresolved'
-        # Use only the ordinary Windows machine + user value, in that order.
-        # If inaccessible or different, leave PATH alone for the diagnostic.
-        try {
-            $machine = [Environment]::GetEnvironmentVariable('Path', 'Machine')
-            $user = [Environment]::GetEnvironmentVariable('Path', 'User')
-        }
-        catch { $machine = $null }
-        if (-not [string]::IsNullOrEmpty($machine)) {
-            $candidate = $machine
-            if (-not [string]::IsNullOrEmpty($user)) {
-                if (-not $candidate.EndsWith(';')) { $candidate += ';' }
-                $candidate += $user
-            }
-            if ((Get-C366PathDigest $candidate) -ceq $pathDigest) {
-                $Saved['PATH'] = $env:PATH
-                $env:PATH = $candidate
-                $pathSource = 'restored'
-            }
-        }
-    }
+    # C366-P2 checks the inherited PATH in Python against the reviewed runtime.
+    # Only the seven variables recorded as absent in Q1 are cleared here.
     $cleared = @()
     foreach ($key in @('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS',
             'OMP_DYNAMIC', 'MKL_DYNAMIC', 'KMP_DUPLICATE_LIB_OK', 'CUBLAS_WORKSPACE_CONFIG')) {
@@ -56,7 +26,7 @@ function Set-C366SessionEnvironment {
             $cleared += $key
         }
     }
-    Write-Output "c366_session = path_source=$pathSource cleared=[$($cleared -join ',')]"
+    Write-Output "c366_session = path_source=inherited cleared=[$($cleared -join ',')]"
 }
 
 if ($PSVersionTable.PSEdition -ne 'Core' -or $PSVersionTable.PSVersion -ne [version]'7.6.11') {
@@ -108,7 +78,8 @@ try {
             Write-Output 'execution_role = C366-STRUCTURED-POSITIVE-TRANSFER'
             Write-Output 'execution_revision = C366-R0'
             Write-Output 'scientific_revision = C366-R0'
-            Write-Output 'runtime_qualification_id = C366-OPERATOR-RUNTIME-1'
+            Write-Output 'preflight_revision = C366-P2'
+            Write-Output 'runtime_qualification_id = C366-OPERATOR-RUNTIME-2'
             Write-Output 'runtime_qualification_scope = THIS_ATTEMPT'
             Write-Output 'runtime_qualification_acceptance = PENDING_EXTERNAL_REVIEW'
             Write-Output 'historical_q1_modified = False'

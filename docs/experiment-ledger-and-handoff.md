@@ -1,8 +1,8 @@
 # FOLD experiment ledger and handoff
 
-Updated: 2026-12-26 Japan time.
+Updated: 2026-12-27 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C366 is active under reviewed preflight C366-P1. The initial invocation skipped before reservation. Windows verification and scientific execution remain pending. C365 is closed as ACCEPTED VALID DIAGNOSTIC COMPLETE. C364 remains ACCEPTED VALID NEGATIVE. Exact computation remains the reference.
+Current mode — C366-P2 PREPARED / NOT ACTIVE. Independent source review is pending. Both earlier invocations stopped before reservation. C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -78,7 +78,7 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = C366
+active_experiment = NONE
 reference_integration = C361_FROZEN_INFERENCE
 c362_learned_byte_reference = INTEGRATED_OPT_IN
 c362_reference_post_authoring_review = PASS
@@ -184,17 +184,17 @@ its energy is predominantly scalar.
 C365 closes with a diagnostic COMPLETE; it does not change C364's negative.
 [Acceptance and deciding metrics](experiment-ledger-addendum-c365-acceptance.md).
 
-**C366 ACTIVE / NOT YET JUDGED (STRUCTURED POSITIVE TRANSFER).**
+**C366 PREPARED / NOT ACTIVE (STRUCTURED POSITIVE TRANSFER).**
 c366_execution_revision = C366-R0
-c366_preflight_revision = C366-P1
+c366_preflight_revision = C366-P2
 c366_initial_preflight_head = 5e81b2d45f36095433f1120fd7cf5302aca0baad
 c366_initial_preflight = SKIPPED_BEFORE_RESERVATION
-c366_post_authoring_review = PASS
-c366_reviewed_source_head = aeb11620c9c23f3cfa413bad4edc3238b69f3182
-c366_reviewed_source_tree = 583af4bafaf3c030c2fb9244379a11b47cd6a3d7
+c366_p1_head = cdea317ddffe479aec53a218d5cc0b6d4db18548
+c366_p1_preflight = PATH_ONLY_SKIPPED_BEFORE_RESERVATION
+c366_post_authoring_review = PENDING
 c366_result_acceptance = NOT_JUDGED
 c366_runtime_scope = THIS_ATTEMPT
-c366_runtime_qualification_id = C366-OPERATOR-RUNTIME-1
+c366_runtime_qualification_id = C366-OPERATOR-RUNTIME-2
 c366_runtime_acceptance = PENDING_EXTERNAL_REVIEW
 c366_runtime_reusable_certificate = FALSE
 
@@ -252,39 +252,30 @@ formation, adoption or Gate F is awarded.
 [Execution registration](c366-execution-registration.md) binds the
 [ordered ID lists and contract](c366-execution-registration.json) to the
 [runtime checks](c366-runtime-boundary.md). A single invocation includes
-the actual PowerShell interface, 150 current tests in ten fresh module
+the actual PowerShell interface, 154 current tests in ten fresh module
 processes, a fresh readiness check, 51,840 timed tasks, 17,280 primary
 replays, final evidence checks and publication. Verify both repeats for
 each primary. Preserve failed attempts. Never repeat the science to
 repair publication.
 
-### Preflight recovery, 2026-12-26 Japan time
+### C366-P2 preflight recovery, 2026-12-27 Japan time
 
-The [first activation](https://github.com/akakishi04/fold/commit/5e81b2d45f36095433f1120fd7cf5302aca0baad)
-stopped at the runtime identity check before reservation. The user reported
-a preflight skip with no scientific execution or publication. There is no
-new run to accept, invalidate or retry. The differing fields on that PC
-remain unknown. Preserve the accepted Q1 evidence and all earlier attempts.
+[The initial invocation](https://github.com/akakishi04/fold/commit/5e81b2d45f36095433f1120fd7cf5302aca0baad)
+stopped before reservation. The [P1 invocation](https://github.com/akakishi04/fold/commit/cdea317ddffe479aec53a218d5cc0b6d4db18548)
+then identified a PATH-only discrepancy and stopped at the same boundary.
+The P1 evidence was supplied in the conversation. Neither invocation
+started science or attempted a log publication. No result has been judged.
 
-[P1](c366-runtime-boundary.md) checks the process environment and complete
-reviewed runtime before reservation. A mismatch produces a local diagnostic
-and halts. A match continues through the original full comparison. This
-revision preserves all scientific sources, the machine science contract,
-the original 145 ordered IDs, exact runtime reference and all thresholds.
-Five tests of the preflight behavior follow the original inventory.
-Independent post-authoring review of [P1](https://github.com/akakishi04/fold/commit/aeb11620c9c23f3cfa413bad4edc3238b69f3182)
-passed on freshly fetched source. All 150 ordered IDs passed in ten
-isolated module processes on Linux and again on a fresh CRLF checkout.
-The 2,114 frozen historical blobs and the 298 consumer pins were checked.
-Synthetic tests based on the public certificate distinguished a changed
-Windows build, a different PATH hash, changed installed files and a full
-match. PowerShell session tests exercised restoration on success and on
-failure. These checks grant no Windows qualification or scientific result.
+[Runtime reference and investigation](c366-runtime-boundary.md).
+Starting from the authenticated C350 certificate and C364 diagnostic,
+the single changed PATH hash exactly reconstructs the reported runtime.
+The 18,920-file inventory is unchanged. P2 binds the specific observed
+environment for C366 alone. The inherited PATH must match exactly.
+Preserve the original certificates, accepted results and C366-R0
+scientific contract. A mismatch produces a local diagnostic and stops
+before reservation. On a match run the entire comparison in one call.
 
-Use the control-only activation HEAD with `tools/invoke_active_v7.ps1`.
-If `c366_runtime_delta` is emitted, retain the output and review the
-redacted summary before any further invocation. If the experiment runs,
-review the published log and metadata before making a scientific decision.
+P2 is prepared for independent remote review. Do not dispatch this commit.
 
 [Previous handoff](handoff-history/c366-before-positive-transfer.md).
 

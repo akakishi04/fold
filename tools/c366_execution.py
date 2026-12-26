@@ -32,7 +32,7 @@ EXPERIMENT_ID, STAGE, REVISION = science.EXPERIMENT_ID, science.STAGE, science.R
 SCIENCE_REVISION = REVISION
 SOURCE_ANCHOR = "3d6722f2f8b3682e1e00da9eec5d2835dc768ea3"
 REGISTRATION_PATH = "docs/c366-execution-registration.json"
-REGISTRATION_SHA = "de8ee9169e10268b8e1ffa3952b5461310454c471a7d9412d465d4aca2f3b33d"
+REGISTRATION_SHA = "0f772ba24982f3e2bab12c4e991355d4d3305b11d2fb9da6797fd9d1a78cc39f"
 RUN_PREFIX = "c366-structured-operator-"
 ATTEMPT_DIRECTORY = "runs/c366-attempts"
 CERTIFICATE_PATH, CERTIFICATE_SHA = qualification.CERTIFICATE_PATH, qualification.CERTIFICATE_SHA
@@ -82,6 +82,8 @@ def registration():
               and value["experiment_id"] == EXPERIMENT_ID and value["revision"] == REVISION
               and value["scientific_revision"] == SCIENCE_REVISION
               and value["qualification_id"] == qualification.QUALIFICATION_ID
+              and value.get("preflight_revision") == qualification.PREFLIGHT_REVISION
+              and b.digest(value.get("p1_runtime_delta")) == qualification.P1_DELTA_SHA
               and value["expected_runtime_sha256"] == qualification.EXPECTED_RUNTIME_SHA
               and value["stage"] == STAGE and value["scientific_execution_automatic_retry"] is False
               and value["science"] == science.specification()
@@ -374,13 +376,10 @@ def inventory_delta(expected, observed):
 
 
 def check_preflight_runtime(root, head, folder, certificate, identity):
-    """C366-P1. Diagnose before claiming a run. No observation here grants readiness."""
-    frozen = qualification.frozen
-    expected = frozen.apply_runtime_delta(certificate["runtime"], frozen.pinned_diagnostic(root))
-    b.require(b.digest(expected) == qualification.EXPECTED_RUNTIME_SHA
-              and expected["identity"] == certificate["runtime"]["identity"], "reviewed C366 runtime required")
+    """C366-P2. Compare actual bytes before reservation. No readiness is granted here."""
+    expected = qualification.reviewed_runtime(root, certificate["runtime"])
     fields = identity_delta(expected["identity"], identity)
-    report = dict(head=head, preflight="C366-P1", identity=fields, identity_sha256=b.digest(identity))
+    report = dict(head=head, preflight=qualification.PREFLIGHT_REVISION, identity=fields, identity_sha256=b.digest(identity))
     emit("c366_preflight_inventory", dict(identity_changes=list(fields),
          reference_files=len(expected["inventory"]["files"]), qualification_granted=False))
     next_message, completed = time.monotonic() + 15, 0
@@ -407,7 +406,7 @@ def check_preflight_runtime(root, head, folder, certificate, identity):
                       runtime_sha256=b.digest(observed))
         if rows:
             # Only a local diagnostic. Never overwrite or publish file names or file contents.
-            name = "c366-preflight-p1-" + folder.name[len(RUN_PREFIX):] + ".json"
+            name = "c366-preflight-p2-" + folder.name[len(RUN_PREFIX):] + ".json"
             path = folder.parent / name
             payload = dict(summary=report.copy(), changes=rows)
             try:
@@ -418,7 +417,7 @@ def check_preflight_runtime(root, head, folder, certificate, identity):
                 report.update(local_detail=name, local_sha256=b.digest(payload))
         emit("c366_runtime_delta", report)
         raise ValueError("C366 preflight stopped before reservation. See c366_runtime_delta.")
-    b.require(identity == certificate["runtime"]["identity"], "unchanged Q1 CPU runtime required")
+    b.require(b.digest(identity) == qualification.EXPECTED_IDENTITY_SHA, "exact reviewed C366-P2 identity")
     emit("c366_preflight_inventory_match", dict(runtime_sha256=b.digest(observed),
                                                 qualification_granted=False))
 
@@ -549,6 +548,8 @@ def worker_context(root, folder, head, sha):
     b.require(b.digest(context) == sha and context["schema"] == "fold-c366-context-v1"
               and context["invocation_head"] == head and context["registration_sha256"] == REGISTRATION_SHA
               and context["execution_revision"] == REVISION and context["scientific_revision"] == SCIENCE_REVISION
+              and b.digest(context["runtime"]) == qualification.EXPECTED_RUNTIME_SHA
+              and context["qualification"]["qualification_id"] == qualification.QUALIFICATION_ID
               and context["source_pins"] == b.tree_blobs(root, head)
               and b.source_snapshot(root, head) == context["source"], "worker source/context identity")
     identity = shared.phase_identity(head)
@@ -636,7 +637,7 @@ def verify_qualification_candidate(root, folder, candidate, context, context_sha
                   "schema", "qualification_id", "execution_revision", "invocation_head", "context_sha256",
                   "tests", "powershell"}
               and candidate["schema"] == "fold-c366-runtime-qualification-candidate-v1"
-              and candidate["qualification_id"] == "C366-OPERATOR-RUNTIME-1"
+              and candidate["qualification_id"] == qualification.QUALIFICATION_ID
               and candidate["execution_revision"] == REVISION
               and candidate["invocation_head"] == context["invocation_head"]
               and candidate["context_sha256"] == context_sha, "scoped qualification candidate identity")
@@ -656,7 +657,7 @@ def verify_qualification_candidate(root, folder, candidate, context, context_sha
 
 
 def qualification_payload(candidate_sha, context, groups, probe):
-    return dict(qualification_id="C366-OPERATOR-RUNTIME-1", qualification_candidate_sha256=candidate_sha,
+    return dict(qualification_id=qualification.QUALIFICATION_ID, qualification_candidate_sha256=candidate_sha,
                 status="VERIFIED_FOR_THIS_ATTEMPT", scope="THIS_ATTEMPT",
                 acceptance="PENDING_EXTERNAL_REVIEW", reusable_certificate=False,
                 execution_revision=REVISION, runtime_sha256=b.digest(context["runtime"]),
@@ -698,7 +699,7 @@ def require_runtime_readiness(root, folder, context, context_sha, readiness_sha,
     b.require(type(value) is dict and set(value) == {"schema", "qualification_id", "invocation_head", "context_sha256",
                   "candidate_sha256", "verification_pid", "verification_sha256", "verification_log_sha256"}
               and b.digest(value) == readiness_sha and value["schema"] == "fold-c366-runtime-readiness-v1"
-              and value["qualification_id"] == "C366-OPERATOR-RUNTIME-1"
+              and value["qualification_id"] == qualification.QUALIFICATION_ID
               and value["invocation_head"] == context["invocation_head"] and value["context_sha256"] == context_sha,
               "runtime readiness identity")
     b.require(hash_file(folder / "qualification-candidate.json") == value["candidate_sha256"],
@@ -782,7 +783,7 @@ def run(root, folder, head):
         b.write_new_json(folder / "context.json", context)
         context_sha = cache.sha(folder / "context.json")
         emit("c366_context", dict(sha256=context_sha, direct_inputs=inputs, execution_revision=REVISION,
-             scientific_revision=SCIENCE_REVISION, runtime_sha256=b.digest(runtime), qualification_id="C366-OPERATOR-RUNTIME-1",
+             scientific_revision=SCIENCE_REVISION, runtime_sha256=b.digest(runtime), qualification_id=qualification.QUALIFICATION_ID,
              historical_tests_reexecuted=False, historical_test_results_promoted_to_new_runtime=False,
              q1_scope="HISTORICAL_EVIDENCE_ONLY"))
         groups = loaded_groups()
@@ -791,7 +792,7 @@ def run(root, folder, head):
              historical_results_promoted_to_current=False))
         candidate = dict(schema="fold-c366-candidate-v1", invocation_head=head, context_sha256=context_sha, tests=[])
         active_guard(root, head)
-        emit("c366_phase", dict(phase="native-powershell-interface", qualification_id="C366-OPERATOR-RUNTIME-1"))
+        emit("c366_phase", dict(phase="native-powershell-interface", qualification_id=qualification.QUALIFICATION_ID))
         name = "powershell-interface.log"
         pid = run_worker(root, fresh_command(root, folder, head, "powershell", context_sha), folder / name, name)
         probe_proof = read_worker(folder, "powershell-interface.json", pid, context, context_sha, cache.sha)
@@ -809,20 +810,20 @@ def run(root, folder, head):
             b.check_test_result(proof["payload"]["result"], group["test_ids"])
             candidate["tests"].append(dict(pid=pid, log=name, log_sha256=cache.sha(folder / name),
                                             proof_sha256=cache.sha(folder / f"module-{index:02d}.json")))
-        q_candidate = dict(schema="fold-c366-runtime-qualification-candidate-v1", qualification_id="C366-OPERATOR-RUNTIME-1",
+        q_candidate = dict(schema="fold-c366-runtime-qualification-candidate-v1", qualification_id=qualification.QUALIFICATION_ID,
                            execution_revision=REVISION, invocation_head=head, context_sha256=context_sha,
                            tests=candidate["tests"], powershell=powershell_record)
         verify_qualification_candidate(root, folder, q_candidate, context, context_sha, cache.sha)
         b.write_new_json(folder / "qualification-candidate.json", q_candidate)
         q_candidate_sha = cache.sha(folder / "qualification-candidate.json")
-        emit("c366_phase", dict(phase="fresh-runtime-qualification-verifier", qualification_id="C366-OPERATOR-RUNTIME-1"))
+        emit("c366_phase", dict(phase="fresh-runtime-qualification-verifier", qualification_id=qualification.QUALIFICATION_ID))
         name = "runtime-qualification.log"
         pid = run_worker(root, fresh_command(root, folder, head, "qualify", context_sha,
                          execution_sha=q_candidate_sha), folder / name, name)
         q_verified = read_worker(folder, "runtime-qualification.json", pid, context, context_sha, cache.sha)
         b.require(q_verified["payload"] == qualification_payload(q_candidate_sha, context, groups,
                   probe_proof["payload"]["probe"]), "complete fresh qualification verifier proof")
-        readiness = dict(schema="fold-c366-runtime-readiness-v1", qualification_id="C366-OPERATOR-RUNTIME-1",
+        readiness = dict(schema="fold-c366-runtime-readiness-v1", qualification_id=qualification.QUALIFICATION_ID,
                          invocation_head=head, context_sha256=context_sha, candidate_sha256=q_candidate_sha,
                          verification_pid=pid, verification_sha256=cache.sha(folder / "runtime-qualification.json"),
                          verification_log_sha256=cache.sha(folder / name))
@@ -882,7 +883,9 @@ def run(root, folder, head):
                    saved_verifier_observed_work=payload["observed_work"],
                    science_seconds=receipt["science_seconds"], science_process_seconds=science_process_seconds,
                    elapsed_seconds=time.monotonic() - started, gate_f_candidate=False, production_adoption=False,
-                   runtime_qualification=dict(qualification_id="C366-OPERATOR-RUNTIME-1", scope="THIS_ATTEMPT",
+                   runtime_qualification=dict(qualification_id=qualification.QUALIFICATION_ID, scope="THIS_ATTEMPT",
+                     preflight_revision=qualification.PREFLIGHT_REVISION, p1_delta_sha256=qualification.P1_DELTA_SHA,
+                     identity_sha256=b.digest(runtime["identity"]), inventory_sha256=b.digest(runtime["inventory"]),
                      acceptance="PENDING_EXTERNAL_REVIEW", reusable_certificate=False,
                      prior_q2_qualification_inherited=False, prior_c365_qualification_inherited=False,
                      runtime_sha256=b.digest(runtime), readiness_sha256=readiness_sha,

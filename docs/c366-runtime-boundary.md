@@ -1,6 +1,6 @@
 # C366 runtime and evidence boundary
 
-V5-B · C366-R0 · 2026-12-26 Japan time
+V5-B · C366-R0 · 2026-12-27 Japan time
 
 ## Inputs and process ownership
 
@@ -14,18 +14,67 @@ is reserved once under `runs/c366-attempts`. The output folder is
 The execution context registers **zero raw scientific file inputs**. C366
 generates its own bound population from code and the fixed domain and data
 seeds. The retained C350 qualification file is still a required runtime
-dependency. It identifies the historical baseline. The frozen C364-R3 helper
-authenticates that record, the reviewed PowerShell change and all current
-runtime bytes. The expected complete runtime SHA256 is
-`ce908901714ed8626a178eaf65f8b58b519ea29b2d54070671d126551cf01416`.
+dependency. It identifies the historical baseline. The current P2 implementation uses
+the frozen C364-R3 evidence to reconstruct the earlier runtime. Native
+execution requires Windows, PowerShell 7.6.11 and the project's
+`.venv-py31315/Scripts/python.exe`.
 
-**C366-OPERATOR-RUNTIME-1** applies to THIS_ATTEMPT only. C364 and C365 runtime
-acceptances stay tied to their respective attempts. Historical test results
-are never counted as current tests. A mismatch in the installed environment
-is a stop condition. Native execution requires Windows, PowerShell 7.6.11
-and the project's `.venv-py31315/Scripts/python.exe`.
+## Current P2 runtime reference
 
-## P1 recovery before reservation
+On 2026-12-27 the operator supplied a redacted `c366_runtime_delta`
+from the [P1 activation](https://github.com/akakishi04/fold/commit/cdea317ddffe479aec53a218d5cc0b6d4db18548).
+It reported MISMATCH followed by a preflight skip, no science and no log
+publication. The call stopped before `claim_attempt`. The console report is
+transcribed under `p1_runtime_delta` in the [registration](c366-execution-registration.json).
+Its canonical SHA256 is
+`93145e8f9b9394bd06958d5d50e2c7359bc5534d25a9a2438f4eb8f2436f62ef`.
+This is user-provided evidence. There is no P1 scientific run log.
+
+| Item | Reviewed SHA256 |
+| --- | --- |
+| Previous PATH | `b3d0cffbe6be5f587ee1699148bf76aa04b2c8e663af0cdd8ee2958c0fdb85a4` |
+| Observed PATH | `f459c6a31ef5e427526aea73d84259a57bffe4c93b707292506e22e6094d5f69` |
+| Previous identity | `15505b4d87633de82fafdb0889f50bed498031308e74a3fbbdd8f5e007af9122` |
+| Observed identity | `292aa503bc3c76511ac178e9644666b5ce1176d8d6cc2bdf60d042d0ece24a21` |
+| Unchanged inventory | `c333389b0e10139b1e4ce9edf2768060f9b0cb12f035b34e3038058dbee2e237` |
+| Previous runtime | `ce908901714ed8626a178eaf65f8b58b519ea29b2d54070671d126551cf01416` |
+| P2 runtime | `a5831025746c02fbef3182e3106e129c6fcae73248f8c94b54fb4b622755b792` |
+
+Rebuild the preceding runtime from the original C350 certificate and
+[reviewed C364 evidence](https://github.com/akakishi04/fold/commit/c15ca88daf3d662be025a751aaa4864759f02cd9).
+Changing only the expected `identity.path_sha256` yields exactly the reported
+identity and full runtime digests. All other 32 identity fields and the
+inventory of 18,920 files, 3,622,483,792 bytes, roots, tool locations and
+versions remain fixed. The hash alone does not identify the edited directory
+or the software responsible. The inventory is scoped and cannot prove that
+every external dependency or Windows component is unchanged.
+
+The new **C366-OPERATOR-RUNTIME-2** qualification applies to THIS_ATTEMPT
+only. The prior Q1 record and prior qualifications stay immutable. P2 keeps
+the PATH inherited by the launcher. It does not reconstruct PATH, write
+registry values or copy the expected identity into observations. The
+seven unrelated process variables listed in the P1 history below are
+cleared for the invocation and restored on exit as before.
+
+Require full comparison before reservation, then repeat under held reads
+in the parent, the runtime verifier and the saved verifier. A worker must
+match the actual parent identity and the registered runtime. All captured
+probe subprocess environments must carry the same PATH digest. The
+previous PATH and an unreviewed third PATH both stop. A different file,
+root, tool version, numerical setting or incomplete collection also stops.
+The preflight report uses `C366-P2`. File changes, if present, stay local in
+`runs/c366-preflight-p2-<id>.json`. No full PATH is requested or printed.
+
+A successful match continues in the same invocation through the existing
+reservation, full measurement, independent verification and publication.
+Only the reviewed activation HEAD is eligible. Do not restart on a skip or
+error without reviewing the new evidence. P2 author checks do not qualify
+the native PC.
+
+## Historical P1 recovery before reservation
+
+The following procedure describes the previous P1 implementation. P2
+supersedes its PATH policy and its reference fingerprint.
 
 The Windows console for [the initial activation](https://github.com/akakishi04/fold/commit/5e81b2d45f36095433f1120fd7cf5302aca0baad)
 reported `unchanged Q1 CPU runtime required` followed by
