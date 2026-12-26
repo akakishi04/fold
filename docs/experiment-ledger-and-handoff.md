@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C366-P2 PREPARED / NOT ACTIVE. Independent source review is pending. Both earlier invocations stopped before reservation. C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — C366 is active under the independently reviewed P2 runtime reference. Native qualification and scientific measurement remain pending. Both earlier invocations stopped before reservation. C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -78,7 +78,7 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = NONE
+active_experiment = C366
 reference_integration = C361_FROZEN_INFERENCE
 c362_learned_byte_reference = INTEGRATED_OPT_IN
 c362_reference_post_authoring_review = PASS
@@ -184,14 +184,16 @@ its energy is predominantly scalar.
 C365 closes with a diagnostic COMPLETE; it does not change C364's negative.
 [Acceptance and deciding metrics](experiment-ledger-addendum-c365-acceptance.md).
 
-**C366 PREPARED / NOT ACTIVE (STRUCTURED POSITIVE TRANSFER).**
+**C366 ACTIVE / NOT YET JUDGED (STRUCTURED POSITIVE TRANSFER).**
 c366_execution_revision = C366-R0
 c366_preflight_revision = C366-P2
 c366_initial_preflight_head = 5e81b2d45f36095433f1120fd7cf5302aca0baad
 c366_initial_preflight = SKIPPED_BEFORE_RESERVATION
 c366_p1_head = cdea317ddffe479aec53a218d5cc0b6d4db18548
 c366_p1_preflight = PATH_ONLY_SKIPPED_BEFORE_RESERVATION
-c366_post_authoring_review = PENDING
+c366_post_authoring_review = PASS
+c366_reviewed_source_head = 39edccd8377dcc7d176838d91f23c7e34f13e59f
+c366_reviewed_source_tree = 4068ce6867537ae5e0efe11d618ffb89fa686369
 c366_result_acceptance = NOT_JUDGED
 c366_runtime_scope = THIS_ATTEMPT
 c366_runtime_qualification_id = C366-OPERATOR-RUNTIME-2
@@ -275,7 +277,23 @@ Preserve the original certificates, accepted results and C366-R0
 scientific contract. A mismatch produces a local diagnostic and stops
 before reservation. On a match run the entire comparison in one call.
 
-P2 is prepared for independent remote review. Do not dispatch this commit.
+Independent remote review of [the P2 source](https://github.com/akakishi04/fold/commit/39edccd8377dcc7d176838d91f23c7e34f13e59f)
+passed. The original 150 ordered IDs plus four runtime tests passed in ten
+isolated processes on Linux, then passed again on a fresh CRLF checkout.
+A separate integration check used the authenticated C350 certificate, the
+C364 diagnostic and a simulated observation based on the supplied P1
+hashes. It exercised the actual source comparison and rejected a missing
+consumer pin. This does not grant native runtime qualification.
+
+Keep the existing C365 working tree. A uniformly CRLF test checkout differed
+from the original certificate on twelve files recorded with LF. A separate
+fixture matching the original endings passed the full frozen source check.
+None of the twelve files changed in P2. Do not normalize the checkout.
+
+Use the activation HEAD with the reviewed v7 dispatcher in the same Windows
+session. Preserve a skip or failure and investigate before another call.
+After publication, verify the runtime proof, actual metrics and raw log
+identity before accepting any result.
 
 [Previous handoff](handoff-history/c366-before-positive-transfer.md).
 
