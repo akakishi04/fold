@@ -2,7 +2,7 @@
 
 Updated: 2026-12-26 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C366 is active for a single reviewed native comparison. Execution and scientific result are pending. C365 is closed as ACCEPTED VALID DIAGNOSTIC COMPLETE. C364 remains ACCEPTED VALID NEGATIVE. Exact computation remains the reference.
+Current mode — C366-P1 PREPARED / NOT ACTIVE. The initial preflight skipped before reservation. Independent review is pending. C365 is closed as ACCEPTED VALID DIAGNOSTIC COMPLETE. C364 remains ACCEPTED VALID NEGATIVE. Exact computation remains the reference.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -78,7 +78,7 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = C366
+active_experiment = NONE
 reference_integration = C361_FROZEN_INFERENCE
 c362_learned_byte_reference = INTEGRATED_OPT_IN
 c362_reference_post_authoring_review = PASS
@@ -184,11 +184,12 @@ its energy is predominantly scalar.
 C365 closes with a diagnostic COMPLETE; it does not change C364's negative.
 [Acceptance and deciding metrics](experiment-ledger-addendum-c365-acceptance.md).
 
-**C366 ACTIVE / NOT YET JUDGED (STRUCTURED POSITIVE TRANSFER).**
+**C366 PREPARED / NOT ACTIVE (STRUCTURED POSITIVE TRANSFER).**
 c366_execution_revision = C366-R0
-c366_post_authoring_review = PASS
-c366_reviewed_source_head = 2725d0e88df9e98674d67a6a176ffcfb7528fa2a
-c366_reviewed_source_tree = b20a60fd846b19c19923c21cb1514b2c5f36cda8
+c366_preflight_revision = C366-P1
+c366_initial_preflight_head = 5e81b2d45f36095433f1120fd7cf5302aca0baad
+c366_initial_preflight = SKIPPED_BEFORE_RESERVATION
+c366_post_authoring_review = PENDING
 c366_result_acceptance = NOT_JUDGED
 c366_runtime_scope = THIS_ATTEMPT
 c366_runtime_qualification_id = C366-OPERATOR-RUNTIME-1
@@ -249,37 +250,28 @@ formation, adoption or Gate F is awarded.
 [Execution registration](c366-execution-registration.md) binds the
 [ordered ID lists and contract](c366-execution-registration.json) to the
 [runtime checks](c366-runtime-boundary.md). A single invocation includes
-the actual PowerShell interface, 145 current tests in ten fresh module
+the actual PowerShell interface, 150 current tests in ten fresh module
 processes, a fresh readiness check, 51,840 timed tasks, 17,280 primary
 replays, final evidence checks and publication. Verify both repeats for
 each primary. Preserve failed attempts. Never repeat the science to
 repair publication.
 
-Author checks use invented inputs. All 145 ordered IDs succeeded on Linux,
-including the new numerical, saved-proof and launcher tests. Pyflakes and
-four PowerShell AST parses succeeded. No native qualification, measurement
-or verdict follows from those checks.
+### Preflight recovery, 2026-12-26 Japan time
 
-Independent review of [the prepared commit](https://github.com/akakishi04/fold/commit/2725d0e88df9e98674d67a6a176ffcfb7528fa2a)
-passed after fresh remote checkouts. The source has 2,772 tracked files,
-2,114 frozen historical blobs and 298 explicit consumer pins. A separate
-numerical review checked the equations on all 64 fixed assignments of
-22 invented local calls and reconstructed their rolled queries. Differences
-from the independently evaluated formulas were below 8e-15. This checks
-implementation agreement only. Approximation quality remains unmeasured
-on the registered population.
+The [first activation](https://github.com/akakishi04/fold/commit/5e81b2d45f36095433f1120fd7cf5302aca0baad)
+stopped at the runtime identity check before reservation. The user reported
+a preflight skip with no scientific execution or publication. There is no
+new run to accept, invalidate or retry. The differing fields on that PC
+remain unknown. Preserve the accepted Q1 evidence and all earlier attempts.
 
-The runtime review checked the ordered test inventory, imports, PowerShell
-parsing, argument binding, worker and publisher paths, proof checks and
-the rejection of prepared state. A second Linux run
-passed all 145 tests in ten isolated processes. All 14 worker argument
-routes matched the dispatcher contract. The real publisher used only
-disposable local Git remotes in those checks. No Windows qualification
-has been issued for this experiment.
-The control-only activation changes the README and this handoff.
-Use the activation commit as ExpectedHead with `tools/invoke_active_v7.ps1`.
-The user initiates the Windows run. On completion, inspect the exact log
-publication and recompute the decision before taking further action.
+[P1](c366-runtime-boundary.md) checks the process environment and complete
+reviewed runtime before reservation. A mismatch produces a local diagnostic
+and halts. A match continues through the original full comparison. This
+revision preserves all scientific sources, the machine science contract,
+the original 145 ordered IDs, exact runtime reference and all thresholds.
+Five tests of the preflight behavior follow the original inventory.
+The previous source review remains historical. A new independent review
+of P1 is pending. Do not dispatch C366 from this preparation commit.
 
 [Previous handoff](handoff-history/c366-before-positive-transfer.md).
 

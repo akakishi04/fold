@@ -348,5 +348,96 @@ class C366ExecutionTests(unittest.TestCase):
             self.assertEqual(sum(r["capture"]["protocol"] is not None for r in results), 4)
 
 
+class C366PreflightTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name).resolve()
+        (self.root / "runs").mkdir()
+        self.folder = self.root / "runs" / (e.RUN_PREFIX + "3" * 32)
+        self.expected = dict(identity=dict(path_sha256="1" * 64, windows=["11", "10.0.1", "SP0", ""],
+            environment={"OMP_NUM_THREADS": None}, prefix="private-directory", isolated=1),
+            inventory=dict(roots={"venv": "private-venv"}, files={"venv/old": [3, "4" * 64]},
+                           versions={"git": "old"}))
+        self.current = copy.deepcopy(self.expected)
+        self.logs = {}
+        stack = contextlib.ExitStack()
+        self.addCleanup(stack.close)
+        for obj, attr, result in (
+            (e.qualification.frozen, "pinned_diagnostic", {"fake": True}),
+            (e.qualification.frozen, "apply_runtime_delta", self.expected)):
+            stack.enter_context(mock.patch.object(obj, attr, return_value=result))
+        stack.enter_context(mock.patch.object(e.qualification, "EXPECTED_RUNTIME_SHA", e.b.digest(self.expected)))
+        stack.enter_context(mock.patch.object(e, "emit", side_effect=self.logs.__setitem__))
+        self.collect = stack.enter_context(mock.patch.object(e.b, "runtime_fingerprint", return_value=self.current))
+
+    def check(self, first=None):
+        e.check_preflight_runtime(self.root, HEAD, self.folder, {"runtime": self.expected},
+                                  self.current["identity"] if first is None else first)
+
+    def test_matching_preflight_is_read_only_and_grants_no_qualification(self):
+        self.check()
+        self.collect.assert_called_once()
+        self.assertFalse(self.logs["c366_preflight_inventory_match"]["qualification_granted"])
+        self.assertNotIn("c366_runtime_delta", self.logs)
+        self.assertEqual(list(self.folder.parent.iterdir()), [])
+
+    def test_identity_mismatch_discloses_only_policy_fields_and_never_reserves(self):
+        observed = self.current["identity"]
+        observed.update(path_sha256="2" * 64, prefix="private-changed",
+                        environment={"OMP_NUM_THREADS": "private-value"})
+        observed["windows"][1] = "10.0.2"
+        with self.assertRaisesRegex(ValueError, "before reservation"):
+            self.check()
+        record = self.logs["c366_runtime_delta"]
+        self.assertEqual(record["identity"]["path_sha256"], ["1" * 64, "2" * 64])
+        self.assertEqual(record["identity"]["environment"], ["OMP_NUM_THREADS"])
+        self.assertEqual(record["identity"]["windows"][1][1], "10.0.2")
+        self.assertNotIn("private", str(self.logs))
+        self.assertEqual(record["inventory"]["files"], {})
+        self.assertEqual(list(self.folder.parent.iterdir()), [])
+
+    def test_file_changes_remain_local_and_cannot_overwrite_a_previous_record(self):
+        self.current["inventory"]["files"] = {"venv/private-added": [5, "5" * 64]}
+        self.current["inventory"]["versions"]["git"] = "new"
+        with self.assertRaisesRegex(ValueError, "before reservation"):
+            self.check()
+        record = self.logs["c366_runtime_delta"]
+        self.assertEqual(record["inventory"]["files"], {"venv": {"added": 1, "removed": 1}})
+        self.assertEqual(record["inventory"]["metadata"], ["versions"])
+        self.assertNotIn("private", str(self.logs))
+        path = self.folder.parent / record["local_detail"]
+        self.assertEqual(e.b.sha256_file(path), record["local_sha256"])
+        self.assertIn("venv/private-added", e.b.read_json(path)["changes"])
+        self.current["inventory"]["files"]["venv/old"] = [3, "6" * 64]
+        with self.assertRaisesRegex(ValueError, "before reservation"):
+            self.check()
+        second = self.logs["c366_runtime_delta"]
+        self.assertEqual(second["inventory"]["files"]["venv"]["changed"], 1)
+        self.assertEqual(second["local_detail"], "unavailable")
+        self.assertEqual(e.b.sha256_file(path), record["local_sha256"])
+        self.assertFalse(self.folder.exists())
+        self.assertFalse((self.root / e.ATTEMPT_DIRECTORY).exists())
+
+    def test_identity_change_during_scan_and_bool_integer_collision_stop(self):
+        first = dict(self.expected["identity"], isolated=True)
+        with self.assertRaisesRegex(ValueError, "before reservation"):
+            self.check(first)
+        self.assertEqual(self.logs["c366_runtime_delta"]["status"], "UNSTABLE")
+        self.assertIn("isolated", self.logs["c366_runtime_delta"]["identity"])
+        self.assertNotIn("c366_preflight_inventory_match", self.logs)
+
+    def test_collection_failure_keeps_identity_and_omits_raw_error(self):
+        self.current["identity"]["path_sha256"] = "3" * 64
+        self.collect.side_effect = OSError("private-path")
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            self.check()
+        record = self.logs["c366_runtime_delta"]
+        self.assertEqual(record["status"], "INCOMPLETE")
+        self.assertEqual(record["identity"]["path_sha256"][-1], "3" * 64)
+        self.assertNotIn("private", str(self.logs))
+        self.assertEqual(list(self.folder.parent.iterdir()), [])
+
+
 if __name__ == "__main__":
     unittest.main()

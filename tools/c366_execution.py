@@ -32,7 +32,7 @@ EXPERIMENT_ID, STAGE, REVISION = science.EXPERIMENT_ID, science.STAGE, science.R
 SCIENCE_REVISION = REVISION
 SOURCE_ANCHOR = "3d6722f2f8b3682e1e00da9eec5d2835dc768ea3"
 REGISTRATION_PATH = "docs/c366-execution-registration.json"
-REGISTRATION_SHA = "77661018cfb9f7dd91e8b79c3a8145e4ef89ab2f7ff040a3ad7c0a954f3bc4a9"
+REGISTRATION_SHA = "de8ee9169e10268b8e1ffa3952b5461310454c471a7d9412d465d4aca2f3b33d"
 RUN_PREFIX = "c366-structured-operator-"
 ATTEMPT_DIRECTORY = "runs/c366-attempts"
 CERTIFICATE_PATH, CERTIFICATE_SHA = qualification.CERTIFICATE_PATH, qualification.CERTIFICATE_SHA
@@ -321,6 +321,108 @@ def attempt_path(root, head):
     return Path(root).resolve() / ATTEMPT_DIRECTORY / (head + ".json")
 
 
+def identity_delta(expected, observed):
+    """Return safe field-level evidence. Never print PATH, arbitrary strings or env values."""
+    def safe(key, value):
+        if value is None or type(value) in (bool, int):
+            return value
+        if key == "path_sha256" and type(value) is str and b.HEX64.fullmatch(value):
+            return value
+        if key == "windows" and type(value) is list and len(value) == 4:
+            if all(type(s) is str and re.fullmatch(r"[a-zA-Z0-9. _-]{0,48}", s) for s in value):
+                return value
+        if key in ("preferred_encoding", "filesystem_encoding", "machine", "numpy", "torch"):
+            if type(value) is str and re.fullmatch(r"[A-Za-z0-9._+-]{1,48}", value):
+                return value
+        return "redacted"
+
+    diffs = {}
+    for key in sorted(expected.keys() | observed.keys()):
+        left, right = expected.get(key), observed.get(key)
+        if key in expected and key in observed and b.canonical_bytes(left) == b.canonical_bytes(right):
+            continue
+        if key == "environment" and type(left) is dict and type(right) is dict:
+            diffs[key] = [k for k in sorted(left) if k not in right or left[k] != right[k]]
+            if right.keys() - left.keys():
+                diffs[key].append("extra_key")
+        elif key in expected:
+            diffs[key] = [safe(key, left), safe(key, right) if key in observed else "missing"]
+        else:
+            diffs["extra_key"] = True
+    return diffs
+
+
+def inventory_delta(expected, observed):
+    """Keep relative file changes local. Group console counts by registered root only."""
+    before, after = expected["files"], observed["files"]
+    totals, rows = {}, {}
+    for name in sorted(before.keys() | after.keys()):
+        if name in before and name in after and before[name] == after[name]:
+            continue
+        kind = "added" if name not in before else "removed" if name not in after else "changed"
+        root = name.split("/", 1)[0]
+        if root not in expected["roots"] and root != "executable":
+            root = "other"
+        counts = totals.setdefault(root, {})
+        counts[kind] = counts.get(kind, 0) + 1
+        rows[name] = [before.get(name), after.get(name)]
+    metadata = [k for k in sorted(expected) if k not in ("files", "files_sha256")
+                and (k not in observed or b.canonical_bytes(expected[k]) != b.canonical_bytes(observed[k]))]
+    if observed.keys() - expected.keys():
+        metadata.append("extra_key")
+    return dict(files=totals, metadata=metadata, sha256=b.digest(observed)), rows
+
+
+def check_preflight_runtime(root, head, folder, certificate, identity):
+    """C366-P1. Diagnose before claiming a run. No observation here grants readiness."""
+    frozen = qualification.frozen
+    expected = frozen.apply_runtime_delta(certificate["runtime"], frozen.pinned_diagnostic(root))
+    b.require(b.digest(expected) == qualification.EXPECTED_RUNTIME_SHA
+              and expected["identity"] == certificate["runtime"]["identity"], "reviewed C366 runtime required")
+    fields = identity_delta(expected["identity"], identity)
+    report = dict(head=head, preflight="C366-P1", identity=fields, identity_sha256=b.digest(identity))
+    emit("c366_preflight_inventory", dict(identity_changes=list(fields),
+         reference_files=len(expected["inventory"]["files"]), qualification_granted=False))
+    next_message, completed = time.monotonic() + 15, 0
+
+    def read(path):
+        nonlocal next_message, completed
+        digest = b.sha256_file(path)
+        completed += 1
+        now = time.monotonic()
+        if now >= next_message:
+            emit("c366_preflight_progress", dict(files_read=completed))
+            next_message = now + 15
+        return digest
+
+    try:
+        observed = b.runtime_fingerprint(read)
+    except Exception as exc:
+        emit("c366_runtime_delta", dict(report, status="INCOMPLETE", error=type(exc).__name__))
+        raise ValueError("C366 preflight runtime collection incomplete") from None
+    same_identity = b.canonical_bytes(identity) == b.canonical_bytes(observed["identity"])
+    if not same_identity or b.canonical_bytes(expected) != b.canonical_bytes(observed):
+        inventory, rows = inventory_delta(expected["inventory"], observed["inventory"])
+        report.update(status="MISMATCH" if same_identity else "UNSTABLE", inventory=inventory,
+                      runtime_sha256=b.digest(observed))
+        if rows:
+            # Only a local diagnostic. Never overwrite or publish file names or file contents.
+            name = "c366-preflight-p1-" + folder.name[len(RUN_PREFIX):] + ".json"
+            path = folder.parent / name
+            payload = dict(summary=report.copy(), changes=rows)
+            try:
+                b.write_new_json(path, payload)
+            except OSError:
+                report["local_detail"] = "unavailable"
+            else:
+                report.update(local_detail=name, local_sha256=b.digest(payload))
+        emit("c366_runtime_delta", report)
+        raise ValueError("C366 preflight stopped before reservation. See c366_runtime_delta.")
+    b.require(identity == certificate["runtime"]["identity"], "unchanged Q1 CPU runtime required")
+    emit("c366_preflight_inventory_match", dict(runtime_sha256=b.digest(observed),
+                                                qualification_granted=False))
+
+
 def preflight(root, head, folder):
     root = Path(root).resolve()
     folder = folder_contract(root, folder)
@@ -333,7 +435,8 @@ def preflight(root, head, folder):
     b.require(path.stat().st_size <= b.MAX_CERTIFICATE_BYTES and b.sha256_file(path) == CERTIFICATE_SHA,
               "accepted certificate bytes")
     certificate = b.validate_certificate(b.read_json(path))
-    b.require(identity == certificate["runtime"]["identity"], "unchanged Q1 CPU runtime required")
+    check_preflight_runtime(root, head, folder, certificate, identity)
+    b.require(active_guard(root, head) == reviewed, "C366 source changed during preflight")
     # The deciding parent cache repeats qualification under held native leases.
     return reviewed
 
