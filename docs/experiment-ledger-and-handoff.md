@@ -2,7 +2,7 @@
 
 Updated: 2026-12-26 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C366-P1 PREPARED / NOT ACTIVE. The initial preflight skipped before reservation. Independent review is pending. C365 is closed as ACCEPTED VALID DIAGNOSTIC COMPLETE. C364 remains ACCEPTED VALID NEGATIVE. Exact computation remains the reference.
+Current mode — C366 is active under reviewed preflight C366-P1. The initial invocation skipped before reservation. Windows verification and scientific execution remain pending. C365 is closed as ACCEPTED VALID DIAGNOSTIC COMPLETE. C364 remains ACCEPTED VALID NEGATIVE. Exact computation remains the reference.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -78,7 +78,7 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = NONE
+active_experiment = C366
 reference_integration = C361_FROZEN_INFERENCE
 c362_learned_byte_reference = INTEGRATED_OPT_IN
 c362_reference_post_authoring_review = PASS
@@ -184,12 +184,14 @@ its energy is predominantly scalar.
 C365 closes with a diagnostic COMPLETE; it does not change C364's negative.
 [Acceptance and deciding metrics](experiment-ledger-addendum-c365-acceptance.md).
 
-**C366 PREPARED / NOT ACTIVE (STRUCTURED POSITIVE TRANSFER).**
+**C366 ACTIVE / NOT YET JUDGED (STRUCTURED POSITIVE TRANSFER).**
 c366_execution_revision = C366-R0
 c366_preflight_revision = C366-P1
 c366_initial_preflight_head = 5e81b2d45f36095433f1120fd7cf5302aca0baad
 c366_initial_preflight = SKIPPED_BEFORE_RESERVATION
-c366_post_authoring_review = PENDING
+c366_post_authoring_review = PASS
+c366_reviewed_source_head = aeb11620c9c23f3cfa413bad4edc3238b69f3182
+c366_reviewed_source_tree = 583af4bafaf3c030c2fb9244379a11b47cd6a3d7
 c366_result_acceptance = NOT_JUDGED
 c366_runtime_scope = THIS_ATTEMPT
 c366_runtime_qualification_id = C366-OPERATOR-RUNTIME-1
@@ -270,8 +272,19 @@ and halts. A match continues through the original full comparison. This
 revision preserves all scientific sources, the machine science contract,
 the original 145 ordered IDs, exact runtime reference and all thresholds.
 Five tests of the preflight behavior follow the original inventory.
-The previous source review remains historical. A new independent review
-of P1 is pending. Do not dispatch C366 from this preparation commit.
+Independent post-authoring review of [P1](https://github.com/akakishi04/fold/commit/aeb11620c9c23f3cfa413bad4edc3238b69f3182)
+passed on freshly fetched source. All 150 ordered IDs passed in ten
+isolated module processes on Linux and again on a fresh CRLF checkout.
+The 2,114 frozen historical blobs and the 298 consumer pins were checked.
+Synthetic tests based on the public certificate distinguished a changed
+Windows build, a different PATH hash, changed installed files and a full
+match. PowerShell session tests exercised restoration on success and on
+failure. These checks grant no Windows qualification or scientific result.
+
+Use the control-only activation HEAD with `tools/invoke_active_v7.ps1`.
+If `c366_runtime_delta` is emitted, retain the output and review the
+redacted summary before any further invocation. If the experiment runs,
+review the published log and metadata before making a scientific decision.
 
 [Previous handoff](handoff-history/c366-before-positive-transfer.md).
 

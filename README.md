@@ -27,7 +27,7 @@ C352の凍結モデルによる文字列→訂正可能な記憶の接続は、�
 
 [C364の局所演算子比較](docs/experiment-ledger-addendum-c364-acceptance.md)は **ACCEPTED VALID NEGATIVE**、続く[C365の保存データ診断](docs/experiment-ledger-addendum-c365-acceptance.md)は **ACCEPTED VALID DIAGNOSTIC COMPLETE** として受理しました。C365では3,840軌跡・8,448局所計算を解析し、単独変数の誤差を補正すると両系統の全30区分で周辺確率の条件を満たしました。一方、最後の局所計算を完全に補正しても深い計算にはlogZの誤差が残り、全区分を通る補正はありません。固定した診断を閉じ、単独変数の応答と各段の全体スケールを扱う構造化演算子の実装・費用確認へ進みます。厳密計算を参照として保持し、Gate Fは未通過です。現在の実行状態は[台帳](docs/experiment-ledger-and-handoff.md)を参照してください。
 
-[C365後の研究判断](docs/research-direction-after-c365.md)に基づき、[C366の比較](docs/c366-positive-transfer-preregistration.md)を登録しました。実機で環境識別値が一致せず、試行の予約前に停止しました。[事前確認の改修P1](docs/c366-runtime-boundary.md)は **PREPARED / NOT ACTIVE** です。各段で前段の8状態をすべて使う固定演算2方式と厳密計算を、新しい5,760件で比較します。対象グラフで全30区分の精度条件を守り、3種類のグラフを含む課題全体の推定費用を全seedで5%以上削減できるかを測ります。学習と自己形成は今回の評価対象外です。[実行登録](docs/c366-execution-registration.md)を参照してください。
+[C365後の研究判断](docs/research-direction-after-c365.md)に基づき、[C366の比較](docs/c366-positive-transfer-preregistration.md)を登録しました。実機で環境識別値が一致せず、試行の予約前に停止しました。[事前確認の改修P1](docs/c366-runtime-boundary.md)の独立レビューを終え、**ACTIVE / NOT YET JUDGED** です。環境差が残る場合は予約前に差分を表示して停止し、一致すれば本測定まで進みます。各段で前段の8状態をすべて使う固定演算2方式と厳密計算を、新しい5,760件で比較します。対象グラフで全30区分の精度条件を守り、3種類のグラフを含む課題全体の推定費用を全seedで5%以上削減できるかを測ります。学習と自己形成は今回の評価対象外です。[実行登録](docs/c366-execution-registration.md)を参照してください。
 
 判断の根拠は [C350後の研究方針](docs/research-direction-after-c350.md) にまとめています。
 
