@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C366 is active under the independently reviewed P2 runtime reference. Native qualification and scientific measurement remain pending. Both earlier invocations stopped before reservation. C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — C366 ACCEPTED PASS. The fixed comparison is closed. Integrate cluster1 as an opt-in comparator and check a topology-aware exact implementation. No active experiment. C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -78,7 +78,7 @@ c361_result_publication = 5dc408b1a61682cb31d4c6577502dc4d4b54e6ba
 c361_result_acceptance = ACCEPTED
 C361 frozen precision/runtime comparison closed. R0 and R1 remain historical
 invalid attempts; the unchanged scientific specification was judged in R2.
-active_experiment = C366
+active_experiment = NONE
 reference_integration = C361_FROZEN_INFERENCE
 c362_learned_byte_reference = INTEGRATED_OPT_IN
 c362_reference_post_authoring_review = PASS
@@ -184,7 +184,7 @@ its energy is predominantly scalar.
 C365 closes with a diagnostic COMPLETE; it does not change C364's negative.
 [Acceptance and deciding metrics](experiment-ledger-addendum-c365-acceptance.md).
 
-**C366 ACTIVE / NOT YET JUDGED (STRUCTURED POSITIVE TRANSFER).**
+**C366 ACCEPTED PASS (STRUCTURED POSITIVE TRANSFER).**
 c366_execution_revision = C366-R0
 c366_preflight_revision = C366-P2
 c366_initial_preflight_head = 5e81b2d45f36095433f1120fd7cf5302aca0baad
@@ -194,11 +194,19 @@ c366_p1_preflight = PATH_ONLY_SKIPPED_BEFORE_RESERVATION
 c366_post_authoring_review = PASS
 c366_reviewed_source_head = 39edccd8377dcc7d176838d91f23c7e34f13e59f
 c366_reviewed_source_tree = 4068ce6867537ae5e0efe11d618ffb89fa686369
-c366_result_acceptance = NOT_JUDGED
+c366_execution_head = 5d7d85b707dfd60be5b46aba5e09f6ad59e17d29
+c366_result_publication = fa17a71b2dbae9202375c48e043cd3f46c6649fe
+c366_result_acceptance = ACCEPTED
 c366_runtime_scope = THIS_ATTEMPT
 c366_runtime_qualification_id = C366-OPERATOR-RUNTIME-2
-c366_runtime_acceptance = PENDING_EXTERNAL_REVIEW
+c366_runtime_acceptance = ACCEPTED_FOR_C366_P2_ONLY
 c366_runtime_reusable_certificate = FALSE
+c366_selected_comparator = cluster1
+Native execution is valid. Both fixed candidates pass 30/30 numerical
+strata and 3/3 cost seeds. The preregistered priority selects cluster1 for
+ring_chords. Keep the two control motifs exact. No training, self-formation
+or production adoption was tested. C366 is closed. Preserve both preflight
+stops. [Acceptance and deciding metrics](experiment-ledger-addendum-c366-acceptance.md).
 
 Gate A/B PASSED; Gate C/D PASSED in measured scope; Gate E PASSED; **Gate F NOT PASSED**.
 **C353 ACCEPTED PASS (BOUNDED SESSION PERSISTENCE FIDELITY).** Native execution valid.
@@ -232,70 +240,24 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current concrete deliverable — C366 positive transfer
+## Current concrete deliverable — V5-B positive transfer reference
 
-[C365 acceptance](experiment-ledger-addendum-c365-acceptance.md) closed the
-saved-data diagnosis. Correcting the final local operation still left both
-arms below the joint query requirements in all nine depth-four strata.
-The [research decision](research-direction-after-c365.md) calls for a
-prospective comparison that handles all eight incoming states at every step.
-The target is V5-B. C364 already restored the incoming logsumexp.
+[C366 acceptance](experiment-ledger-addendum-c366-acceptance.md) closes
+the [fixed comparison](c366-positive-transfer-preregistration.md). The
+154 ordered tests passed in ten modules. All 14 worker records and the
+fresh saved verification agree. The preregistered mixed-task cost ratio
+for cluster1 was 0.739608 / 0.816291 / 0.820844. This result compares
+against the measured min-fill implementation only. Keep the original
+[execution contract](c366-execution-registration.md), both skipped
+preflights and the [attempt-specific P2 record](c366-runtime-boundary.md).
 
-[Preregistration](c366-positive-transfer-preregistration.md) fixes the
-exact reference, two nonlearned operators and 5,760 new cases across
-three seeds. Restrict approximation to ring_chords. Retain exact execution
-for both control motifs. Each candidate must pass all 30 quality strata
-and cost at most 95% of exact in each seed at a horizon of one million
-tasks, including static setup and every per-call kernel build.
-Prefer cluster1 if both qualify. Retain exact if neither qualifies.
-This is a numerical reference comparison. No learned capability,
-formation, adoption or Gate F is awarded.
+Integrate the selected method explicitly for comparison. Keep the exact
+oracle and verify a structure-aware exact implementation on independent
+invented inputs. This tests the cost assumption behind a future learned
+alternative. Require independent source review. No user-side software
+pass or new native experiment is pending. Do not repeat a prior command.
 
-[Execution registration](c366-execution-registration.md) binds the
-[ordered ID lists and contract](c366-execution-registration.json) to the
-[runtime checks](c366-runtime-boundary.md). A single invocation includes
-the actual PowerShell interface, 154 current tests in ten fresh module
-processes, a fresh readiness check, 51,840 timed tasks, 17,280 primary
-replays, final evidence checks and publication. Verify both repeats for
-each primary. Preserve failed attempts. Never repeat the science to
-repair publication.
-
-### C366-P2 preflight recovery, 2026-12-27 Japan time
-
-[The initial invocation](https://github.com/akakishi04/fold/commit/5e81b2d45f36095433f1120fd7cf5302aca0baad)
-stopped before reservation. The [P1 invocation](https://github.com/akakishi04/fold/commit/cdea317ddffe479aec53a218d5cc0b6d4db18548)
-then identified a PATH-only discrepancy and stopped at the same boundary.
-The P1 evidence was supplied in the conversation. Neither invocation
-started science or attempted a log publication. No result has been judged.
-
-[Runtime reference and investigation](c366-runtime-boundary.md).
-Starting from the authenticated C350 certificate and C364 diagnostic,
-the single changed PATH hash exactly reconstructs the reported runtime.
-The 18,920-file inventory is unchanged. P2 binds the specific observed
-environment for C366 alone. The inherited PATH must match exactly.
-Preserve the original certificates, accepted results and C366-R0
-scientific contract. A mismatch produces a local diagnostic and stops
-before reservation. On a match run the entire comparison in one call.
-
-Independent remote review of [the P2 source](https://github.com/akakishi04/fold/commit/39edccd8377dcc7d176838d91f23c7e34f13e59f)
-passed. The original 150 ordered IDs plus four runtime tests passed in ten
-isolated processes on Linux, then passed again on a fresh CRLF checkout.
-A separate integration check used the authenticated C350 certificate, the
-C364 diagnostic and a simulated observation based on the supplied P1
-hashes. It exercised the actual source comparison and rejected a missing
-consumer pin. This does not grant native runtime qualification.
-
-Keep the existing C365 working tree. A uniformly CRLF test checkout differed
-from the original certificate on twelve files recorded with LF. A separate
-fixture matching the original endings passed the full frozen source check.
-None of the twelve files changed in P2. Do not normalize the checkout.
-
-Use the activation HEAD with the reviewed v7 dispatcher in the same Windows
-session. Preserve a skip or failure and investigate before another call.
-After publication, verify the runtime proof, actual metrics and raw log
-identity before accepting any result.
-
-[Previous handoff](handoff-history/c366-before-positive-transfer.md).
+[Handoff immediately before acceptance](handoff-history/c366-before-acceptance.md).
 
 ## Preserved C364 runtime-difference diagnostic preparation
 
