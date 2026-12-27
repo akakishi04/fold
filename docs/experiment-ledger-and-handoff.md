@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C366 ACCEPTED PASS. The comparison is closed and the V5-B numerical reference is integrated. No active experiment. C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B topology transfer development and follow-up diagnostic complete on invented inputs. No active experiment. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -245,6 +245,41 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
+## Latest development work — V5-B transfer across topologies
+
+[Development report, limitations and next decision](topology-transfer-development.md).
+After C366, a generator separates new coefficients, new attachment wiring,
+a different hidden core and both structural changes. Five matched quartets
+use 20 different graphs. All new graphs and the three historical motifs
+are distinct even with exchangeable ports. Only five training layouts
+supply 320 teacher kernels. The 1440 tasks share 360 numeric input sets.
+All of these invented cases and layouts are now exposed.
+
+Two independent reviews passed on remote source
+`6a7944670926eab20c4c508bc52fc6f69af1b0aa`,
+tree `c29a26b1438bedcc69d051c73f0d18cd94260adf`.
+Separately fitting adjacent and cycle gains reduced mean absolute logZ
+error versus their fixed unit values in every group while increasing mean
+marginal error in every group. The learned variant also took longer on
+average than compiled exact on this Linux development host.
+
+The subsequent common-shift diagnostic passed independent remote review
+at `8522f3d6655edada30b9a267a2726c66767a370e`,
+tree `98ec4e885f58fb9f2e550c29771053e5acef1f39`.
+On the same observed data it preserved fixed marginals within 1.50e-15
+and reduced average logZ error by 35.22%. Errors grew for 459 of 1440
+tasks. The maximum grew in the joint-shift group. There is no timing
+claim for this post-hoc diagnostic. All 24 new and 59 related tests
+passed on Linux LF and CRLF checkouts. Pyflakes was clean for all nine
+new Python files. These are development checks only.
+
+Next research decision — separate common scale and relative state weights.
+Use new topology families and numeric streams before confirmation, with
+a fixed scale correction, equal-budget fitting, exact references, worst
+errors and full costs. Do not tune a formal threshold on the exposed grid.
+No new C registration, user-side check or rerun is pending. No native
+qualification, learned structure claim or Gate change follows.
+
 ## Completed integration — V5-B positive transfer reference
 
 [C366 acceptance](experiment-ledger-addendum-c366-acceptance.md) closes
@@ -278,14 +313,6 @@ across five processes were 195.92 microseconds fully compiled exact and
 vary widely and min-fill plans share a cache. These exploratory means
 exclude setup. No new scientific verdict was issued. Retain the faster
 exact comparator for future design checks.
-
-Next development target — transfer of a learned local operator across
-genuinely different connection patterns. Separate graph relabelings from
-changes to connectivity, and coefficient shifts from structural transfer.
-First prepare disjoint topology families and measure exact plan construction,
-reuse, teaching and inference costs separately. Keep all exposed cases
-out of future unseen tests. No registration, native call, software-only
-handoff or repeat of an old command is pending. Gate F remains unpassed.
 
 [Handoff immediately before acceptance](handoff-history/c366-before-acceptance.md).
 
