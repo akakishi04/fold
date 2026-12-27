@@ -2,7 +2,7 @@
 
 Updated: 2026-12-27 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — C366 ACCEPTED PASS. The fixed comparison is closed. Integrate cluster1 as an opt-in comparator and check a topology-aware exact implementation. No active experiment. C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — C366 ACCEPTED PASS. The comparison is closed and the V5-B numerical reference is integrated. No active experiment. C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -202,6 +202,11 @@ c366_runtime_qualification_id = C366-OPERATOR-RUNTIME-2
 c366_runtime_acceptance = ACCEPTED_FOR_C366_P2_ONLY
 c366_runtime_reusable_certificate = FALSE
 c366_selected_comparator = cluster1
+c366_acceptance_commit = 5fc6bb196976a45148fbb779d2c314c6c75a7250
+c366_reference_integration = INTEGRATED_OPT_IN
+c366_reference_post_authoring_review = PASS
+c366_reference_reviewed_source_head = a3c50b84a0d9a2c7be492c50b82bd0a7a29d23b9
+c366_reference_reviewed_source_tree = 89ad9dbb3cb0209335099bc24893c3fc63e9c071
 Native execution is valid. Both fixed candidates pass 30/30 numerical
 strata and 3/3 cost seeds. The preregistered priority selects cluster1 for
 ring_chords. Keep the two control motifs exact. No training, self-formation
@@ -240,7 +245,7 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Current concrete deliverable — V5-B positive transfer reference
+## Completed integration — V5-B positive transfer reference
 
 [C366 acceptance](experiment-ledger-addendum-c366-acceptance.md) closes
 the [fixed comparison](c366-positive-transfer-preregistration.md). The
@@ -251,11 +256,36 @@ against the measured min-fill implementation only. Keep the original
 [execution contract](c366-execution-registration.md), both skipped
 preflights and the [attempt-specific P2 record](c366-runtime-boundary.md).
 
-Integrate the selected method explicitly for comparison. Keep the exact
-oracle and verify a structure-aware exact implementation on independent
-invented inputs. This tests the cost assumption behind a future learned
-alternative. Require independent source review. No user-side software
-pass or new native experiment is pending. Do not repeat a prior command.
+[Reference API, development measurements and decision](positive-transfer-reference-after-c366.md).
+The [additive source](https://github.com/akakishi04/fold/commit/a3c50b84a0d9a2c7be492c50b82bd0a7a29d23b9)
+keeps min-fill exact by default. Explicitly request cluster1 on ring_chords
+or a compiled exact implementation on all three motifs. Every call rebuilds
+its numeric kernel where applicable. Unknown routes and invalid inputs fail.
+There is no response cache. No accepted source or result was changed.
+
+Two independent post-authoring reviews of the remote source passed.
+The 11 new tests plus 48 existing C364 and C366 graph, data, operator
+and science tests passed on Linux on both LF and CRLF checkouts. Pyflakes
+reported no findings for the four new files. All 5952 kernel entries in
+the direct enumeration fixtures agreed within 1e-12. A separate reviewer
+checked all six port orders at all three depths using independent extended
+precision summation. The v7 dispatcher skipped with zero active matches,
+no experiment and no publication. These checks grant no native qualification.
+
+On 432 invented cases on a shared Linux host, the warm mixed-task means
+across five processes were 195.92 microseconds fully compiled exact and
+211.31 with cluster1 on the ring. Only the ring route changed. Process times
+vary widely and min-fill plans share a cache. These exploratory means
+exclude setup. No new scientific verdict was issued. Retain the faster
+exact comparator for future design checks.
+
+Next development target — transfer of a learned local operator across
+genuinely different connection patterns. Separate graph relabelings from
+changes to connectivity, and coefficient shifts from structural transfer.
+First prepare disjoint topology families and measure exact plan construction,
+reuse, teaching and inference costs separately. Keep all exposed cases
+out of future unseen tests. No registration, native call, software-only
+handoff or repeat of an old command is pending. Gate F remains unpassed.
 
 [Handoff immediately before acceptance](handoff-history/c366-before-acceptance.md).
 
