@@ -2,7 +2,7 @@
 
 Updated: 2026-12-30 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B Windows development reproduction reviewed. Split-scale comparison and transfer diagnostic complete on invented inputs. No active experiment. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C367-R0 size and topology cost diagnostic, awaiting one manual Windows invocation. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -44,6 +44,37 @@ to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
 ## Formal state
+
+**C367 ACTIVE / NOT YET JUDGED**
+c367_execution_revision = C367-R0
+c367_preflight_revision = C367-P0
+c367_runtime_qualification_id = C367-SCALE-RUNTIME-1
+c367_runtime_scope = THIS_ATTEMPT
+c367_runtime_acceptance = PENDING_NATIVE_QUALIFICATION_AND_RESULT_REVIEW
+c367_post_authoring_review = PASS
+c367_reviewed_source_head = 79d291a8d17ab8455d8fd7de0c3fe9160edd9a19
+c367_reviewed_source_tree = 0fd7f3200dc2187b1f6084546182a5bdc86b6f45
+c367_result_acceptance = PENDING
+
+[Preregistration](c367-scale-cost-preregistration.md) ·
+[Execution and 147 ordered tests](c367-execution-registration.md) ·
+[Runtime](c367-runtime-boundary.md).
+One user invocation of `tools/invoke_active_v8.ps1` on the control-only
+activation commit performs runtime checks, tests, 63,504 timed evaluations,
+14,256 saved primary replays and console publication. The final reviewed
+source was fetched independently for numerical, execution and PowerShell
+reviews. The invented fixtures and Linux checks do not qualify Windows.
+Do not repeat C366 or the exposed development grids.
+
+Keep the execution branch stable. After the user reports completion, fetch
+`docs/experiment-run-logs/c367/latest.json` and `latest.log` from the
+publication commit. Check the exact execution HEAD and file integrity.
+Review the runtime, case counts, exact agreement and proof chain. Recompute
+each cost ratio relative to the fastest available exact method at each
+horizon and report the corresponding errors. A diagnostic grants no model
+adoption or Gate change. No automatic retry or automatic next experiment.
+If only publication failed, recover the existing log without rerunning.
+Then follow sections 0.2d–0.2e of the conversation protocol in the same turn.
 
 **C358 ACCEPTED VALID NEGATIVE (GROUPED COMMAND CORE ABLATION).** Native execution valid; all six fixed conditions FAIL.
 c358_post_authoring_review = PASS
@@ -272,11 +303,9 @@ tree `d04d919064438639905f566994c56e0ca2de6ff4`.
 The 104 related tests passed on Linux LF and CRLF checkouts. Non-time
 outputs matched exactly. These checks grant no Windows qualification.
 
-Next deliverable — characterize cost by hidden size and graph complexity
-with matched exact controls, including cycle conditioning and tree messages
-where applicable. Check small cases against enumeration before scaling.
-Account for setup and fitting across reuse counts. No new C, user-side
-check, repeat or Gate change is pending.
+The C367 diagnostic above measures cost and numerical error by hidden
+size, topology and plan reuse with matched exact controls. It uses fixed
+methods, with zero fitting work. Keep the earlier grids out of this run.
 
 ## Previous development work — V5-B transfer across topologies
 
@@ -308,8 +337,8 @@ new Python files. These are development checks only.
 
 The follow-up separating common scale and relative state weights is
 recorded above. Do not tune a formal threshold on the exposed grid.
-No new C registration, user-side check or rerun is pending. No native
-qualification, learned structure claim or Gate change follows.
+This historical development grid needs no rerun. No native qualification,
+learned structure claim or Gate change follows from it.
 
 ## Completed integration — V5-B positive transfer reference
 
