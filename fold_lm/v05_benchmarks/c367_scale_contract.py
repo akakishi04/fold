@@ -1,0 +1,94 @@
+"""V5-B cost diagnostic. No input construction, timing or fitting on import."""
+from __future__ import annotations
+
+from . import c364_local_operator_contract as parent
+
+EXPERIMENT_ID = "C367-v5b-scale-cost"
+STAGE = "V5-B-SCALE-COST-DIAGNOSTIC"
+REVISION = "C367-R0"
+SOURCE_ANCHOR = "a42efa6aa6265634a550fcd54b46133d6e759b41"
+SEEDS = (367001, 367002, 367003)
+SIZES = (5, 8, 12, 16, 24)
+FAMILIES = ("ring", "triangle_tail", "ring_chord")
+ARMS = ("enumerate", "cutset", "min_fill", "isolated", "fixed")
+EXACT = ("enumerate", "cutset", "min_fill")
+REFERENCE = "cutset"
+DEPTHS, TEST_TEMPLATES = parent.DEPTHS, parent.TEST_TEMPLATES
+HORIZONS = (1, 64, 1024)
+TOLERANCE = 1e-10
+MAX_SCIENCE_BYTES = parent.MAX_SCIENCE_BYTES
+MAX_PUBLIC_SUMMARY_BYTES = parent.MAX_PUBLIC_SUMMARY_BYTES
+require, canonical_bytes, digest = parent.require, parent.canonical_bytes, parent.digest
+
+
+def native_configuration():
+    return dict(fixture=False, domain="c367-native-v1", cases_per_template=8,
+                seeds=list(SEEDS), sizes=list(SIZES))
+
+
+def fixture_configuration():
+    return dict(fixture=True, domain="c367-invented-fixture-v1", cases_per_template=1,
+                seeds=[910367], sizes=[5, 12])
+
+
+def validate_configuration(value):
+    require(type(value) is dict and type(value.get("fixture")) is bool,
+            "explicit C367 configuration and fixture flag")
+    target = fixture_configuration() if value["fixture"] else native_configuration()
+    require(type(value.get("seeds")) is list and type(value.get("sizes")) is list
+            and canonical_bytes(value) == canonical_bytes(target),
+            "only fixed native and invented C367 configurations are valid")
+    return target
+
+
+def active_arms(n):
+    require(type(n) is int and n in SIZES, "registered hidden count")
+    return ARMS if n <= 8 else ARMS[1:]
+
+
+def expected_work(config=None, phase="producer"):
+    cfg = validate_configuration(native_configuration() if config is None else config)
+    require(phase in ("producer", "verifier"), "registered scientific phase")
+    counts = dict.fromkeys(ARMS, 0)
+    for n in cfg["sizes"]:
+        arms = active_arms(n)
+        rotations = len(arms) if phase == "producer" else 1
+        for arm in arms:
+            counts[arm] += (len(cfg["seeds"]) * len(FAMILIES) * len(DEPTHS)
+                            * len(TEST_TEMPLATES) * cfg["cases_per_template"] * rotations)
+    tasks = sum(counts.values())
+    return dict(tasks=tasks, local_calls=tasks * sum(DEPTHS) // len(DEPTHS),
+                final_queries=tasks, **counts)
+
+
+def science_file_names():
+    return ("dataset.json", "evaluations.json", "resources.json", "summary.json",
+            "artifact-manifest.json")
+
+
+def specification():
+    return dict(schema="fold-c367-scientific-specification-v1", experiment_id=EXPERIMENT_ID,
+                revision=REVISION, source_anchor=SOURCE_ANCHOR, stage=STAGE,
+                purpose="Measure full-task cost and numerical error as the hidden graph grows",
+                configuration=native_configuration(), arithmetic="cpu-float64-numpy",
+                arms=list(ARMS), exact_arms=list(EXACT), reference=REFERENCE, enumerate_max_hidden=8,
+                families=list(FAMILIES), depths=list(DEPTHS), test_templates=list(TEST_TEMPLATES),
+                wiring="one uniform input per hidden, two distinct uniform internals per output",
+                inputs="PCG64 uniform symmetric unary 0.6, coupling 0.5, first incoming log entries 0.8",
+                pairing="shared wiring, common edge and unary draws, prior, port permutations and exterior",
+                incoming="own complete previous log table under the recorded port permutation",
+                quality="primary per-case max abs across all steps and entries, abs logZ, max abs marginal",
+                aggregation="linear p95 and maximum over cases per seed, size, family and arm",
+                replay_absolute_tolerance=TOLERANCE, exact_control_absolute_tolerance=TOLERANCE,
+                timing="one independent setup per cell and arm, all active rotations per case, no warmup",
+                order="rotate active arms by cell ordinal + case ordinal + repeat, setup by cell ordinal",
+                cost_horizons_complete_tasks=list(HORIZONS),
+                cost="setup_ns + horizon * mean full task ns across all cases and rotations",
+                cost_includes="first prior copy, port permutation, steps, trajectory capture and final query",
+                cost_excludes=["shared data", "scoring", "serialization", "independent verifier"],
+                memory="process lifetime through measurement, numeric plan bytes separately",
+                work=expected_work(), verifier_work=expected_work(phase="verifier"),
+                max_science_bytes=MAX_SCIENCE_BYTES, max_public_summary_bytes=MAX_PUBLIC_SUMMARY_BYTES,
+                decision="diagnostic only", new_population=True, new_training=False, learned_parameters=0,
+                automatic_retry=False, test_adaptation=False, learned_structure_formation=False,
+                novel_principle_proven=False, gate_f_candidate=False, production_adoption=False)
