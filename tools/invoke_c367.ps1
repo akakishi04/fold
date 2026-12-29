@@ -8,6 +8,7 @@ Set-Location -LiteralPath $Root
 function Skip-C367 {
     param([string]$Reason)
     Write-Output "invocation_skipped = $Reason"
+    Write-Output 'experiment_executed = False'
     Write-Output 'scientific_executed = False'
     Write-Output 'execution_log_publish_attempted = False'
 }
