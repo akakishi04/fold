@@ -1,8 +1,8 @@
 # FOLD experiment ledger and handoff
 
-Updated: 2026-12-27 Japan time.
+Updated: 2026-12-30 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B topology transfer development and follow-up diagnostic complete on invented inputs. No active experiment. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B Windows development reproduction reviewed. Split-scale comparison and transfer diagnostic complete on invented inputs. No active experiment. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -245,7 +245,40 @@ No authorization for automatic memory updates.
 Retain the C352/C353 typed reference. Keep all earlier evidence and do not
 repeat C356, earlier accepted science, qualification or deferred C351.
 
-## Latest development work — V5-B transfer across topologies
+## Latest development work — V5-B scale and state contrasts
+
+[Windows review, numerical results and decision](topology-windows-and-split-scale.md).
+The received Windows development summary agrees with local regeneration
+of all 864 error statistics for the first topology grid to within 6.76e-15.
+Compiled exact took 231.02 microseconds per task versus 406.85 for the
+learned correction. The learned correction reduced mean absolute logZ error
+by 30.30% and increased mean marginal error by 17.32% versus fixed unit gains.
+The Windows summary covers the first grid only.
+
+[New split-scale design](split-scale-design.md). On a new Linux development
+grid of 20 graphs and 360 shared inputs, the zero-field fixed correction
+had the lowest mean logZ error among approximations in all four groups.
+Fitting centered changes alone reduced mean marginal error by 13.01% versus
+unit. Compiled exact was faster. In a post-hoc diagnostic the same gains
+worsened marginal errors on both older square groups by 3.23% and 3.25%.
+The change in cycle length is confounded with branch shape. Both grids
+are exposed. Keep the exact reference and close this two-gain search.
+
+Independent remote review passed on the comparison at
+`ec48a4d02de47d26e2018de09d439a151a9aa4d8`,
+tree `c3e5cb2966a2e7bd77e18a680c0542412465036a`, and on the diagnostic at
+`122211d6ff1d4c8358ee57bdb945c9c2a9b78d47`,
+tree `d04d919064438639905f566994c56e0ca2de6ff4`.
+The 104 related tests passed on Linux LF and CRLF checkouts. Non-time
+outputs matched exactly. These checks grant no Windows qualification.
+
+Next deliverable — characterize cost by hidden size and graph complexity
+with matched exact controls, including cycle conditioning and tree messages
+where applicable. Check small cases against enumeration before scaling.
+Account for setup and fitting across reuse counts. No new C, user-side
+check, repeat or Gate change is pending.
+
+## Previous development work — V5-B transfer across topologies
 
 [Development report, limitations and next decision](topology-transfer-development.md).
 After C366, a generator separates new coefficients, new attachment wiring,
@@ -273,10 +306,8 @@ claim for this post-hoc diagnostic. All 24 new and 59 related tests
 passed on Linux LF and CRLF checkouts. Pyflakes was clean for all nine
 new Python files. These are development checks only.
 
-Next research decision — separate common scale and relative state weights.
-Use new topology families and numeric streams before confirmation, with
-a fixed scale correction, equal-budget fitting, exact references, worst
-errors and full costs. Do not tune a formal threshold on the exposed grid.
+The follow-up separating common scale and relative state weights is
+recorded above. Do not tune a formal threshold on the exposed grid.
 No new C registration, user-side check or rerun is pending. No native
 qualification, learned structure claim or Gate change follows.
 
