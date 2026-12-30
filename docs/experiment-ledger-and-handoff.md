@@ -2,7 +2,7 @@
 
 Updated: 2026-12-30 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C367-R0 accepted as a valid completed diagnostic. No experiment is open for execution. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C368-R0 paired product cost diagnostic, awaiting one manual Windows invocation. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -44,6 +44,43 @@ to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
 ## Formal state
+
+**C368 ACTIVE / NOT YET JUDGED**
+c368_execution_revision = C368-R0
+c368_preflight_revision = C368-P0
+c368_runtime_qualification_id = C368-PRODUCT-RUNTIME-1
+c368_runtime_scope = THIS_ATTEMPT
+c368_runtime_acceptance = PENDING_NATIVE_QUALIFICATION_AND_RESULT_REVIEW
+c368_post_authoring_review = PASS
+c368_reviewed_source_head = 3759b22928c4f1ad52e095d65d528dae9a66f352
+c368_reviewed_source_tree = a65fe93c5f9616df39bc062ffd69dae944db1d84
+c368_result_acceptance = PENDING
+
+[Preregistration](c368-product-cost-preregistration.md) ·
+[Execution and 160 ordered tests](c368-execution-registration.md) ·
+[Runtime](c368-runtime-boundary.md).
+The reviewed source above was fetched independently for numerical, execution
+and PowerShell reviews. The 12 modules passed on the author system with
+invented test inputs and local fixtures. All 2,839 paths were accounted
+for. These checks do not qualify native Windows or measure the registered
+population. C367 acceptance is recorded at `d4b305dd9900a4a4b7073f724a952fc0da74e1b8`.
+
+Use the control-only activation HEAD with `tools/invoke_active_v9.ps1`
+once on the same Windows environment. The single call covers qualification,
+current tests, 71,928 timed task evaluations, 13,608 saved primary
+replays and console publication. Do not repeat C367, retry automatically
+or move the execution branch before this attempt is resolved.
+
+After the completion message, fetch `docs/experiment-run-logs/c368/latest.json`
+and `latest.log` at the publication commit. Check the exact execution HEAD,
+log integrity, runtime and all worker proofs. Verify the registered work,
+numerical bounds, product versus fixed agreement and final evidence.
+Recompute all 567 horizon costs and product ratios to both the log-domain
+fixed approximation and the fastest exact method. Check all-seed and
+leave-one-pass-out consistency at both primary horizons. Show the errors
+alongside the costs. No automatic adoption, training or Gate change.
+If only transport failed, recover the existing log without rerunning.
+Then follow the conversation protocol sections 0.2d–0.2e in the same turn.
 
 **C367 ACCEPTED VALID DIAGNOSTIC COMPLETE (SCALE AND TOPOLOGY COST).**
 c367_execution_revision = C367-R0
