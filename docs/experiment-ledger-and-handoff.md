@@ -2,7 +2,7 @@
 
 Updated: 2026-12-30 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C367-R0 size and topology cost diagnostic, awaiting one manual Windows invocation. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C367-R0 accepted as a valid completed diagnostic. No experiment is open for execution. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -45,36 +45,29 @@ does not register a new C or authorize automatic native execution.
 
 ## Formal state
 
-**C367 ACTIVE / NOT YET JUDGED**
+**C367 ACCEPTED VALID DIAGNOSTIC COMPLETE (SCALE AND TOPOLOGY COST).**
 c367_execution_revision = C367-R0
 c367_preflight_revision = C367-P0
 c367_runtime_qualification_id = C367-SCALE-RUNTIME-1
 c367_runtime_scope = THIS_ATTEMPT
-c367_runtime_acceptance = PENDING_NATIVE_QUALIFICATION_AND_RESULT_REVIEW
+c367_runtime_acceptance = ACCEPTED_FOR_C367_P0_ONLY
+c367_runtime_reusable_certificate = FALSE
 c367_post_authoring_review = PASS
 c367_reviewed_source_head = 79d291a8d17ab8455d8fd7de0c3fe9160edd9a19
 c367_reviewed_source_tree = 0fd7f3200dc2187b1f6084546182a5bdc86b6f45
-c367_result_acceptance = PENDING
+c367_execution_head = 7eabf29a70d921140bfbee1067850de5294dabf5
+c367_result_publication = b35ede747f2908ee75b9d3b99df9a3c67cc78f5a
+c367_result_acceptance = ACCEPTED
 
-[Preregistration](c367-scale-cost-preregistration.md) ·
-[Execution and 147 ordered tests](c367-execution-registration.md) ·
-[Runtime](c367-runtime-boundary.md).
-One user invocation of `tools/invoke_active_v8.ps1` on the control-only
-activation commit performs runtime checks, tests, 63,504 timed evaluations,
-14,256 saved primary replays and console publication. The final reviewed
-source was fetched independently for numerical, execution and PowerShell
-reviews. The invented fixtures and Linux checks do not qualify Windows.
-Do not repeat C366 or the exposed development grids.
-
-Keep the execution branch stable. After the user reports completion, fetch
-`docs/experiment-run-logs/c367/latest.json` and `latest.log` from the
-publication commit. Check the exact execution HEAD and file integrity.
-Review the runtime, case counts, exact agreement and proof chain. Recompute
-each cost ratio relative to the fastest available exact method at each
-horizon and report the corresponding errors. A diagnostic grants no model
-adoption or Gate change. No automatic retry or automatic next experiment.
-If only publication failed, recover the existing log without rerunning.
-Then follow sections 0.2d–0.2e of the conversation protocol in the same turn.
+[Evidence review and all paired cost and quality tables](experiment-ledger-addendum-c367-acceptance.md).
+Native execution, all 147 tests and the saved-output verification completed.
+With 64 or 1,024 tasks per plan the isolated estimate cost less than the
+fastest exact method for every seed at n=8, 12, 16 and 24 on all three graphs.
+The fixed correction improved all six error summaries in every cell, but
+never had a consistent cost advantage over exact computation. This closes
+C367. No adoption, learned mechanism or Gate change. Investigate one
+equivalent positive-product evaluation with fresh paired data.
+[Previous handoff](handoff-history/c367-before-acceptance.md).
 
 **C358 ACCEPTED VALID NEGATIVE (GROUPED COMMAND CORE ABLATION).** Native execution valid; all six fixed conditions FAIL.
 c358_post_authoring_review = PASS

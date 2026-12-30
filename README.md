@@ -4,11 +4,9 @@
 
 現在の研究・実行状態は [実験台帳](docs/experiment-ledger-and-handoff.md) を参照してください。
 
-現在は **C367（V5-B、規模と構造別の計算費用）** のWindows実行待ちです。
-[事前登録](docs/c367-scale-cost-preregistration.md)と[一括実行の範囲](docs/c367-execution-registration.md)を確認し、
-指定された実行HEADで `tools/invoke_active_v8.ps1` を1回だけ呼び出します。
-実行環境の確認、検査、本測定、別プロセスによる保存結果の照合、ログ公開まで同じ呼び出しで進みます。
-公開後は「おわった」だけで結果レビューへ進みます。途中停止時は再実行せず、出力を保持してください。
+[C367の結果と費用・誤差表](docs/experiment-ledger-addendum-c367-acceptance.md)を **ACCEPTED VALID DIAGNOSTIC COMPLETE** として受理しました。
+同じ計画を64回・1,024回使う想定では、調べたn=8・12・16・24の全構造で孤立辺近似が最安の厳密方式を下回りました。
+隣接辺と閉路の補正は全45区分で誤差を減らしましたが、全seedで費用も下回る条件はありませんでした。方式採用と学習は保留です。
 
 C350は有効なnegativeとして受理済みです。2026-12-09の方針見直しで未実行C351を保留し、
 [初回の検証基盤資格確認を受理](docs/verification-baseline-readiness.md)しました。
