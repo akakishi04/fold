@@ -2,7 +2,7 @@
 
 Updated: 2026-12-30 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C368-R0 paired product cost diagnostic, awaiting one manual Windows invocation. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C368-R0 accepted as a valid completed diagnostic. No experiment is open for execution. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -45,42 +45,28 @@ does not register a new C or authorize automatic native execution.
 
 ## Formal state
 
-**C368 ACTIVE / NOT YET JUDGED**
+**C368 ACCEPTED VALID DIAGNOSTIC COMPLETE (PRODUCT COST).**
 c368_execution_revision = C368-R0
 c368_preflight_revision = C368-P0
 c368_runtime_qualification_id = C368-PRODUCT-RUNTIME-1
 c368_runtime_scope = THIS_ATTEMPT
-c368_runtime_acceptance = PENDING_NATIVE_QUALIFICATION_AND_RESULT_REVIEW
+c368_runtime_acceptance = ACCEPTED_FOR_C368_P0_ONLY
+c368_runtime_reusable_certificate = FALSE
 c368_post_authoring_review = PASS
 c368_reviewed_source_head = 3759b22928c4f1ad52e095d65d528dae9a66f352
 c368_reviewed_source_tree = a65fe93c5f9616df39bc062ffd69dae944db1d84
-c368_result_acceptance = PENDING
+c368_execution_head = 20b8649eccf4e2011917e57b91ba713e09d2a003
+c368_result_publication = 13d76722889631eec66934b991bc0480a524d31c
+c368_result_acceptance = ACCEPTED
 
-[Preregistration](c368-product-cost-preregistration.md) ·
-[Execution and 160 ordered tests](c368-execution-registration.md) ·
-[Runtime](c368-runtime-boundary.md).
-The reviewed source above was fetched independently for numerical, execution
-and PowerShell reviews. The 12 modules passed on the author system with
-invented test inputs and local fixtures. All 2,839 paths were accounted
-for. These checks do not qualify native Windows or measure the registered
-population. C367 acceptance is recorded at `d4b305dd9900a4a4b7073f724a952fc0da74e1b8`.
-
-Use the control-only activation HEAD with `tools/invoke_active_v9.ps1`
-once on the same Windows environment. The single call covers qualification,
-current tests, 71,928 timed task evaluations, 13,608 saved primary
-replays and console publication. Do not repeat C367, retry automatically
-or move the execution branch before this attempt is resolved.
-
-After the completion message, fetch `docs/experiment-run-logs/c368/latest.json`
-and `latest.log` at the publication commit. Check the exact execution HEAD,
-log integrity, runtime and all worker proofs. Verify the registered work,
-numerical bounds, product versus fixed agreement and final evidence.
-Recompute all 567 horizon costs and product ratios to both the log-domain
-fixed approximation and the fastest exact method. Check all-seed and
-leave-one-pass-out consistency at both primary horizons. Show the errors
-alongside the costs. No automatic adoption, training or Gate change.
-If only transport failed, recover the existing log without rerunning.
-Then follow the conversation protocol sections 0.2d–0.2e in the same turn.
+[Evidence review and complete paired tables](experiment-ledger-addendum-c368-acceptance.md).
+All 160 tests, the measurement and the saved replay completed.
+Product agreed with fixed to within 2.85e-14. At 64 and 1,024 uses per
+plan, 11 of 12 conditions were cheaper than both fixed and the fastest
+exact method for all seeds and all matched single-pass omissions.
+Keep n=16 ring_chord outside that set. No training, adoption or Gate change.
+C368 is closed. Next measure decision changes and their loss on fresh data.
+[Previous handoff](handoff-history/c368-before-acceptance.md).
 
 **C367 ACCEPTED VALID DIAGNOSTIC COMPLETE (SCALE AND TOPOLOGY COST).**
 c367_execution_revision = C367-R0

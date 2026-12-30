@@ -4,11 +4,9 @@
 
 現在の研究・実行状態は [実験台帳](docs/experiment-ledger-and-handoff.md) を参照してください。
 
-現在は **C368（V5-B、補正式を保ったまま計算費用を減らせるか）** のWindows実行待ちです。
-[事前登録](docs/c368-product-cost-preregistration.md)と[一括実行の範囲](docs/c368-execution-registration.md)を確認し、
-指定された実行HEADで `tools/invoke_active_v9.ps1` を1回だけ呼び出します。
-実行環境の確認、検査、本測定、別プロセスによる保存結果の照合、ログ公開まで同じ呼び出しで進みます。
-公開後は「おわった」だけで結果レビューへ進みます。途中停止時は再実行せず、出力を保持してください。
+[C368の結果と費用・誤差表](docs/experiment-ledger-addendum-c368-acceptance.md)を **ACCEPTED VALID DIAGNOSTIC COMPLETE** として受理しました。
+補正の積形式は従来の対数版と許容差内で一致し、反復利用時に12条件中11条件で従来版と最安厳密方式の両方を下回りました。
+n=16のring_chordは候補外です。次は選択の食い違いとその損失を測ります。
 
 [C367の結果と費用・誤差表](docs/experiment-ledger-addendum-c367-acceptance.md)を **ACCEPTED VALID DIAGNOSTIC COMPLETE** として受理しました。
 同じ計画を64回・1,024回使う想定では、調べたn=8・12・16・24の全構造で孤立辺近似が最安の厳密方式を下回りました。
