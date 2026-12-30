@@ -2,7 +2,7 @@
 
 Updated: 2026-12-30 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C368-R0 accepted as a valid completed diagnostic. No experiment is open for execution. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C369-R0 choice fidelity diagnostic, awaiting one manual Windows invocation. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -44,6 +44,43 @@ to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
 ## Formal state
+
+**C369 ACTIVE / NOT YET JUDGED**
+c369_execution_revision = C369-R0
+c369_preflight_revision = C369-P0
+c369_runtime_qualification_id = C369-CHOICE-RUNTIME-1
+c369_runtime_scope = THIS_ATTEMPT
+c369_runtime_acceptance = PENDING_NATIVE_QUALIFICATION_AND_RESULT_REVIEW
+c369_post_authoring_review = PASS
+c369_reviewed_source_head = cb5bff26f51fdaa4525b203c5a5f682a72177ba7
+c369_reviewed_source_tree = f56e2b5caf56a2d7c39c2a3bbc5b5706ab456648
+c369_result_acceptance = PENDING
+
+[Preregistration](c369-choice-fidelity-preregistration.md) ·
+[Execution and 169 ordered tests](c369-execution-registration.md) ·
+[Runtime](c369-runtime-boundary.md).
+Independent reviews used fresh copies of the remote numerical, execution
+and PowerShell sources. The author environment passed all 13 modules on
+local fixtures. All 2,860 paths were accounted for. Windows qualification
+and the registered TEST measurement remain pending. C368 acceptance is
+recorded at `f867ea5c0e52675bc783c45e8105c480608a61f6`.
+
+Use `tools/invoke_active_v10.ps1` once on the control-only activation
+HEAD in the same Windows environment. Qualification, tests, 215,784
+timed tasks, offline scoring, 40,824 primary replays and publication
+are part of this call. Preserve all attempts. Do not repeat C368, retry
+automatically or move the execution branch before this attempt is resolved.
+
+After the completion message, fetch `docs/experiment-run-logs/c369/latest.json`
+and `latest.log` at the publication commit. Check HEAD, integrity, runtime,
+all worker proofs, actual workload, replay and the final records.
+Reconcile 36 choice rows. Start with 4,752 nonconcentrated cases on the
+11 C368 stable conditions. Compare MAP disagreements and loss per seed
+and overall, then bit choices, missed flips, strata and controls.
+Recompute the 567 horizon costs and matched omissions, keeping the
+scientific cohort fixed. No automatic adoption, training or Gate change.
+If only publication failed, recover the existing log without rerunning.
+Then follow the conversation protocol sections 0.2d–0.2e in the same turn.
 
 **C368 ACCEPTED VALID DIAGNOSTIC COMPLETE (PRODUCT COST).**
 c368_execution_revision = C368-R0

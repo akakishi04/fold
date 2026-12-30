@@ -4,6 +4,12 @@
 
 現在の研究・実行状態は [実験台帳](docs/experiment-ledger-and-handoff.md) を参照してください。
 
+現在は **C369（V5-B、近似計算で最終的な選択がどれだけ変わるか）** のWindows実行待ちです。
+[事前登録](docs/c369-choice-fidelity-preregistration.md)と[一括実行の範囲](docs/c369-execution-registration.md)を確認し、
+指定された実行HEADで `tools/invoke_active_v10.ps1` を1回だけ呼び出します。
+環境確認、検査、本測定、選択の採点、別プロセスでの保存結果の照合、ログ公開を一括して行います。
+公開後は「おわった」だけでレビューに進みます。途中停止時は再実行せず、出力を保持してください。
+
 [C368の結果と費用・誤差表](docs/experiment-ledger-addendum-c368-acceptance.md)を **ACCEPTED VALID DIAGNOSTIC COMPLETE** として受理しました。
 補正の積形式は従来の対数版と許容差内で一致し、反復利用時に12条件中11条件で従来版と最安厳密方式の両方を下回りました。
 n=16のring_chordは候補外です。次は選択の食い違いとその損失を測ります。
