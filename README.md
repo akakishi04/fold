@@ -4,12 +4,9 @@
 
 現在の研究・実行状態は [実験台帳](docs/experiment-ledger-and-handoff.md) を参照してください。
 
-**C370-R0 は実機測定待ちです。** [事前登録](docs/c370-selective-replay-preregistration.md)に従い、
-近似計算の上位2候補の確率差が1ポイント未満のときだけ、元の入力から厳密に計算し直します。
-新たな7,776課題で、1位の不一致と損失、個別ビットの判断、計画作成と再計算を含む時間を比較します。
-[実行登録](docs/c370-execution-registration.md)と[実行環境](docs/c370-runtime-boundary.md)を参照してください。
-実行は有効化したHEADを指定して[リポジトリ内のv11](tools/invoke_active_v11.ps1)から1回です。
-完了報告後に公開ログを照合します。停止した試行はそのまま保存してください。
+[C370の選択的再計算の結果](docs/experiment-ledger-addendum-c370-acceptance.md)を **ACCEPTED VALID DIAGNOSTIC COMPLETE** として受理しました。
+主比較4,752件のうち213件を解き直し、厳密計算と1位が異なる課題は12件から0件に減りました。
+個別ビットの不一致は26件中24件が残りました。計画を繰り返し使用する場合は12条件で時間の優位を確認しました。
 
 [C369の結果と選択・費用の集計](docs/experiment-ledger-addendum-c369-acceptance.md)を **ACCEPTED VALID DIAGNOSTIC COMPLETE** として受理しました。
 主比較4,752課題で補正により1位の不一致が56件から5件へ減少し、3 seedとも確率損失が減りました。
