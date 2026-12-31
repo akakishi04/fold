@@ -2,7 +2,7 @@
 
 Updated: 2026-12-31 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C370-R0 accepted as a valid completed diagnostic. No experiment is open for execution. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C371-R0 marginal replay is open for one native invocation. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -44,6 +44,48 @@ to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
 ## Formal state
+
+**C371 ACTIVE / NOT YET JUDGED**
+c371_execution_revision = C371-R0
+c371_preflight_revision = C371-P0
+c371_runtime_qualification_id = C371-BIT-RUNTIME-1
+c371_runtime_scope = THIS_ATTEMPT
+c371_runtime_acceptance = PENDING_NATIVE_QUALIFICATION_AND_RESULT_REVIEW
+c371_post_authoring_review = PASS
+c371_reviewed_source_head = 68645ce06bc8529b8152a2139aa304158c3047a2
+c371_reviewed_source_tree = 9344e4e724033684897f91082eb836ac7d51a205
+c371_result_acceptance = PENDING
+
+[Preregistration](c371-bit-replay-preregistration.md) ·
+[Execution and 198 ordered tests](c371-execution-registration.md) ·
+[Runtime](c371-runtime-boundary.md) ·
+[C370 acceptance](experiment-ledger-addendum-c370-acceptance.md)
+at `cae5d35f4d8ca67d6caa98842e1bb23129438a63`.
+
+C370 left 24 of 26 marginal disagreements in the primary cohort.
+Compare the joint-only replay policy with the same rule extended to
+any binary margin strictly below 0.01. Both policies use their own
+proposal and pay for both plans and all triggered full computations.
+Record the number of additional reruns, the bit disagreements corrected
+and the change in expected loss. For the primary decision compare costs
+on the same 4,752 nonconcentrated cases in 11 fixed pairs. Retain timing
+for all 7,776 fresh cases separately. Close this hand-written routing
+comparison after review and retain the measurements as controls for
+learned computation. No adoption, training or Gate decision.
+
+The author environment passed 14 modules and 198 tests. Independent
+post-authoring reviews checked the remote numerical, execution and
+PowerShell paths. All 2,904 tracked paths are accounted for, including
+420 consumer pins. Native Windows readiness and measurement remain pending.
+
+Parse the [v12 dispatcher](../tools/invoke_active_v12.ps1) and invoke it
+once with the exact activation HEAD. Keep the branch unchanged during
+execution. One invocation covers runtime qualification, tests, measurement,
+saved verification and publication. On completion retrieve both remote
+C371 log files, verify their identities, reconcile the evidence and
+recompute paired totals and pass omissions before taking the next step
+under protocol 0.2d and 0.2e. Preserve every failed attempt. No automatic
+retry. Recover only the existing log if publication alone failed.
 
 **C370 ACCEPTED VALID DIAGNOSTIC COMPLETE (SELECTIVE REPLAY).**
 c370_execution_revision = C370-R0
