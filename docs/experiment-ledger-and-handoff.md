@@ -2,7 +2,7 @@
 
 Updated: 2026-12-31 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C369-R0 accepted as a valid completed diagnostic. No experiment is open for execution. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C370-R0 selective replay is open for one native invocation. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -44,6 +44,50 @@ to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
 ## Formal state
+
+**C370 ACTIVE / NOT YET JUDGED**
+c370_execution_revision = C370-R0
+c370_preflight_revision = C370-P0
+c370_runtime_qualification_id = C370-ROUTE-RUNTIME-1
+c370_runtime_scope = THIS_ATTEMPT
+c370_runtime_acceptance = PENDING_NATIVE_QUALIFICATION_AND_RESULT_REVIEW
+c370_post_authoring_review = PASS
+c370_reviewed_source_head = 5a1d0bbf5680145c4739ed309a26f60fc6337f10
+c370_reviewed_source_tree = 094f9b4a60df4dedaa1ef2c728c59a3c10490724
+c370_result_acceptance = PENDING
+
+[Preregistration](c370-selective-replay-preregistration.md) ·
+[Execution and 184 ordered tests](c370-execution-registration.md) ·
+[Runtime](c370-runtime-boundary.md) ·
+[C369 acceptance](experiment-ledger-addendum-c369-acceptance.md)
+at `5590d25ec86193cf6f13a685944ea12d58cdb30e`.
+
+The C369 result motivates measuring the cost of acting on the observed
+margin. In 7,776 fresh synthetic cases compare product with a routed
+method that pays for both plans. It recomputes the whole trajectory
+using cutset from the original input only when its own product proposal
+has a top-two probability gap strictly below 0.01. Review joint choices
+and individual bits separately. Retain the 4,752-case primary comparison
+and the ten previously stable pairs for the joint cost analysis.
+No training, self-formation, adoption or Gate decision.
+
+All 14 modules and 184 tests passed in the author environment. Independent
+remote reviews covered numerical decisions, work accounting, CLI arguments,
+readiness, PowerShell and publication. The wiring description was corrected
+and reviewed again on the remote revision above. Every output samples two
+distinct variables from all n+3 internal variables. The executable code
+was unchanged. All 2,882 tracked paths are accounted for, including 400
+consumer pins. The Windows runtime and native science remain pending.
+
+Invoke the [v11 dispatcher](../tools/invoke_active_v11.ps1) once with the
+exact activation HEAD after parsing it in PowerShell. Keep the branch
+unchanged during the run. One invocation covers qualification, tests,
+measurement, saved replay and publication. On completion retrieve both
+remote C370 log files, verify the execution HEAD and evidence, reconstruct
+the paired decisions and timing ratios from the published aggregates,
+then decide and prepare the next work under protocol 0.2d and 0.2e.
+Preserve any failed attempt. No automatic retry. Recover only the existing
+log if publication alone failed.
 
 **C369 ACCEPTED VALID DIAGNOSTIC COMPLETE (CHOICE FIDELITY).**
 c369_execution_revision = C369-R0
