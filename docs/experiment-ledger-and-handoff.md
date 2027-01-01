@@ -2,7 +2,7 @@
 
 Updated: 2027-01-02 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision and restricted exact carry references available for opt-in use. Carry, response and single-slot length studies complete in development. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision and restricted exact carry references available for opt-in use. Single-slot, selective two-slot and bounded identity studies complete in development. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -43,6 +43,25 @@ not leave the project's next deliverable empty. INVALID directs the next work
 to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
+## V5-B selective updates and unseen transitions after C371
+
+[Report, protocols, audit digests and source commits](selective-update-after-c371.md).
+In the 64-step mixed task the original two-slot FOLD path was exact on 47/1,536
+trajectories. Re-embedding the model's own predictions reached 1,536/1,536 for
+FOLD, Dense and Shared alike. All nine models already had perfect one-step tables.
+Keep recoding as a development control for discrete tasks with explicit destinations.
+When only 48 of 64 ordered pairs were taught per table, FOLD got 22/288 withheld
+pairs right, Dense 23 and Shared 16. No FOLD-specific advantage was established.
+
+A separate, manually specified library of two-step expressions recovered 71/72
+opaque polygon composition tables and abstained once. Both fixed rules abstained
+on all 72. Changing only one invisible block left the observations identical,
+and all 71 proposed completions then failed. Treat inferred rules as provisional.
+Next development target is revising a proposed rule after a counterexample,
+preserving observations and measuring collateral errors, work and memory
+against full recomputation and reset. No default core change, formal TEST,
+native run, C372 registration, ACTIVE or Gate change.
+
 ## V5-B retention and update behavior after C371
 
 [Results, protocols, source pins and audit hashes](carry-response-after-c371.md).
@@ -62,9 +81,8 @@ the original FOLD model got all eight starts right throughout on 13 streams, bot
 together succeeded on all 384. All three original cores succeeded on all 29,288 remaining
 short inputs. The study does not establish automatic routing or a FOLD-specific advantage.
 
-Next development target is selective update with two independently addressed values,
-including an operation that depends on the previous state. Compare an unconditional reset,
-a specified-slot update, Dense, Shared and the direct rule. Keep all accepted evidence,
+The follow-up above compared a reset, a specified-slot update, Dense, Shared and the direct
+rule on two values with operations that depend on the previous state. Keep all accepted evidence,
 default cores, native runtime and Gate state unchanged. No ACTIVE or C372 registration.
 
 ## V5-B direction selection and integration after C371
