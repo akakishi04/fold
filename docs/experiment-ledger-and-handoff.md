@@ -2,7 +2,7 @@
 
 Updated: 2027-01-02 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision reference integrated for opt-in use. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision and restricted exact carry references available for opt-in use. Carry, response and single-slot length studies complete in development. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -43,6 +43,30 @@ not leave the project's next deliverable empty. INVALID directs the next work
 to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
+## V5-B retention and update behavior after C371
+
+[Results, protocols, source pins and audit hashes](carry-response-after-c371.md).
+The question following the direction study was evaluated in four development comparisons.
+The learned local operator and the matched fixed formula missed the same one of 1,152
+carry pairs. The learned operator reduced the primary angular error of the response
+by 19.15% on new inputs. Exact effects became very small by depth 32.
+[Restricted exact decisions](../fold_lm/v05_benchmarks/carry_reference.py) matched the full
+oracle on 5,760 questions. This opt-in interface does not return absolute log masses.
+
+In the existing teacher-routed condition task, the FOLD model trained on three operations
+got 194 of 3,072 full trajectories right at length 64. Keeping state unchanged on HOLD and
+discarding old state on a full UPDATE raised this to 3,072 with frozen weights.
+Dense and Shared reached the same ceiling. The follow-up removed the distractor hint
+and excluded the union of all short training and validation splits. On 384 common streams,
+the original FOLD model got all eight starts right throughout on 13 streams, both changes
+together succeeded on all 384. All three original cores succeeded on all 29,288 remaining
+short inputs. The study does not establish automatic routing or a FOLD-specific advantage.
+
+Next development target is selective update with two independently addressed values,
+including an operation that depends on the previous state. Compare an unconditional reset,
+a specified-slot update, Dense, Shared and the direct rule. Keep all accepted evidence,
+default cores, native runtime and Gate state unchanged. No ACTIVE or C372 registration.
+
 ## V5-B direction selection and integration after C371
 
 [Results, interpretation and reproduction](decision-direction-after-c371.md).
@@ -62,7 +86,7 @@ choices coincided on every query. Retain the fixed option, with full forward as 
 [PositiveDecisionReference](../fold_lm/v05_benchmarks/positive_decision_reference.py)
 is integrated at `4700975c35fd62656e29c08bbef5bdb464e37e9e` for decision-only comparisons on
 materialized inputs. All 14,400 decision sets were checked through the API. Full distribution
-and trajectory consumers retain their old reference. The next scientific question concerns
+and trajectory consumers retain their old reference. The follow-up above investigated
 learned local operations on inputs that require retaining earlier information without an
 obvious exterior cue. Keep the exact decision references as controls. No C372 registration,
 native run or Gate change. The new comparisons are developer evidence only.
