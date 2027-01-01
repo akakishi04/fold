@@ -5,6 +5,7 @@ import numpy as np
 
 from tools import replay_value_audit as audit
 from tools import replay_value_cost as cost
+from tools import replay_value_followup as follow
 
 
 class DiagnosticTests(unittest.TestCase):
@@ -51,6 +52,9 @@ class DiagnosticTests(unittest.TestCase):
             self.assertTrue(any(masks["learned"]) and not all(masks["learned"]))
             times = cost.measure(cell, selector, masks)
             self.assertEqual(len(times["fast"]["selector"]), 6)
+            masks["simple"] = np.min(r._features(cell, r._run(cell, "product")[-1])[2], axis=1) < .008
+            sample = follow.additional(cell, selector, {a: np.asarray(b) for a, b in masks.items()})
+            self.assertEqual({v["i"] for v in sample["timings"]}, set(range(15, 30)))
             masks["learned"][0] = not masks["learned"][0]
             with self.assertRaises(ValueError):
                 cost.measure(cell, selector, masks)
