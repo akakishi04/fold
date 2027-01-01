@@ -4,12 +4,9 @@
 
 現在の研究・実行状態は [実験台帳](docs/experiment-ledger-and-handoff.md) を参照してください。
 
-**C371-R0 は実機測定待ちです。** [事前登録](docs/c371-bit-replay-preregistration.md)に従い、
-8候補の1位が僅差のときに加え、各ビットの0と1が僅差のときも厳密に解き直す効果を調べます。
-新しい7,776課題を使い、主比較では同じ4,752件で判断の食い違い、損失、追加計算の時間を比較します。
-[実行登録](docs/c371-execution-registration.md)と[実行環境](docs/c371-runtime-boundary.md)を参照してください。
-有効化したHEADを指定し、[リポジトリ内のv12](tools/invoke_active_v12.ps1)から1回実行します。
-完了報告後に公開ログを確認します。停止した試行はそのまま保存してください。
+[C371の結果と系列総括](docs/experiment-ledger-addendum-c371-acceptance.md)を **ACCEPTED VALID DIAGNOSTIC COMPLETE** として受理しました。
+主比較4,752件で追加154件を解き直し、個別判断の不一致が20件から0件になりました。
+11条件中9条件で改善と反復費用の優位が両立しました。手製の分岐の比較を終了しました。
 
 [C370の選択的再計算の結果](docs/experiment-ledger-addendum-c370-acceptance.md)を **ACCEPTED VALID DIAGNOSTIC COMPLETE** として受理しました。
 主比較4,752件のうち213件を解き直し、厳密計算と1位が異なる課題は12件から0件に減りました。
