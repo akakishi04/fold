@@ -2,7 +2,7 @@
 
 Updated: 2027-01-01 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection closed in development. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -43,7 +43,26 @@ not leave the project's next deliverable empty. INVALID directs the next work
 to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
-## C372 candidate — development only, no registration
+## C372 candidate — development evaluation complete, no registration
+
+[Learned replay results](replay-value-development-after-c371.md) ·
+[study protocol](replay-value-development-protocol.md).
+Primary source `d0c425c990f055f3c2fcc00a272509d6df26687f`,
+post hoc diagnostics `921a8539117d5108f53f2e5b509aeab9a2ab748b` and
+`c01d0cd673ab21861c9bc2681afd46f4e79c9f17`. The single-query comparison
+is complete. Across 442,368 fresh DEV examples, predicted avoided loss reduced
+mean decision loss by 52.58% relative to C371 dual and 83.13% relative to the
+calibrated margin control. Bit disagreements fell from 41 to 16 versus dual,
+but top-state disagreements rose from 5 to 9. Replays fell from 33,374 to
+25,132 (24.70% versus the 25% target). End-to-end elapsed ratios versus dual
+were 1.0407 on the primary sample and 1.0128 for a faster selector on separate
+timing rows. Neither established a speed advantage. Close this implementation.
+Keep the ranking comparison as a control. The next research question is whether
+separate protection for the top state and a cheaper bit decision using quantities
+already computed in the proposal can meet both quality and time constraints.
+Use fresh inputs for that comparison. No new registration, native run, TEST or Gate change.
+
+### Earlier decision study
 
 [Decision study and next question](formation-decision-after-c371.md) ·
 [development protocol](formation-decision-protocol.md). Independent remote source review
@@ -55,10 +74,8 @@ Close the five-term search. On 98,304 nested queries, C371 dual changed decision
 on 676 of its 7,384 replay triggers and missed five bit decisions.
 Its original accepted evidence is unchanged.
 
-Candidate question for C372: can predicted avoided decision loss reduce replay
-work and total time while preserving decision quality? First compare on fresh,
-single-query development examples against dual and a simple matched-budget margin rule.
-No activation, no formal TEST or native run. No Gate change.
+This study motivated the completed single-query comparison above against
+dual and a calibrated margin rule under the same calibration budget.
 
 ## Development after C371
 
