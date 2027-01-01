@@ -1,8 +1,8 @@
 # FOLD experiment ledger and handoff
 
-Updated: 2026-12-31 Japan time.
+Updated: 2027-01-01 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. The five-term TRAIN/DEV study is complete. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -43,6 +43,20 @@ not leave the project's next deliverable empty. INVALID directs the next work
 to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
+## Development after C371
+
+[Five-term study](formation-development-after-c371.md) · [development protocol](formation-development-protocol.md).
+Source `96d6593301ad1f96be8a95ca5d3c9fb44850c531`, post hoc attribution
+`83f3d16e14d021ec2e735577c329dcec7259ec8e`. Both retrieved for independent review.
+On 864 development tasks with a topology omitted from TRAIN, the selected correction
+reduced trajectory error by 65.48% relative to product. It beat a fixed five-term
+fit in only one of three seeds and took longer than cutset in all three.
+Both learned approaches introduced the same four new decision errors across
+all 3,888 DEV tasks. Close this search. Retain the controls. The next development
+question is whether scoring on held-out training wirings by downstream decision loss
+and computation cost improves transfer under the same teacher budget. Use fresh
+development inputs. No native run requested, no new formal TEST, no Gate change.
+
 ## Formal state
 
 **C371 ACCEPTED VALID DIAGNOSTIC COMPLETE (MARGINAL REPLAY).**
@@ -66,8 +80,7 @@ and disagreements. Nine of 11 pairs combined improvement and stable
 cost advantage under reuse in the same population. Joint decisions
 already agreed. Maximum marginal error was unchanged. Retain the
 fixed references and close this hand-written replay comparison.
-Move to a separate development study of learning a correction from
-TRAIN and applying it to another graph. No Gate or adoption change.
+The subsequent TRAIN/DEV study is recorded above. No Gate or adoption change.
 [Prior handoff](handoff-history/c371-before-acceptance.md).
 
 **C370 ACCEPTED VALID DIAGNOSTIC COMPLETE (SELECTIVE REPLAY).**

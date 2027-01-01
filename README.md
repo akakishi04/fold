@@ -4,6 +4,10 @@
 
 現在の研究・実行状態は [実験台帳](docs/experiment-ledger-and-handoff.md) を参照してください。
 
+[C371後の開発評価](docs/formation-development-after-c371.md)で、補正式を訓練例から組み立てて別の配線に適用しました。
+主対象864件の平均誤差は補正前から65.48%減りました。固定5項を上回ったのは3 seed中1つで、
+厳密計算より時間もかかりました。この方式での実機試行は見送ります。
+
 [C371の結果と系列総括](docs/experiment-ledger-addendum-c371-acceptance.md)を **ACCEPTED VALID DIAGNOSTIC COMPLETE** として受理しました。
 主比較4,752件で追加154件を解き直し、個別判断の不一致が20件から0件になりました。
 11条件中9条件で改善と反復費用の優位が両立しました。手製の分岐の比較を終了しました。
