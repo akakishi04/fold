@@ -2,7 +2,7 @@
 
 Updated: 2027-01-01 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. The five-term TRAIN/DEV study is complete. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection closed in development. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -43,6 +43,23 @@ not leave the project's next deliverable empty. INVALID directs the next work
 to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
+## C372 candidate — development only, no registration
+
+[Decision study and next question](formation-decision-after-c371.md) ·
+[development protocol](formation-decision-protocol.md). Independent remote source review
+covered `f7f9bf6c3f75ddf09466cfe3bd3d5fa56a5bb17c` and the post hoc diagnostic
+`b14d33605e55dcef7937d21f0bc9e3e627953914`.
+Under the same SELECT occurrence cap, downstream loss did not beat both trajectory
+selection and a fixed fit in any of three seeds on the primary DEV population.
+Close the five-term search. On 98,304 nested queries, C371 dual changed decisions
+on 676 of its 7,384 replay triggers and missed five bit decisions.
+Its original accepted evidence is unchanged.
+
+Candidate question for C372: can predicted avoided decision loss reduce replay
+work and total time while preserving decision quality? First compare on fresh,
+single-query development examples against dual and a simple matched-budget margin rule.
+No activation, no formal TEST or native run. No Gate change.
+
 ## Development after C371
 
 [Five-term study](formation-development-after-c371.md) · [development protocol](formation-development-protocol.md).
@@ -52,10 +69,7 @@ On 864 development tasks with a topology omitted from TRAIN, the selected correc
 reduced trajectory error by 65.48% relative to product. It beat a fixed five-term
 fit in only one of three seeds and took longer than cutset in all three.
 Both learned approaches introduced the same four new decision errors across
-all 3,888 DEV tasks. Close this search. Retain the controls. The next development
-question is whether scoring on held-out training wirings by downstream decision loss
-and computation cost improves transfer under the same teacher budget. Use fresh
-development inputs. No native run requested, no new formal TEST, no Gate change.
+all 3,888 DEV tasks. Close this search. Retain the controls. The follow-up decision study above tested the proposed change of selection objective. No native run requested, no new formal TEST, no Gate change.
 
 ## Formal state
 
