@@ -1,8 +1,8 @@
 # FOLD experiment ledger and handoff
 
-Updated: 2027-01-01 Japan time.
+Updated: 2027-01-02 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision reference integrated for opt-in use. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -43,7 +43,31 @@ not leave the project's next deliverable empty. INVALID directs the next work
 to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
-## C372 candidate — development evaluation complete, no registration
+## V5-B direction selection and integration after C371
+
+[Results, interpretation and reproduction](decision-direction-after-c371.md).
+The open question from the prior learned replay study has been evaluated.
+[Split routing](split-replay-protocol.md) preserved the nine top-state misses on 442,368 new DEV
+queries but increased bit disagreements from 31 to 159. Restarting from the last step with
+escalation cut extra stages by 40.79% but introduced seven new misses. Close both variants.
+
+[Backward evaluation](backward-decision-protocol.md) produced all four decisions of the
+full reference on 8,640 queries. The matched forward and backward implementations used
+64,800 and 15,269 stages. Elapsed time decreased by 61.26% in this mix.
+[Paired initial-input stress](prefix-probe-protocol.md) added 5,760 queries. The backward path
+never stopped early on the 967 pairs whose answers changed, and cost 17.12% more than
+forward when the first input was carried through all stages. Learned and fixed direction
+choices coincided on every query. Retain the fixed option, with full forward as default.
+
+[PositiveDecisionReference](../fold_lm/v05_benchmarks/positive_decision_reference.py)
+is integrated at `4700975c35fd62656e29c08bbef5bdb464e37e9e` for decision-only comparisons on
+materialized inputs. All 14,400 decision sets were checked through the API. Full distribution
+and trajectory consumers retain their old reference. The next scientific question concerns
+learned local operations on inputs that require retaining earlier information without an
+obvious exterior cue. Keep the exact decision references as controls. No C372 registration,
+native run or Gate change. The new comparisons are developer evidence only.
+
+## Earlier C372 candidate — development evaluation complete, no registration
 
 [Learned replay results](replay-value-development-after-c371.md) ·
 [study protocol](replay-value-development-protocol.md).
@@ -57,10 +81,9 @@ but top-state disagreements rose from 5 to 9. Replays fell from 33,374 to
 25,132 (24.70% versus the 25% target). End-to-end elapsed ratios versus dual
 were 1.0407 on the primary sample and 1.0128 for a faster selector on separate
 timing rows. Neither established a speed advantage. Close this implementation.
-Keep the ranking comparison as a control. The next research question is whether
-separate protection for the top state and a cheaper bit decision using quantities
-already computed in the proposal can meet both quality and time constraints.
-Use fresh inputs for that comparison. No new registration, native run, TEST or Gate change.
+Keep the ranking comparison as a control. The follow-up study above evaluated separate
+protection for the top state and a cheaper bit decision on fresh inputs.
+No new registration, native run, TEST or Gate change.
 
 ### Earlier decision study
 
