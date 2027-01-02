@@ -2,7 +2,7 @@
 
 Updated: 2027-01-02 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision and restricted exact carry references available for opt-in use. Single-slot, selective two-slot and bounded identity studies complete in development. Counterexample revision and observation reuse evaluated. Direct evidence reuse and table-first state sharing are available for opt-in use. Learned revision transferred to unseen pairs with supplied relation features. A FOLD advantage over Dense did not replicate. Shared state formation from paired observations, new initializations and targeted confirmation were evaluated in development. Learned check allocation and compact decision references are available for opt-in comparison. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision and restricted exact carry references available for opt-in use. Single-slot, selective two-slot and bounded identity studies complete in development. Counterexample revision and observation reuse evaluated. Direct evidence reuse and table-first state sharing are available for opt-in use. Learned revision transferred to unseen pairs with supplied relation features. A FOLD advantage over Dense did not replicate. Shared state formation from paired observations, new initializations and targeted confirmation were evaluated in development. Learned check allocation and compact decision references are available for opt-in comparison. Temporal decisions, biased observation and propagation to a related cell have been evaluated in development. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -43,6 +43,34 @@ not leave the project's next deliverable empty. INVALID directs the next work
 to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
+## V5-B transfer decisions from observed outcomes after C371
+
+[Five studies, controls, costs and replication records](stream-transfer-after-c371.md).
+Continuing occasional checks allowed a paused rule to resume. In the primary
+partial-change schedule, the three frozen FOLD predictors lost 23, 37 and
+26 correct-cell equivalents against uninterrupted transfer with the same
+196 checks. They did improve on uninterrupted transfer after abrupt changes.
+No FOLD-specific advantage was established. Concentrating checks in one
+context can conceal a decline in another.
+
+In a fresh evaluation, passing one observation to the opposite corner of
+the same block improved 32-step exact histories by 210 of 46,080 under the
+primary schedule and lost 45 when changes were sampled at cell level.
+This relation was supplied. Paying for two observations at once made changes
+in agreement observable but reduced opportunities to reuse a single answer.
+In the primary comparison with 600 checks, using the latest paired agreement
+lost 45 points against checking once on each table and always propagating.
+
+Keep the [gate](../fold_lm/v05_benchmarks/stream_gate.py) and
+[local relation](../fold_lm/v05_benchmarks/stream_partner.py) as opt-in
+references. Close threshold tuning on this distribution. Next investigate
+whether a model can choose where to propagate a correction from observed
+examples of relations, including abstention. Separate informative examples
+from controls with identical observations, permute location identities and
+test mismatched examples. Charge for acquiring the examples and check all
+32 steps against the supplied rule, Dense and Shared. No default change,
+online weight update, ACTIVE, C372, formal TEST or Gate change.
+
 ## V5-B learning when to verify after C371
 
 [Results, procedures, source commits and audit hashes](check-value-after-c371.md).
@@ -60,9 +88,8 @@ references. The small linear policy gained 47.75 correct-cell equivalents on
 per check and excluding direct answers. One shared-symbol condition contributed
 +79.125. Across the other nine the difference was -31.375, or +24.125 with
 directly observed answers credited. Do not enable automatic consolidation.
-Next investigate whether past observed outcomes alone can stop and resume
-transfer after a change in reliability. Account for selective observation,
-random checks and recovery delay. No ACTIVE, C372, formal TEST or Gate change.
+The follow-up on selective observation, random checks and recovery delay is
+reported above. No ACTIVE, C372, formal TEST or Gate change.
 
 ## V5-B shared state and checking a tentative revision after C371
 
