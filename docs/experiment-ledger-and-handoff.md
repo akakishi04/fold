@@ -2,7 +2,7 @@
 
 Updated: 2027-01-02 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision and restricted exact carry references available for opt-in use. Single-slot, selective two-slot and bounded identity studies complete in development. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision and restricted exact carry references available for opt-in use. Single-slot, selective two-slot and bounded identity studies complete in development. Counterexample revision and observation reuse evaluated. A revision-specific direct evidence reference is available for opt-in use. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -43,6 +43,29 @@ not leave the project's next deliverable empty. INVALID directs the next work
 to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
+## V5-B counterexamples and evidence reuse after C371
+
+[Report, protocols, source commits and audit hashes](revision-after-c371.md).
+Under the Latin assumption, revising an affected rectangle and replaying only
+affected transitions restored all 257,792 histories on 143 answered tables.
+The 32-symbol mixed updates took 20.6% less time, but full replay was faster
+for 8 and 16 symbols. A single off-rectangle exception broke 504/6,144 histories
+in a separate test of the locality assumption. Keep inferred values provisional.
+
+[Direct observations by revision](../fold_lm/v05_benchmarks/scoped_evidence.py)
+reproduced 9,216/9,216 histories on 48 streams with externally supplied revision
+labels. Carrying observations between batches within each version reduced
+requests from 13,717 to 3,060. Silent version changes broke 245 histories.
+On those same streams, batching pending reads took 608 simulated rounds versus
+96 for fetching all 3,072 missing values across versions at first use.
+This is a reference for measured facts. No weight update or learned transfer
+has been established. No default core, native, formal TEST, C372, ACTIVE or Gate change.
+
+Next development target is transfer to never-observed pairs at equal acquisition
+budgets. Compare direct evidence storage and fixed identity inference with a
+revisable hypothesis. Score damage on old answers and abstention separately.
+Use the new reference to exclude simple reuse of measured values from transfer.
+
 ## V5-B selective updates and unseen transitions after C371
 
 [Report, protocols, audit digests and source commits](selective-update-after-c371.md).
@@ -57,9 +80,8 @@ A separate, manually specified library of two-step expressions recovered 71/72
 opaque polygon composition tables and abstained once. Both fixed rules abstained
 on all 72. Changing only one invisible block left the observations identical,
 and all 71 proposed completions then failed. Treat inferred rules as provisional.
-Next development target is revising a proposed rule after a counterexample,
-preserving observations and measuring collateral errors, work and memory
-against full recomputation and reset. No default core change, formal TEST,
+The subsequent revision study above compared collateral errors, work and
+memory against full replay and reset. No default core change, formal TEST,
 native run, C372 registration, ACTIVE or Gate change.
 
 ## V5-B retention and update behavior after C371
