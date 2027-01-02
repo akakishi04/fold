@@ -2,7 +2,7 @@
 
 Updated: 2027-01-02 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision and restricted exact carry references available for opt-in use. Single-slot, selective two-slot and bounded identity studies complete in development. Counterexample revision and observation reuse evaluated. Direct evidence reuse and table-first state sharing are available for opt-in use. Learned revision transferred to unseen pairs with supplied relation features. A FOLD advantage over Dense did not replicate. Shared state formation from paired observations, new initializations and targeted confirmation were evaluated in development. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision and restricted exact carry references available for opt-in use. Single-slot, selective two-slot and bounded identity studies complete in development. Counterexample revision and observation reuse evaluated. Direct evidence reuse and table-first state sharing are available for opt-in use. Learned revision transferred to unseen pairs with supplied relation features. A FOLD advantage over Dense did not replicate. Shared state formation from paired observations, new initializations and targeted confirmation were evaluated in development. Learned check allocation and compact decision references are available for opt-in comparison. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -43,6 +43,27 @@ not leave the project's next deliverable empty. INVALID directs the next work
 to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
+## V5-B learning when to verify after C371
+
+[Results, procedures, source commits and audit hashes](check-value-after-c371.md).
+The four development studies used 384 distinct held-out composition layouts.
+With the same number of checks per tentative flip count, the learned policy
+beat random allocation across episodes in all six starts. Choosing a specific
+address within an episode did not yield a consistent benefit. Supplied count
+features, the initial extrapolation rule and rollback scopes remain hand-built.
+No FOLD-specific advantage was established.
+
+Keep the [per-address](../fold_lm/v05_benchmarks/check_runtime.py) and
+[per-table](../fold_lm/v05_benchmarks/check_compact.py) policies as optional
+references. The small linear policy gained 47.75 correct-cell equivalents on
+15,360 decisions over the same model without a check option, charging 0.25
+per check and excluding direct answers. One shared-symbol condition contributed
++79.125. Across the other nine the difference was -31.375, or +24.125 with
+directly observed answers credited. Do not enable automatic consolidation.
+Next investigate whether past observed outcomes alone can stop and resume
+transfer after a change in reliability. Account for selective observation,
+random checks and recovery delay. No ACTIVE, C372, formal TEST or Gate change.
+
 ## V5-B shared state and checking a tentative revision after C371
 
 [Development results, seven protocols, source commits and audit hashes](formation-transfer-after-c371.md).
@@ -61,8 +82,8 @@ as opt-in references. In a separate rule comparison, checking a proposed
 change and retracting all tentative changes on contradiction yielded 11,149
 correct out of 14,358 paired questions. A random check yielded 11,137.
 This is a small development result with one sampled order per layout.
-No automatic consolidation or default change. Next, learn when and where
-to verify under partial contradictions. Include the cost of verification,
+No automatic consolidation or default change. The follow-up above evaluated
+when and where to verify, including partial contradictions, observation costs,
 lost correct revisions and later history errors. C372 remains unregistered.
 
 ## V5-B unseen-pair transfer after C371
