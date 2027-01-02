@@ -2,7 +2,7 @@
 
 Updated: 2027-01-02 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision and restricted exact carry references available for opt-in use. Single-slot, selective two-slot and bounded identity studies complete in development. Counterexample revision and observation reuse evaluated. Direct evidence reuse and table-first state sharing are available for opt-in use. Learned revision transferred to unseen pairs with supplied relation features. A FOLD advantage over Dense did not replicate. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision and restricted exact carry references available for opt-in use. Single-slot, selective two-slot and bounded identity studies complete in development. Counterexample revision and observation reuse evaluated. Direct evidence reuse and table-first state sharing are available for opt-in use. Learned revision transferred to unseen pairs with supplied relation features. A FOLD advantage over Dense did not replicate. Shared state formation from paired observations, new initializations and targeted confirmation were evaluated in development. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -43,6 +43,28 @@ not leave the project's next deliverable empty. INVALID directs the next work
 to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
+## V5-B shared state and checking a tentative revision after C371
+
+[Development results, seven protocols, source commits and audit hashes](formation-transfer-after-c371.md).
+Learning how much each observed pair contributed to one shared state helped.
+Swapping summaries across tables under the same exception condition cost very
+little. Switching to another condition hurt. Field equality and the initial
+mask were supplied. On two fresh training sets and six starts, accuracy was
+77.62% fixed, 81.74% FOLD, 81.77% Dense and 82.65% FOLD with engineered
+features. Full-history exactness was 64.97%, 70.91%, 70.95% and 72.24%.
+Keep the original initialization and probe plan. Gains on entirely unobserved
+rectangles were small and inconsistent across exception types.
+
+Keep the [guard](../fold_lm/v05_benchmarks/formation_guard.py) and
+[one additional observation](../fold_lm/v05_benchmarks/formation_recheck.py)
+as opt-in references. In a separate rule comparison, checking a proposed
+change and retracting all tentative changes on contradiction yielded 11,149
+correct out of 14,358 paired questions. A random check yielded 11,137.
+This is a small development result with one sampled order per layout.
+No automatic consolidation or default change. Next, learn when and where
+to verify under partial contradictions. Include the cost of verification,
+lost correct revisions and later history errors. C372 remains unregistered.
+
 ## V5-B unseen-pair transfer after C371
 
 [Results, limitations, procedures and source commits](unseen-transfer-after-c371.md).
@@ -63,11 +85,11 @@ one working state across 44 decisions. Predictions matched same-order full
 evaluation. Classifier time fell by 11.8% for FOLD and 12.9% for Dense
 on this CPU workload. The common feature stage was outside that timing.
 
-Next development question is whether the model can build this shared state from
+The follow-up above evaluated whether the model could build this shared state from
 individual observations without the manually aggregated relation features.
-Keep the binary proposal and budget fixed, test relabelled and novel relations,
-score damage, and charge state construction. Compare Dense and Shared under
-the same inputs. No new ACTIVE, C372, formal TEST, Gate or default core change.
+It retained the binary proposal and original budget for the model comparisons,
+with relabelling, new relations, damage, formation costs, Dense and Shared controls.
+No new ACTIVE, C372, formal TEST, Gate or default core change.
 
 ## V5-B counterexamples and evidence reuse after C371
 
