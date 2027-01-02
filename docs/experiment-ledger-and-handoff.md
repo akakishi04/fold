@@ -2,7 +2,7 @@
 
 Updated: 2027-01-02 Japan time.
 Conversation protocol: docs/experiment-conversation-handoff-protocol.md, Current response format v3.
-Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision and restricted exact carry references available for opt-in use. Single-slot, selective two-slot and bounded identity studies complete in development. Counterexample revision and observation reuse evaluated. A revision-specific direct evidence reference is available for opt-in use. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
+Current mode — V5-B C371-R0 accepted as a valid completed diagnostic. Hand-written replay series closed. Decision-based formula selection and the first learned replay policy closed in development. Split replay and last-stage repair closed in development. Four-decision and restricted exact carry references available for opt-in use. Single-slot, selective two-slot and bounded identity studies complete in development. Counterexample revision and observation reuse evaluated. Direct evidence reuse and table-first state sharing are available for opt-in use. Learned revision transferred to unseen pairs with supplied relation features. A FOLD advantage over Dense did not replicate. C372 is unregistered. No experiment is open for execution. C370-R0 is accepted as a valid completed diagnostic. C369-R0 is accepted as a valid completed diagnostic. C368 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C367 remains ACCEPTED VALID DIAGNOSTIC COMPLETE. C366 remains ACCEPTED PASS, C365 remains ACCEPTED VALID DIAGNOSTIC COMPLETE and C364 remains ACCEPTED VALID NEGATIVE.
 C357-R1 remains accepted valid negative and its narrow allocation series is closed.
 Branch `feat/sft-target-loss`. Keep the qualified Windows environment.
 
@@ -43,6 +43,32 @@ not leave the project's next deliverable empty. INVALID directs the next work
 to same-C repair. See conversation protocol section 0.2d; this clarification
 does not register a new C or authorize automatic native execution.
 
+## V5-B unseen-pair transfer after C371
+
+[Results, limitations, procedures and source commits](unseen-transfer-after-c371.md).
+Only still-hidden pairs count. All arms saw the same 20 additional observations.
+The initial result on twelve composition tables favored FOLD over Dense by
+8, 23 and 12 out of 5,280 decisions. With the same frozen weights on 96 new
+composition tables the differences were −80, +116 and −103 out of 42,240.
+The replicated mean accuracy was 76.96% fixed, 80.54% adaptive rule, 82.19%
+FOLD and 82.24% Dense. All-step exactness over 84,480 ordered histories was
+64.04%, 69.24%, 71.49% and 71.54%, respectively. FOLD-specific superiority
+did not replicate. Only about 5.7% of the net FOLD gains came from blocks
+with no observations. Keep revisions provisional, particularly on scattered exceptions.
+
+Removing the supplied table-wide statistics during training and evaluation
+cost FOLD 3.20 points and Dense 3.00 points in a new comparison. The opt-in
+[table-first reference](../fold_lm/v05_benchmarks/unseen_reuse.py) shared
+one working state across 44 decisions. Predictions matched same-order full
+evaluation. Classifier time fell by 11.8% for FOLD and 12.9% for Dense
+on this CPU workload. The common feature stage was outside that timing.
+
+Next development question is whether the model can build this shared state from
+individual observations without the manually aggregated relation features.
+Keep the binary proposal and budget fixed, test relabelled and novel relations,
+score damage, and charge state construction. Compare Dense and Shared under
+the same inputs. No new ACTIVE, C372, formal TEST, Gate or default core change.
+
 ## V5-B counterexamples and evidence reuse after C371
 
 [Report, protocols, source commits and audit hashes](revision-after-c371.md).
@@ -61,10 +87,7 @@ On those same streams, batching pending reads took 608 simulated rounds versus
 This is a reference for measured facts. No weight update or learned transfer
 has been established. No default core, native, formal TEST, C372, ACTIVE or Gate change.
 
-Next development target is transfer to never-observed pairs at equal acquisition
-budgets. Compare direct evidence storage and fixed identity inference with a
-revisable hypothesis. Score damage on old answers and abstention separately.
-Use the new reference to exclude simple reuse of measured values from transfer.
+The follow-up comparison above excludes observed cells from every transfer score.
 
 ## V5-B selective updates and unseen transitions after C371
 
